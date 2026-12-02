@@ -1,4 +1,122 @@
 import type { AvnacDocumentV1 } from '@avnac/lib/avnac-document'
+import { t } from '@/i18n'
+
+// Translate only the sample text generated for a new deck; existing slide content is left intact.
+const SLIDE_SAMPLE_KEYS: Record<string, string> = {
+  "Prepared for your audience": "SlidesSamples.s1",
+  "Context": "SlidesSamples.s2",
+  "Insight": "SlidesSamples.s3",
+  "Decision": "SlidesSamples.s4",
+  "Next steps": "SlidesSamples.s5",
+  "Replace this prompt with the message this section needs to land.": "SlidesSamples.s6",
+  "Key point": "SlidesSamples.s7",
+  "Use this area for the main message, evidence, or a concise visual explanation.": "SlidesSamples.s8",
+  "Supporting point": "SlidesSamples.s9",
+  "Add details, comparisons, metrics, or next steps without crowding the slide.": "SlidesSamples.s10",
+  "Conversion lift": "SlidesSamples.s11",
+  "Pipeline created": "SlidesSamples.s12",
+  "Productivity gain": "SlidesSamples.s13",
+  "Swap in your most important proof points and keep the commentary short.": "SlidesSamples.s14",
+  "Discover": "SlidesSamples.s15",
+  "Design": "SlidesSamples.s16",
+  "Build": "SlidesSamples.s17",
+  "Launch": "SlidesSamples.s18",
+  "Milestone details": "SlidesSamples.s19",
+  "Current state": "SlidesSamples.s20",
+  "Future state": "SlidesSamples.s21",
+  "Pain point\nManual effort\nFragmented tools": "SlidesSamples.s22",
+  "Better outcome\nAutomated flow\nConnected workspace": "SlidesSamples.s23",
+  "Input": "SlidesSamples.s24",
+  "Analyze": "SlidesSamples.s25",
+  "Decide": "SlidesSamples.s26",
+  "Act": "SlidesSamples.s27",
+  "Describe the action, owner, or output for this stage.": "SlidesSamples.s28",
+  "Add the single next step you want the audience to take.": "SlidesSamples.s29",
+  "Presentation agenda": "SlidesSamples.s30",
+  "Main idea": "SlidesSamples.s31",
+  "Professional Deck": "SlidesSamples.s32",
+  "A polished business presentation": "SlidesSamples.s33",
+  "Executive Summary": "SlidesSamples.s34",
+  "Recommended path": "SlidesSamples.s35",
+  "Pitch Deck": "SlidesSamples.s36",
+  "A focused story for investors and customers": "SlidesSamples.s37",
+  "Opportunity": "SlidesSamples.s38",
+  "Why now": "SlidesSamples.s39",
+  "Academic Presentation": "SlidesSamples.s40",
+  "Research, method, findings, and implications": "SlidesSamples.s41",
+  "Findings": "SlidesSamples.s42",
+  "Method": "SlidesSamples.s43",
+  "Product Roadmap": "SlidesSamples.s44",
+  "Priorities, milestones, and launch narrative": "SlidesSamples.s45",
+  "Roadmap": "SlidesSamples.s46",
+  "Release plan": "SlidesSamples.s47",
+  "Quarterly Report": "SlidesSamples.s48",
+  "Performance, insights, and recommendations": "SlidesSamples.s49",
+  "Highlights": "SlidesSamples.s50",
+  "Performance": "SlidesSamples.s51",
+  "Sales Proposal": "SlidesSamples.s52",
+  "Position value, proof, and a clear close": "SlidesSamples.s53",
+  "Customer goals": "SlidesSamples.s54",
+  "Commercial impact": "SlidesSamples.s55",
+  "Strategy Brief": "SlidesSamples.s56",
+  "Choices, trade-offs, and execution plan": "SlidesSamples.s57",
+  "Strategic choices": "SlidesSamples.s58",
+  "Operating model": "SlidesSamples.s59",
+  "Training Module": "SlidesSamples.s60",
+  "Learning objectives, walkthrough, and recap": "SlidesSamples.s61",
+  "Learning path": "SlidesSamples.s62",
+  "Practice flow": "SlidesSamples.s63",
+  "Portfolio Review": "SlidesSamples.s64",
+  "Showcase work, decisions, and outcomes": "SlidesSamples.s65",
+  "Selected work": "SlidesSamples.s66",
+  "Case study": "SlidesSamples.s67",
+  "Financial Review": "SlidesSamples.s68",
+  "Numbers, risks, and decisions for leadership": "SlidesSamples.s69",
+  "Financial snapshot": "SlidesSamples.s70",
+  "Forecast": "SlidesSamples.s71",
+  "Marketing Plan": "SlidesSamples.s72",
+  "Audience, channels, and campaign performance": "SlidesSamples.s73",
+  "Campaign thesis": "SlidesSamples.s74",
+  "Channel mix": "SlidesSamples.s75",
+  "Operations Plan": "SlidesSamples.s76",
+  "Processes, owners, bottlenecks, and cadence": "SlidesSamples.s77",
+  "Current flow": "SlidesSamples.s78",
+  "Improvement plan": "SlidesSamples.s79",
+  "Lesson Deck": "SlidesSamples.s80",
+  "Concepts, examples, activities, and review": "SlidesSamples.s81",
+  "Lesson objective": "SlidesSamples.s82",
+  "Class activity": "SlidesSamples.s83",
+  "Minimal Deck": "SlidesSamples.s84",
+  "Quiet layout for focused executive storytelling": "SlidesSamples.s85",
+  "Core message": "SlidesSamples.s86",
+  "Supporting detail": "SlidesSamples.s87",
+  "Key metrics": "SlidesSamples.s88",
+  "Timeline": "SlidesSamples.s89",
+  "Before and after": "SlidesSamples.s90",
+  "Process": "SlidesSamples.s91",
+  "Blank Presentation": "SlidesSamples.s92",
+  "Default Theme Presentation": "SlidesSamples.s93",
+  "Professional Presentation": "SlidesSamples.s94",
+  "Pitch Deck Presentation": "SlidesSamples.s95",
+  "Product Roadmap Presentation": "SlidesSamples.s96",
+  "Quarterly Report Presentation": "SlidesSamples.s97",
+  "Sales Proposal Presentation": "SlidesSamples.s98",
+  "Strategy Brief Presentation": "SlidesSamples.s99",
+  "Training Module Presentation": "SlidesSamples.s100",
+  "Portfolio Review Presentation": "SlidesSamples.s101",
+  "Financial Review Presentation": "SlidesSamples.s102",
+  "Marketing Plan Presentation": "SlidesSamples.s103",
+  "Operations Plan Presentation": "SlidesSamples.s104",
+  "Lesson Deck Presentation": "SlidesSamples.s105",
+  "Minimal Deck Presentation": "SlidesSamples.s106"
+}
+function slideSample(text: string): string {
+  const key = SLIDE_SAMPLE_KEYS[text]
+  if (!key) return text
+  const translated = t(key)
+  return translated === key ? text : translated
+}
+
 
 export type AvnacDeckTheme =
   | 'blank'
@@ -390,7 +508,7 @@ function titleSlide(theme: ThemeKey, title: string, subtitle: string): AvnacDocu
     textbox({ text: title, left: 260, top: 680, width: 2920, fontSize: 150, fill: c.title, fontWeight: 'bold' }),
     textbox({ text: subtitle, left: 270, top: 1040, width: 2600, fontSize: 60, fill: c.body }),
     rect({ left: 260, top: 1790, width: 1020, height: 18, fill: c.accent, rx: 9 }),
-    textbox({ text: 'Prepared for your audience', left: 2720, top: 1840, width: 760, fontSize: 34, fill: c.body, textAlign: 'right' }),
+    textbox({ text: slideSample('Prepared for your audience'), left: 2720, top: 1840, width: 760, fontSize: 34, fill: c.body, textAlign: 'right' }),
   ])
 }
 
@@ -406,7 +524,7 @@ function sectionSlide(theme: ThemeKey, label: string, headline: string): AvnacDo
 
 function agendaSlide(theme: ThemeKey, title: string): AvnacDocumentV1 {
   const c = THEME_COLORS[theme]
-  const items = ['Context', 'Insight', 'Decision', 'Next steps']
+  const items = [slideSample('Context'), slideSample('Insight'), slideSample('Decision'), slideSample('Next steps')]
   return baseDoc(theme, [
     textbox({ text: title, left: 280, top: 210, width: 2800, fontSize: 96, fill: c.title, fontWeight: 'bold' }),
     rect({ left: 280, top: 470, width: 880, height: 12, fill: c.accent, rx: 6 }),
@@ -416,7 +534,7 @@ function agendaSlide(theme: ThemeKey, title: string): AvnacDocumentV1 {
         rect({ left: 420, top, width: 130, height: 130, fill: index % 2 ? c.secondary : c.accent, rx: 34 }),
         textbox({ text: String(index + 1), left: 420, top: top + 32, width: 130, fontSize: 54, fill: '#ffffff', fontWeight: 'bold', textAlign: 'center' }),
         textbox({ text: item, left: 650, top: top + 5, width: 1700, fontSize: 62, fill: c.title, fontWeight: 'bold' }),
-        textbox({ text: 'Replace this prompt with the message this section needs to land.', left: 650, top: top + 92, width: 2200, fontSize: 38, fill: c.body }),
+        textbox({ text: slideSample('Replace this prompt with the message this section needs to land.'), left: 650, top: top + 92, width: 2200, fontSize: 38, fill: c.body }),
       ]
     }),
   ])
@@ -430,23 +548,23 @@ function contentSlide(theme: ThemeKey, title: string): AvnacDocumentV1 {
     rect({ left: 390, top: 520, width: 1300, height: 10, fill: c.accent, rx: 5 }),
     rect({ left: 390, top: 760, width: 1260, height: 840, fill: c.surface, rx: 36 }),
     rect({ left: 1880, top: 760, width: 1260, height: 840, fill: c.muted, rx: 36, opacity: 0.92 }),
-    textbox({ text: 'Key point', left: 500, top: 890, width: 960, fontSize: 62, fill: c.title, fontWeight: 'bold' }),
-    textbox({ text: 'Use this area for the main message, evidence, or a concise visual explanation.', left: 500, top: 1050, width: 960, fontSize: 42, fill: c.body }),
-    textbox({ text: 'Supporting point', left: 1990, top: 890, width: 960, fontSize: 62, fill: c.title, fontWeight: 'bold' }),
-    textbox({ text: 'Add details, comparisons, metrics, or next steps without crowding the slide.', left: 1990, top: 1050, width: 960, fontSize: 42, fill: c.body }),
+    textbox({ text: slideSample('Key point'), left: 500, top: 890, width: 960, fontSize: 62, fill: c.title, fontWeight: 'bold' }),
+    textbox({ text: slideSample('Use this area for the main message, evidence, or a concise visual explanation.'), left: 500, top: 1050, width: 960, fontSize: 42, fill: c.body }),
+    textbox({ text: slideSample('Supporting point'), left: 1990, top: 890, width: 960, fontSize: 62, fill: c.title, fontWeight: 'bold' }),
+    textbox({ text: slideSample('Add details, comparisons, metrics, or next steps without crowding the slide.'), left: 1990, top: 1050, width: 960, fontSize: 42, fill: c.body }),
   ])
 }
 
 function metricSlide(theme: ThemeKey, title: string): AvnacDocumentV1 {
   const c = THEME_COLORS[theme]
   const metrics = [
-    ['42%', 'Conversion lift'],
-    ['$1.8M', 'Pipeline created'],
-    ['3.2x', 'Productivity gain'],
+    ['42%', slideSample('Conversion lift')],
+    ['$1.8M', slideSample('Pipeline created')],
+    ['3.2x', slideSample('Productivity gain')],
   ]
   return baseDoc(theme, [
     textbox({ text: title, left: 280, top: 220, width: 2800, fontSize: 96, fill: c.title, fontWeight: 'bold' }),
-    textbox({ text: 'Swap in your most important proof points and keep the commentary short.', left: 290, top: 410, width: 2400, fontSize: 42, fill: c.body }),
+    textbox({ text: slideSample('Swap in your most important proof points and keep the commentary short.'), left: 290, top: 410, width: 2400, fontSize: 42, fill: c.body }),
     ...metrics.flatMap(([value, label], index) => {
       const left = 330 + index * 1180
       return [
@@ -461,7 +579,7 @@ function metricSlide(theme: ThemeKey, title: string): AvnacDocumentV1 {
 
 function timelineSlide(theme: ThemeKey, title: string): AvnacDocumentV1 {
   const c = THEME_COLORS[theme]
-  const labels = ['Discover', 'Design', 'Build', 'Launch']
+  const labels = [slideSample('Discover'), slideSample('Design'), slideSample('Build'), slideSample('Launch')]
   return baseDoc(theme, [
     textbox({ text: title, left: 280, top: 220, width: 2800, fontSize: 96, fill: c.title, fontWeight: 'bold' }),
     rect({ left: 520, top: 1110, width: 2820, height: 18, fill: c.muted, rx: 9 }),
@@ -471,7 +589,7 @@ function timelineSlide(theme: ThemeKey, title: string): AvnacDocumentV1 {
         rect({ left: left - 45, top: 1035, width: 150, height: 150, fill: index % 2 ? c.secondary : c.accent, rx: 75 }),
         textbox({ text: String(index + 1), left: left - 45, top: 1075, width: 150, fontSize: 50, fill: '#ffffff', fontWeight: 'bold', textAlign: 'center' }),
         textbox({ text: label, left: left - 180, top: 1280, width: 520, fontSize: 52, fill: c.title, fontWeight: 'bold', textAlign: 'center' }),
-        textbox({ text: 'Milestone details', left: left - 200, top: 1370, width: 560, fontSize: 34, fill: c.body, textAlign: 'center' }),
+        textbox({ text: slideSample('Milestone details'), left: left - 200, top: 1370, width: 560, fontSize: 34, fill: c.body, textAlign: 'center' }),
       ]
     }),
   ])
@@ -483,17 +601,17 @@ function comparisonSlide(theme: ThemeKey, title: string): AvnacDocumentV1 {
     textbox({ text: title, left: 280, top: 210, width: 2800, fontSize: 96, fill: c.title, fontWeight: 'bold' }),
     rect({ left: 420, top: 610, width: 1420, height: 1120, fill: c.surface, rx: 42 }),
     rect({ left: 2160, top: 610, width: 1420, height: 1120, fill: c.muted, rx: 42 }),
-    textbox({ text: 'Current state', left: 540, top: 750, width: 980, fontSize: 66, fill: c.title, fontWeight: 'bold' }),
-    textbox({ text: 'Future state', left: 2280, top: 750, width: 980, fontSize: 66, fill: c.title, fontWeight: 'bold' }),
-    textbox({ text: 'Pain point\nManual effort\nFragmented tools', left: 560, top: 970, width: 1040, fontSize: 44, fill: c.body }),
-    textbox({ text: 'Better outcome\nAutomated flow\nConnected workspace', left: 2300, top: 970, width: 1040, fontSize: 44, fill: c.body }),
+    textbox({ text: slideSample('Current state'), left: 540, top: 750, width: 980, fontSize: 66, fill: c.title, fontWeight: 'bold' }),
+    textbox({ text: slideSample('Future state'), left: 2280, top: 750, width: 980, fontSize: 66, fill: c.title, fontWeight: 'bold' }),
+    textbox({ text: slideSample('Pain point\nManual effort\nFragmented tools'), left: 560, top: 970, width: 1040, fontSize: 44, fill: c.body }),
+    textbox({ text: slideSample('Better outcome\nAutomated flow\nConnected workspace'), left: 2300, top: 970, width: 1040, fontSize: 44, fill: c.body }),
     rect({ left: 1900, top: 1080, width: 200, height: 56, fill: c.accent, rx: 28 }),
   ])
 }
 
 function processSlide(theme: ThemeKey, title: string): AvnacDocumentV1 {
   const c = THEME_COLORS[theme]
-  const steps = ['Input', 'Analyze', 'Decide', 'Act']
+  const steps = [slideSample('Input'), slideSample('Analyze'), slideSample('Decide'), slideSample('Act')]
   return baseDoc(theme, [
     textbox({ text: title, left: 280, top: 220, width: 2800, fontSize: 96, fill: c.title, fontWeight: 'bold' }),
     ...steps.flatMap((step, index) => {
@@ -502,7 +620,7 @@ function processSlide(theme: ThemeKey, title: string): AvnacDocumentV1 {
         rect({ left, top: 780, width: 700, height: 540, fill: index % 2 ? c.muted : c.surface, rx: 36 }),
         rect({ left: left + 62, top: 860, width: 92, height: 92, fill: index % 2 ? c.secondary : c.accent, rx: 24 }),
         textbox({ text: step, left: left + 62, top: 1020, width: 520, fontSize: 58, fill: c.title, fontWeight: 'bold' }),
-        textbox({ text: 'Describe the action, owner, or output for this stage.', left: left + 66, top: 1130, width: 520, fontSize: 36, fill: c.body }),
+        textbox({ text: slideSample('Describe the action, owner, or output for this stage.'), left: left + 66, top: 1130, width: 520, fontSize: 36, fill: c.body }),
       ]
     }),
   ])
@@ -513,7 +631,7 @@ function closingSlide(theme: ThemeKey, title: string): AvnacDocumentV1 {
   return baseDoc(theme, [
     rect({ left: 460, top: 420, width: 3080, height: 1320, fill: c.surface, rx: 64, opacity: 0.8 }),
     textbox({ text: title, left: 680, top: 710, width: 2400, fontSize: 128, fill: c.title, fontWeight: 'bold', textAlign: 'center' }),
-    textbox({ text: 'Add the single next step you want the audience to take.', left: 820, top: 1010, width: 2120, fontSize: 50, fill: c.body, textAlign: 'center' }),
+    textbox({ text: slideSample('Add the single next step you want the audience to take.'), left: 820, top: 1010, width: 2120, fontSize: 50, fill: c.body, textAlign: 'center' }),
     rect({ left: 1480, top: 1290, width: 1040, height: 18, fill: c.accent, rx: 9 }),
   ])
 }
@@ -529,8 +647,8 @@ export function createBlankAvnacSlide(): AvnacDocumentV1 {
 
 export function createDefaultAvnacSlide(): AvnacDocumentV1 {
   return baseDoc('default', [
-    textbox({ text: 'Click to add title', left: 260, top: 250, width: 3300, fontSize: 118, fill: '#111827', fontWeight: 'bold' }),
-    textbox({ text: 'Click to add content', left: 270, top: 560, width: 3000, fontSize: 58, fill: '#6b7280' }),
+    textbox({ text: t('SlidesPlaceholder.title'), left: 260, top: 250, width: 3300, fontSize: 118, fill: '#111827', fontWeight: 'bold' }),
+    textbox({ text: t('SlidesPlaceholder.content'), left: 270, top: 560, width: 3000, fontSize: 58, fill: '#6b7280' }),
     rect({ left: 270, top: 820, width: 1120, height: 620, fill: '#eff6ff', rx: 32 }),
     rect({ left: 1530, top: 820, width: 1120, height: 620, fill: '#ecfeff', rx: 32 }),
   ])
@@ -547,28 +665,28 @@ export function resolveAvnacDeckTheme(value: string | undefined | null): AvnacDe
 }
 
 export function getAvnacDeckThemeTitle(theme: AvnacDeckTheme): string {
-  return THEME_LABELS[theme]
+  return slideSample(THEME_LABELS[theme])
 }
 
 export function createAvnacSlidesForTheme(theme: AvnacDeckTheme): AvnacDocumentV1[] {
   if (theme === 'blank') return [createBlankAvnacSlide()]
-  if (theme === 'default') return [createDefaultAvnacSlide(), agendaSlide('default', 'Presentation agenda'), contentSlide('default', 'Main idea')]
+  if (theme === 'default') return [createDefaultAvnacSlide(), agendaSlide('default', slideSample('Presentation agenda')), contentSlide('default', slideSample('Main idea'))]
 
   const names: Record<Exclude<AvnacDeckTheme, 'blank' | 'default'>, [string, string, string, string]> = {
-    professional: ['Professional Deck', 'A polished business presentation', 'Executive Summary', 'Recommended path'],
-    pitch: ['Pitch Deck', 'A focused story for investors and customers', 'Opportunity', 'Why now'],
-    academic: ['Academic Presentation', 'Research, method, findings, and implications', 'Findings', 'Method'],
-    product: ['Product Roadmap', 'Priorities, milestones, and launch narrative', 'Roadmap', 'Release plan'],
-    report: ['Quarterly Report', 'Performance, insights, and recommendations', 'Highlights', 'Performance'],
-    sales: ['Sales Proposal', 'Position value, proof, and a clear close', 'Customer goals', 'Commercial impact'],
-    strategy: ['Strategy Brief', 'Choices, trade-offs, and execution plan', 'Strategic choices', 'Operating model'],
-    training: ['Training Module', 'Learning objectives, walkthrough, and recap', 'Learning path', 'Practice flow'],
-    portfolio: ['Portfolio Review', 'Showcase work, decisions, and outcomes', 'Selected work', 'Case study'],
-    financial: ['Financial Review', 'Numbers, risks, and decisions for leadership', 'Financial snapshot', 'Forecast'],
-    marketing: ['Marketing Plan', 'Audience, channels, and campaign performance', 'Campaign thesis', 'Channel mix'],
-    operations: ['Operations Plan', 'Processes, owners, bottlenecks, and cadence', 'Current flow', 'Improvement plan'],
-    education: ['Lesson Deck', 'Concepts, examples, activities, and review', 'Lesson objective', 'Class activity'],
-    minimal: ['Minimal Deck', 'Quiet layout for focused executive storytelling', 'Core message', 'Supporting detail'],
+    professional: [slideSample('Professional Deck'), slideSample('A polished business presentation'), slideSample('Executive Summary'), slideSample('Recommended path')],
+    pitch: [slideSample('Pitch Deck'), slideSample('A focused story for investors and customers'), slideSample('Opportunity'), slideSample('Why now')],
+    academic: [slideSample('Academic Presentation'), slideSample('Research, method, findings, and implications'), slideSample('Findings'), slideSample('Method')],
+    product: [slideSample('Product Roadmap'), slideSample('Priorities, milestones, and launch narrative'), slideSample('Roadmap'), slideSample('Release plan')],
+    report: [slideSample('Quarterly Report'), slideSample('Performance, insights, and recommendations'), slideSample('Highlights'), slideSample('Performance')],
+    sales: [slideSample('Sales Proposal'), slideSample('Position value, proof, and a clear close'), slideSample('Customer goals'), slideSample('Commercial impact')],
+    strategy: [slideSample('Strategy Brief'), slideSample('Choices, trade-offs, and execution plan'), slideSample('Strategic choices'), slideSample('Operating model')],
+    training: [slideSample('Training Module'), slideSample('Learning objectives, walkthrough, and recap'), slideSample('Learning path'), slideSample('Practice flow')],
+    portfolio: [slideSample('Portfolio Review'), slideSample('Showcase work, decisions, and outcomes'), slideSample('Selected work'), slideSample('Case study')],
+    financial: [slideSample('Financial Review'), slideSample('Numbers, risks, and decisions for leadership'), slideSample('Financial snapshot'), slideSample('Forecast')],
+    marketing: [slideSample('Marketing Plan'), slideSample('Audience, channels, and campaign performance'), slideSample('Campaign thesis'), slideSample('Channel mix')],
+    operations: [slideSample('Operations Plan'), slideSample('Processes, owners, bottlenecks, and cadence'), slideSample('Current flow'), slideSample('Improvement plan')],
+    education: [slideSample('Lesson Deck'), slideSample('Concepts, examples, activities, and review'), slideSample('Lesson objective'), slideSample('Class activity')],
+    minimal: [slideSample('Minimal Deck'), slideSample('Quiet layout for focused executive storytelling'), slideSample('Core message'), slideSample('Supporting detail')],
   }
 
   const [title, subtitle, section, detail] = names[theme]
@@ -576,10 +694,10 @@ export function createAvnacSlidesForTheme(theme: AvnacDeckTheme): AvnacDocumentV
     titleSlide(theme, title, subtitle),
     agendaSlide(theme, section),
     contentSlide(theme, detail),
-    metricSlide(theme, 'Key metrics'),
-    timelineSlide(theme, 'Timeline'),
-    comparisonSlide(theme, 'Before and after'),
-    processSlide(theme, 'Process'),
-    closingSlide(theme, 'Next steps'),
+    metricSlide(theme, slideSample('Key metrics')),
+    timelineSlide(theme, slideSample('Timeline')),
+    comparisonSlide(theme, slideSample('Before and after')),
+    processSlide(theme, slideSample('Process')),
+    closingSlide(theme, slideSample('Next steps')),
   ]
 }
