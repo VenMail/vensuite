@@ -1,0 +1,21 @@
+{
+  "DocsTitleBarExtra": {
+    "back": "Kembali",
+    "untitled": "Dokumen tanpa tajuk",
+    "light_mode": "Tukar ke mod cerah",
+    "dark_mode": "Tukar ke mod gelap",
+    "offline_sync": "Luar talian — perubahan akan disegerakkan apabila kembali dalam talian",
+    "last_saved": "Terakhir disimpan",
+    "hide_history": "Sembunyikan sejarah versi",
+    "show_history": "Tunjukkan sejarah versi",
+    "version": "Versi {number}",
+    "offline": "Luar talian",
+    "online": "Dalam talian",
+    "saved_now": "Baru sahaja disimpan",
+    "saved_seconds": "Disimpan {count} saat lalu",
+    "saved_minutes": "Disimpan {count} minit lalu",
+    "saved_at": "Disimpan pada {time}",
+    "close": "Tutup",
+    "saved_minute": "Disimpan satu minit lalu"
+  }
+}

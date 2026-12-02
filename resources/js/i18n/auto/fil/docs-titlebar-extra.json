@@ -1,0 +1,21 @@
+{
+  "DocsTitleBarExtra": {
+    "back": "Bumalik",
+    "untitled": "Dokumentong walang pamagat",
+    "light_mode": "Lumipat sa light mode",
+    "dark_mode": "Lumipat sa dark mode",
+    "offline_sync": "Offline — isi-sync ang mga pagbabago kapag online na",
+    "last_saved": "Huling na-save",
+    "hide_history": "Itago ang kasaysayan ng bersyon",
+    "show_history": "Ipakita ang kasaysayan ng bersyon",
+    "version": "Bersyon {number}",
+    "offline": "Offline",
+    "online": "Online",
+    "saved_now": "Na-save ngayon lang",
+    "saved_seconds": "Na-save {count} segundo ang nakalipas",
+    "saved_minutes": "Na-save {count} minuto ang nakalipas",
+    "saved_at": "Na-save nang {time}",
+    "close": "Isara",
+    "saved_minute": "Na-save isang minuto ang nakalipas"
+  }
+}

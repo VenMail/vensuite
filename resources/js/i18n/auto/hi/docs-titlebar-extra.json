@@ -1,0 +1,21 @@
+{
+  "DocsTitleBarExtra": {
+    "back": "वापस",
+    "untitled": "शीर्षक रहित दस्तावेज़",
+    "light_mode": "लाइट मोड पर जाएँ",
+    "dark_mode": "डार्क मोड पर जाएँ",
+    "offline_sync": "ऑफ़लाइन — ऑनलाइन होने पर बदलाव सिंक होंगे",
+    "last_saved": "अंतिम बार सहेजा गया",
+    "hide_history": "संस्करण इतिहास छिपाएँ",
+    "show_history": "संस्करण इतिहास दिखाएँ",
+    "version": "संस्करण {number}",
+    "offline": "ऑफ़लाइन",
+    "online": "ऑनलाइन",
+    "saved_now": "अभी सहेजा गया",
+    "saved_seconds": "{count} सेकंड पहले सहेजा गया",
+    "saved_minutes": "{count} मिनट पहले सहेजा गया",
+    "saved_at": "{time} पर सहेजा गया",
+    "close": "बंद करें",
+    "saved_minute": "एक मिनट पहले सहेजा गया"
+  }
+}

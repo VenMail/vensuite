@@ -5,14 +5,14 @@
     class="bg-white dark:bg-gray-950 border-b border-gray-100 dark:border-gray-800 px-4 sm:px-6 py-2.5 flex items-center justify-between transition-colors"
   >
     <div class="flex items-center gap-3 min-w-0">
-      <button @click="$emit('back')" class="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors flex-shrink-0">
+      <button @click="$emit('back')" :aria-label="t('DocsTitleBarExtra.back')" class="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors flex-shrink-0">
         <ArrowLeft class="w-5 h-5 text-gray-500 dark:text-gray-400" />
       </button>
       <router-link to="/" class="flex-shrink-0">
         <component :is="iconComponent" class="w-[1.25rem] h-[2.5rem] text-blue-600 dark:text-blue-400" />
       </router-link>
       <span class="font-semibold text-gray-900 dark:text-gray-100 truncate text-sm sm:text-base">
-        {{ title || 'Untitled Document' }}
+        {{ title || t('DocsTitleBarExtra.untitled') }}
       </span>
       <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium uppercase tracking-wide bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400 flex-shrink-0">
         {{ $t('Commons.text.view_only') }}
@@ -22,7 +22,8 @@
       <button
         @click="toggleDarkMode"
         class="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
-        :title="isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
+        :title="isDarkMode ? t('DocsTitleBarExtra.light_mode') : t('DocsTitleBarExtra.dark_mode')"
+        :aria-label="isDarkMode ? t('DocsTitleBarExtra.light_mode') : t('DocsTitleBarExtra.dark_mode')"
       >
         <Sun v-if="isDarkMode" class="h-4 w-4 text-yellow-500" />
         <Moon v-else class="h-4 w-4 text-gray-500 dark:text-gray-400" />
@@ -36,7 +37,7 @@
     class="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 px-6 py-3 flex items-center justify-between transition-colors"
   >
     <div class="flex items-center gap-4">
-      <button @click="$emit('back')" class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors">
+      <button @click="$emit('back')" :aria-label="t('DocsTitleBarExtra.back')" class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors">
         <ArrowLeft class="w-5 h-5 text-gray-600 dark:text-gray-400" />
       </button>
 
@@ -76,7 +77,7 @@
               'text-yellow-500 dark:text-yellow-400': isOffline,
               'text-green-600 dark:text-green-400': !isOffline
             }"
-            :title="isOffline ? 'Offline - changes will sync when online' : 'Last saved'"
+            :title="isOffline ? t('DocsTitleBarExtra.offline_sync') : t('DocsTitleBarExtra.last_saved')"
             @click="$emit('manual-save')"
           >
             {{ lastSavedText }}
@@ -88,7 +89,8 @@
               v-if="showVersionHistory"
               @click="onVersionButtonClick"
               class="flex items-center gap-1 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 text-sm cursor-pointer transition-colors"
-              :title="isVersionDropdownOpen ? 'Hide version history' : 'Show version history'"
+              :title="isVersionDropdownOpen ? t('DocsTitleBarExtra.hide_history') : t('DocsTitleBarExtra.show_history')"
+              :aria-label="isVersionDropdownOpen ? t('DocsTitleBarExtra.hide_history') : t('DocsTitleBarExtra.show_history')"
             >
               <Clock class="w-4 h-4" />
               <span v-if="versionCount && versionCount > 0" class="text-xs">{{ versionCount }}</span>
@@ -105,6 +107,7 @@
                   <h3 class="font-semibold text-gray-900 dark:text-gray-100 text-sm">{{$t('Commons.heading.version_history')}}</h3>
                   <button
                     @click="isVersionDropdownOpen = false"
+                    :aria-label="t('DocsTitleBarExtra.close')"
                     class="absolute top-2 right-2 p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800"
                   >
                     <X class="w-4 h-4 text-gray-500 dark:text-gray-400" />
@@ -145,7 +148,7 @@
                           <div class="flex items-center justify-between">
                             <div class="flex items-center gap-2">
                               <div class="w-2 h-2 bg-gray-400 rounded-full"></div>
-                              <span class="text-sm text-gray-900 dark:text-gray-100">Version {{ version.version_number }}</span>
+                              <span class="text-sm text-gray-900 dark:text-gray-100">{{ t('DocsTitleBarExtra.version', { number: version.version_number }) }}</span>
                             </div>
                             <div class="text-right">
                               <div class="text-xs text-gray-500 dark:text-gray-400">{{ formatDate(version.created_at_human) }}</div>
@@ -172,7 +175,8 @@
       <button
         @click="toggleDarkMode"
         class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
-        :title="isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
+        :title="isDarkMode ? t('DocsTitleBarExtra.light_mode') : t('DocsTitleBarExtra.dark_mode')"
+        :aria-label="isDarkMode ? t('DocsTitleBarExtra.light_mode') : t('DocsTitleBarExtra.dark_mode')"
       >
         <Sun v-if="isDarkMode" class="h-5 w-5 text-yellow-500" />
         <Moon v-else class="h-5 w-5 text-gray-600 dark:text-gray-400" />
@@ -181,7 +185,7 @@
       <!-- Online/Offline Indicator -->
       <div
         class="flex items-center"
-        :title="isOffline ? 'Offline' : 'Online'"
+        :title="isOffline ? t('DocsTitleBarExtra.offline') : t('DocsTitleBarExtra.online')"
       >
         <WifiOff v-if="isOffline" class="h-5 w-5 text-yellow-500 dark:text-yellow-400" />
         <Wifi v-else class="h-5 w-5 text-green-600 dark:text-green-400" />
@@ -224,6 +228,7 @@ import * as defaultIcons from "@iconify-prerendered/vue-file-icons";
 import Button from '@/components/ui/button/Button.vue';
 import ShareCard from '@/components/ShareCard.vue';
 import { useFileStore } from '@/store/files';
+import { t, getLocale } from '@/i18n';
 
 const props = defineProps<{
   title: string;
@@ -282,13 +287,14 @@ const lastSavedText = computed(() => {
   const seconds = Math.floor(diff / 1000);
   const minutes = Math.floor(seconds / 60);
   
-  if (seconds < 10) return 'Saved just now';
-  if (seconds < 60) return `Saved ${seconds}s ago`;
-  if (minutes < 60) return `Saved ${minutes}m ago`;
+  if (seconds < 10) return t('DocsTitleBarExtra.saved_now');
+  if (seconds < 60) return t('DocsTitleBarExtra.saved_seconds', { count: seconds });
+  if (minutes === 1) return t('DocsTitleBarExtra.saved_minute');
+  if (minutes < 60) return t('DocsTitleBarExtra.saved_minutes', { count: minutes });
   
   const hh = props.lastSavedAt.getHours().toString().padStart(2, '0');
   const mm = props.lastSavedAt.getMinutes().toString().padStart(2, '0');
-  return `Saved at ${hh}:${mm}`;
+  return t('DocsTitleBarExtra.saved_at', { time: `${hh}:${mm}` });
 });
 
 // const saveTooltip = computed(() => {
@@ -412,7 +418,7 @@ function formatDate(dateStr: string) {
     return String(dateStr);
   }
   const date = new Date(timestamp);
-  return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  return date.toLocaleDateString(getLocale()) + ' ' + date.toLocaleTimeString(getLocale(), { hour: '2-digit', minute: '2-digit' });
 }
 
 function formatFileSize(bytes: number) {
@@ -439,7 +445,7 @@ function startEditing() {
 
 function handleInput(event: Event) {
   const target = event.target as HTMLElement;
-  const newText = target.textContent || 'Untitled Document';
+  const newText = target.textContent || t('DocsTitleBarExtra.untitled');
 
   const selection = window.getSelection();
   const range = selection?.getRangeAt(0);

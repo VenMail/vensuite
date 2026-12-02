@@ -1,0 +1,21 @@
+{
+  "DocsTitleBarExtra": {
+    "back": "Back",
+    "untitled": "Untitled document",
+    "light_mode": "Switch to light mode",
+    "dark_mode": "Switch to dark mode",
+    "offline_sync": "Offline — changes will sync when online",
+    "last_saved": "Last saved",
+    "hide_history": "Hide version history",
+    "show_history": "Show version history",
+    "version": "Version {number}",
+    "offline": "Offline",
+    "online": "Online",
+    "saved_now": "Saved just now",
+    "saved_seconds": "Saved {count} seconds ago",
+    "saved_minutes": "Saved {count} minutes ago",
+    "saved_at": "Saved at {time}",
+    "close": "Close",
+    "saved_minute": "Saved one minute ago"
+  }
+}

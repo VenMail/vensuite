@@ -1,0 +1,21 @@
+{
+  "DocsTitleBarExtra": {
+    "back": "返回",
+    "untitled": "未命名文档",
+    "light_mode": "切换到浅色模式",
+    "dark_mode": "切换到深色模式",
+    "offline_sync": "离线 — 重新联网后将同步更改",
+    "last_saved": "上次保存",
+    "hide_history": "隐藏版本历史",
+    "show_history": "显示版本历史",
+    "version": "版本 {number}",
+    "offline": "离线",
+    "online": "在线",
+    "saved_now": "刚刚保存",
+    "saved_seconds": "{count} 秒前保存",
+    "saved_minutes": "{count} 分钟前保存",
+    "saved_at": "保存于 {time}",
+    "close": "关闭",
+    "saved_minute": "1 分钟前保存"
+  }
+}
