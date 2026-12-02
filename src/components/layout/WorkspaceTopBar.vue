@@ -15,7 +15,7 @@
       <div v-if="getVisibleActions().length" class="flex items-center gap-1 shrink-0">
         <!-- Selection Badge -->
         <div v-if="hasSelection" class="rounded-full border border-cyan-200 bg-cyan-50 px-2.5 py-1 text-xs font-bold text-cyan-800 dark:border-cyan-400/25 dark:bg-cyan-400/10 dark:text-cyan-200">
-          {{ selectedCount }} selected
+          {{ $t('WorkspaceMicrocopy.selected_count', { count: selectedCount }) }}
         </div>
         
         <!-- Primary Actions -->
@@ -199,7 +199,7 @@
             <!-- Footer -->
             <div v-if="getVisibleActions().length > 5" class="px-3 py-2 bg-gray-50 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
               <div class="text-xs text-gray-500 dark:text-gray-400">
-                {{ getVisibleActions().length - 2 }} more actions available
+                {{ $t('WorkspaceMicrocopy.more_actions', { count: getVisibleActions().length - 2 }) }}
               </div>
             </div>
           </div>

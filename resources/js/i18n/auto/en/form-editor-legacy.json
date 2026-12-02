@@ -9,6 +9,16 @@
     "question_id": "Question ID",
     "expected_value": "Expected value",
     "match_type": "Match type",
-    "destination_id": "Destination question ID"
+    "destination_id": "Destination question ID",
+    "validation_type": "Validation type",
+    "regex": "Regular expression",
+    "regex_placeholder": "Enter a custom regular expression (optional)",
+    "min_length": "Minimum length",
+    "min_length_placeholder": "Minimum length (optional)",
+    "max_length": "Maximum length",
+    "max_length_placeholder": "Maximum length (optional)",
+    "address": "Address",
+    "website": "Website",
+    "text": "Text"
   }
 }

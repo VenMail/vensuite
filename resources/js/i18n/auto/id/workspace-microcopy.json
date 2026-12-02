@@ -1,0 +1,14 @@
+{
+  "WorkspaceMicrocopy": {
+    "renaming": "Mengganti nama…",
+    "selected_count": "{count} dipilih",
+    "more_actions": "{count} tindakan lain tersedia",
+    "and_more": "…dan {count} lainnya",
+    "will_convert": "Akan dikonversi menjadi {format}",
+    "page_of": "Halaman {current} dari {total}",
+    "min_rating": "Rating minimum",
+    "max_rating": "Rating maksimum",
+    "document": "dokumen",
+    "spreadsheet": "spreadsheet"
+  }
+}

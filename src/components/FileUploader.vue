@@ -79,7 +79,7 @@
             {{ rejected.name }} - {{ rejected.reason }}
           </li>
           <li v-if="rejectedFiles.length > 3" class="font-medium">
-            ...and {{ rejectedFiles.length - 3 }} more
+            {{ $t('WorkspaceMicrocopy.and_more', { count: rejectedFiles.length - 3 }) }}
           </li>
         </ul>
       </div>
@@ -99,8 +99,8 @@
               <p class="text-sm font-medium truncate">{{ file.title }}</p>
               <p class="text-xs text-muted-foreground">
                 {{ formatBytes(file.file_size || 0) }}
-                <span v-if="file.willConvert && file.originalFormat !== 'pdf'" class="ml-2 text-blue-600 dark:text-blue-400">
-                  · Will convert to {{ file.targetFormat }}
+                <span v-if="file.willConvert && file.targetFormat && file.originalFormat !== 'pdf'" class="ml-2 text-blue-600 dark:text-blue-400">
+                  · {{ $t('WorkspaceMicrocopy.will_convert', { format: $t(`WorkspaceMicrocopy.${file.targetFormat}`) }) }}
                 </span>
                 <span v-if="getFileStatusText(file)" class="ml-2">
                   · {{ getFileStatusText(file) }}

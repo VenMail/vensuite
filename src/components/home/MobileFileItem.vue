@@ -92,7 +92,7 @@
           />
           <div class="rename-indicator">
             <Loader v-if="isLoading" class="animate-spin h-3 w-3" />
-            <span v-else class="rename-text">Renaming...</span>
+            <span v-else class="rename-text">{{$t('WorkspaceMicrocopy.renaming')}}</span>
           </div>
         </div>
 

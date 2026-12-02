@@ -146,7 +146,7 @@
           <span
             class="flex-shrink-0 text-xs font-semibold text-amber-600 dark:text-amber-400"
           >
-            Renaming...
+            {{$t('WorkspaceMicrocopy.renaming')}}
           </span>
           <Loader v-if="isLoading" class="w-3 h-3 animate-spin text-amber-500" />
         </div>
@@ -191,7 +191,7 @@
         <span
           v-if="!isLoading"
           class="ml-2 rounded border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-700"
-          >Renaming...</span
+          >{{$t('WorkspaceMicrocopy.renaming')}}</span
         >
         <Loader
           v-if="isLoading"
@@ -270,7 +270,7 @@
           <span
             v-if="!isLoading"
             class="ml-3 whitespace-nowrap rounded-md border border-amber-200 bg-amber-50 px-2 py-1 text-xs font-semibold text-amber-700"
-            >Renaming...</span
+            >{{$t('WorkspaceMicrocopy.renaming')}}</span
           >
           <Loader
             v-if="isLoading"
@@ -300,7 +300,7 @@
               v-else-if="file.is_folder"
               class="inline-flex items-center rounded-full bg-cyan-50 px-3 py-1 text-xs font-bold text-cyan-800 dark:bg-cyan-400/10 dark:text-cyan-200"
             >
-              FOLDER
+              {{$t('Commons.text.folder')}}
             </span>
           </div>
 

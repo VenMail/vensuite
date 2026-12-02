@@ -1,6 +1,7 @@
 <template>
   <div class="slides-editor-shell">
     <SlidesTopBar
+      v-if="!deckLoading && !accessDenied"
       :title="title"
       :is-saving="isSaving"
       :has-unsaved="hasUnsaved"
@@ -34,11 +35,20 @@
       @redo="avnacRef?.redo()"
     />
 
-    <main v-if="accessDenied" class="slides-editor-body slides-editor-body--centered">
+    <main v-if="deckLoading" class="slides-editor-body slides-editor-body--centered">
+      <div class="slides-loading" role="status">
+        <span class="slides-loading__spinner" aria-hidden="true"></span>
+        {{ $t('Avnac.loading_editor') }}
+      </div>
+    </main>
+    <main v-else-if="accessDenied" class="slides-editor-body slides-editor-body--centered">
       <section class="slides-access-state" role="alert">
         <h2>{{ $t('SlidesExperience.unavailable') }}</h2>
         <p>{{ $t('SlidesExperience.unavailable_detail') }}</p>
-        <button type="button" @click="goBack">{{ $t('SlidesExperience.back_to_presentations') }}</button>
+        <div class="slides-access-state__actions">
+          <button type="button" @click="loadInitialDeck(true)">{{ $t('Avnac.retry') }}</button>
+          <button type="button" @click="goBack">{{ $t('SlidesExperience.back_to_presentations') }}</button>
+        </div>
       </section>
     </main>
 
@@ -259,6 +269,8 @@ const shouldCreateTemplateDeck = ref(false)
 const currentSlideIndex = ref(0)
 const shareOpen = ref(false)
 const accessDenied = ref(false)
+// Do not mount an editable blank canvas while an existing deck is in flight.
+const deckLoading = ref(true)
 const privacyType = ref<number>(7)
 const isOffline = ref(!navigator.onLine)
 const shareMembers = ref<Array<{id: string, name: string, email: string, level: string}>>([])
@@ -759,67 +771,80 @@ onBeforeRouteLeave(async () => {
   return window.confirm(t('SlidesExperience.unsaved_confirm'))
 })
 
-onMounted(async () => {
+async function loadInitialDeck(retry = false) {
+  deckLoading.value = true
+  accessDenied.value = false
+  try {
+    const template = route.params.template as string | undefined
+    if (template) {
+      const theme = resolveAvnacDeckTheme(template)
+      const slides = createAvnacSlidesForTheme(theme)
+      initialSlides.value = slides
+      notes.value = slides.map(() => '')
+      title.value = getAvnacDeckThemeTitle(theme)
+      document.title = title.value
+      shouldCreateTemplateDeck.value = true
+      return
+    }
+
+    const id = route.params.deckId as string | undefined
+    if (id && id !== 'new') {
+      deckId.value = id
+      try {
+        // A malformed cached response should not make every retry fail immediately.
+        if (retry) fileStore.cachedDocuments.delete(id)
+        const raw = await fileStore.loadDocument(id, 'pptx') as any
+        if (!raw) throw new Error('Presentation not found')
+        const migrated = migrateDeckPayload(raw.content)
+        if (raw.content && (!migrated.slides.length || migrated.invalidSlides)) throw new Error('Presentation content is unsupported or invalid')
+        applyLoadedDeckDoc(raw)
+        if (migrated.slides.length) initialSlides.value = migrated.slides
+        if (migrated.notes.length || migrated.slides.length) notes.value = migrated.notes
+        const loadedTitle = migrated.title || raw.title || raw.file_name?.replace(/\.pptx$/i, '')
+        if (loadedTitle) {
+          title.value = loadedTitle
+          document.title = loadedTitle
+        }
+        const sharingRaw = raw?.sharing_info ?? raw?.sharing
+        if (typeof sharingRaw === 'string') {
+          const parsed = parseSharingInfoString(sharingRaw)
+          shareMembers.value = parsed.map(m => ({ id: m.email, email: m.email, name: m.name ?? m.email.split('@')[0], level: shareLevelToLevel(m.shareLevel) }))
+        } else if (sharingRaw && typeof sharingRaw === 'object') {
+          const info = sharingRaw as { privacy_type?: number; members?: any[] }
+          if (typeof info.privacy_type === 'number') privacyType.value = info.privacy_type
+          if (Array.isArray(info.members)) {
+            shareMembers.value = info.members.map((m: any) => ({
+              id: m.email ?? m.id,
+              email: m.email,
+              name: m.name ?? m.email?.split('@')[0] ?? '',
+              level: m.level ?? shareLevelToLevel(m.shareLevel ?? 'v'),
+            }))
+          }
+        }
+      } catch (e) {
+        console.warn('Failed to load deck:', e)
+        accessDenied.value = true
+      }
+
+      if (!accessDenied.value && canJoinRealtime.value) {
+        initializeWebSocketAndJoinDeck()
+        setTimeout(() => {
+          startPresenceHeartbeat(getCurrentSlideIndex)
+        }, 1000)
+      }
+    }
+  } finally {
+    deckLoading.value = false
+  }
+}
+
+onMounted(() => {
   window.addEventListener('keydown', onKeydown)
   window.addEventListener('beforeunload', onBeforeUnload)
   window.addEventListener('online', handleOnline)
   window.addEventListener('offline', handleOffline)
   document.title = title.value
-  const template = route.params.template as string | undefined
-  if (template) {
-    const theme = resolveAvnacDeckTheme(template)
-    const slides = createAvnacSlidesForTheme(theme)
-    initialSlides.value = slides
-    notes.value = slides.map(() => '')
-    title.value = getAvnacDeckThemeTitle(theme)
-    document.title = title.value
-    shouldCreateTemplateDeck.value = true
-    return
-  }
-
-  const id = route.params.deckId as string | undefined
-  if (id && id !== 'new') {
-    deckId.value = id
-    try {
-      const raw = await fileStore.loadDocument(id, 'pptx') as any
-      if (!raw) throw new Error('Presentation not found')
-      const migrated = migrateDeckPayload(raw.content)
-      if (raw.content && (!migrated.slides.length || migrated.invalidSlides)) throw new Error('Presentation content is unsupported or invalid')
-      applyLoadedDeckDoc(raw)
-      if (migrated.slides.length) initialSlides.value = migrated.slides
-      if (migrated.notes.length || migrated.slides.length) notes.value = migrated.notes
-      if (migrated.title) {
-        title.value = migrated.title
-        document.title = migrated.title
-      }
-      const sharingRaw = raw?.sharing_info ?? raw?.sharing
-      if (typeof sharingRaw === 'string') {
-        const parsed = parseSharingInfoString(sharingRaw)
-        shareMembers.value = parsed.map(m => ({ id: m.email, email: m.email, name: m.name ?? m.email.split('@')[0], level: shareLevelToLevel(m.shareLevel) }))
-      } else if (sharingRaw && typeof sharingRaw === 'object') {
-        const info = sharingRaw as { privacy_type?: number; members?: any[] }
-        if (typeof info.privacy_type === 'number') privacyType.value = info.privacy_type
-        if (Array.isArray(info.members)) {
-          shareMembers.value = info.members.map((m: any) => ({
-            id: m.email ?? m.id,
-            email: m.email,
-            name: m.name ?? m.email?.split('@')[0] ?? '',
-            level: m.level ?? shareLevelToLevel(m.shareLevel ?? 'v'),
-          }))
-        }
-      }
-    } catch (e) {
-      console.warn('Failed to load deck:', e)
-      accessDenied.value = true
-    }
-
-    if (canJoinRealtime.value) {
-      initializeWebSocketAndJoinDeck()
-      setTimeout(() => {
-        startPresenceHeartbeat(getCurrentSlideIndex)
-      }, 1000)
-    }
-  }
+  void loadInitialDeck()
 })
 
 onBeforeUnmount(() => {
@@ -858,6 +883,34 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   padding: 24px;
+}
+
+.slides-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #4b5563;
+  font-size: 14px;
+}
+
+.slides-loading__spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #d4d4d8;
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: slides-spin 0.8s linear infinite;
+}
+
+@keyframes slides-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .slides-loading__spinner { animation: none; }
+}
+
+.slides-access-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .slides-access-state {

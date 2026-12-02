@@ -1,0 +1,14 @@
+{
+  "WorkspaceMicrocopy": {
+    "renaming": "Pinapalitan ang pangalan…",
+    "selected_count": "{count} napili",
+    "more_actions": "May {count} pang aksyon",
+    "and_more": "…at {count} pa",
+    "will_convert": "Iko-convert sa {format}",
+    "page_of": "Pahina {current} ng {total}",
+    "min_rating": "Pinakamababang rating",
+    "max_rating": "Pinakamataas na rating",
+    "document": "dokumento",
+    "spreadsheet": "spreadsheet"
+  }
+}

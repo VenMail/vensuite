@@ -1,0 +1,14 @@
+{
+  "WorkspaceMicrocopy": {
+    "renaming": "Modification du nom…",
+    "selected_count": "{count} sélectionné(s)",
+    "more_actions": "{count} autres actions disponibles",
+    "and_more": "…et {count} de plus",
+    "will_convert": "Sera converti en {format}",
+    "page_of": "Page {current} sur {total}",
+    "min_rating": "Note minimale",
+    "max_rating": "Note maximale",
+    "document": "document",
+    "spreadsheet": "feuille de calcul"
+  }
+}

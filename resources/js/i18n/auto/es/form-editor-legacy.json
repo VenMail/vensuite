@@ -9,6 +9,16 @@
     "question_id": "ID de pregunta",
     "expected_value": "Valor esperado",
     "match_type": "Tipo de coincidencia",
-    "destination_id": "ID de pregunta de destino"
+    "destination_id": "ID de pregunta de destino",
+    "validation_type": "Tipo de validación",
+    "regex": "Expresión regular",
+    "regex_placeholder": "Introduce una expresión regular personalizada (opcional)",
+    "min_length": "Longitud mínima",
+    "min_length_placeholder": "Longitud mínima (opcional)",
+    "max_length": "Longitud máxima",
+    "max_length_placeholder": "Longitud máxima (opcional)",
+    "address": "Dirección",
+    "website": "Sitio web",
+    "text": "Texto"
   }
 }

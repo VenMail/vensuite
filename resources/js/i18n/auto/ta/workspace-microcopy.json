@@ -1,0 +1,14 @@
+{
+  "WorkspaceMicrocopy": {
+    "renaming": "பெயர் மாற்றப்படுகிறது…",
+    "selected_count": "{count} தேர்ந்தெடுக்கப்பட்டது",
+    "more_actions": "மேலும் {count} செயல்கள் உள்ளன",
+    "and_more": "…மேலும் {count}",
+    "will_convert": "{format} ஆக மாற்றப்படும்",
+    "page_of": "பக்கம் {current} / {total}",
+    "min_rating": "குறைந்தபட்ச மதிப்பீடு",
+    "max_rating": "அதிகபட்ச மதிப்பீடு",
+    "document": "ஆவணம்",
+    "spreadsheet": "விரிதாள்"
+  }
+}

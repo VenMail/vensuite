@@ -14,7 +14,7 @@
 
      
     <label>
-      {{$t('Commons.label.navigation_type')}}
+      {{$t('FormEditorLegacy.validation_type')}}
       <select v-model="validation.inputType" @change="applyDefaultValidation">
         <option v-for="type in validationTypes" :key="type" :value="type">
           {{ formatLabel(type) }}
@@ -24,20 +24,20 @@
 
      
     <label v-if="validation.inputType === 'text'">
-      Regex:
-      <input v-model="validation.regex" type="text" placeholder="Enter custom regex (optional)" />
+      {{$t('FormEditorLegacy.regex')}}
+      <input v-model="validation.regex" type="text" :placeholder="$t('FormEditorLegacy.regex_placeholder')" />
     </label>
 
      
     <label>
-      Min Length:
-      <input v-model.number="validation.minLength" type="number" placeholder="Minimum length (optional)" />
+      {{$t('FormEditorLegacy.min_length')}}
+      <input v-model.number="validation.minLength" type="number" :placeholder="$t('FormEditorLegacy.min_length_placeholder')" />
     </label>
 
      
     <label>
-      Max Length:
-      <input v-model.number="validation.maxLength" type="number" placeholder="Maximum length (optional)" />
+      {{$t('FormEditorLegacy.max_length')}}
+      <input v-model.number="validation.maxLength" type="number" :placeholder="$t('FormEditorLegacy.max_length_placeholder')" />
     </label>
 
      
@@ -50,6 +50,7 @@
 
 <script lang="ts">
 import { defineComponent, PropType, computed, watch } from 'vue';
+import { t } from '@/i18n';
 
 type FieldType = 'email' | 'phone' | 'date' | 'numeric' | 'fname' | 'lname' | 'fullName' | 'short' | 'long' | 'address' | 'website';
 type ValidationInputType = 'email' | 'phone' | 'date' | 'numeric' | 'text';
@@ -111,9 +112,13 @@ export default defineComponent({
       };
     };
 
-    const formatLabel = (str: string): string => {
-      return str.charAt(0).toUpperCase() + str.slice(1).replace(/([A-Z])/g, ' $1');
+    const labelKeys: Record<string, string> = {
+      email: 'FormQuestionPicker.email', phone: 'FormQuestionPicker.phone', date: 'FormQuestionPicker.date',
+      numeric: 'FormQuestionPicker.number', fname: 'FormWizardPolish.first_name', lname: 'FormWizardPolish.last_name',
+      fullName: 'FormWizardPolish.full_name', short: 'FormQuestionPicker.short', long: 'FormQuestionPicker.long',
+      address: 'FormEditorLegacy.address', website: 'FormEditorLegacy.website', text: 'FormEditorLegacy.text',
     };
+    const formatLabel = (str: string): string => t(labelKeys[str] ?? str);
 
     // Watch for changes in the type and update validation accordingly
     watch(() => localModelValue.value.type, (newType) => {

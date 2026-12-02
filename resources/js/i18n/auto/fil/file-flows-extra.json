@@ -6,8 +6,8 @@
     "select": "Piliin",
     "count": "Mga file: {count}",
     "select_files": "Pumili ng mga file ({count})",
-    "grid": "Grid view",
-    "list": "List view",
+    "grid": "Grid na view",
+    "list": "Listahan",
     "clear": "Alisin ang pagpili",
     "file": "File",
     "no_file": "Walang ibinigay na URL ng file.",
@@ -31,6 +31,6 @@
     "email": "Email",
     "message": "Mensahe (opsyonal)",
     "note": "Magdagdag ng tala para sa may-ari",
-    "pdf": "PDF preview"
+    "pdf": "Preview ng PDF"
   }
 }

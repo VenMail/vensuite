@@ -9,6 +9,16 @@
     "question_id": "Frage-ID",
     "expected_value": "Erwarteter Wert",
     "match_type": "Vergleichsart",
-    "destination_id": "ID der Zielfrage"
+    "destination_id": "ID der Zielfrage",
+    "validation_type": "Validierungstyp",
+    "regex": "Regulärer Ausdruck",
+    "regex_placeholder": "Eigenen regulären Ausdruck eingeben (optional)",
+    "min_length": "Mindestlänge",
+    "min_length_placeholder": "Mindestlänge (optional)",
+    "max_length": "Maximallänge",
+    "max_length_placeholder": "Maximallänge (optional)",
+    "address": "Adresse",
+    "website": "Webseite",
+    "text": "Text"
   }
 }
