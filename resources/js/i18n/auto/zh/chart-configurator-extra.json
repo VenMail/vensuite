@@ -1,0 +1,14 @@
+{
+  "ChartConfiguratorExtra": {
+    "categories_count": "类别或数据点（{count}）",
+    "label_number": "标签 {number}",
+    "remove_label": "删除标签 {number}",
+    "label_prompt": "输入标签并按 Enter（例如第一季度、1 月、第 1 周）",
+    "remove_dataset": "删除数据集 {number}",
+    "values_prompt": "数值：10, 20, 30, 40",
+    "border_color": "边框颜色",
+    "border_width": "边框宽度",
+    "line_tension": "线条曲率",
+    "series_number": "系列 {number}"
+  }
+}

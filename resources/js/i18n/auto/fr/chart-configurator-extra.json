@@ -1,0 +1,14 @@
+{
+  "ChartConfiguratorExtra": {
+    "categories_count": "Catégories ou points de données ({count})",
+    "label_number": "Libellé {number}",
+    "remove_label": "Supprimer le libellé {number}",
+    "label_prompt": "Saisissez un libellé et appuyez sur Entrée (ex. T1, janv., semaine 1)",
+    "remove_dataset": "Supprimer le jeu de données {number}",
+    "values_prompt": "Valeurs : 10, 20, 30, 40",
+    "border_color": "Couleur de bordure",
+    "border_width": "Largeur de bordure",
+    "line_tension": "Courbure de la ligne",
+    "series_number": "Série {number}"
+  }
+}

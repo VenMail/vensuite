@@ -27,7 +27,7 @@
           <div class="flex items-center justify-between mb-3">
             <div>
               <label class="text-xs font-semibold text-gray-700 dark:text-gray-300">{{$t('Commons.label.x_axis_labels')}}</label>
-              <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Categories or data points ({{ form.labels.length }})</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{{ $t('ChartConfiguratorExtra.categories_count', { count: form.labels.length }) }}</p>
             </div>
             <Button type="button" size="sm" variant="ghost" @click="addLabel" class="h-7 text-xs">
               {{$t('Commons.button.add')}}
@@ -44,13 +44,14 @@
               <input
                 v-model="form.labels[i - 1]"
                 type="text"
-                :placeholder="`Label ${i}`"
+                :placeholder="$t('ChartConfiguratorExtra.label_number', { number: i })"
                 class="bg-transparent border-none outline-none w-20 placeholder:text-blue-400 dark:placeholder:text-blue-500"
                 @click="($event.target as HTMLInputElement)?.select()"
               />
               <button
                 type="button"
                 @click="form.labels.splice(i - 1, 1)"
+                :aria-label="$t('ChartConfiguratorExtra.remove_label', { number: i })"
                 class="ml-1 opacity-0 group-hover:opacity-100 text-blue-500 hover:text-red-500 transition-all"
               >
                 ×
@@ -65,7 +66,7 @@
             <input
               v-model="newLabel"
               type="text"
-              placeholder="Type label name and press Enter (e.g. Q1, Jan, Week 1)"
+              :placeholder="$t('ChartConfiguratorExtra.label_prompt')"
               class="flex-1 rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               @keydown.enter.prevent="addLabel"
             />
@@ -104,6 +105,7 @@
                   v-if="form.datasets.length > 1"
                   type="button"
                   @click="form.datasets.splice(i, 1)"
+                  :aria-label="$t('ChartConfiguratorExtra.remove_dataset', { number: i + 1 })"
                   class="px-2.5 rounded-md text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                 >
                   ×
@@ -115,7 +117,7 @@
                 :value="dataset.data?.join(', ') || ''"
                 @input="updateDatasetValues(i, ($event.target as HTMLInputElement).value)"
                 type="text"
-                placeholder="Values: 10, 20, 30, 40"
+                :placeholder="$t('ChartConfiguratorExtra.values_prompt')"
                 class="w-full rounded-md border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800/50 px-2.5 py-1.5 text-sm mb-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
 
@@ -137,7 +139,7 @@
                 <div v-if="expandedDatasets.has(i)" class="mt-2 pt-2 border-t border-gray-200 dark:border-gray-700 space-y-2">
                   <div class="grid grid-cols-2 gap-2">
                     <label class="block">
-                      <span class="text-xs text-gray-600 dark:text-gray-400">{{$t('Commons.text.order_form')}}</span>
+                      <span class="text-xs text-gray-600 dark:text-gray-400">{{$t('ChartConfiguratorExtra.border_color')}}</span>
                       <input
                         v-model="dataset.borderColor"
                         type="color"
@@ -145,7 +147,7 @@
                       />
                     </label>
                     <label class="block">
-                      <span class="text-xs text-gray-600 dark:text-gray-400">{{$t('Commons.text.order_form')}}</span>
+                      <span class="text-xs text-gray-600 dark:text-gray-400">{{$t('ChartConfiguratorExtra.border_width')}}</span>
                       <input
                         v-model.number="dataset.borderWidth"
                         type="number"
@@ -158,7 +160,7 @@
                   
                   <label v-if="form.chartType === 'line'" class="block">
                     <div class="flex items-center justify-between text-xs text-gray-600 dark:text-gray-400 mb-1">
-                      <span>{{$t('Commons.text.active')}}</span>
+                      <span>{{$t('ChartConfiguratorExtra.line_tension')}}</span>
                       <span class="font-mono">{{ dataset.tension || 0 }}</span>
                     </div>
                     <input
@@ -197,10 +199,13 @@
 
 <script lang="ts" setup>
 import { computed, reactive, ref, watch } from 'vue';
+import { useTranslation } from '@/composables/useTranslation';
 import { ChevronDown, Pencil } from 'lucide-vue-next';
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import Button from '@/components/ui/button/Button.vue';
 import type { ChartAttrs, ChartDatasetAttr } from '@/extensions/chart';
+
+const { t } = useTranslation();
 
 const props = defineProps<{
   open: boolean;
@@ -221,7 +226,7 @@ const internalOpen = computed({
 const DEFAULT_COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#14b8a6', '#f97316'];
 
 const DEFAULT_DATASET: ChartDatasetAttr = {
-  label: 'Series 1',
+  label: '',
   data: [12, 19, 3, 5],
   backgroundColor: DEFAULT_COLORS[0],
   borderColor: DEFAULT_COLORS[0],
@@ -232,7 +237,7 @@ const DEFAULT_DATASET: ChartDatasetAttr = {
 const form = reactive<ChartAttrs>({
   chartType: 'bar',
   labels: ['Q1', 'Q2', 'Q3', 'Q4'],
-  datasets: [{ ...DEFAULT_DATASET, data: [...DEFAULT_DATASET.data || []] }],
+  datasets: [{ ...DEFAULT_DATASET, label: t('ChartConfiguratorExtra.series_number', { number: 1 }), data: [...DEFAULT_DATASET.data || []] }],
 });
 
 const newLabel = ref('');
@@ -256,7 +261,7 @@ function addDataset() {
   const index = form.datasets.length;
   const color = DEFAULT_COLORS[index % DEFAULT_COLORS.length];
   form.datasets.push({
-    label: `Series ${index + 1}`,
+    label: t('ChartConfiguratorExtra.series_number', { number: index + 1 }),
     data: [...DEFAULT_DATASET.data || []],
     backgroundColor: color,
     borderColor: color,
@@ -285,7 +290,7 @@ function toggleAdvanced(index: number) {
 function resetForm() {
   form.chartType = 'bar';
   form.labels = ['Q1', 'Q2', 'Q3', 'Q4'];
-  form.datasets = [{ ...DEFAULT_DATASET, data: [...DEFAULT_DATASET.data || []] }];
+  form.datasets = [{ ...DEFAULT_DATASET, label: t('ChartConfiguratorExtra.series_number', { number: 1 }), data: [...DEFAULT_DATASET.data || []] }];
   newLabel.value = '';
   expandedDatasets.value.clear();
 }
@@ -300,14 +305,14 @@ function loadInitialValue() {
   form.labels = props.initialValue.labels?.length ? [...props.initialValue.labels] : ['Q1', 'Q2', 'Q3', 'Q4'];
   form.datasets = props.initialValue.datasets?.length
     ? props.initialValue.datasets.map((ds, i) => ({
-        label: ds.label || `Series ${i + 1}`,
+        label: ds.label || t('ChartConfiguratorExtra.series_number', { number: i + 1 }),
         data: Array.isArray(ds.data) ? [...ds.data] : [],
         backgroundColor: ds.backgroundColor || DEFAULT_COLORS[i % DEFAULT_COLORS.length],
         borderColor: ds.borderColor || DEFAULT_COLORS[i % DEFAULT_COLORS.length],
         borderWidth: ds.borderWidth ?? 2,
         tension: ds.tension ?? 0.3,
       }))
-    : [{ ...DEFAULT_DATASET, data: [...DEFAULT_DATASET.data || []] }];
+    : [{ ...DEFAULT_DATASET, label: t('ChartConfiguratorExtra.series_number', { number: 1 }), data: [...DEFAULT_DATASET.data || []] }];
 
   expandedDatasets.value.clear();
 }

@@ -1,0 +1,14 @@
+{
+  "ChartConfiguratorExtra": {
+    "categories_count": "Kategorien oder Datenpunkte ({count})",
+    "label_number": "Beschriftung {number}",
+    "remove_label": "Beschriftung {number} entfernen",
+    "label_prompt": "Beschriftung eingeben und Eingabetaste drücken (z. B. Q1, Jan, Woche 1)",
+    "remove_dataset": "Datensatz {number} entfernen",
+    "values_prompt": "Werte: 10, 20, 30, 40",
+    "border_color": "Rahmenfarbe",
+    "border_width": "Rahmenbreite",
+    "line_tension": "Linienkrümmung",
+    "series_number": "Datenreihe {number}"
+  }
+}

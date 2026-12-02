@@ -1,0 +1,14 @@
+{
+  "ChartConfiguratorExtra": {
+    "categories_count": "Categorias ou pontos de dados ({count})",
+    "label_number": "Rótulo {number}",
+    "remove_label": "Remover rótulo {number}",
+    "label_prompt": "Digite um rótulo e pressione Enter (ex.: T1, jan., semana 1)",
+    "remove_dataset": "Remover conjunto de dados {number}",
+    "values_prompt": "Valores: 10, 20, 30, 40",
+    "border_color": "Cor da borda",
+    "border_width": "Largura da borda",
+    "line_tension": "Curvatura da linha",
+    "series_number": "Série {number}"
+  }
+}

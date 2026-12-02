@@ -1,0 +1,14 @@
+{
+  "ChartConfiguratorExtra": {
+    "categories_count": "Kategori atau titik data ({count})",
+    "label_number": "Label {number}",
+    "remove_label": "Buang label {number}",
+    "label_prompt": "Taip label dan tekan Enter (cth. S1, Jan, Minggu 1)",
+    "remove_dataset": "Buang set data {number}",
+    "values_prompt": "Nilai: 10, 20, 30, 40",
+    "border_color": "Warna sempadan",
+    "border_width": "Lebar sempadan",
+    "line_tension": "Kelengkungan garis",
+    "series_number": "Siri {number}"
+  }
+}

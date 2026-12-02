@@ -1,0 +1,14 @@
+{
+  "ChartConfiguratorExtra": {
+    "categories_count": "வகைகள் அல்லது தரவுப் புள்ளிகள் ({count})",
+    "label_number": "லேபிள் {number}",
+    "remove_label": "லேபிள் {number} ஐ அகற்று",
+    "label_prompt": "லேபிளைத் தட்டச்சு செய்து Enter அழுத்தவும் (எ.கா. Q1, ஜனவரி, வாரம் 1)",
+    "remove_dataset": "தரவுத் தொகுப்பு {number} ஐ அகற்று",
+    "values_prompt": "மதிப்புகள்: 10, 20, 30, 40",
+    "border_color": "எல்லை நிறம்",
+    "border_width": "எல்லை அகலம்",
+    "line_tension": "கோட்டின் வளைவு",
+    "series_number": "தொடர் {number}"
+  }
+}

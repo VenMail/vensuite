@@ -1,0 +1,14 @@
+{
+  "ChartConfiguratorExtra": {
+    "categories_count": "الفئات أو نقاط البيانات ({count})",
+    "label_number": "التسمية {number}",
+    "remove_label": "إزالة التسمية {number}",
+    "label_prompt": "اكتب تسمية واضغط Enter (مثل الربع الأول، يناير، الأسبوع 1)",
+    "remove_dataset": "إزالة مجموعة البيانات {number}",
+    "values_prompt": "القيم: 10, 20, 30, 40",
+    "border_color": "لون الحد",
+    "border_width": "عرض الحد",
+    "line_tension": "انحناء الخط",
+    "series_number": "السلسلة {number}"
+  }
+}
