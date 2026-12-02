@@ -227,7 +227,7 @@ const completionHeading = ref<HTMLHeadingElement | null>(null);
 watch(stage, (nextStage) => {
   if (nextStage === 'completed') completionHeading.value?.focus();
 }, { flush: 'post' });
-const formTitle = computed(() => formDefinition.value?.title || 'Untitled form');
+const formTitle = computed(() => formDefinition.value?.title || t('Commons.heading.untitled_form'));
 const formDescription = computed(() => formDefinition.value?.description || '');
 const welcomeTitle = computed(() => {
   const title = welcomeScreen.value?.title?.trim();
