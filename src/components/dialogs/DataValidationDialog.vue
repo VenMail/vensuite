@@ -11,10 +11,10 @@
           <Label for="validation-type">{{ $t('SheetControlsExtra.validation_type') }}</Label>
           <Select v-model="validationType" @update:model-value="resetValidationValues">
             <SelectTrigger id="validation-type">
-              <SelectValue placeholder="Select validation type" />
+              <SelectValue :placeholder="$t('SheetDialogs.select_validation')" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="list">List of values</SelectItem>
+              <SelectItem value="list">{{ $t('SheetDialogs.list_values') }}</SelectItem>
               <SelectItem value="whole">{{ $t('SheetControlsExtra.whole_number') }}</SelectItem>
               <SelectItem value="decimal">{{ $t('SheetControlsExtra.decimal') }}</SelectItem>
               <SelectItem value="date">{{ $t('Commons.button.date') }}</SelectItem>
@@ -29,7 +29,7 @@
           <Label for="validation-operator">{{ $t('SheetControlsExtra.operator') }}</Label>
           <Select v-model="validationOperator">
             <SelectTrigger id="validation-operator">
-              <SelectValue placeholder="Select operator" />
+              <SelectValue :placeholder="$t('SheetControlsExtra.operator')" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="between">{{ $t('SheetControlsExtra.between') }}</SelectItem>
@@ -45,13 +45,13 @@
         <!-- Validation Values -->
         <div class="space-y-2">
           <Label v-if="validationType === 'list'" for="validation-list">
-            List of values (comma-separated)
+            {{ $t('SheetDialogs.list_comma') }}
           </Label>
           <Label v-else-if="validationType === 'custom'" for="validation-formula">
             {{ $t('SheetControlsExtra.custom_formula') }}
           </Label>
           <Label v-else-if="showOperator && validationOperator === 'between'" for="validation-value1">
-            Minimum value
+            {{ $t('SheetDialogs.minimum') }}
           </Label>
           <Label v-else-if="showOperator" for="validation-value1">
             {{ $t('Avnac.value') }}
@@ -61,13 +61,13 @@
             v-if="validationType === 'list'"
             id="validation-list"
             v-model="validationValue1"
-            placeholder="e.g., Option1, Option2, Option3"
+            :placeholder="$t('SheetDialogs.example', { value: 'Option1, Option2, Option3' })"
           />
           <Input
             v-else-if="validationType === 'custom'"
             id="validation-formula"
             v-model="validationValue1"
-            placeholder="e.g., =A1>100"
+            :placeholder="$t('SheetDialogs.example', { value: '=A1>100' })"
           />
           <Input
             v-else
@@ -80,7 +80,7 @@
 
         <!-- Second value for "between" operator -->
         <div v-if="showOperator && validationOperator === 'between'" class="space-y-2">
-          <Label for="validation-value2">Maximum value</Label>
+          <Label for="validation-value2">{{ $t('SheetDialogs.maximum') }}</Label>
           <Input
             id="validation-value2"
             v-model="validationValue2"
@@ -91,22 +91,22 @@
 
         <!-- Input Message -->
         <div class="space-y-2">
-          <Label for="input-message">Input message (shown when cell is selected)</Label>
+          <Label for="input-message">{{ $t('SheetDialogs.input_label') }}</Label>
           <Textarea
             id="input-message"
             v-model="validationInputMessage"
-            placeholder="Enter a message to guide users"
+            :placeholder="$t('SheetDialogs.guide_message')"
             rows="2"
           />
         </div>
 
         <!-- Error Message -->
         <div class="space-y-2">
-          <Label for="error-message">Error message (shown when validation fails)</Label>
+          <Label for="error-message">{{ $t('SheetDialogs.error_label') }}</Label>
           <Textarea
             id="error-message"
             v-model="validationErrorMessage"
-            placeholder="Enter an error message"
+            :placeholder="$t('SheetDialogs.enter_error')"
             rows="2"
           />
         </div>
@@ -118,14 +118,14 @@
               v-model:checked="validationShowInputMessage"
               id="show-input-message"
             />
-            <Label for="show-input-message" class="text-sm">Show input message</Label>
+            <Label for="show-input-message" class="text-sm">{{ $t('SheetDialogs.show_input') }}</Label>
           </label>
           <label class="flex items-center gap-2">
             <Checkbox
               v-model:checked="validationShowErrorMessage"
               id="show-error-message"
             />
-            <Label for="show-error-message" class="text-sm">Show error message</Label>
+            <Label for="show-error-message" class="text-sm">{{ $t('SheetDialogs.show_error') }}</Label>
           </label>
         </div>
       </div>
@@ -135,7 +135,7 @@
           {{ $t('Commons.button.cancel') }}
         </Button>
         <Button @click="applyValidation" :disabled="!isValidConfig">
-          Apply Validation
+          {{ $t('SheetDialogs.apply_validation') }}
         </Button>
       </DialogFooter>
     </DialogContent>
@@ -164,6 +164,7 @@ import {
   SelectValue
 } from '@/components/ui/select'
 import { toast } from '@/composables/useToast'
+import { t } from '@/i18n'
 
 interface Props {
   isOpen: boolean
@@ -183,7 +184,7 @@ const props = withDefaults(defineProps<Props>(), {
   initialValue1: '',
   initialValue2: '',
   initialInputMessage: '',
-  initialErrorMessage: 'Invalid input',
+  initialErrorMessage: '',
   initialShowInputMessage: true,
   initialShowErrorMessage: true
 })
@@ -214,7 +215,7 @@ const validationOperator = ref(props.initialOperator)
 const validationValue1 = ref(props.initialValue1)
 const validationValue2 = ref(props.initialValue2)
 const validationInputMessage = ref(props.initialInputMessage)
-const validationErrorMessage = ref(props.initialErrorMessage)
+const validationErrorMessage = ref(props.initialErrorMessage || t('SheetOperations.invalid_input'))
 const validationShowInputMessage = ref(props.initialShowInputMessage)
 const validationShowErrorMessage = ref(props.initialShowErrorMessage)
 
@@ -242,13 +243,13 @@ function getValuePlaceholder(): string {
   switch (validationType.value) {
     case 'whole':
     case 'decimal':
-      return 'e.g., 100'
+      return t('SheetDialogs.example', { value: '100' })
     case 'date':
-      return 'e.g., 2024-01-01'
+      return t('SheetDialogs.example', { value: '2024-01-01' })
     case 'textLength':
-      return 'e.g., 10'
+      return t('SheetDialogs.example', { value: '10' })
     default:
-      return 'Enter value'
+      return t('SheetDialogs.enter_value')
   }
 }
 
@@ -264,7 +265,7 @@ function closeDialog() {
 
 function applyValidation() {
   if (!isValidConfig.value) {
-    toast.error('Please complete the validation configuration')
+    toast.error(t('SheetDialogs.complete_validation'))
     return
   }
 
@@ -281,7 +282,7 @@ function applyValidation() {
 
   emit('apply', config)
   closeDialog()
-  toast.success('Data validation applied')
+  toast.success(t('SheetDialogs.validation_applied'))
 }
 
 // Reset form when dialog opens
@@ -292,7 +293,7 @@ watch(() => props.isOpen, (isOpen) => {
     validationValue1.value = props.initialValue1
     validationValue2.value = props.initialValue2
     validationInputMessage.value = props.initialInputMessage
-    validationErrorMessage.value = props.initialErrorMessage
+    validationErrorMessage.value = props.initialErrorMessage || t('SheetOperations.invalid_input')
     validationShowInputMessage.value = props.initialShowInputMessage
     validationShowErrorMessage.value = props.initialShowErrorMessage
   }

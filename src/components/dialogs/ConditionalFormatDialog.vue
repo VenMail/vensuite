@@ -22,7 +22,7 @@
               ]"
             >
               <component :is="type.icon" class="h-5 w-5" />
-              <span class="text-xs">{{ type.label }}</span>
+              <span class="text-xs">{{ $t(type.labelKey) }}</span>
             </button>
           </div>
         </div>
@@ -36,10 +36,12 @@
                 <input
                   type="color"
                   v-model="conditionalFormatRule.colorScale.minColor"
+                  :aria-label="$t('SheetControlsExtra.min_color')"
                   class="w-10 h-10 rounded cursor-pointer border-0"
                 />
                 <Input
                   v-model="conditionalFormatRule.colorScale.minColor"
+                  :aria-label="$t('SheetControlsExtra.min_color')"
                   class="flex-1"
                 />
               </div>
@@ -50,10 +52,12 @@
                 <input
                   type="color"
                   v-model="conditionalFormatRule.colorScale.midColor"
+                  :aria-label="$t('SheetControlsExtra.mid_color')"
                   class="w-10 h-10 rounded cursor-pointer border-0"
                 />
                 <Input
                   v-model="conditionalFormatRule.colorScale.midColor"
+                  :aria-label="$t('SheetControlsExtra.mid_color')"
                   class="flex-1"
                 />
               </div>
@@ -64,10 +68,12 @@
                 <input
                   type="color"
                   v-model="conditionalFormatRule.colorScale.maxColor"
+                  :aria-label="$t('SheetControlsExtra.max_color')"
                   class="w-10 h-10 rounded cursor-pointer border-0"
                 />
                 <Input
                   v-model="conditionalFormatRule.colorScale.maxColor"
+                  :aria-label="$t('SheetControlsExtra.max_color')"
                   class="flex-1"
                 />
               </div>
@@ -75,14 +81,14 @@
           </div>
           <div class="grid grid-cols-2 gap-4">
             <div class="space-y-2">
-              <Label>Minimum Value</Label>
+              <Label>{{ $t('SheetDialogs.minimum') }}</Label>
               <Input
                 v-model="conditionalFormatRule.colorScale.minValue"
                 placeholder="auto"
               />
             </div>
             <div class="space-y-2">
-              <Label>Midpoint Value</Label>
+              <Label>{{ $t('SheetDialogs.midpoint') }}</Label>
               <Input
                 v-model="conditionalFormatRule.colorScale.midValue"
                 placeholder="50"
@@ -99,10 +105,12 @@
               <input
                 type="color"
                 v-model="conditionalFormatRule.dataBar.color"
+                  :aria-label="$t('SheetControlsExtra.bar_color')"
                 class="w-10 h-10 rounded cursor-pointer border-0"
               />
               <Input
                 v-model="conditionalFormatRule.dataBar.color"
+                  :aria-label="$t('SheetControlsExtra.bar_color')"
                 class="flex-1"
               />
             </div>
@@ -112,7 +120,7 @@
               v-model:checked="conditionalFormatRule.dataBar.showBarOnly"
               id="show-bar-only"
             />
-            <Label for="show-bar-only" class="text-sm">Show bar only (hide cell value)</Label>
+            <Label for="show-bar-only" class="text-sm">{{ $t('SheetDialogs.show_bar_only') }}</Label>
           </label>
         </div>
 
@@ -122,16 +130,16 @@
             <Label>{{ $t('SheetControlsExtra.icon_style') }}</Label>
             <Select v-model="conditionalFormatRule.iconSet.style">
               <SelectTrigger>
-                <SelectValue placeholder="Select icon style" />
+                <SelectValue :placeholder="$t('SheetDialogs.select_icon')" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="3TrafficLights1">3 Traffic Lights</SelectItem>
-                <SelectItem value="3TrafficLights2">3 Traffic Lights (Rim)</SelectItem>
-                <SelectItem value="3Signs">3 Signs</SelectItem>
-                <SelectItem value="3Symbols">3 Symbols</SelectItem>
-                <SelectItem value="3Arrows">3 Arrows</SelectItem>
-                <SelectItem value="4Arrows">4 Arrows</SelectItem>
-                <SelectItem value="5Arrows">5 Arrows</SelectItem>
+                <SelectItem value="3TrafficLights1">{{ $t('SheetControlsExtra.traffic_lights', { count: 3 }) }}</SelectItem>
+                <SelectItem value="3TrafficLights2">{{ $t('SheetDialogs.traffic_rim') }}</SelectItem>
+                <SelectItem value="3Signs">{{ $t('SheetDialogs.signs') }}</SelectItem>
+                <SelectItem value="3Symbols">{{ $t('SheetControlsExtra.symbols', { count: 3 }) }}</SelectItem>
+                <SelectItem value="3Arrows">{{ $t('SheetControlsExtra.arrows', { count: 3 }) }}</SelectItem>
+                <SelectItem value="4Arrows">{{ $t('SheetControlsExtra.arrows', { count: 4 }) }}</SelectItem>
+                <SelectItem value="5Arrows">{{ $t('SheetControlsExtra.arrows', { count: 5 }) }}</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -147,7 +155,7 @@
               v-model:checked="conditionalFormatRule.iconSet.showIconOnly"
               id="show-icon-only"
             />
-            <Label for="show-icon-only" class="text-sm">Show icon only</Label>
+            <Label for="show-icon-only" class="text-sm">{{ $t('SheetDialogs.icon_only') }}</Label>
           </label>
         </div>
 
@@ -158,22 +166,24 @@
             <Input
               id="formula-input"
               v-model="conditionalFormatRule.formula.formula"
-              placeholder="e.g., =A1>100"
+              :placeholder="$t('SheetDialogs.example', { value: '=A1>100' })"
             />
             <p class="text-sm text-gray-600 dark:text-gray-400">
-              Use cell references to create conditional rules. The formula should evaluate to TRUE or FALSE.
+              {{ $t('SheetDialogs.formula_help') }}
             </p>
           </div>
           <div class="space-y-2">
-            <Label>Format Color</Label>
+            <Label>{{ $t('SheetDialogs.format_color') }}</Label>
             <div class="flex items-center gap-2">
               <input
                 type="color"
                 v-model="conditionalFormatRule.formula.format"
+                  :aria-label="$t('SheetDialogs.format_color')"
                 class="w-10 h-10 rounded cursor-pointer border-0"
               />
               <Input
                 v-model="conditionalFormatRule.formula.format"
+                  :aria-label="$t('SheetDialogs.format_color')"
                 class="flex-1"
               />
             </div>
@@ -225,7 +235,7 @@
           {{ $t('Commons.button.cancel') }}
         </Button>
         <Button @click="applyConditionalFormat">
-          Apply Format
+          {{ $t('SheetDialogs.apply_format') }}
         </Button>
       </DialogFooter>
     </DialogContent>
@@ -259,6 +269,7 @@ import {
   CalculatorIcon
 } from 'lucide-vue-next'
 import { toast } from '@/composables/useToast'
+import { t } from '@/i18n'
 
 interface Props {
   isOpen: boolean
@@ -280,10 +291,10 @@ interface ConditionalFormatConfig {
 }
 
 const formatTypes = [
-  { value: 'colorScale', label: 'Color Scale', icon: PaletteIcon },
-  { value: 'dataBar', label: 'Data Bar', icon: BarChart3Icon },
-  { value: 'iconSet', label: 'Icon Set', icon: StarIcon },
-  { value: 'formula', label: 'Formula', icon: CalculatorIcon }
+  { value: 'colorScale', labelKey: 'SheetControlsExtra.color_scale', icon: PaletteIcon },
+  { value: 'dataBar', labelKey: 'SheetControlsExtra.data_bar', icon: BarChart3Icon },
+  { value: 'iconSet', labelKey: 'SheetControlsExtra.icon_set', icon: StarIcon },
+  { value: 'formula', labelKey: 'SheetControlsExtra.formula', icon: CalculatorIcon }
 ]
 
 const isOpenModel = computed({
@@ -330,7 +341,7 @@ function applyConditionalFormat() {
 
   emit('apply', config)
   closeDialog()
-  toast.success('Conditional formatting applied')
+  toast.success(t('SheetOperations.conditional_applied'))
 }
 
 // Reset form when dialog opens
