@@ -1,0 +1,9 @@
+{
+  "SigningInvitation": {
+    "customize": "Sesuaikan undangan",
+    "help": "Opsional. Pesan Anda akan disertakan bersama tautan tanda tangan yang aman.",
+    "subject": "Subjek email",
+    "message": "Pesan untuk penanda tangan",
+    "review": "Tinjau undangan"
+  }
+}

@@ -5,7 +5,7 @@
       <button
         class="tiptap-toolbar__crystal-toggle border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
         :class="{ 'is-expanded': isExpanded }"
-        :title="isExpanded ? 'Collapse toolbar' : 'Expand toolbar'"
+        :title="isExpanded ? $t('DocsRichToolbar.collapse') : $t('DocsRichToolbar.expand')"
         @click="toggleExpanded"
       >
         <ChevronDown class="crystal-icon h-4 w-4" />
@@ -18,7 +18,7 @@
        
       <button
         class="tiptap-toolbar__btn bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 hover:border-gray-400 dark:hover:border-gray-500 hover:text-blue-600 dark:hover:text-blue-400"
-        title="New Document"
+        :title="$t('Commons.button.new_document')"
         @click="showNewFileDialog = true"
       >
         <Plus class="h-4 w-4" />
@@ -26,23 +26,23 @@
       <div v-if="isExpanded" class="tiptap-toolbar__group">
       <div v-if="isExpanded" class="tiptap-toolbar__section-label">{{$t('Commons.text.import')}}</div>
       <span class="tiptap-toolbar__divider bg-gray-300 dark:bg-gray-600" />
-        <button class="tiptap-toolbar__btn bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 hover:border-gray-400 dark:hover:border-gray-500 hover:text-blue-600 dark:hover:text-blue-400" title="Import File (PDF, DOCX, HTML)" @click="showImportDialog = true">
+        <button class="tiptap-toolbar__btn bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 hover:border-gray-400 dark:hover:border-gray-500 hover:text-blue-600 dark:hover:text-blue-400" :title="$t('DocsRichToolbar.import_file')" @click="showImportDialog = true">
           <CloudUpload class="h-4 w-4" />
         </button>
       </div>
       <div v-if="isExpanded" class="tiptap-toolbar__group">
       <div v-if="isExpanded" class="tiptap-toolbar__section-label">{{$t('Commons.text.export')}}</div>
       <span class="tiptap-toolbar__divider bg-gray-300 dark:bg-gray-600" />
-        <button class="tiptap-toolbar__btn bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 hover:border-gray-400 dark:hover:border-gray-500 hover:text-blue-600 dark:hover:text-blue-400" title="Export PDF" @click="handleExport('pdf')">
+        <button class="tiptap-toolbar__btn bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 hover:border-gray-400 dark:hover:border-gray-500 hover:text-blue-600 dark:hover:text-blue-400" :title="$t('DocsRichToolbar.export_pdf')" @click="handleExport('pdf')">
           <FileDown class="h-4 w-4" />
         </button>
-        <button class="tiptap-toolbar__btn bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 hover:border-gray-400 dark:hover:border-gray-500 hover:text-blue-600 dark:hover:text-blue-400" @click="handleExport('docx')" title="Export Word">
+        <button class="tiptap-toolbar__btn bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 hover:border-gray-400 dark:hover:border-gray-500 hover:text-blue-600 dark:hover:text-blue-400" @click="handleExport('docx')" :title="$t('DocsToolbarExtra.export_word')">
           <FileText class="h-4 w-4" />
         </button>
-        <button class="tiptap-toolbar__btn bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 hover:border-gray-400 dark:hover:border-gray-500 hover:text-blue-600 dark:hover:text-blue-400" @click="handleExport('html')" title="Export HTML">
+        <button class="tiptap-toolbar__btn bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 hover:border-gray-400 dark:hover:border-gray-500 hover:text-blue-600 dark:hover:text-blue-400" @click="handleExport('html')" :title="$t('DocsRichToolbar.export_html')">
           <Code class="h-4 w-4" />
         </button>
-        <button class="tiptap-toolbar__btn bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 hover:border-gray-400 dark:hover:border-gray-500 hover:text-blue-600 dark:hover:text-blue-400" @click="$emit('print')" title="Print">
+        <button class="tiptap-toolbar__btn bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 hover:border-gray-400 dark:hover:border-gray-500 hover:text-blue-600 dark:hover:text-blue-400" @click="$emit('print')" :title="$t('Commons.text.print')">
           <Printer class="h-4 w-4" />
         </button>
       </div>
@@ -52,7 +52,7 @@
       <div class="tiptap-toolbar__group">
         <button
           class="tiptap-toolbar__btn"
-          title="Undo (Ctrl+Z)"
+          :title="$t('SlidesToolbar.undo') + ' (Ctrl+Z)'"
           :disabled="!editor?.can().undo()"
           @click="editor?.chain().focus().undo().run()"
         >
@@ -60,7 +60,7 @@
         </button>
         <button
           class="tiptap-toolbar__btn"
-          title="Redo (Ctrl+Y)"
+          :title="$t('SlidesToolbar.redo') + ' (Ctrl+Y)'"
           :disabled="!editor?.can().redo()"
           @click="editor?.chain().focus().redo().run()"
         >
@@ -70,7 +70,7 @@
          
         <button
           class="tiptap-toolbar__btn"
-          title="Save (Ctrl+S)"
+          :title="$t('Commons.button.save') + ' (Ctrl+S)'"
           @click="$emit('manual-save')"
         >
           <Save class="h-4 w-4" />
@@ -86,10 +86,10 @@
         <select
           class="tiptap-toolbar__select bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 hover:border-gray-400 dark:hover:border-gray-500 focus:border-blue-500 dark:focus:border-blue-400 shadow-sm"
           :value="selectedFontFamily"
-          title="Font Family"
+          :title="$t('DocsToolbarExtra.font_family')"
           @change="onFontFamilyChange"
         >
-          <option value="">Default</option>
+          <option value="">{{$t('Avnac.default')}}</option>
           <option v-for="font in fontFamilies" :key="font.value" :value="font.value">
             {{ font.label }}
           </option>
@@ -97,7 +97,7 @@
         <select
           class="tiptap-toolbar__select tiptap-toolbar__select--small bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 hover:border-gray-400 dark:hover:border-gray-500 focus:border-blue-500 dark:focus:border-blue-400 shadow-sm"
           :value="selectedFontSize"
-          title="Font Size"
+          :title="$t('Commons.label.font_size')"
           @change="onFontSizeChange"
         >
           <option value="">{{$t('Commons.text.auto')}}</option>
@@ -115,28 +115,28 @@
          
         <button
           :class="['tiptap-toolbar__btn', btnClasses, editor?.isActive('bold') && btnActiveClasses]"
-          title="Bold (Ctrl+B)"
+          :title="$t('Commons.text.bold') + ' (Ctrl+B)'"
           @click="editor?.chain().focus().toggleBold().run()"
         >
           <Bold class="h-4 w-4" />
         </button>
         <button
           :class="['tiptap-toolbar__btn', btnClasses, editor?.isActive('italic') && btnActiveClasses]"
-          title="Italic (Ctrl+I)"
+          :title="$t('Commons.text.italic') + ' (Ctrl+I)'"
           @click="editor?.chain().focus().toggleItalic().run()"
         >
           <Italic class="h-4 w-4" />
         </button>
         <button
           :class="['tiptap-toolbar__btn', btnClasses, editor?.isActive('underline') && btnActiveClasses]"
-          title="Underline (Ctrl+U)"
+          :title="$t('Commons.text.underline') + ' (Ctrl+U)'"
           @click="editor?.chain().focus().toggleUnderline().run()"
         >
           <UnderlineIcon class="h-4 w-4" />
         </button>
         <button
           :class="['tiptap-toolbar__btn', btnClasses, editor?.isActive('strike') && btnActiveClasses]"
-          title="Strikethrough"
+          :title="$t('Commons.text.strikethrough')"
           @click="editor?.chain().focus().toggleStrike().run()"
         >
           <Strikethrough class="h-4 w-4" />
@@ -145,7 +145,7 @@
           v-if="isExpanded"
           class="tiptap-toolbar__btn"
           :class="{ 'is-active': editor?.isActive('code') }"
-          title="Inline Code"
+          :title="$t('DocsRichToolbar.inline_code')"
           @click="editor?.chain().focus().toggleCode().run()"
         >
           <Code2 class="h-4 w-4" />
@@ -156,7 +156,7 @@
         <div v-if="isExpanded" class="tiptap-toolbar__section-label">{{$t('Commons.text.colors')}}</div>
 
         <div v-if="isExpanded" class="tiptap-toolbar__color-picker">
-          <label title="Text Color" :style="{ borderBottomColor: currentTextColor, borderBottomWidth: '3px', borderBottomStyle: 'solid' }">
+          <label :title="$t('Avnac.text_color')" :style="{ borderBottomColor: currentTextColor, borderBottomWidth: '3px', borderBottomStyle: 'solid' }">
             <span class="tiptap-toolbar__color-label" :style="{ color: currentTextColor }">A</span>
             <input 
               type="color" 
@@ -167,7 +167,7 @@
           </label>
         </div>
         <div v-if="isExpanded" class="tiptap-toolbar__color-picker">
-          <label title="Background Color" :style="{ backgroundColor: currentBgColor }">
+          <label :title="$t('DocsRichToolbar.background_color')" :style="{ backgroundColor: currentBgColor }">
             <span class="tiptap-toolbar__color-label" style="text-decoration: underline;">A</span>
             <input 
               type="color" 
@@ -182,13 +182,13 @@
       <span class="tiptap-toolbar__divider" />
 
        
-      <div v-if="isExpanded" class="tiptap-toolbar__section-label">Paragraph</div>
+      <div v-if="isExpanded" class="tiptap-toolbar__section-label">{{$t('DocsToolbarExtra.paragraph')}}</div>
       <div class="tiptap-toolbar__group">
          
         <button
           class="tiptap-toolbar__btn"
           :class="{ 'is-active': editor?.isActive({ textAlign: 'left' }) }"
-          title="Align Left"
+          :title="$t('Avnac.align_left')"
           @click="editor?.chain().focus().setTextAlign('left').run()"
         >
           <AlignLeft class="h-4 w-4" />
@@ -196,7 +196,7 @@
         <button
           class="tiptap-toolbar__btn"
           :class="{ 'is-active': editor?.isActive({ textAlign: 'center' }) }"
-          title="Center"
+          :title="$t('Avnac.align_center')"
           @click="editor?.chain().focus().setTextAlign('center').run()"
         >
           <AlignCenter class="h-4 w-4" />
@@ -204,7 +204,7 @@
         <button
           class="tiptap-toolbar__btn"
           :class="{ 'is-active': editor?.isActive({ textAlign: 'right' }) }"
-          title="Align Right"
+          :title="$t('Avnac.align_right')"
           @click="editor?.chain().focus().setTextAlign('right').run()"
         >
           <AlignRight class="h-4 w-4" />
@@ -212,21 +212,21 @@
         <button
           class="tiptap-toolbar__btn"
           :class="{ 'is-active': editor?.isActive({ textAlign: 'justify' }) }"
-          title="Align Justify"
+          :title="$t('Avnac.align_justify')"
           @click="editor?.chain().focus().setTextAlign('justify').run()"
         >
           <AlignJustify class="h-4 w-4" />
         </button>
         <button
           class="tiptap-toolbar__btn"
-          title="Increase Indent (Tab)"
+          :title="$t('DocsRichToolbar.increase_indent') + ' (Tab)'"
           @click="editor?.chain().focus().indent().run()"
         >
           <IndentIncrease class="h-4 w-4" />
         </button>
         <button
           class="tiptap-toolbar__btn"
-          title="Decrease Indent (Shift+Tab)"
+          :title="$t('DocsRichToolbar.decrease_indent') + ' (Shift+Tab)'"
           @click="editor?.chain().focus().outdent().run()"
         >
           <IndentDecrease class="h-4 w-4" />
@@ -235,7 +235,7 @@
           <DropdownMenuTrigger as-child>
             <button
               class="inline-flex h-8 items-center gap-1 rounded-md border border-gray-300 bg-white px-2 text-xs font-medium text-gray-600 shadow-sm transition-colors hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
-              title="Line & paragraph spacing"
+              :title="$t('DocsRichToolbar.spacing')"
             >
               <span class="font-semibold">{{ activeSpacingLabel }}</span>
               <ChevronDown class="h-3 w-3 opacity-60 inline-flex" />
@@ -276,7 +276,7 @@
         <button
           class="tiptap-toolbar__btn"
           :class="{ 'is-active': editor?.isActive('bulletList') }"
-          title="Bullet List"
+          :title="$t('Avnac.app_bullets')"
           @click="editor?.chain().focus().toggleBulletList().run()"
         >
           <List class="h-4 w-4" />
@@ -284,7 +284,7 @@
         <button
           class="tiptap-toolbar__btn"
           :class="{ 'is-active': editor?.isActive('orderedList') }"
-          title="Numbered List"
+          :title="$t('DocsToolbarExtra.ordered_list')"
           @click="editor?.chain().focus().toggleOrderedList().run()"
         >
           <ListOrdered class="h-4 w-4" />
@@ -294,22 +294,22 @@
       <span v-if="isExpanded" class="tiptap-toolbar__divider" />
 
        
-      <div v-if="isExpanded" class="tiptap-toolbar__section-label">Page</div>
+      <div v-if="isExpanded" class="tiptap-toolbar__section-label">{{$t('DocsRichToolbar.page')}}</div>
       <div v-if="isExpanded" class="tiptap-toolbar__group">
-        <button class="tiptap-toolbar__btn bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 hover:border-gray-400 dark:hover:border-gray-500 hover:text-blue-600 dark:hover:text-blue-400" @click="showPaginationDialog = true" title="Page Settings">
+        <button class="tiptap-toolbar__btn bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 hover:border-gray-400 dark:hover:border-gray-500 hover:text-blue-600 dark:hover:text-blue-400" @click="showPaginationDialog = true" :title="$t('DocsRichToolbar.page_settings')">
           <Settings class="h-4 w-4" />
         </button>
         <select
           class="tiptap-toolbar__select"
           :value="pageSize || 'a4'"
-          title="Page Size"
+          :title="$t('DocsToolbarExtra.page_size')"
           @change="onPageSizeChange"
         >
           <option value="a4">A4 (210 × 297mm)</option>
           <option value="a3">A3 (297 × 420mm)</option>
-          <option value="letter">Letter (8.5 × 11")</option>
-          <option value="legal">Legal (8.5 × 14")</option>
-          <option value="card">Card (3.5 × 2")</option>
+          <option value="letter">{{$t('DocsToolbarExtra.letter')}} (8.5 × 11")</option>
+          <option value="legal">{{$t('DocsToolbarExtra.legal')}} (8.5 × 14")</option>
+          <option value="card">{{$t('DocsRichToolbar.card')}} (3.5 × 2")</option>
         </select>
       </div>
 
@@ -321,7 +321,7 @@
         <button
           class="tiptap-toolbar__btn tiptap-toolbar__btn--heading"
           :class="{ 'is-active': editor?.isActive('heading', { level: 1 }) }"
-          title="Heading 1"
+          :title="$t('DocsToolbarExtra.heading', { number: 1 })"
           @click="editor?.chain().focus().toggleHeading({ level: 1 }).run()"
         >
           H1
@@ -329,7 +329,7 @@
         <button
           class="tiptap-toolbar__btn tiptap-toolbar__btn--heading"
           :class="{ 'is-active': editor?.isActive('heading', { level: 2 }) }"
-          title="Heading 2"
+          :title="$t('DocsToolbarExtra.heading', { number: 2 })"
           @click="editor?.chain().focus().toggleHeading({ level: 2 }).run()"
         >
           H2
@@ -337,7 +337,7 @@
         <button
           class="tiptap-toolbar__btn tiptap-toolbar__btn--heading"
           :class="{ 'is-active': editor?.isActive('heading', { level: 3 }) }"
-          title="Heading 3"
+          :title="$t('DocsToolbarExtra.heading', { number: 3 })"
           @click="editor?.chain().focus().toggleHeading({ level: 3 }).run()"
         >
           H3
@@ -345,7 +345,7 @@
         <button
           class="tiptap-toolbar__btn tiptap-toolbar__btn--heading"
           :class="{ 'is-active': editor?.isActive('heading', { level: 4 }) }"
-          title="Heading 4"
+          :title="$t('DocsToolbarExtra.heading', { number: 4 })"
           @click="editor?.chain().focus().toggleHeading({ level: 4 }).run()"
         >
           H4
@@ -353,7 +353,7 @@
         <button
           class="tiptap-toolbar__btn tiptap-toolbar__btn--heading"
           :class="{ 'is-active': editor?.isActive('heading', { level: 5 }) }"
-          title="Heading 5"
+          :title="$t('DocsToolbarExtra.heading', { number: 5 })"
           @click="editor?.chain().focus().toggleHeading({ level: 5 }).run()"
         >
           H5
@@ -361,7 +361,7 @@
         <button
           class="tiptap-toolbar__btn tiptap-toolbar__btn--heading"
           :class="{ 'is-active': editor?.isActive('heading', { level: 6 }) }"
-          title="Heading 6"
+          :title="$t('DocsToolbarExtra.heading', { number: 6 })"
           @click="editor?.chain().focus().toggleHeading({ level: 6 }).run()"
         >
           H6
@@ -376,7 +376,7 @@
         <button
           class="tiptap-toolbar__btn"
           :class="{ 'is-active': editor?.isActive('subscript') }"
-          title="Subscript"
+          :title="$t('DocsToolbarExtra.subscript')"
           @click="editor?.chain().focus().toggleSubscript().run()"
         >
           <Subscript class="h-4 w-4" />
@@ -384,7 +384,7 @@
         <button
           class="tiptap-toolbar__btn"
           :class="{ 'is-active': editor?.isActive('superscript') }"
-          title="Superscript"
+          :title="$t('DocsToolbarExtra.superscript')"
           @click="editor?.chain().focus().toggleSuperscript().run()"
         >
           <Superscript class="h-4 w-4" />
@@ -399,7 +399,7 @@
         <button
           class="tiptap-toolbar__btn"
           :class="{ 'is-active': editor?.isActive('blockquote') }"
-          title="Blockquote"
+          :title="$t('DocsRichToolbar.blockquote')"
           @click="editor?.chain().focus().toggleBlockquote().run()"
         >
           <Quote class="h-4 w-4" />
@@ -407,14 +407,14 @@
         <button
           class="tiptap-toolbar__btn"
           :class="{ 'is-active': editor?.isActive('codeBlock') }"
-          title="Code Block"
+          :title="$t('DocsRichToolbar.code_block')"
           @click="editor?.chain().focus().toggleCodeBlock().run()"
         >
           <SquareCode class="h-4 w-4" />
         </button>
         <button
           class="tiptap-toolbar__btn"
-          title="Horizontal Line"
+          :title="$t('DocsToolbarExtra.separator')"
           @click="editor?.chain().focus().setHorizontalRule().run()"
         >
           <Minus class="h-4 w-4" />
@@ -429,14 +429,14 @@
         <button
           class="tiptap-toolbar__btn"
           :class="{ 'is-active': editor?.isActive('taskList') }"
-          title="Task List"
+          :title="$t('DocsRichToolbar.task_list')"
           @click="editor?.chain().focus().toggleTaskList().run()"
         >
           <ListChecks class="h-4 w-4" />
         </button>
         <button
           class="tiptap-toolbar__btn"
-          title="Insert Chart"
+          :title="$t('Commons.heading.insert_chart')"
           @click="openChartDialog"
         >
           <BarChart3 class="h-4 w-4" />
@@ -445,7 +445,7 @@
          
         <button
           class="tiptap-toolbar__btn"
-          title="Insert Table"
+          :title="$t('Commons.heading.insert_table')"
           @click="showTableDialog = true"
         >
           <Table class="h-4 w-4" />
@@ -455,7 +455,7 @@
         <button
           class="tiptap-toolbar__btn"
           :class="{ 'is-active': editor?.isActive('link') }"
-          title="Insert/Edit Link"
+          :title="$t('DocsToolbarExtra.insert_link')"
           @click="openLinkDialog"
         >
           <Link2 class="h-4 w-4" />
@@ -465,7 +465,7 @@
         <button
           v-if="isExpanded"
           class="tiptap-toolbar__btn"
-          title="Insert Image"
+          :title="$t('Commons.heading.insert_image')"
           @click="showImageDialog = true"
         >
           <ImageIcon class="h-4 w-4" />
@@ -476,7 +476,7 @@
       <div class="tiptap-toolbar__group" style="margin-left: auto;">
         <button
           class="tiptap-toolbar__btn relative"
-          title="Comments & Chat"
+          :title="$t('DocsToolbarExtra.comments')"
           @click="$emit('toggle-comments')"
         >
           <MessageSquare class="h-4 w-4" />
@@ -500,20 +500,20 @@
       </DialogHeader>
       <div class="grid gap-4 py-4">
         <div class="grid grid-cols-4 items-center gap-4">
-          <label class="text-right text-sm font-medium">Rows:</label>
+          <label class="text-right text-sm font-medium">{{$t('DocsRichToolbar.rows')}}</label>
           <input type="number" v-model.number="tableRows" min="1" max="20" class="col-span-3 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm" />
         </div>
         <div class="grid grid-cols-4 items-center gap-4">
-          <label class="text-right text-sm font-medium">Columns:</label>
+          <label class="text-right text-sm font-medium">{{$t('DocsRichToolbar.columns')}}</label>
           <input type="number" v-model.number="tableCols" min="1" max="10" class="col-span-3 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm" />
         </div>
         <div class="grid grid-cols-4 items-center gap-4">
-          <label class="text-right text-sm font-medium">Style:</label>
+          <label class="text-right text-sm font-medium">{{$t('Avnac.style')}}</label>
           <select v-model="tableStyle" class="col-span-3 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm">
-            <option value="default">Default</option>
+            <option value="default">{{$t('Avnac.default')}}</option>
             <option value="striped">{{$t('Commons.text.striped_rows')}}</option>
-            <option value="bordered">Bordered</option>
-            <option value="minimal">Minimal</option>
+            <option value="bordered">{{$t('DocsRichToolbar.bordered')}}</option>
+            <option value="minimal">{{$t('Avnac.minimal')}}</option>
           </select>
         </div>
         <div class="flex items-center gap-2">
@@ -611,7 +611,7 @@
       </div>
 
      <div class="space-y-3">
-       <h3 class="text-sm font-semibold">Page Margins (px)</h3>
+       <h3 class="text-sm font-semibold">{{$t('DocsRichToolbar.margins')}}</h3>
        <div class="grid grid-cols-2 gap-4">
          <label class="grid gap-2 text-sm font-medium">
            {{$t('Commons.label.top')}}
@@ -768,7 +768,7 @@
               </div>
             </div>
             <div class="relative text-center">
-              <span class="text-sm font-semibold text-gray-900 dark:text-gray-100">Article/Blog</span>
+              <span class="text-sm font-semibold text-gray-900 dark:text-gray-100">{{$t('DocsRichToolbar.article')}}</span>
               <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{{$t('Commons.text.long_form_content')}}</p>
             </div>
           </button>
@@ -812,11 +812,11 @@
             @change="handleImportFileSelect"
           />
           <Button @click="importFileInput?.click()">
-            {{$t('Commons.button.select_folder')}}
+            {{$t('Commons.text.select_file')}}
           </Button>
         </div>
         <div v-if="importingFile" class="text-sm text-gray-600 dark:text-gray-400">
-          <p>Importing: {{ importingFileName }}</p>
+          <p>{{$t('DocsRichToolbar.importing', { filename: importingFileName })}}</p>
           <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 mt-2">
             <div
               class="bg-blue-600 h-2 rounded-full transition-all duration-300"

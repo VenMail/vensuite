@@ -271,6 +271,7 @@ export interface SigningRequestSummary {
   status: string;
   signers: Array<{ name: string; email: string; status?: string; signed_at?: string | null }>;
   message: string | null;
+  invitation_subject?: string | null;
   mail_id: string | null;
   signed_document_url: string | null;
   audit_trail_url: string | null;
@@ -337,7 +338,8 @@ async function prepareSigningRequest(params: PrepareSigningRequestParams): Promi
 async function sendSigningRequest(
   id: string,
   signers?: Array<{ name: string; email: string }>,
-  sendEmail?: boolean
+  sendEmail?: boolean,
+  invitation?: { subject: string | null; message: string | null }
 ): Promise<SigningRequestSummary> {
   const payload: Record<string, unknown> = {};
   if (signers && signers.length > 0) {
@@ -345,6 +347,10 @@ async function sendSigningRequest(
   }
   if (sendEmail !== undefined) {
     payload.send_email = sendEmail;
+  }
+  if (invitation) {
+    payload.invitation_subject = invitation.subject;
+    payload.message = invitation.message;
   }
   const response = await apiClient.post(
     `${SIGNING_API_BASE}/api/v1/signing-requests/${id}/send`,

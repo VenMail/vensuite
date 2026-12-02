@@ -1,0 +1,9 @@
+{
+  "SigningInvitation": {
+    "customize": "Einladung anpassen",
+    "help": "Optional. Ihre Nachricht wird mit dem sicheren Signaturlink versendet.",
+    "subject": "E-Mail-Betreff",
+    "message": "Nachricht an Unterzeichnende",
+    "review": "Einladung prüfen"
+  }
+}

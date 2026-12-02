@@ -1,0 +1,19 @@
+{
+  "FormIntegrationExtra": {
+    "allow_external": "Permitir que aplicativos externos enviem dados.",
+    "key_warning": "Mantenha esta chave segura. Qualquer pessoa com ela pode enviar dados.",
+    "url_copied": "URL copiada",
+    "embed_copied": "Código de incorporação copiado",
+    "endpoint_copied": "Endpoint copiado",
+    "code_copied": "Código copiado",
+    "openapi_copied": "Especificação OpenAPI copiada",
+    "curl_copied": "Comando cURL copiado",
+    "python_copied": "Código Python copiado",
+    "key_copied": "Chave de API copiada",
+    "postman_downloaded": "Coleção Postman baixada",
+    "copy_failed": "Não foi possível copiar. Tente copiar manualmente.",
+    "copy_endpoint": "Copiar endpoint",
+    "copy_code": "Copiar código",
+    "copy_key": "Copiar chave de API"
+  }
+}

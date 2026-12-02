@@ -1,0 +1,9 @@
+{
+  "SigningInvitation": {
+    "customize": "Sesuaikan jemputan",
+    "help": "Pilihan. Mesej anda akan disertakan bersama pautan tandatangan yang selamat.",
+    "subject": "Subjek e-mel",
+    "message": "Mesej kepada penandatangan",
+    "review": "Semak jemputan"
+  }
+}

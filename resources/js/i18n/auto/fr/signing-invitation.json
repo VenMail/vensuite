@@ -1,0 +1,9 @@
+{
+  "SigningInvitation": {
+    "customize": "Personnaliser l’invitation",
+    "help": "Facultatif. Votre message sera inclus avec le lien de signature sécurisé.",
+    "subject": "Objet de l’e-mail",
+    "message": "Message aux signataires",
+    "review": "Vérifier l’invitation"
+  }
+}

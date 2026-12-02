@@ -55,6 +55,8 @@ const showSendDialog = ref(false);
 const sendTarget = ref<SigningRequestSummary | null>(null);
 const sendSigners = ref<Array<{ name: string; email: string }>>([]);
 const isSending = ref(false);
+const sendSubject = ref('');
+const sendMessage = ref('');
 
 // Delete confirmation
 const deleteTarget = ref<SigningRequestSummary | null>(null);
@@ -236,6 +238,8 @@ async function signSelf(req: SigningRequestSummary) {
 
 function openSendDialog(req: SigningRequestSummary) {
   sendTarget.value = req;
+  sendSubject.value = req.invitation_subject || '';
+  sendMessage.value = req.message || '';
   sendSigners.value = (req.signers || []).map(s => ({
     name: s.name || '',
     email: s.email || '',
@@ -266,7 +270,8 @@ async function handleSend() {
     await signingApi.sendSigningRequest(
       sendTarget.value.id,
       validSigners.map(s => ({ name: s.name.trim() || s.email.split('@')[0], email: s.email.trim() })),
-      true
+      true,
+      { subject: sendSubject.value.trim() || null, message: sendMessage.value.trim() || null }
     );
     toast.success(t('SigningDashboard.sent'));
     showSendDialog.value = false;
@@ -713,6 +718,16 @@ onMounted(() => {
             <p class="text-sm text-gray-500 dark:text-gray-400">
               {{ t('SigningDashboard.sending_doc', { name: sendTarget?.document_name || '' }) }}
             </p>
+            <fieldset class="space-y-3 rounded-lg border border-gray-200 dark:border-gray-700 p-3">
+              <legend class="px-1 text-sm font-semibold">{{ t('SigningInvitation.customize') }}</legend>
+              <p class="text-xs text-gray-500">{{ t('SigningInvitation.help') }}</p>
+              <label class="block text-sm font-medium">{{ t('SigningInvitation.subject') }}
+                <input v-model="sendSubject" maxlength="150" class="mt-1 w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 text-sm" />
+              </label>
+              <label class="block text-sm font-medium">{{ t('SigningInvitation.message') }}
+                <textarea v-model="sendMessage" maxlength="2000" rows="4" class="mt-1 w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 text-sm" />
+              </label>
+            </fieldset>
             <div>
               <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">{{ t('SigningEditorControls.signers') }}</label>
               <div class="space-y-2">

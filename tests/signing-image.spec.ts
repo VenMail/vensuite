@@ -652,6 +652,24 @@ test('prepares signing requests as real multipart form data', async ({ page }) =
   expect(result).toMatchObject({ id: REQUEST_ID, editor_token: EDITOR_TOKEN });
 });
 
+test('sends the customized invitation subject and message with the signing request', async ({ page }) => {
+  let payload: Record<string, unknown> | null = null;
+  await page.route(`**/api/v1/signing-requests/${REQUEST_ID}/send`, async (route) => {
+    if (route.request().method() === 'OPTIONS') return fulfillPreflight(route);
+    payload = route.request().postDataJSON();
+    return fulfillJson(route, { data: { id: REQUEST_ID, status: 'pending' } });
+  });
+  await page.evaluate(async ({ id }) => {
+    const { signingApi } = await import('/src/services/signing.ts');
+    return signingApi.sendSigningRequest(id, [{ name: 'Alice', email: 'alice@example.com' }], true,
+      { subject: 'Please review', message: 'Thank you' });
+  }, { id: REQUEST_ID });
+  await expect.poll(() => payload).toMatchObject({
+    signers: [{ name: 'Alice', email: 'alice@example.com' }],
+    send_email: true, invitation_subject: 'Please review', message: 'Thank you',
+  });
+});
+
 test('lets a signer upload their passport image and submits the stored path', async ({ page }) => {
   const storedPath = `signing-images/${REQUEST_ID}/fields/abc123.png`;
   let submitted: { field_values?: Array<{ fieldId: string; value: string }> } | null = null;

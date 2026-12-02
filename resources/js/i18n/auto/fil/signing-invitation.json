@@ -1,0 +1,9 @@
+{
+  "SigningInvitation": {
+    "customize": "I-customize ang imbitasyon",
+    "help": "Opsyonal. Isasama ang mensahe mo sa ligtas na link sa pagpirma.",
+    "subject": "Paksa ng email",
+    "message": "Mensahe sa mga pipirma",
+    "review": "Suriin ang imbitasyon"
+  }
+}

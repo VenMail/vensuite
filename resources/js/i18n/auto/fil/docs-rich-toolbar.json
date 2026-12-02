@@ -1,0 +1,26 @@
+{
+  "DocsRichToolbar": {
+    "collapse": "I-collapse ang toolbar",
+    "expand": "Palawakin ang toolbar",
+    "import_file": "Mag-import ng file (PDF, DOCX, HTML)",
+    "export_pdf": "I-export ang PDF",
+    "export_html": "I-export ang HTML",
+    "inline_code": "Inline na code",
+    "background_color": "Kulay ng background",
+    "increase_indent": "Dagdagan ang indent",
+    "decrease_indent": "Bawasan ang indent",
+    "spacing": "Espasyo ng linya at talata",
+    "page": "Pahina",
+    "page_settings": "Mga setting ng pahina",
+    "blockquote": "Block quote",
+    "code_block": "Bloke ng code",
+    "task_list": "Listahan ng gawain",
+    "bordered": "May border",
+    "rows": "Mga row",
+    "columns": "Mga column",
+    "card": "Card",
+    "margins": "Mga margin ng pahina (px)",
+    "article": "Artikulo / blog",
+    "importing": "Ini-import: {filename}"
+  }
+}

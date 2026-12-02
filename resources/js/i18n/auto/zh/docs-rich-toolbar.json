@@ -1,0 +1,26 @@
+{
+  "DocsRichToolbar": {
+    "collapse": "收起工具栏",
+    "expand": "展开工具栏",
+    "import_file": "导入文件（PDF、DOCX、HTML）",
+    "export_pdf": "导出 PDF",
+    "export_html": "导出 HTML",
+    "inline_code": "行内代码",
+    "background_color": "背景颜色",
+    "increase_indent": "增加缩进",
+    "decrease_indent": "减少缩进",
+    "spacing": "行和段落间距",
+    "page": "页面",
+    "page_settings": "页面设置",
+    "blockquote": "引用块",
+    "code_block": "代码块",
+    "task_list": "任务列表",
+    "bordered": "带边框",
+    "rows": "行",
+    "columns": "列",
+    "card": "卡片",
+    "margins": "页面边距（像素）",
+    "article": "文章 / 博客",
+    "importing": "正在导入：{filename}"
+  }
+}

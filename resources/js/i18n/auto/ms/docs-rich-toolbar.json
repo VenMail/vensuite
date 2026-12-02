@@ -1,0 +1,26 @@
+{
+  "DocsRichToolbar": {
+    "collapse": "Kuncupkan bar alat",
+    "expand": "Kembangkan bar alat",
+    "import_file": "Import fail (PDF, DOCX, HTML)",
+    "export_pdf": "Eksport PDF",
+    "export_html": "Eksport HTML",
+    "inline_code": "Kod sebaris",
+    "background_color": "Warna latar belakang",
+    "increase_indent": "Tambah inden",
+    "decrease_indent": "Kurangkan inden",
+    "spacing": "Jarak baris dan perenggan",
+    "page": "Halaman",
+    "page_settings": "Tetapan halaman",
+    "blockquote": "Petikan blok",
+    "code_block": "Blok kod",
+    "task_list": "Senarai tugas",
+    "bordered": "Berbingkai",
+    "rows": "Baris",
+    "columns": "Lajur",
+    "card": "Kad",
+    "margins": "Margin halaman (px)",
+    "article": "Artikel / blog",
+    "importing": "Mengimport: {filename}"
+  }
+}
