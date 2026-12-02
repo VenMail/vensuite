@@ -190,7 +190,7 @@
         <div class="py-4">
           <Input
             v-model="newFileName"
-            placeholder="Enter new file name"
+            :placeholder="$t('WorkspaceAccount.new_file_name')"
             @keyup.enter="confirmRename"
             class="w-full"
           />

@@ -1,0 +1,14 @@
+{
+  "FormEditorLegacy": {
+    "enter_question": "Masukkan soalan",
+    "select_operator": "Pilih operator",
+    "select_destination": "Pilih medan destinasi",
+    "step": "Langkah",
+    "left_label": "Label kiri",
+    "right_label": "Label kanan",
+    "question_id": "ID soalan",
+    "expected_value": "Nilai dijangka",
+    "match_type": "Jenis padanan",
+    "destination_id": "ID soalan destinasi"
+  }
+}

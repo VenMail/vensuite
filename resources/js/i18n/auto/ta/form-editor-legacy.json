@@ -1,0 +1,14 @@
+{
+  "FormEditorLegacy": {
+    "enter_question": "கேள்வியை உள்ளிடவும்",
+    "select_operator": "செயலியைத் தேர்ந்தெடுக்கவும்",
+    "select_destination": "இலக்கு புலத்தைத் தேர்ந்தெடுக்கவும்",
+    "step": "படி",
+    "left_label": "இடது லேபிள்",
+    "right_label": "வலது லேபிள்",
+    "question_id": "கேள்வி ID",
+    "expected_value": "எதிர்பார்க்கப்படும் மதிப்பு",
+    "match_type": "பொருத்த வகை",
+    "destination_id": "இலக்கு கேள்வி ID"
+  }
+}

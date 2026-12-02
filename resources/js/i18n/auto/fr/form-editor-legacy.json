@@ -1,0 +1,14 @@
+{
+  "FormEditorLegacy": {
+    "enter_question": "Saisissez la question",
+    "select_operator": "Choisir un opérateur",
+    "select_destination": "Choisir un champ de destination",
+    "step": "Pas",
+    "left_label": "Libellé gauche",
+    "right_label": "Libellé droit",
+    "question_id": "ID de la question",
+    "expected_value": "Valeur attendue",
+    "match_type": "Type de correspondance",
+    "destination_id": "ID de la question de destination"
+  }
+}

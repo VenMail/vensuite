@@ -3,8 +3,8 @@
     <h3>{{$t('Commons.heading.options')}}</h3>
     <div v-if="isChoice">
       <div v-for="(option, index) in optionOptions" :key="index" class="option">
-        <input v-model="option.label" type="text" placeholder="Label" />
-        <input v-model="option.value" type="text" placeholder="Value" />
+        <input v-model="option.label" type="text" :placeholder="$t('Avnac.label')" />
+        <input v-model="option.value" type="text" :placeholder="$t('Avnac.value')" />
         <button @click="removeOption(index)">{{$t('Commons.button.remove')}}</button>
       </div>
     </div>
@@ -12,15 +12,15 @@
 
     <div v-if="isRangeLike" class="range-properties">
       <label>
-        Min:
+        {{$t('SheetDialogs.minimum')}}:
         <input v-model.number="(modelValue as any).min" type="number" />
       </label>
       <label>
-        Max:
+        {{$t('SheetDialogs.maximum')}}:
         <input v-model.number="(modelValue as any).max" type="number" />
       </label>
       <label>
-        Step:
+        {{$t('FormEditorLegacy.step')}}:
         <input v-model.number="(modelValue as any).step" type="number" />
       </label>
     </div>

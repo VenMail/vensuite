@@ -1,0 +1,14 @@
+{
+  "FormEditorLegacy": {
+    "enter_question": "Enter question",
+    "select_operator": "Select operator",
+    "select_destination": "Select a destination field",
+    "step": "Step",
+    "left_label": "Left label",
+    "right_label": "Right label",
+    "question_id": "Question ID",
+    "expected_value": "Expected value",
+    "match_type": "Match type",
+    "destination_id": "Destination question ID"
+  }
+}

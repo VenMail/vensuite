@@ -104,8 +104,8 @@
                 variant="ghost"
                 size="icon"
                 :class="actionIconClass"
-                title="Create document"
-                aria-label="Create document"
+                :title="$t('Views.Documents.heading.create_new_document')"
+                :aria-label="$t('Views.Documents.heading.create_new_document')"
               >
                 <Plus class="h-5 w-5 text-primary-600" />
               </Button>

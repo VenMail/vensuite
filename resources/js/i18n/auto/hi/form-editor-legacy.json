@@ -1,0 +1,14 @@
+{
+  "FormEditorLegacy": {
+    "enter_question": "प्रश्न दर्ज करें",
+    "select_operator": "ऑपरेटर चुनें",
+    "select_destination": "गंतव्य फ़ील्ड चुनें",
+    "step": "चरण",
+    "left_label": "बायाँ लेबल",
+    "right_label": "दायाँ लेबल",
+    "question_id": "प्रश्न ID",
+    "expected_value": "अपेक्षित मान",
+    "match_type": "मिलान का प्रकार",
+    "destination_id": "गंतव्य प्रश्न ID"
+  }
+}

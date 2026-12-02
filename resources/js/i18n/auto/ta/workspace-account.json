@@ -1,0 +1,27 @@
+{
+  "WorkspaceAccount": {
+    "account": "கணக்கு",
+    "external": "வெளிப்புறம்",
+    "shared_named": "பகிரப்பட்ட இன்பாக்ஸ் - {name}",
+    "shared_inbox": "பகிரப்பட்ட இன்பாக்ஸ்",
+    "venmail_account": "Venmail கணக்கு",
+    "mail": "அஞ்சல்",
+    "calendar": "நாட்காட்டி",
+    "contacts": "தொடர்புகள்",
+    "light_mode": "ஒளிர் பயன்முறைக்கு மாறு",
+    "dark_mode": "இருள் பயன்முறைக்கு மாறு",
+    "open_menu": "கணக்கு மெனுவைத் திற",
+    "primary_accounts": "முதன்மைக் கணக்குகள்",
+    "shared_inboxes": "பகிரப்பட்ட இன்பாக்ஸ்கள்",
+    "external_accounts": "வெளிப்புறக் கணக்குகள்",
+    "add_account": "கணக்கைச் சேர்",
+    "connect_account": "மற்றொரு Venmail கணக்கை இணைக்கவும்",
+    "cut": "வெட்டு",
+    "format": "வடிவமைப்பு",
+    "feedback": "கருத்து",
+    "about": "பற்றி",
+    "new_file_name": "புதிய கோப்பின் பெயரை உள்ளிடவும்",
+    "close_navigation": "வழிசெலுத்தலை மூடு",
+    "primary_navigation": "முதன்மை வழிசெலுத்தல்"
+  }
+}

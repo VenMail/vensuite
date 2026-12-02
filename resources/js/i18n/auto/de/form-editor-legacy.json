@@ -1,0 +1,14 @@
+{
+  "FormEditorLegacy": {
+    "enter_question": "Frage eingeben",
+    "select_operator": "Operator auswählen",
+    "select_destination": "Zielfeld auswählen",
+    "step": "Schrittweite",
+    "left_label": "Linke Beschriftung",
+    "right_label": "Rechte Beschriftung",
+    "question_id": "Frage-ID",
+    "expected_value": "Erwarteter Wert",
+    "match_type": "Vergleichsart",
+    "destination_id": "ID der Zielfrage"
+  }
+}

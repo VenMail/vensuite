@@ -75,7 +75,7 @@ const goToGithub = () => {
           </div>
         </button>
 
-        <nav class="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex" aria-label="Primary">
+        <nav class="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex" :aria-label="t('WorkspaceAccount.primary_navigation')">
           <a href="#workspace" class="transition hover:text-slate-950">{{ $t('LandingExtra.workspace') }}</a>
           <a href="#suite" class="transition hover:text-slate-950">{{ $t('LandingExtra.suite') }}</a>
           <a href="#security" class="transition hover:text-slate-950">{{ $t('LandingExtra.trust') }}</a>

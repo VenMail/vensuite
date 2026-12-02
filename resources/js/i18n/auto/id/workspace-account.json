@@ -1,0 +1,27 @@
+{
+  "WorkspaceAccount": {
+    "account": "Akun",
+    "external": "Eksternal",
+    "shared_named": "Kotak masuk bersama - {name}",
+    "shared_inbox": "Kotak masuk bersama",
+    "venmail_account": "Akun Venmail",
+    "mail": "Email",
+    "calendar": "Kalender",
+    "contacts": "Kontak",
+    "light_mode": "Beralih ke mode terang",
+    "dark_mode": "Beralih ke mode gelap",
+    "open_menu": "Buka menu akun",
+    "primary_accounts": "Akun utama",
+    "shared_inboxes": "Kotak masuk bersama",
+    "external_accounts": "Akun eksternal",
+    "add_account": "Tambah akun",
+    "connect_account": "Hubungkan akun Venmail lain",
+    "cut": "Potong",
+    "format": "Format",
+    "feedback": "Masukan",
+    "about": "Tentang",
+    "new_file_name": "Masukkan nama file baru",
+    "close_navigation": "Tutup navigasi",
+    "primary_navigation": "Navigasi utama"
+  }
+}

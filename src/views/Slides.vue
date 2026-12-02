@@ -437,8 +437,8 @@ async function refreshSlideDecks() {
               variant="ghost"
               size="icon"
               :class="actionIconClass"
-              title="Create presentation"
-              aria-label="Create presentation"
+              :title="t('Views.heading.create_new_presentation')"
+              :aria-label="t('Views.heading.create_new_presentation')"
             >
               <Plus class="h-5 w-5 text-primary-600" />
             </Button>

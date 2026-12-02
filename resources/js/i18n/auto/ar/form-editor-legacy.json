@@ -1,0 +1,14 @@
+{
+  "FormEditorLegacy": {
+    "enter_question": "أدخل السؤال",
+    "select_operator": "اختر عامل المقارنة",
+    "select_destination": "اختر حقل الوجهة",
+    "step": "الخطوة",
+    "left_label": "التسمية اليسرى",
+    "right_label": "التسمية اليمنى",
+    "question_id": "معرّف السؤال",
+    "expected_value": "القيمة المتوقعة",
+    "match_type": "نوع المطابقة",
+    "destination_id": "معرّف سؤال الوجهة"
+  }
+}

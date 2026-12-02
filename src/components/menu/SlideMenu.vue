@@ -79,7 +79,7 @@ import {
         <MenubarSeparator />
         <MenubarItem>
           <ScissorsIcon class="h-4 w-4 mr-2" />
-          {{$t('Commons.text.auto')}}
+          {{$t('WorkspaceAccount.cut')}}
         </MenubarItem>
         <MenubarItem>
           <CopyIcon class="h-4 w-4 mr-2" />
@@ -118,7 +118,7 @@ import {
 
     <!-- Format Menu -->
     <MenubarMenu>
-      <MenubarTrigger>Format</MenubarTrigger>
+      <MenubarTrigger>{{$t('WorkspaceAccount.format')}}</MenubarTrigger>
       <MenubarContent>
         <MenubarItem>
           <BoldIcon class="h-4 w-4 mr-2" />
@@ -165,12 +165,12 @@ import {
         </MenubarItem>
         <MenubarItem>
           <MessageCircleIcon class="h-4 w-4 mr-2" />
-          Feedback
+          {{$t('WorkspaceAccount.feedback')}}
         </MenubarItem>
         <MenubarSeparator />
         <MenubarItem>
           <InfoIcon class="h-4 w-4 mr-2" />
-          {{$t('Commons.text.amount')}}
+          {{$t('WorkspaceAccount.about')}}
         </MenubarItem>
       </MenubarContent>
     </MenubarMenu>

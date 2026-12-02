@@ -1,0 +1,14 @@
+{
+  "FormEditorLegacy": {
+    "enter_question": "输入问题",
+    "select_operator": "选择运算符",
+    "select_destination": "选择目标字段",
+    "step": "步长",
+    "left_label": "左侧标签",
+    "right_label": "右侧标签",
+    "question_id": "问题 ID",
+    "expected_value": "预期值",
+    "match_type": "匹配类型",
+    "destination_id": "目标问题 ID"
+  }
+}

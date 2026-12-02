@@ -1,0 +1,14 @@
+{
+  "FormEditorLegacy": {
+    "enter_question": "Ilagay ang tanong",
+    "select_operator": "Pumili ng operator",
+    "select_destination": "Pumili ng patutunguhang field",
+    "step": "Hakbang",
+    "left_label": "Kaliwang label",
+    "right_label": "Kanang label",
+    "question_id": "ID ng tanong",
+    "expected_value": "Inaasahang halaga",
+    "match_type": "Uri ng pagtutugma",
+    "destination_id": "ID ng patutunguhang tanong"
+  }
+}

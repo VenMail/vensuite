@@ -1,0 +1,27 @@
+{
+  "WorkspaceAccount": {
+    "account": "الحساب",
+    "external": "خارجي",
+    "shared_named": "صندوق وارد مشترك - {name}",
+    "shared_inbox": "صندوق وارد مشترك",
+    "venmail_account": "حساب Venmail",
+    "mail": "البريد",
+    "calendar": "التقويم",
+    "contacts": "جهات الاتصال",
+    "light_mode": "التبديل إلى الوضع الفاتح",
+    "dark_mode": "التبديل إلى الوضع الداكن",
+    "open_menu": "فتح قائمة الحساب",
+    "primary_accounts": "الحسابات الرئيسية",
+    "shared_inboxes": "صناديق الوارد المشتركة",
+    "external_accounts": "الحسابات الخارجية",
+    "add_account": "إضافة حساب",
+    "connect_account": "ربط حساب Venmail آخر",
+    "cut": "قص",
+    "format": "تنسيق",
+    "feedback": "ملاحظات",
+    "about": "حول",
+    "new_file_name": "أدخل اسم الملف الجديد",
+    "close_navigation": "إغلاق التنقل",
+    "primary_navigation": "التنقل الرئيسي"
+  }
+}

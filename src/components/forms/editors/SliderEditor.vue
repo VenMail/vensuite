@@ -1,19 +1,19 @@
 <template>
   <div class="slider-editor">
-    <h3>{{ modelValue.type === 'slider' ? $t('Commons.heading.slides') : $t('Commons.heading.range') }} {{$t('Commons.heading.properties')}}</h3>
+    <h3>{{ modelValue.type === 'slider' ? $t('FormQuestionPicker.slider') : $t('Commons.heading.range') }} {{$t('Commons.heading.properties')}}</h3>
 
     <label>
-      Min Value:
+      {{$t('SheetDialogs.minimum')}}:
       <input :value="modelValue.min" type="number" @input="onMinInput" />
     </label>
 
     <label>
-      Max Value:
+      {{$t('SheetDialogs.maximum')}}:
       <input :value="modelValue.max" type="number" @input="onMaxInput" />
     </label>
 
     <label>
-      Step:
+      {{$t('FormEditorLegacy.step')}}:
       <input :value="modelValue.step" type="number" @input="onStepInput" />
     </label>
 
@@ -25,8 +25,8 @@
     <div v-if="modelValue.show_labels">
       <h4>{{$t('Commons.heading.customize_labels')}}</h4>
       <div class="label-option">
-        <input :value="modelValue.left_label || ''" type="text" placeholder="Left label" @input="onLeftLabelInput" />
-        <input :value="modelValue.right_label || ''" type="text" placeholder="Right label" @input="onRightLabelInput" />
+        <input :value="modelValue.left_label || ''" type="text" :placeholder="$t('FormEditorLegacy.left_label')" @input="onLeftLabelInput" />
+        <input :value="modelValue.right_label || ''" type="text" :placeholder="$t('FormEditorLegacy.right_label')" @input="onRightLabelInput" />
       </div>
     </div>
   </div>

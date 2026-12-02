@@ -1,0 +1,27 @@
+{
+  "WorkspaceAccount": {
+    "account": "Account",
+    "external": "Panlabas",
+    "shared_named": "Nakabahaging inbox - {name}",
+    "shared_inbox": "Nakabahaging inbox",
+    "venmail_account": "Venmail account",
+    "mail": "Mail",
+    "calendar": "Kalendaryo",
+    "contacts": "Mga contact",
+    "light_mode": "Lumipat sa light mode",
+    "dark_mode": "Lumipat sa dark mode",
+    "open_menu": "Buksan ang menu ng account",
+    "primary_accounts": "Mga pangunahing account",
+    "shared_inboxes": "Mga nakabahaging inbox",
+    "external_accounts": "Mga panlabas na account",
+    "add_account": "Magdagdag ng account",
+    "connect_account": "Ikonekta ang isa pang Venmail account",
+    "cut": "Gupitin",
+    "format": "Format",
+    "feedback": "Feedback",
+    "about": "Tungkol sa",
+    "new_file_name": "Ilagay ang bagong pangalan ng file",
+    "close_navigation": "Isara ang nabigasyon",
+    "primary_navigation": "Pangunahing nabigasyon"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "FormEditorLegacy": {
+    "enter_question": "Introduce la pregunta",
+    "select_operator": "Selecciona el operador",
+    "select_destination": "Selecciona un campo de destino",
+    "step": "Paso",
+    "left_label": "Etiqueta izquierda",
+    "right_label": "Etiqueta derecha",
+    "question_id": "ID de pregunta",
+    "expected_value": "Valor esperado",
+    "match_type": "Tipo de coincidencia",
+    "destination_id": "ID de pregunta de destino"
+  }
+}
