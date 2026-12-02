@@ -1,0 +1,26 @@
+{
+  "UnifiedMenuExtra": {
+    "import_file": "导入 (XLSX/CSV)",
+    "current_sheet": "XLSX（当前工作表）",
+    "all_sheets": "XLSX（所有工作表）",
+    "freeze_panes": "冻结窗格",
+    "freeze_top": "冻结首行",
+    "freeze_first": "冻结首列",
+    "unfreeze": "取消冻结窗格",
+    "alignment": "对齐",
+    "middle": "居中",
+    "borders": "边框",
+    "all_borders": "所有边框",
+    "no_border": "无边框",
+    "wrap": "自动换行",
+    "row_above": "上方插入行",
+    "row_below": "下方插入行",
+    "column_left": "左侧插入列",
+    "column_right": "右侧插入列",
+    "chart": "图表",
+    "quick_sort": "快速排序",
+    "formatting_marks": "格式标记",
+    "collaborator": "转到 {name} 的位置",
+    "cell": "单元格 {cell}"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "ShareAccessExtra": {
+    "share_title": "Ibahagi ang “{title}”",
+    "owner": "May-ari",
+    "restricted": "Limitado",
+    "private": "Pribadong access",
+    "document": "Dokumento",
+    "sheet": "Sheet",
+    "restricted_desc": "Ang mga taong idinagdag lamang ang makaka-access sa item na ito.",
+    "org_desc": "Makikita ito ng mga tao sa {organization} sa mga resulta ng paghahanap.",
+    "link_desc": "Ibahagi ang link upang magbigay ng access.",
+    "public_desc": "Maaaring lumabas ito sa paghahanap at makita ng lahat.",
+    "org_view": "Maaaring tumingin ang {organization}",
+    "org_edit": "Maaaring mag-edit ang {organization}",
+    "link_view": "Maaaring tumingin ang sinumang may link",
+    "link_edit": "Maaaring mag-edit ang sinumang may link",
+    "public_view": "Maaaring tumingin ang sinuman sa internet",
+    "public_edit": "Maaaring mag-edit ang sinuman sa internet",
+    "editors_help": "Maaaring baguhin ng mga editor ang mga pahintulot at ibahagi ang item na ito.",
+    "download_heading": "Mga taong maaaring mag-download, kumopya at mag-print",
+    "edit_download": "Maaaring mag-download, kumopya at mag-print ang may access na mag-edit.",
+    "comment_download": "Maaaring mag-download, kumopya at mag-print ang may access na magkomento o tumingin.",
+    "email_placeholder": "Ilagay ang email address",
+    "note_placeholder": "Sumulat ng mensaheng isasama sa imbitasyon…",
+    "accepted": "Tinanggap",
+    "pending": "Nakabinbin",
+    "declined": "Tinanggihan",
+    "remove_invitee": "Alisin ang inimbitahan",
+    "back": "Bumalik"
+  }
+}

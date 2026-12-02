@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import Button from '@/components/ui/button/Button.vue'
+import { t } from '@/i18n'
 import {
   shareLevelToLabel,
   labelToShareLevel,
@@ -52,12 +53,6 @@ const emit = defineEmits<{
 // Permission helpers
 type PermissionAction = 'view' | 'edit'
 
-const PERMISSION_ACTION_VERB: Record<PermissionAction, string> = {
-  view: 'view',
-  edit: 'edit',
-}
-
-
 // Current page state
 const currentPage = ref<'main' | 'invite' | 'settings'>('main')
 
@@ -93,23 +88,12 @@ const generalPermissionLevel = computed<PermissionAction>(() => {
   return resolveLevelFromPrivacy(effectivePrivacyType.value)
 })
 
-const restrictedHelpText = computed(() => {
-  const docWord = props.mode === 'sheet' ? 'sheet' : 'document'
-  return `Add people below to share this ${docWord}.`
-})
-
 const generalPermissionDescription = computed<string>(() => {
   switch (generalPermission.value) {
-    case 'restricted':
-      return restrictedHelpText.value
-    case 'organization':
-      return `People in ${props.organizationDomain || 'your organization'} will see this in search results.`
-    case 'link':
-      return 'Share the link with anyone to give them access.'
-    case 'public':
-      return 'This may appear in search results and be visible to anyone.'
-    default:
-      return restrictedHelpText.value
+    case 'organization': return t('ShareAccessExtra.org_desc', { organization: props.organizationDomain || t('Commons.text.your_organization') })
+    case 'link': return t('ShareAccessExtra.link_desc')
+    case 'public': return t('ShareAccessExtra.public_desc')
+    default: return t('ShareAccessExtra.restricted_desc')
   }
 })
 
@@ -144,7 +128,7 @@ watch(() => [props.allowEditorsToChangePermissions, props.allowEditorsToDownload
 
 // Get document display title
 const documentDisplayTitle = computed(() => {
-  return props.documentTitle || (props.mode === 'sheet' ? 'Sheet' : 'Document')
+  return props.documentTitle || t(props.mode === 'sheet' ? 'ShareAccessExtra.sheet' : 'ShareAccessExtra.document')
 })
 
 function normalizeMember(member: Partial<ShareMember> | (Partial<ShareMember> & { permission?: string })): DisplayMember {
@@ -175,81 +159,16 @@ const otherMembers = computed<DisplayMember[]>(() => {
   return normalizedMembers.value.filter(member => member.email !== ownerEmail)
 })
 
-const privacySummary = computed(() => {
-  const scope = generalPermission.value
-  const level = generalPermissionLevel.value
-  const action = PERMISSION_ACTION_VERB[level]
-  const docWord = props.mode === 'sheet' ? 'sheet' : 'document'
-
-  switch (scope) {
-    case 'restricted':
-      return `Only people explicitly added can access this ${docWord}.`
-    case 'organization':
-      return `${props.organizationDomain || 'People in your organization'} can ${action} this ${docWord}.`
-    case 'link':
-      return `Anyone with the link can ${action} this ${docWord}.`
-    case 'public':
-      return `Anyone on the internet can ${action} this ${docWord}.`
-    default:
-      return `Only people explicitly added can access this ${docWord}.`
-  }
-})
-
-// FIXED: Add privacy type 8 handling
-// const privacyLabel = computed(() => {
-//   switch (props.privacyType) {
-//     case 1: return 'Anyone on the internet (view)'
-//     case 2: return 'Anyone on the internet (edit)'
-//     case 3: return 'Anyone with the link (view)'
-//     case 4: return 'Anyone with the link (edit)'
-//     case 5: return 'Your organization (view)'
-//     case 6: return 'Your organization (edit)'
-//     case 7: return 'Restricted (specific people)'
-//     case 8: return 'Your organization (comment)'
-//     default: return 'Restricted'
-//   }
-// })
-
-// Permission labels for dropdown
-const getPermissionLabel = (permission: GeneralPermission): string => {
-  const level = generalPermissionLevel.value
-  const action = level === 'edit' ? 'can edit' : 'can view'
-  
-  switch (permission) {
-    case 'restricted':
-      return 'Restricted'
-    case 'organization':
-      return `${props.organizationDomain || 'Your organization'} ${action}`
-    case 'link':
-      return `Anyone with the link ${action}`
-    case 'public':
-      return `Anyone on the internet ${action}`
-    default:
-      return 'Access settings'
-  }
+const getPermissionLabel = (scope: GeneralPermission): string => {
+  if (scope === 'restricted') return t('ShareAccessExtra.restricted')
+  const level = generalPermissionLevel.value === 'edit' ? 'edit' : 'view'
+  const prefix = scope === 'organization' ? 'org' : scope
+  return t(`ShareAccessExtra.${prefix}_${level}`, { organization: props.organizationDomain || t('Commons.text.your_organization') })
 }
 
-const accessSummaryTitle = computed(() => {
-  const scope = generalPermission.value
-  const level = generalPermissionLevel.value
-  
-  if (scope === 'restricted') {
-    return 'Private access'
-  }
-  
-  const action = level === 'edit' ? 'can edit' : 'can view'
-  
-  switch (scope) {
-    case 'organization':
-      return `${props.organizationDomain || 'Organization'} ${action}`
-    case 'link':
-      return `Link sharing: ${action}`
-    case 'public':
-      return `Public: ${action}`
-    default:
-      return 'Access settings'
-  }
-})
+const accessSummaryTitle = computed(() => generalPermission.value === 'restricted'
+  ? t('ShareAccessExtra.private') : getPermissionLabel(generalPermission.value))
+const privacySummary = computed(() => generalPermissionDescription.value)
 
 function setPrivacyType(type: number) {
   localPrivacyType.value = type
@@ -358,12 +277,12 @@ function getStatusColor(status?: string) {
     <div v-if="currentPage === 'main'" class="space-y-6">
        
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Share "{{ documentDisplayTitle }}"</h3>
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ $t('ShareAccessExtra.share_title', { title: documentDisplayTitle }) }}</h3>
         <div class="flex items-center gap-2">
           <button
             @click="handleSettings"
             class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
-            title="Settings"
+            :title="$t('Commons.heading.settings')" :aria-label="$t('Commons.heading.settings')"
           >
             <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
@@ -391,10 +310,10 @@ function getStatusColor(status?: string) {
               <span v-else class="text-sm font-semibold">{{ (ownerMember.name || ownerMember.email).charAt(0).toUpperCase() }}</span>
             </div>
             <div class="flex-1">
-              <p class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ ownerMember.name || ownerMember.email }} (you)</p>
+              <p class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ ownerMember.name || ownerMember.email }}</p>
               <p class="text-xs text-gray-600 dark:text-gray-400" v-if="ownerMember.name">{{ ownerMember.email }}</p>
             </div>
-            <span class="text-sm text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full">{{$t('Commons.text.other')}}</span>
+            <span class="text-sm text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full">{{$t('ShareAccessExtra.owner')}}</span>
           </div>
         </div>
 
@@ -410,7 +329,7 @@ function getStatusColor(status?: string) {
                 <div class="flex items-center gap-2">
                   <p class="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">{{ member.name || member.email }}</p>
                   <span v-if="member.status" :class="getStatusColor(member.status)" class="text-xs px-2 py-0.5 rounded-full">
-                    {{ member.status }}
+                    {{ ['accepted', 'pending', 'declined'].includes(member.status) ? $t(`ShareAccessExtra.${member.status}`) : member.status }}
                   </span>
                 </div>
                 <p class="text-xs text-gray-600 dark:text-gray-400 truncate" v-if="member.name">{{ member.email }}</p>
@@ -418,6 +337,7 @@ function getStatusColor(status?: string) {
             </div>
             <div class="flex items-center gap-2 ml-4">
               <select
+                :aria-label="$t('Commons.heading.permissions')"
                 :value="member.permissionLabel"
                 @change="updateMemberAccess(member.email, ($event.target as HTMLSelectElement).value as SharePermissionLabel)"
                 class="text-sm border rounded px-2 py-1 bg-white dark:bg-gray-950 border-gray-300 dark:border-gray-700 text-gray-900 dark:text-gray-100"
@@ -463,7 +383,7 @@ function getStatusColor(status?: string) {
                   class="w-full text-left p-3 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-md text-sm text-gray-900 dark:text-gray-100"
                   :class="{ 'bg-gray-100 dark:bg-gray-800 font-semibold': props.privacyType === 7 }"
                 >
-                  <div class="font-medium">Restricted</div>
+                  <div class="font-medium">{{$t('ShareAccessExtra.restricted')}}</div>
                   <div class="text-xs text-gray-600 dark:text-gray-400 mt-0.5">{{$t('ShareCard.text.only_people_with_access')}}</div>
                 </button>
 
@@ -474,7 +394,7 @@ function getStatusColor(status?: string) {
                   class="w-full text-left p-3 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-md text-sm text-gray-900 dark:text-gray-100"
                   :class="{ 'bg-gray-100 dark:bg-gray-800 font-semibold': props.privacyType === 5 }"
                 >
-                  <div class="font-medium">{{ props.organizationDomain || $t('Commons.text.your_organization') }} {{$t('Commons.text.can_view')}}</div>
+                  <div class="font-medium">{{ $t('ShareAccessExtra.org_view', { organization: props.organizationDomain || $t('Commons.text.your_organization') }) }}</div>
                   <div class="text-xs text-gray-600 dark:text-gray-400 mt-0.5">{{$t('ShareCard.text.anyone_in_your_org')}}</div>
                 </button>
 
@@ -483,7 +403,7 @@ function getStatusColor(status?: string) {
                   class="w-full text-left p-3 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-md text-sm text-gray-900 dark:text-gray-100"
                   :class="{ 'bg-gray-100 dark:bg-gray-800 font-semibold': props.privacyType === 6 }"
                 >
-                  <div class="font-medium">{{ props.organizationDomain || $t('Commons.text.your_organization') }} {{$t('Commons.text.can_edit')}}</div>
+                  <div class="font-medium">{{ $t('ShareAccessExtra.org_edit', { organization: props.organizationDomain || $t('Commons.text.your_organization') }) }}</div>
                   <div class="text-xs text-gray-600 dark:text-gray-400 mt-0.5">{{$t('ShareCard.text.anyone_in_your_org_2')}}</div>
                 </button>
 
@@ -566,6 +486,7 @@ function getStatusColor(status?: string) {
       <div class="flex items-center gap-3">
         <button
           @click="goBackToMain"
+          :aria-label="$t('ShareAccessExtra.back')"
           class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -588,14 +509,14 @@ function getStatusColor(status?: string) {
             />
             <div>
               <span class="text-sm font-medium text-gray-900 dark:text-gray-100">{{$t('ShareCard.text.allow_editors_to_change')}}</span>
-              <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">Editors will be able to change permissions and share this {{ mode === 'sheet' ? 'sheet' : 'document' }} with others</p>
+              <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">{{$t('ShareAccessExtra.editors_help')}}</p>
             </div>
           </label>
         </div>
 
          
         <div class="space-y-4 pt-4 border-t border-gray-200 dark:border-gray-700">
-          <h4 class="text-sm font-medium text-gray-900 dark:text-gray-100">People who can download, copy and print</h4>
+          <h4 class="text-sm font-medium text-gray-900 dark:text-gray-100">{{$t('ShareAccessExtra.download_heading')}}</h4>
           
           <div class="space-y-3">
              
@@ -607,7 +528,7 @@ function getStatusColor(status?: string) {
               />
               <div>
                 <span class="text-sm font-medium text-gray-900 dark:text-gray-100">{{$t('Commons.text.editors')}}</span>
-                <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">People with edit access can download, copy, and print</p>
+                <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">{{$t('ShareAccessExtra.edit_download')}}</p>
               </div>
             </label>
 
@@ -620,7 +541,7 @@ function getStatusColor(status?: string) {
               />
               <div>
                 <span class="text-sm font-medium text-gray-900 dark:text-gray-100">{{$t('ShareCard.text.commenters_and_viewers')}}</span>
-                <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">People with comment or view access can download, copy, and print</p>
+                <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">{{$t('ShareAccessExtra.comment_download')}}</p>
               </div>
             </label>
           </div>
@@ -640,6 +561,7 @@ function getStatusColor(status?: string) {
       <div class="flex items-center gap-3">
         <button
           @click="goBackToMain"
+          :aria-label="$t('ShareAccessExtra.back')"
           class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -664,6 +586,7 @@ function getStatusColor(status?: string) {
             </div>
              
             <select
+              :aria-label="$t('Commons.heading.permissions')"
               :value="invitee.label"
               @change="updateInviteePermission(index, ($event.target as HTMLSelectElement).value as SharePermissionLabel)"
               class="text-sm border rounded px-2 py-1 bg-white dark:bg-gray-950 border-gray-300 dark:border-gray-700 text-gray-900 dark:text-gray-100"
@@ -672,7 +595,7 @@ function getStatusColor(status?: string) {
               <option value="comment">{{$t('Commons.text.comment')}}</option>
               <option value="edit">{{$t('Commons.text.edit')}}</option>
             </select>
-            <button @click="removeInvitee(index)" class="text-red-600 hover:text-red-700 p-1 hover:bg-red-50 dark:hover:bg-red-900/20 rounded ml-1">
+            <button :aria-label="$t('ShareAccessExtra.remove_invitee')" @click="removeInvitee(index)" class="text-red-600 hover:text-red-700 p-1 hover:bg-red-50 dark:hover:bg-red-900/20 rounded ml-1">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -685,7 +608,7 @@ function getStatusColor(status?: string) {
           <input
             v-model="newInviteEmail"
             type="email"
-            placeholder="Enter email address"
+            :placeholder="$t('ShareAccessExtra.email_placeholder')"
             class="flex-1 border rounded-lg px-3 py-2 bg-white dark:bg-gray-950 border-gray-300 dark:border-gray-700 text-gray-900 dark:text-gray-100"
             @keyup.enter="addInvitee"
           />
@@ -698,7 +621,7 @@ function getStatusColor(status?: string) {
         <h4 class="text-sm font-medium text-gray-900 dark:text-gray-100 mb-2">{{$t('Components.ShareCard.heading.add_a_note_optional')}}</h4>
         <textarea
           v-model="inviteNote"
-          placeholder="Write a message to include with the invitation..."
+          :placeholder="$t('ShareAccessExtra.note_placeholder')"
           rows="4"
           class="w-full border rounded-lg px-3 py-2 bg-white dark:bg-gray-950 border-gray-300 dark:border-gray-700 text-gray-900 dark:text-gray-100 resize-none"
         />
@@ -708,7 +631,7 @@ function getStatusColor(status?: string) {
       <div class="flex justify-between pt-4 border-t border-gray-200 dark:border-gray-700">
         <Button variant="outline" @click="goBackToMain">{{$t('Commons.button.cancel')}}</Button>
         <Button variant="default" @click="sendInvites" :disabled="inviteEmails.length === 0">
-          Share with {{ inviteEmails.length }} {{ inviteEmails.length !== 1 ? 'people' : 'person' }}
+          {{$t('Commons.button.share')}} ({{ inviteEmails.length }})
         </Button>
       </div>
     </div>

@@ -1,0 +1,26 @@
+{
+  "UnifiedMenuExtra": {
+    "import_file": "Import (XLSX/CSV)",
+    "current_sheet": "XLSX (current sheet)",
+    "all_sheets": "XLSX (all sheets)",
+    "freeze_panes": "Freeze panes",
+    "freeze_top": "Freeze top row",
+    "freeze_first": "Freeze first column",
+    "unfreeze": "Unfreeze panes",
+    "alignment": "Alignment",
+    "middle": "Middle",
+    "borders": "Borders",
+    "all_borders": "All borders",
+    "no_border": "No border",
+    "wrap": "Wrap text",
+    "row_above": "Row above",
+    "row_below": "Row below",
+    "column_left": "Column left",
+    "column_right": "Column right",
+    "chart": "Chart",
+    "quick_sort": "Quick sort",
+    "formatting_marks": "Formatting marks",
+    "collaborator": "Go to {name}’s position",
+    "cell": "Cell {cell}"
+  }
+}

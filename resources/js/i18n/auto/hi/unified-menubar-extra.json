@@ -1,0 +1,26 @@
+{
+  "UnifiedMenuExtra": {
+    "import_file": "आयात करें (XLSX/CSV)",
+    "current_sheet": "XLSX (वर्तमान शीट)",
+    "all_sheets": "XLSX (सभी शीट)",
+    "freeze_panes": "पैन फ़्रीज़ करें",
+    "freeze_top": "ऊपरी पंक्ति फ़्रीज़ करें",
+    "freeze_first": "पहला स्तंभ फ़्रीज़ करें",
+    "unfreeze": "पैन अनफ़्रीज़ करें",
+    "alignment": "संरेखण",
+    "middle": "मध्य",
+    "borders": "बॉर्डर",
+    "all_borders": "सभी बॉर्डर",
+    "no_border": "कोई बॉर्डर नहीं",
+    "wrap": "पाठ लपेटें",
+    "row_above": "ऊपर पंक्ति",
+    "row_below": "नीचे पंक्ति",
+    "column_left": "बाईं ओर स्तंभ",
+    "column_right": "दाईं ओर स्तंभ",
+    "chart": "चार्ट",
+    "quick_sort": "त्वरित क्रमबद्ध करें",
+    "formatting_marks": "स्वरूपण चिह्न",
+    "collaborator": "{name} की स्थिति पर जाएँ",
+    "cell": "सेल {cell}"
+  }
+}

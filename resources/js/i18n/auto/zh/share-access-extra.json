@@ -1,0 +1,31 @@
+{
+  "ShareAccessExtra": {
+    "share_title": "分享“{title}”",
+    "owner": "所有者",
+    "restricted": "受限",
+    "private": "私人访问",
+    "document": "文档",
+    "sheet": "工作表",
+    "restricted_desc": "只有明确添加的人员可以访问此项目。",
+    "org_desc": "{organization} 的成员将在搜索结果中看到此项目。",
+    "link_desc": "分享链接即可授予访问权限。",
+    "public_desc": "此项目可能出现在搜索结果中并对所有人可见。",
+    "org_view": "{organization} 可以查看",
+    "org_edit": "{organization} 可以编辑",
+    "link_view": "拥有链接的任何人均可查看",
+    "link_edit": "拥有链接的任何人均可编辑",
+    "public_view": "互联网上的任何人均可查看",
+    "public_edit": "互联网上的任何人均可编辑",
+    "editors_help": "编辑者可以更改权限并与他人分享此项目。",
+    "download_heading": "可以下载、复制和打印的人员",
+    "edit_download": "具有编辑权限的人员可以下载、复制和打印。",
+    "comment_download": "具有评论或查看权限的人员可以下载、复制和打印。",
+    "email_placeholder": "输入电子邮件地址",
+    "note_placeholder": "输入邀请附带的消息…",
+    "accepted": "已接受",
+    "pending": "待处理",
+    "declined": "已拒绝",
+    "remove_invitee": "移除受邀人",
+    "back": "返回"
+  }
+}

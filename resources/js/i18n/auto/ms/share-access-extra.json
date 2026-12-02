@@ -1,0 +1,31 @@
+{
+  "ShareAccessExtra": {
+    "share_title": "Kongsi “{title}”",
+    "owner": "Pemilik",
+    "restricted": "Terhad",
+    "private": "Akses peribadi",
+    "document": "Dokumen",
+    "sheet": "Helaian",
+    "restricted_desc": "Hanya orang yang ditambah boleh mengakses item ini.",
+    "org_desc": "Orang dalam {organization} akan melihat item ini dalam hasil carian.",
+    "link_desc": "Kongsi pautan untuk memberikan akses.",
+    "public_desc": "Item ini mungkin muncul dalam hasil carian dan dapat dilihat oleh semua orang.",
+    "org_view": "{organization} boleh melihat",
+    "org_edit": "{organization} boleh mengedit",
+    "link_view": "Sesiapa yang mempunyai pautan boleh melihat",
+    "link_edit": "Sesiapa yang mempunyai pautan boleh mengedit",
+    "public_view": "Sesiapa di internet boleh melihat",
+    "public_edit": "Sesiapa di internet boleh mengedit",
+    "editors_help": "Editor boleh mengubah kebenaran dan berkongsi item ini.",
+    "download_heading": "Orang yang boleh memuat turun, menyalin dan mencetak",
+    "edit_download": "Orang dengan akses edit boleh memuat turun, menyalin dan mencetak.",
+    "comment_download": "Orang dengan akses komen atau lihat boleh memuat turun, menyalin dan mencetak.",
+    "email_placeholder": "Masukkan alamat e-mel",
+    "note_placeholder": "Tulis mesej untuk disertakan dalam jemputan…",
+    "accepted": "Diterima",
+    "pending": "Menunggu",
+    "declined": "Ditolak",
+    "remove_invitee": "Buang jemputan",
+    "back": "Kembali"
+  }
+}
