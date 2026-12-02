@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { t } from '@/i18n';
 import type { SigningField, SigningSigner } from '@/types/signing';
 
 const props = defineProps<{
@@ -36,6 +37,8 @@ const style = computed(() => {
     backgroundColor: isPlacedImage ? 'transparent' : color + '15',
   };
 });
+
+const fieldLabels: Record<string, string> = { signature: 'SigningGuest.signature', initials: 'SigningEditorControls.initials', date: 'Commons.text.date', text: 'Commons.text.text', checkbox: 'FormQuestionPicker.checkbox', image: 'SigningEditorControls.image' };
 
 const fieldIcon = computed(() => {
   switch (props.field.type) {
@@ -130,7 +133,7 @@ function onResizeEnd() {
       <img
         v-if="field.src"
         :src="field.src"
-        alt="Placed image"
+        :alt="t('SigningGuest.uploaded_image')"
         class="h-full w-full rounded-lg object-contain"
         draggable="false"
       />
@@ -139,7 +142,7 @@ function onResizeEnd() {
         class="rounded-lg border-2 border-dashed bg-white/80 px-2 py-1 text-[11px] font-medium shadow-sm"
         :style="{ color: signer?.color || '#3B82F6' }"
       >
-        {{ field.label || 'Image' }}
+        {{ field.label || t('SigningEditorControls.image') }}
       </span>
     </template>
 
@@ -150,13 +153,14 @@ function onResizeEnd() {
     >
       <span class="font-bold">{{ fieldIcon }}</span>
       <span v-if="field.label" class="opacity-70">{{ field.label }}</span>
-      <span v-else class="opacity-50 capitalize">{{ field.type }}</span>
+      <span v-else class="opacity-50 capitalize">{{ t(fieldLabels[field.type] || 'SigningEditorControls.image') }}</span>
     </span>
 
     <!-- Delete button -->
     <button
       v-if="isSelected && !readonly"
       class="absolute -top-2 -right-2 w-5 h-5 bg-red-500 text-white rounded-full flex items-center justify-center text-xs hover:bg-red-600 z-10"
+      :aria-label="t('SigningGuest.delete')"
       @mousedown.stop
       @click.stop="emit('delete', field.id)"
     >

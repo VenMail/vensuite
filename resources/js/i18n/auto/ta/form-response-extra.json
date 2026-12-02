@@ -1,0 +1,18 @@
+{
+  "FormResponseExtra": {
+    "auto_sync": "தானியங்கு ஒத்திசைவு",
+    "total_responses": "மொத்த பதில்கள்",
+    "showing_count": "{total} பதில்களில் {shown} காட்டப்படுகின்றன",
+    "page_count": "பக்கம் {page} / {total}",
+    "response_id": "பதில் #{id}",
+    "paid": "செலுத்தப்பட்டது",
+    "requires_action": "நடவடிக்கை தேவை",
+    "pending": "நிலுவையில்",
+    "cancelled": "ரத்து செய்யப்பட்டது",
+    "download_file": "கோப்பைப் பதிவிறக்கு",
+    "untitled_question": "தலைப்பில்லாத கேள்வி",
+    "submitted_at": "சமர்ப்பித்த நேரம்",
+    "payment_status": "கட்டண நிலை",
+    "question_id": "கேள்வி {id}"
+  }
+}

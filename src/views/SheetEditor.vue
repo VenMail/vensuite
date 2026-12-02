@@ -2,7 +2,8 @@
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter, onBeforeRouteLeave } from 'vue-router'
 import type { IVTableSheetOptions } from '@visactor/vtable-sheet'
-import { ContextMenuPlugin, DEFAULT_BODY_MENU_ITEMS } from '@visactor/vtable-plugins'
+import { ContextMenuPlugin, DEFAULT_BODY_MENU_ITEMS, DEFAULT_HEADER_MENU_ITEMS, DEFAULT_ROW_SERIES_MENU_ITEMS, DEFAULT_COLUMN_SERIES_MENU_ITEMS, DEFAULT_CORNER_SERIES_MENU_ITEMS } from '@visactor/vtable-plugins'
+import type { ContextMenuOptions } from '@visactor/vtable-plugins'
 
 import '@/assets/index.css'
 import { MessageSquareIcon, XIcon, ArrowLeft, Share2, FileTextIcon } from 'lucide-vue-next'
@@ -38,7 +39,7 @@ import type { FormDefinition } from '@/types'
 import { useFileStore } from '@/store/files'
 import { toast } from '@/composables/useToast'
 import type { ShareMember, ShareLevel } from '@/utils/sharing'
-// import { t } from '@/i18n'
+import { t } from '@/i18n'
 
 // Import composables
 import axios from 'axios'
@@ -227,7 +228,7 @@ async function loadVersionHistory() {
     console.error('Failed to load sheet version history:', error)
     versionHistory.value = []
     currentVersionSummary.value = null
-    toast.error('Failed to load version history')
+    toast.error(t('SheetControlsExtra.version_load_failed'))
   } finally {
     isLoadingVersions.value = false
   }
@@ -254,7 +255,7 @@ async function selectVersion(version: VersionHistoryItem) {
   try {
     const detail = await fileStore.getVersion(fileId, version.version_number)
     if (!detail) {
-      throw new Error('Version details unavailable')
+      throw new Error(t('SheetControlsExtra.version_detail_failed'))
     }
     selectedVersionDetail.value = {
       ...version,
@@ -468,14 +469,53 @@ const shareMembersForCard = computed(() => {
 const isVTableReady = ref(false)
 
 // Chart context menu children (stable reference — defined once)
-const chartMenuChildren = [
-  { text: 'Bar Chart',     menuKey: 'chart_bar' },
-  { text: 'Line Chart',    menuKey: 'chart_line' },
-  { text: 'Pie Chart',     menuKey: 'chart_pie' },
-  { text: 'Scatter Chart', menuKey: 'chart_scatter' },
+const chartMenuChildren = () => [
+  { text: t('Commons.text.bar_chart'),     menuKey: 'chart_bar' },
+  { text: t('Commons.text.line_chart'),    menuKey: 'chart_line' },
+  { text: t('Commons.text.pie_chart'),     menuKey: 'chart_pie' },
+  { text: t('SheetControlsExtra.scatter_chart'), menuKey: 'chart_scatter' },
   '-',
-  { text: 'Configure Chart...', menuKey: 'chart_configure' },
+  { text: t('SheetControlsExtra.configure_chart'), menuKey: 'chart_configure' },
 ]
+
+// The vendor context menu defaults to Chinese; preserve its actions while translating labels.
+const vendorMenuLabels: Record<string, string> = {
+  '复制': 'Commons.button.copy', '剪切': 'SheetControlsExtra.cut', '粘贴': 'SheetControlsExtra.paste',
+  '插入': 'Commons.button.insert', '删除': 'Commons.button.delete', '冻结': 'SheetControlsExtra.freeze',
+  '向上插入行数：': 'SheetControlsExtra.insert_rows_above', '向下插入行数：': 'SheetControlsExtra.insert_rows_below',
+  '向左插入列数：': 'SheetControlsExtra.insert_columns_left', '向右插入列数：': 'SheetControlsExtra.insert_columns_right',
+  '删除行': 'SheetControlsExtra.delete_row', '删除列': 'SheetControlsExtra.delete_column',
+  '冻结到本行': 'SheetControlsExtra.freeze_row', '冻结到本列': 'SheetControlsExtra.freeze_column',
+  '冻结到本行本列': 'SheetControlsExtra.freeze_both', '取消冻结': 'SheetControlsExtra.unfreeze',
+  '合并单元格': 'SheetControlsExtra.merge_cells', '取消合并单元格': 'SheetControlsExtra.unmerge_cells',
+}
+const vendorMenuKeys: Record<string, string> = {
+  copy: 'Commons.button.copy', cut: 'SheetControlsExtra.cut', paste: 'SheetControlsExtra.paste',
+  insert_row_above: 'SheetControlsExtra.insert_rows_above', insert_row_below: 'SheetControlsExtra.insert_rows_below',
+  insert_column_left: 'SheetControlsExtra.insert_columns_left', insert_column_right: 'SheetControlsExtra.insert_columns_right',
+  delete_row: 'SheetControlsExtra.delete_row', delete_column: 'SheetControlsExtra.delete_column',
+  freeze_to_this_row: 'SheetControlsExtra.freeze_row', freeze_to_this_column: 'SheetControlsExtra.freeze_column',
+  freeze_to_this_row_and_column: 'SheetControlsExtra.freeze_both', unfreeze: 'SheetControlsExtra.unfreeze',
+  merge_cells: 'SheetControlsExtra.merge_cells', unmerge_cells: 'SheetControlsExtra.unmerge_cells',
+  chart_bar: 'Commons.text.bar_chart', chart_line: 'Commons.text.line_chart', chart_pie: 'Commons.text.pie_chart',
+  chart_scatter: 'SheetControlsExtra.scatter_chart', chart_configure: 'SheetControlsExtra.configure_chart',
+  visualize_selection: 'SheetControlsExtra.visualize_selection', enable_first_row_as_header: 'SheetControlsExtra.enable_header',
+}
+const vendorMenuGroups: Record<string, string> = {
+  insert: 'Commons.button.insert', delete: 'Commons.button.delete', freeze: 'SheetControlsExtra.freeze',
+}
+type SheetMenuItems = NonNullable<ContextMenuOptions['bodyCellMenuItems']>
+function localizeSheetMenu(items: SheetMenuItems): SheetMenuItems {
+  return items.map((item) => {
+    if (typeof item === 'string') return item
+    const key = vendorMenuKeys[item.menuKey] || (item.iconName && vendorMenuGroups[item.iconName]) || vendorMenuLabels[item.text]
+    return {
+      ...item,
+      text: key ? t(key) : item.text,
+      ...(item.children ? { children: localizeSheetMenu(item.children) } : {}),
+    }
+  })
+}
 
 // Computed config that extends loaded workbook data with chart context menu
 const vtableInitialConfig = computed(() => {
@@ -486,13 +526,18 @@ const vtableInitialConfig = computed(() => {
       {
         module: ContextMenuPlugin,
         moduleOptions: {
+          headerCellMenuItems: localizeSheetMenu(DEFAULT_HEADER_MENU_ITEMS),
+          rowSeriesNumberMenuItems: localizeSheetMenu(DEFAULT_ROW_SERIES_MENU_ITEMS),
+          columnSeriesNumberMenuItems: localizeSheetMenu(DEFAULT_COLUMN_SERIES_MENU_ITEMS),
+          cornerSeriesNumberMenuItems: localizeSheetMenu(DEFAULT_CORNER_SERIES_MENU_ITEMS),
           bodyCellMenuItems: [
-            ...DEFAULT_BODY_MENU_ITEMS,
-            { text: '启用首行表头', menuKey: 'enable_first_row_as_header' },
+            ...localizeSheetMenu(DEFAULT_BODY_MENU_ITEMS),
+            { text: t('SheetControlsExtra.enable_header'), menuKey: 'enable_first_row_as_header' },
             '-',
-            { text: 'Visualize Selection', menuKey: 'visualize_selection', children: chartMenuChildren },
+            { text: t('SheetControlsExtra.visualize_selection'), menuKey: 'visualize_selection', children: chartMenuChildren() },
           ],
-          // menuClickCallback and beforeShowAdjustMenuItems intentionally omitted
+          beforeShowAdjustMenuItems: (items: SheetMenuItems) => localizeSheetMenu(items),
+          // menuClickCallback intentionally omitted
           // → vtable-sheet's internal defaults handle set_filter / enable_first_row_as_header
         },
       },
@@ -809,11 +854,11 @@ async function copyShareLink() {
   if (shareLinkSheet.value) {
     navigator.clipboard.writeText(shareLinkSheet.value)
       .then(() => {
-        toast.success('Share link copied to clipboard')
+        toast.success(t('FormBuilderControls.share_copied'))
       })
       .catch(err => {
         console.error('Failed to copy share link:', err)
-        toast.error('Failed to copy share link')
+        toast.error(t('SheetControlsExtra.copy_failed'))
       })
   }
 }
@@ -829,10 +874,10 @@ async function handleChangePrivacy(newPrivacyType: number) {
   privacyType.value = newPrivacyType
   try {
     await patchSharingData(id, { privacy_type: newPrivacyType })
-    toast.success('Privacy settings updated')
+    toast.success(t('SheetControlsExtra.privacy_updated'))
   } catch (error) {
     console.error('Failed to update privacy:', error)
-    toast.error('Failed to update privacy settings')
+    toast.error(t('SheetControlsExtra.privacy_failed'))
     privacyType.value = prevPrivacy
   } finally {
     isUpdatingSharing.value = false
@@ -854,10 +899,10 @@ async function handleUpdateMember(payload: { email: string; shareLevel: ShareLev
   try {
     const updatedSharing = shareMembers.value.map(m => `${m.email}:${m.shareLevel}`).join(',')
     await patchSharingData(id, { sharing_info: updatedSharing })
-    toast.success(`Updated ${payload.email}'s access`)
+    toast.success(t('SheetControlsExtra.member_updated', { email: payload.email }))
   } catch (error) {
     console.error('Failed to update member:', error)
-    toast.error('Failed to update member access')
+    toast.error(t('SheetControlsExtra.member_update_failed'))
     shareMembers.value = previous
   } finally {
     isUpdatingSharing.value = false
@@ -876,10 +921,10 @@ async function handleRemoveMember(payload: { email: string }) {
   try {
     const updatedSharing = shareMembers.value.map(m => `${m.email}:${m.shareLevel}`).join(',')
     await patchSharingData(id, { sharing_info: updatedSharing })
-    toast.success(`Removed ${payload.email}`)
+    toast.success(t('SheetControlsExtra.member_removed', { email: payload.email }))
   } catch (error) {
     console.error('Failed to remove member:', error)
-    toast.error('Failed to remove member')
+    toast.error(t('SlidesExperience.member_remove_failed'))
     shareMembers.value = previous
   } finally {
     isUpdatingSharing.value = false
@@ -895,7 +940,7 @@ async function handleInvite(payload: { email: string; shareLevel: ShareLevel; la
   isUpdatingSharing.value = true
 
   if (shareMembers.value.some(m => m.email === payload.email)) {
-    toast.error('This person already has access')
+    toast.error(t('SlidesExperience.already_has_access'))
     isUpdatingSharing.value = false
     return
   }
@@ -909,10 +954,10 @@ async function handleInvite(payload: { email: string; shareLevel: ShareLevel; la
   try {
     const updatedSharing = shareMembers.value.map(m => `${m.email}:${m.shareLevel}`).join(',')
     await patchSharingData(id, { sharing_info: updatedSharing })
-    toast.success(`Invited ${payload.email}`)
+    toast.success(t('SheetControlsExtra.member_invited', { email: payload.email }))
   } catch (error) {
     console.error('Failed to invite member:', error)
-    toast.error('Failed to send invitation')
+    toast.error(t('SheetControlsExtra.invite_failed'))
     shareMembers.value = shareMembers.value.filter(m => m.email !== payload.email)
   } finally {
     isUpdatingSharing.value = false
@@ -966,7 +1011,7 @@ async function handleSetSheetPublicApiEnabled(enabled: boolean) {
     sheetPublicApiKey.value = (payload.public_api_key || sheetPublicApiKey.value || '') as string
   } catch (error) {
     console.error('Failed to update public API status:', error)
-    toast.error('Failed to update API access')
+    toast.error(t('SheetControlsExtra.api_update_failed'))
   } finally {
     isUpdatingSheetPublicApi.value = false
   }
@@ -987,7 +1032,7 @@ async function handleRotateSheetPublicApiKey() {
     sheetPublicApiKey.value = (payload.public_api_key || payload.publicApiKey || '') as string
   } catch (error) {
     console.error('Failed to rotate API key:', error)
-    toast.error('Failed to rotate API key')
+    toast.error(t('FormBuilderControls.api_rotate_failed'))
   } finally {
     isUpdatingSheetPublicApi.value = false
   }
@@ -1040,7 +1085,7 @@ async function createFormFromQuestions() {
     // Create proper FormDefinition structure
     const formDefinition: Partial<FormDefinition> = {
       title: `${title.value} - Form`,
-      description: `Form generated from spreadsheet "${title.value}"`,
+      description: t('SheetControlsExtra.generated_description', { title: title.value }),
       layout_mode: 'focus',
       status: 'draft',
       settings: {
@@ -1156,14 +1201,14 @@ async function createFormFromQuestions() {
         enabled: false,
         title: '',
         subtitle: '',
-        button_text: 'Start',
+        button_text: t('Commons.text.start'),
         background_url: ''
       },
       completion_screen: {
         enabled: true,
         title: 'Thank you!',
         message: 'Your response has been submitted successfully.',
-        button_text: 'Submit another response',
+        button_text: t('FormPlayer.submit_another'),
         button_url: '',
         show_summary: false
       },
@@ -1200,18 +1245,18 @@ onMounted(async () => {
     if (template === 'new') {
       const initialData = cloneSpreadsheetWorkbookData(DEFAULT_WORKBOOK_DATA)
       const initialContent = JSON.stringify(initialData)
-      const newDoc = await fileStore.createNewDocument('xlsx', 'New Spreadsheet', initialContent)
+      const newDoc = await fileStore.createNewDocument('xlsx', t('Commons.button.new_spreadsheet'), initialContent)
 
       if (!newDoc || !newDoc.id) {
         console.error('Failed to create document - invalid response:', newDoc)
         data.value = initialData
-        document.title = 'New Spreadsheet'
+        document.title = t('Commons.button.new_spreadsheet')
         title.value = document.title
         return
       }
 
       data.value = initialData
-      document.title = 'New Spreadsheet'
+      document.title = t('Commons.button.new_spreadsheet')
       title.value = document.title
 
       await router.replace(`/sheets/${newDoc.id}`)
@@ -1241,7 +1286,7 @@ onMounted(async () => {
     } else {
       // Fallback to default if template not found
       data.value = cloneSpreadsheetWorkbookData(DEFAULT_WORKBOOK_DATA)
-      title.value = 'New Spreadsheet'
+      title.value = t('Commons.button.new_spreadsheet')
     }
   } else if (route.params.id) {
     // Handle existing sheet
@@ -1253,19 +1298,19 @@ onMounted(async () => {
     // Create new sheet with initial content so backend saves it properly
     const initialData = cloneSpreadsheetWorkbookData(DEFAULT_WORKBOOK_DATA)
     const initialContent = JSON.stringify(initialData)
-    const newDoc = await fileStore.createNewDocument('xlsx', 'New Spreadsheet', initialContent)
+    const newDoc = await fileStore.createNewDocument('xlsx', t('Commons.button.new_spreadsheet'), initialContent)
     
     if (!newDoc || !newDoc.id) {
       console.error('Failed to create document - invalid response:', newDoc)
       // Fallback to default data
       data.value = initialData
-      document.title = 'New Spreadsheet'
+      document.title = t('Commons.button.new_spreadsheet')
       title.value = document.title
       return
     }
     
     data.value = initialData
-    document.title = 'New Spreadsheet'
+    document.title = t('Commons.button.new_spreadsheet')
     title.value = document.title
     
     await router.replace(`/sheets/${newDoc.id}`)
@@ -1548,19 +1593,19 @@ function onChartAction(key: string) {
       <div v-if="isLoading" class="absolute inset-0 flex items-center justify-center bg-white dark:bg-gray-900 z-10">
         <div class="text-center">
           <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p class="text-gray-600 dark:text-gray-400">Loading spreadsheet...</p>
+          <p class="text-gray-600 dark:text-gray-400">{{ $t('SheetControlsExtra.loading') }}</p>
         </div>
       </div>
 
       <!-- Access Denied -->
       <div v-else-if="accessDenied" class="absolute inset-0 flex items-center justify-center bg-white dark:bg-gray-900 z-10">
         <div class="text-center max-w-md">
-          <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">Access Denied</h2>
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">{{ $t('SheetControlsExtra.access_denied') }}</h2>
           <p class="text-gray-600 dark:text-gray-400 mb-6">
-            This spreadsheet is private. You need permission to view or edit it.
+            {{ $t('SheetControlsExtra.private_message') }}
           </p>
           <Button @click="router.back()" variant="outline">
-            Go Back
+            {{ $t('Commons.button.back') }}
           </Button>
         </div>
       </div>
@@ -1568,12 +1613,12 @@ function onChartAction(key: string) {
       <!-- Large File Download -->
       <div v-else-if="isLarge" class="absolute inset-0 flex items-center justify-center bg-white dark:bg-gray-900 z-10">
         <div class="text-center max-w-md">
-          <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">Large File</h2>
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">{{ $t('SheetControlsExtra.large_file') }}</h2>
           <p class="text-gray-600 dark:text-gray-400 mb-6">
-            This spreadsheet is too large to edit in the browser. Please download it to view.
+            {{ $t('SheetControlsExtra.large_message') }}
           </p>
           <Button v-if="downloadUrl" @click="setWindowLocation(downloadUrl)" variant="default">
-            Download Spreadsheet
+            {{ $t('SheetControlsExtra.download') }}
           </Button>
         </div>
       </div>
@@ -1596,7 +1641,7 @@ function onChartAction(key: string) {
       class="fixed right-0 top-0 h-full w-80 bg-white dark:bg-gray-800 border-l border-gray-200 dark:border-gray-700 shadow-lg z-20 flex flex-col"
     >
       <div class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
-        <h3 class="font-semibold text-gray-900 dark:text-gray-100">Chat</h3>
+        <h3 class="font-semibold text-gray-900 dark:text-gray-100">{{ $t('SlidesToolbar.chat') }}</h3>
         <Button @click="toggleChat" variant="ghost" size="sm">
           <XIcon class="h-4 w-4" />
         </Button>
@@ -1610,10 +1655,10 @@ function onChartAction(key: string) {
         >
           <div class="flex items-center gap-2">
             <div class="w-6 h-6 rounded-full bg-blue-500 text-white text-xs flex items-center justify-center">
-              {{ (message.user?.name || 'Unknown').charAt(0).toUpperCase() }}
+              {{ (message.user?.name || $t('SheetControlsExtra.unknown_user')).charAt(0).toUpperCase() }}
             </div>
             <span class="text-sm font-medium text-gray-900 dark:text-gray-100">
-              {{ message.user?.name || 'Unknown User' }}
+              {{ message.user?.name || $t('SheetControlsExtra.unknown_user') }}
             </span>
             <span class="text-xs text-gray-500 dark:text-gray-400">
               {{ formatDate(message.timestamp) }}
@@ -1621,7 +1666,7 @@ function onChartAction(key: string) {
           </div>
           
           <div v-if="replyingTo?.id === message.replyTo" class="text-xs text-gray-500 dark:text-gray-400 mb-1">
-            Replying to {{ getReplyUserName(message.replyTo || '') }}: "{{ getReplyContent(message.replyTo || '') }}"
+            {{ $t('SheetControlsExtra.replying_to', { name: getReplyUserName(message.replyTo || '') }) }}: "{{ getReplyContent(message.replyTo || '') }}"
           </div>
           
           <div class="text-sm text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 rounded-lg p-2">
@@ -1629,7 +1674,7 @@ function onChartAction(key: string) {
           </div>
           
           <Button @click="replyToMessage(message)" variant="ghost" size="sm" class="text-xs">
-            Reply
+            {{ $t('SlidesExperience.reply') }}
           </Button>
         </div>
       </div>
@@ -1637,7 +1682,7 @@ function onChartAction(key: string) {
       <div class="p-4 border-t border-gray-200 dark:border-gray-700">
         <div v-if="replyingTo" class="mb-2 p-2 bg-gray-100 dark:bg-gray-700 rounded text-xs">
           <div class="flex items-center justify-between">
-            <span>Replying to {{ replyingTo.user?.name }}</span>
+            <span>{{ $t('SheetControlsExtra.replying_to', { name: replyingTo.user?.name ?? $t('SheetControlsExtra.unknown_user') }) }}</span>
             <Button @click="cancelReply" variant="ghost" size="sm">
               <XIcon class="h-3 w-3" />
             </Button>
@@ -1650,13 +1695,13 @@ function onChartAction(key: string) {
           @keydown="handleChatEnterKey"
           @input="adjustTextareaHeight"
           :style="{ height: textareaHeight }"
-          placeholder="Type a message..."
+          :placeholder="$t('SheetControlsExtra.message_placeholder')"
           class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           rows="1"
         />
         
         <Button @click="sendChatMessage" variant="default" size="sm" class="mt-2 w-full">
-          Send
+          {{ $t('Commons.button.send') }}
         </Button>
       </div>
     </div>
@@ -1665,7 +1710,7 @@ function onChartAction(key: string) {
     <Dialog v-model:open="shareOpen">
       <DialogContent class="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Share Spreadsheet</DialogTitle>
+          <DialogTitle>{{ $t('SheetControlsExtra.share_spreadsheet') }}</DialogTitle>
         </DialogHeader>
         
         <ShareCard
@@ -1689,7 +1734,7 @@ function onChartAction(key: string) {
     <Dialog v-model:open="integrationsOpen">
       <DialogContent class="sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Integrations</DialogTitle>
+          <DialogTitle>{{ $t('Commons.button.integrations') }}</DialogTitle>
         </DialogHeader>
         
         <IntegrationDialog
@@ -1712,58 +1757,58 @@ function onChartAction(key: string) {
     <Dialog v-model:open="formatting.dataValidationOpen">
       <DialogContent class="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Data Validation</DialogTitle>
+          <DialogTitle>{{ $t('SheetControlsExtra.data_validation') }}</DialogTitle>
         </DialogHeader>
         
         <div class="space-y-4">
           <div>
             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Validation Type
+              {{ $t('SheetControlsExtra.validation_type') }}
             </label>
             <select v-model="formatting.validationType" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700">
-              <option value="list">List</option>
-              <option value="whole">Whole Number</option>
-              <option value="decimal">Decimal</option>
-              <option value="date">Date</option>
-              <option value="textLength">Text Length</option>
-              <option value="custom">Custom Formula</option>
+              <option value="list">{{ $t('FormWorkspace.list') }}</option>
+              <option value="whole">{{ $t('SheetControlsExtra.whole_number') }}</option>
+              <option value="decimal">{{ $t('SheetControlsExtra.decimal') }}</option>
+              <option value="date">{{ $t('Commons.text.date') }}</option>
+              <option value="textLength">{{ $t('SheetControlsExtra.text_length') }}</option>
+              <option value="custom">{{ $t('SheetControlsExtra.custom_formula') }}</option>
             </select>
           </div>
           
           <div>
             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Operator
+              {{ $t('SheetControlsExtra.operator') }}
             </label>
             <select v-model="formatting.validationOperator" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700">
-              <option value="between">Between</option>
-              <option value="notBetween">Not Between</option>
-              <option value="equal">Equal To</option>
-              <option value="notEqual">Not Equal To</option>
-              <option value="greaterThan">Greater Than</option>
-              <option value="lessThan">Less Than</option>
+              <option value="between">{{ $t('SheetControlsExtra.between') }}</option>
+              <option value="notBetween">{{ $t('SheetControlsExtra.not_between') }}</option>
+              <option value="equal">{{ $t('SheetControlsExtra.equal') }}</option>
+              <option value="notEqual">{{ $t('SheetControlsExtra.not_equal') }}</option>
+              <option value="greaterThan">{{ $t('SheetControlsExtra.greater_than') }}</option>
+              <option value="lessThan">{{ $t('SheetControlsExtra.less_than') }}</option>
             </select>
           </div>
           
           <div>
             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Value 1
+              {{ $t('SheetControlsExtra.value_one') }}
             </label>
             <input v-model="formatting.validationValue1" type="text" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700" />
           </div>
           
           <div v-if="formatting.validationOperator === 'between' || formatting.validationOperator === 'notBetween'">
             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Value 2
+              {{ $t('SheetControlsExtra.value_two') }}
             </label>
             <input v-model="formatting.validationValue2" type="text" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700" />
           </div>
           
           <div class="flex gap-2">
             <Button @click="formatting.applyDataValidation" variant="default">
-              Apply
+              {{ $t('Commons.button.apply') }}
             </Button>
             <Button @click="formatting.dataValidationOpen = false" variant="outline">
-              Cancel
+              {{ $t('Commons.button.cancel') }}
             </Button>
           </div>
         </div>
@@ -1774,20 +1819,20 @@ function onChartAction(key: string) {
     <Dialog v-model:open="dataTools.findReplaceOpen">
       <DialogContent class="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Find & Replace</DialogTitle>
+          <DialogTitle>{{ $t('SheetControlsExtra.find_replace') }}</DialogTitle>
         </DialogHeader>
         
         <div class="space-y-4">
           <div>
             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Find
+              {{ $t('SheetControlsExtra.find') }}
             </label>
             <input v-model="dataTools.findText" type="text" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700" />
           </div>
           
           <div>
             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Replace With
+              {{ $t('SheetControlsExtra.replace_with') }}
             </label>
             <input v-model="dataTools.replaceText" type="text" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700" />
           </div>
@@ -1795,29 +1840,29 @@ function onChartAction(key: string) {
           <div class="space-y-2">
             <label class="flex items-center gap-2">
               <input v-model="dataTools.matchCase" type="checkbox" class="rounded" />
-              <span class="text-sm">Match Case</span>
+              <span class="text-sm">{{ $t('SheetControlsExtra.match_case') }}</span>
             </label>
             
             <label class="flex items-center gap-2">
               <input v-model="dataTools.matchWholeWord" type="checkbox" class="rounded" />
-              <span class="text-sm">Match Whole Word</span>
+              <span class="text-sm">{{ $t('SheetControlsExtra.match_word') }}</span>
             </label>
             
             <label class="flex items-center gap-2">
               <input v-model="dataTools.useRegex" type="checkbox" class="rounded" />
-              <span class="text-sm">Use Regular Expression</span>
+              <span class="text-sm">{{ $t('SheetControlsExtra.regex') }}</span>
             </label>
           </div>
           
           <div class="flex gap-2">
             <Button @click="dataTools.executeFind" variant="outline" class="flex-1">
-              Find
+              {{ $t('SheetControlsExtra.find') }}
             </Button>
             <Button @click="dataTools.executeReplace" variant="outline" class="flex-1">
-              Replace
+              {{ $t('DocsFind.replace') }}
             </Button>
             <Button @click="dataTools.executeReplaceAll" variant="default" class="flex-1">
-              Replace All
+              {{ $t('DocsFind.replace_all') }}
             </Button>
           </div>
         </div>
@@ -1828,37 +1873,37 @@ function onChartAction(key: string) {
     <Dialog v-model:open="formatting.numberFormatOpen">
       <DialogContent class="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Number Format</DialogTitle>
+          <DialogTitle>{{ $t('SheetControlsExtra.number_format') }}</DialogTitle>
         </DialogHeader>
         
         <div class="space-y-4">
           <div>
             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Format Type
+              {{ $t('SheetControlsExtra.format_type') }}
             </label>
             <select v-model="formatting.numberFormatType" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700">
-              <option value="general">General</option>
-              <option value="number">Number</option>
-              <option value="currency">Currency</option>
-              <option value="accounting">Accounting</option>
-              <option value="percentage">Percentage</option>
-              <option value="fraction">Fraction</option>
-              <option value="scientific">Scientific</option>
-              <option value="text">Text</option>
-              <option value="custom">Custom</option>
+              <option value="general">{{ $t('SheetControlsExtra.general') }}</option>
+              <option value="number">{{ $t('FormQuestionPicker.number') }}</option>
+              <option value="currency">{{ $t('SheetControlsExtra.currency') }}</option>
+              <option value="accounting">{{ $t('SheetControlsExtra.accounting') }}</option>
+              <option value="percentage">{{ $t('SheetControlsExtra.percentage') }}</option>
+              <option value="fraction">{{ $t('SheetControlsExtra.fraction') }}</option>
+              <option value="scientific">{{ $t('SheetControlsExtra.scientific') }}</option>
+              <option value="text">{{ $t('Commons.text.text') }}</option>
+              <option value="custom">{{ $t('DocsToolbarExtra.custom') }}</option>
             </select>
           </div>
           
           <div v-if="formatting.numberFormatType.value === 'number' || formatting.numberFormatType.value === 'currency' || formatting.numberFormatType.value === 'percentage'">
             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Decimal Places
+              {{ $t('SheetControlsExtra.decimal_places') }}
             </label>
             <input v-model.number="formatting.numberFormatDecimals" type="number" min="0" max="10" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700" />
           </div>
           
           <div v-if="formatting.numberFormatType.value === 'currency' || formatting.numberFormatType.value === 'accounting'">
             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Currency Symbol
+              {{ $t('SheetControlsExtra.currency_symbol') }}
             </label>
             <select v-model="formatting.numberFormatSymbol" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700">
               <option value="$">$</option>
@@ -1870,17 +1915,17 @@ function onChartAction(key: string) {
           
           <div v-if="formatting.numberFormatType.value === 'custom'">
             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Custom Format Code
+              {{ $t('SheetControlsExtra.custom_format') }}
             </label>
             <input v-model="formatting.numberFormatCustomCode" type="text" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700" />
           </div>
           
           <div class="flex gap-2">
             <Button @click="formatting.applyNumberFormat" variant="default">
-              Apply
+              {{ $t('Commons.button.apply') }}
             </Button>
             <Button @click="formatting.numberFormatOpen.value = false" variant="outline">
-              Cancel
+              {{ $t('Commons.button.cancel') }}
             </Button>
           </div>
         </div>
@@ -1891,27 +1936,27 @@ function onChartAction(key: string) {
     <Dialog v-model:open="dataTools.advancedSortOpen">
       <DialogContent class="w-[calc(100vw-2rem)] sm:w-full sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Advanced Sort</DialogTitle>
+          <DialogTitle>{{ $t('SheetControlsExtra.advanced_sort') }}</DialogTitle>
         </DialogHeader>
         
         <div class="space-y-4">
           <div>
             <label class="flex items-center gap-2">
               <input v-model="dataTools.sortHasHeaders" type="checkbox" class="rounded" />
-              <span class="text-sm">My data has headers</span>
+              <span class="text-sm">{{ $t('SheetControlsExtra.has_headers') }}</span>
             </label>
           </div>
           
           <div>
             <div class="flex items-center justify-between mb-2">
-              <label class="text-sm font-medium">Sort by</label>
+              <label class="text-sm font-medium">{{ $t('Commons.text.sort_by') }}</label>
               <Button
                 v-if="dataTools.sortColumns.value.length < 5"
                 @click="dataTools.addSortColumn"
                 variant="outline"
                 size="sm"
               >
-                Add Column
+                {{ $t('SheetControlsExtra.add_column') }}
               </Button>
             </div>
             
@@ -1922,15 +1967,15 @@ function onChartAction(key: string) {
                 class="flex gap-2 items-center"
               >
                 <select v-model="col.column" class="flex-1 p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-sm">
-                  <option value="">Select Column</option>
+                  <option value="">{{ $t('SheetControlsExtra.select_column') }}</option>
                   <option v-for="i in 26" :key="i" :value="String.fromCharCode(64 + i)">
                     {{ String.fromCharCode(64 + i) }}
                   </option>
                 </select>
                 
                 <select v-model="col.order" class="p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-sm">
-                  <option value="asc">A to Z</option>
-                  <option value="desc">Z to A</option>
+                  <option value="asc">{{ $t('SheetControlsExtra.sort_az') }}</option>
+                  <option value="desc">{{ $t('SheetControlsExtra.sort_za') }}</option>
                 </select>
                 
                 <Button
@@ -1947,10 +1992,10 @@ function onChartAction(key: string) {
           
           <div class="flex gap-2 pt-2">
             <Button @click="dataTools.advancedSortOpen.value = false" variant="outline">
-              Cancel
+              {{ $t('Commons.button.cancel') }}
             </Button>
             <Button @click="dataTools.executeAdvancedSort" variant="default">
-              Sort
+              {{ $t('Commons.button.sort') }}
             </Button>
           </div>
         </div>
@@ -1961,7 +2006,7 @@ function onChartAction(key: string) {
     <Dialog v-model:open="fontColorOpen">
       <DialogContent class="sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle>Font Color</DialogTitle>
+          <DialogTitle>{{ $t('SheetControlsExtra.font_color') }}</DialogTitle>
         </DialogHeader>
         <div class="space-y-4">
           <div class="grid grid-cols-6 gap-2">
@@ -1976,7 +2021,7 @@ function onChartAction(key: string) {
           </div>
           <div>
             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Custom Color
+              {{ $t('SheetControlsExtra.custom_color') }}
             </label>
             <div class="flex gap-2">
               <input
@@ -1994,10 +2039,10 @@ function onChartAction(key: string) {
           </div>
           <div class="flex gap-2">
             <Button @click="formatting.handleFontColor(selectedFontColor); fontColorOpen = false" variant="default">
-              Apply
+              {{ $t('Commons.button.apply') }}
             </Button>
             <Button @click="fontColorOpen = false" variant="outline">
-              Cancel
+              {{ $t('Commons.button.cancel') }}
             </Button>
           </div>
         </div>
@@ -2008,7 +2053,7 @@ function onChartAction(key: string) {
     <Dialog v-model:open="fillColorOpen">
       <DialogContent class="sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle>Fill Color</DialogTitle>
+          <DialogTitle>{{ $t('SheetControlsExtra.fill_color') }}</DialogTitle>
         </DialogHeader>
         <div class="space-y-4">
           <div class="grid grid-cols-6 gap-2">
@@ -2023,7 +2068,7 @@ function onChartAction(key: string) {
           </div>
           <div>
             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Custom Color
+              {{ $t('SheetControlsExtra.custom_color') }}
             </label>
             <div class="flex gap-2">
               <input
@@ -2041,10 +2086,10 @@ function onChartAction(key: string) {
           </div>
           <div class="flex gap-2">
             <Button @click="formatting.handleFillColor(selectedFillColor); fillColorOpen = false" variant="default">
-              Apply
+              {{ $t('Commons.button.apply') }}
             </Button>
             <Button @click="fillColorOpen = false" variant="outline">
-              Cancel
+              {{ $t('Commons.button.cancel') }}
             </Button>
           </div>
         </div>
@@ -2055,19 +2100,19 @@ function onChartAction(key: string) {
     <Dialog v-model:open="formatting.conditionalFormatOpen">
       <DialogContent class="sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Conditional Formatting</DialogTitle>
+          <DialogTitle>{{ $t('SheetControlsExtra.conditional_formatting') }}</DialogTitle>
         </DialogHeader>
         
         <div class="space-y-4">
           <div>
             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Format Type
+              {{ $t('SheetControlsExtra.format_type') }}
             </label>
             <select v-model="formatting.conditionalFormatType" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700">
-              <option value="colorScale">Color Scale</option>
-              <option value="dataBar">Data Bar</option>
-              <option value="iconSet">Icon Set</option>
-              <option value="formula">Formula</option>
+              <option value="colorScale">{{ $t('SheetControlsExtra.color_scale') }}</option>
+              <option value="dataBar">{{ $t('SheetControlsExtra.data_bar') }}</option>
+              <option value="iconSet">{{ $t('SheetControlsExtra.icon_set') }}</option>
+              <option value="formula">{{ $t('SheetControlsExtra.formula') }}</option>
             </select>
           </div>
           
@@ -2075,15 +2120,15 @@ function onChartAction(key: string) {
           <div v-if="formatting.conditionalFormatType.value === 'colorScale'" class="space-y-3">
             <div class="grid grid-cols-3 gap-3">
               <div>
-                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Min Color</label>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $t('SheetControlsExtra.min_color') }}</label>
                 <input v-model="formatting.conditionalFormatRule.colorScale.minColor" type="color" class="w-full h-10 rounded" />
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Mid Color</label>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $t('SheetControlsExtra.mid_color') }}</label>
                 <input v-model="formatting.conditionalFormatRule.colorScale.midColor" type="color" class="w-full h-10 rounded" />
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Max Color</label>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $t('SheetControlsExtra.max_color') }}</label>
                 <input v-model="formatting.conditionalFormatRule.colorScale.maxColor" type="color" class="w-full h-10 rounded" />
               </div>
             </div>
@@ -2092,54 +2137,54 @@ function onChartAction(key: string) {
           <!-- Data Bar Options -->
           <div v-if="formatting.conditionalFormatType.value === 'dataBar'" class="space-y-3">
             <div>
-              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Bar Color</label>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $t('SheetControlsExtra.bar_color') }}</label>
               <input v-model="formatting.conditionalFormatRule.dataBar.color" type="color" class="w-full h-10 rounded" />
             </div>
             <label class="flex items-center gap-2">
               <input v-model="formatting.conditionalFormatRule.dataBar.showBarOnly" type="checkbox" class="rounded" />
-              <span class="text-sm">Show Bar Only</span>
+              <span class="text-sm">{{ $t('SheetControlsExtra.bar_only') }}</span>
             </label>
           </div>
           
           <!-- Icon Set Options -->
           <div v-if="formatting.conditionalFormatType.value === 'iconSet'" class="space-y-3">
             <div>
-              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Icon Style</label>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $t('SheetControlsExtra.icon_style') }}</label>
               <select v-model="formatting.conditionalFormatRule.iconSet.style" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700">
-                <option value="3TrafficLights1">3 Traffic Lights</option>
-                <option value="3Arrows">3 Arrows</option>
-                <option value="3Symbols">3 Symbols</option>
-                <option value="4Arrows">4 Arrows</option>
-                <option value="5Arrows">5 Arrows</option>
+                <option value="3TrafficLights1">{{ $t('SheetControlsExtra.traffic_lights', { count: 3 }) }}</option>
+                <option value="3Arrows">{{ $t('SheetControlsExtra.arrows', { count: 3 }) }}</option>
+                <option value="3Symbols">{{ $t('SheetControlsExtra.symbols', { count: 3 }) }}</option>
+                <option value="4Arrows">{{ $t('SheetControlsExtra.arrows', { count: 4 }) }}</option>
+                <option value="5Arrows">{{ $t('SheetControlsExtra.arrows', { count: 5 }) }}</option>
               </select>
             </div>
             <label class="flex items-center gap-2">
               <input v-model="formatting.conditionalFormatRule.iconSet.reverse" type="checkbox" class="rounded" />
-              <span class="text-sm">Reverse Icon Order</span>
+              <span class="text-sm">{{ $t('SheetControlsExtra.reverse_icons') }}</span>
             </label>
           </div>
           
           <!-- Formula Options -->
           <div v-if="formatting.conditionalFormatType.value === 'formula'" class="space-y-3">
             <div>
-              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Formula</label>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $t('SheetControlsExtra.formula') }}</label>
               <input v-model="formatting.conditionalFormatRule.formula.formula" type="text" placeholder="e.g., =A1>100" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700" />
             </div>
             <div>
-              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Format</label>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $t('SheetControlsExtra.format') }}</label>
               <input v-model="formatting.conditionalFormatRule.formula.format" type="color" class="w-full h-10 rounded" />
             </div>
           </div>
           
           <div class="flex gap-2">
             <Button @click="formatting.applyConditionalFormat" variant="default">
-              Apply
+              {{ $t('Commons.button.apply') }}
             </Button>
             <Button @click="formatting.clearConditionalFormats" variant="outline">
-              Clear
+              {{ $t('Commons.button.clear') }}
             </Button>
             <Button @click="formatting.conditionalFormatOpen.value = false" variant="outline">
-              Cancel
+              {{ $t('Commons.button.cancel') }}
             </Button>
           </div>
         </div>
@@ -2150,22 +2195,21 @@ function onChartAction(key: string) {
     <Dialog v-model:open="convertToFormOpen">
       <DialogContent class="sm:max-w-4xl max-h-[80vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Convert to Form</DialogTitle>
+          <DialogTitle>{{ $t('SheetControlsExtra.convert_to_form') }}</DialogTitle>
         </DialogHeader>
         
         <div class="space-y-6">
           <!-- Summary -->
           <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg">
-            <h3 class="font-medium text-gray-900 dark:text-gray-100 mb-2">Form Preview</h3>
+            <h3 class="font-medium text-gray-900 dark:text-gray-100 mb-2">{{ $t('Commons.text.form_preview') }}</h3>
             <p class="text-sm text-gray-600 dark:text-gray-400">
-              We've analyzed your spreadsheet and generated {{ generatedFormQuestions.length }} form fields.
-              Review the detected field types and create your form.
+              {{ $t('SheetControlsExtra.analyzed', { count: generatedFormQuestions.length }) }}
             </p>
           </div>
 
           <!-- Questions List -->
           <div class="space-y-4">
-            <h4 class="font-medium text-gray-900 dark:text-gray-100">Detected Fields</h4>
+            <h4 class="font-medium text-gray-900 dark:text-gray-100">{{ $t('SheetControlsExtra.detected_fields') }}</h4>
             
             <div class="space-y-3 max-h-96 overflow-y-auto">
               <div
@@ -2183,23 +2227,23 @@ function onChartAction(key: string) {
                         v-if="question.required"
                         class="text-xs bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200 px-2 py-1 rounded"
                       >
-                        Required
+                        {{ $t('FormPlayer.required') }}
                       </span>
                     </div>
                     
                     <div class="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400">
                       <span class="capitalize">{{ question.type.replace('_', ' ') }}</span>
                       <span v-if="question.confidence" class="text-xs">
-                        Confidence: {{ Math.round(question.confidence * 100) }}%
+                        {{ $t('SheetControlsExtra.confidence', { value: Math.round(question.confidence * 100) }) }}
                       </span>
                       <span v-if="question.columnName" class="text-xs text-gray-500">
-                        Column: {{ question.columnName }}
+                        {{ $t('SheetControlsExtra.column', { name: question.columnName }) }}
                       </span>
                     </div>
 
                     <!-- Show sample data if available -->
                     <div v-if="question.sampleData && question.sampleData.length > 0" class="mt-2">
-                      <span class="text-xs text-gray-500">Sample data:</span>
+                      <span class="text-xs text-gray-500">{{ $t('SheetControlsExtra.sample_data') }}:</span>
                       <div class="flex flex-wrap gap-1 mt-1">
                         <span
                           v-for="sample in question.sampleData.slice(0, 3)"
@@ -2251,7 +2295,7 @@ function onChartAction(key: string) {
               class="flex-1"
             >
               <FileTextIcon class="h-4 w-4 mr-2" />
-              {{ isConvertingToForm ? 'Creating Form...' : 'Create Form' }}
+              {{ isConvertingToForm ? $t('SheetControlsExtra.creating_form') : $t('Commons.button.create_form') }}
             </Button>
             <Button
               @click="convertToFormOpen = false"
@@ -2259,7 +2303,7 @@ function onChartAction(key: string) {
               class="flex-1"
               :disabled="isConvertingToForm"
             >
-              Cancel
+              {{ $t('Commons.button.cancel') }}
             </Button>
           </div>
         </div>

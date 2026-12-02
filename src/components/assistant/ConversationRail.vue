@@ -9,7 +9,7 @@
         @click="emit('new-chat')"
       >
         <Plus class="h-4 w-4" />
-        New chat
+        {{ $t('AssistantExtra.new_chat') }}
       </Button>
     </div>
 
@@ -18,7 +18,7 @@
         v-if="chatStore.sortedConversations.length === 0"
         class="px-3 py-6 text-center text-xs text-gray-400 dark:text-gray-500"
       >
-        Your conversations will appear here
+        {{ $t('AssistantExtra.no_conversations') }}
       </p>
 
       <div
@@ -59,11 +59,11 @@
               ? 'opacity-100 text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10'
               : 'opacity-0 group-hover:opacity-100 focus-visible:opacity-100 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-200/70 dark:hover:bg-gray-700/70'
           "
-          :aria-label="confirmingId === convo.id ? `Confirm delete ${convo.title}` : `Delete ${convo.title}`"
+          :aria-label="confirmingId === convo.id ? $t('AssistantExtra.confirm_delete', { title: convo.title }) : $t('AssistantExtra.delete', { title: convo.title })"
           @click.stop="onDelete(convo.id)"
           @blur="confirmingId === convo.id && (confirmingId = null)"
         >
-          <span v-if="confirmingId === convo.id" class="text-[11px] font-medium px-0.5">Sure?</span>
+          <span v-if="confirmingId === convo.id" class="text-[11px] font-medium px-0.5">{{ $t('AssistantExtra.confirm') }}</span>
           <Trash2 v-else class="h-3.5 w-3.5" />
         </button>
       </div>
@@ -76,6 +76,7 @@ import { ref } from 'vue';
 import { Plus, Trash2 } from 'lucide-vue-next';
 import Button from '@/components/ui/button/Button.vue';
 import { useAiChatStore } from '@/store/aiChat';
+import { t, currentLocale } from '@/i18n';
 
 const emit = defineEmits<{
   (e: 'new-chat'): void;
@@ -110,14 +111,14 @@ const UNITS: RelativeTimeUnit[] = [
   { limit: Infinity, divisor: 2_592_000_000, unit: 'month' },
 ];
 
-const rtf = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
+
 
 function relativeTime(timestamp: number): string {
   const elapsed = Date.now() - timestamp;
-  if (elapsed < 30_000) return 'Just now';
+  if (elapsed < 30_000) return t('Commons.text.just_now');
   for (const { limit, divisor, unit } of UNITS) {
     if (elapsed < limit) {
-      return rtf.format(-Math.round(elapsed / divisor), unit);
+      return new Intl.RelativeTimeFormat(currentLocale.value === 'fil' ? 'fil-PH' : currentLocale.value, { numeric: 'auto' }).format(-Math.round(elapsed / divisor), unit);
     }
   }
   return '';

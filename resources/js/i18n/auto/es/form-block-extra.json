@@ -1,0 +1,11 @@
+{
+  "FormBlockExtra": {
+    "drag": "Arrastrar para ordenar",
+    "add_below": "Añadir debajo",
+    "question_placeholder": "Escribe tu pregunta aquí…",
+    "short_answer": "Texto de respuesta corta",
+    "long_answer": "Texto de respuesta larga…",
+    "your_answer": "Tu respuesta",
+    "option": "Opción {number}"
+  }
+}

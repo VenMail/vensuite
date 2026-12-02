@@ -222,6 +222,18 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+test('renders the guest signing flow in Arabic with right-to-left direction', async ({ page }) => {
+  await mockDocument(page);
+  await mockSignerSession(page, [signatureField('sig-1')]);
+  await page.evaluate(() => localStorage.setItem('app-locale', 'ar'));
+
+  await page.goto(`${APP}/signing/sign/${SIGNER_TOKEN}`);
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await page.getByRole('button', { name: 'انقر للتوقيع' }).click();
+  await expect(page.getByRole('heading', { name: 'إضافة توقيع' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'رسم', exact: true })).toBeVisible();
+});
+
 test('later signer sees a completed signature without being able to edit it', async ({ page }) => {
   await mockDocument(page);
   await mockSignerSession(page, [

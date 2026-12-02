@@ -1,0 +1,28 @@
+{
+  "LandingDemo": {
+    "docs": "Mga dokumento",
+    "sheets": "Mga sheet",
+    "slides": "Mga slide",
+    "forms": "Mga form",
+    "docs_desc": "Gumawa at mag-edit ng dokumento na may formatting, komento at Venmail storage.",
+    "sheets_desc": "Gumamit ng spreadsheet, formula, chart, CSV at XLSX.",
+    "slides_desc": "Gumawa ng presentasyon na may tema, notes, layout at pagbabahagi.",
+    "forms_desc": "Gumawa ng form, mangolekta ng sagot, mag-set up ng bayad at magbahagi.",
+    "open_source": "Open source na pundasyon",
+    "hosted": "Sariling hosting o managed cloud",
+    "permissions": "Mga pahintulot sa workspace",
+    "sample": "Sample na workspace",
+    "forms_head": "Mas mahusay na tanong, mas mahusay na sagot.",
+    "sheets_head": "Gawing desisyon ang mga numero.",
+    "docs_head": "Isulong ang mga ideya nang magkakasama.",
+    "forms_sub": "Iayon ang bawat sagot gamit ang conditional na tanong at kalkuladong field.",
+    "sheets_sub": "Gumamit ng formula at chart sa iyong data.",
+    "docs_sub": "Sumulat, mag-format at magbahagi kasama ang team.",
+    "branching": "Pag-branch",
+    "calculations": "Mga kalkulasyon",
+    "formulas": "Mga formula",
+    "charts": "Mga chart",
+    "rich": "Formatting",
+    "comments": "Mga komento"
+  }
+}

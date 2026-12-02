@@ -1,3 +1,4 @@
+import { t } from '@/i18n'
 import { ref, computed, reactive } from 'vue'
 import { toast } from '@/composables/useToast'
 import type { ChartConfig, ChartType } from '@/types/charts'
@@ -41,13 +42,13 @@ export function useSheetCharts(vtableRef: any) {
 
   function addChart(config: ChartConfig) {
     charts.value.set(config.id, config)
-    toast.success('Chart added successfully')
+    toast.success(t('SheetOperations.chart_added'))
   }
 
   function updateChart(config: ChartConfig) {
     if (charts.value.has(config.id)) {
       charts.value.set(config.id, config)
-      toast.success('Chart updated successfully')
+      toast.success(t('SheetOperations.chart_updated'))
     }
   }
 
@@ -57,7 +58,7 @@ export function useSheetCharts(vtableRef: any) {
       if (selectedChartId.value === id) {
         selectedChartId.value = null
       }
-      toast.success('Chart deleted')
+      toast.success(t('SheetOperations.chart_deleted'))
     }
   }
 
@@ -155,7 +156,7 @@ export function useSheetCharts(vtableRef: any) {
 
   function createQuickChart(type: ChartType, range: CellRange) {
     if (!validateChartDataRange(range)) {
-      toast.error('Invalid data range for chart. Select at least 2 rows and 2 columns.')
+      toast.error(t('SheetOperations.invalid_chart'))
       return
     }
     const data = extractChartData(range)
@@ -168,7 +169,7 @@ export function useSheetCharts(vtableRef: any) {
     const raw = sheet?.getSelection?.()
     const range = normalizeRange(raw)
     if (!range) {
-      toast.error('Select cells first')
+      toast.error(t('SheetOperations.select_cells'))
       return
     }
     createQuickChart(type, range)
@@ -252,11 +253,11 @@ export function useSheetCharts(vtableRef: any) {
     const chart = charts.value.get(id)
     const canvas = chartCanvases.get(id)
     if (!chart) {
-      toast.error('Chart not found')
+      toast.error(t('SheetOperations.chart_missing'))
       return
     }
     if (!canvas) {
-      toast.error('Chart canvas not ready')
+      toast.error(t('SheetOperations.chart_not_ready'))
       return
     }
     const link = document.createElement('a')
@@ -299,7 +300,7 @@ export function useSheetCharts(vtableRef: any) {
   function clearAllCharts() {
     charts.value.clear()
     selectedChartId.value = null
-    toast.info('All charts cleared')
+    toast.info(t('SheetOperations.charts_cleared'))
   }
 
   function getChartsCount() {

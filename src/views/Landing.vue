@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import { t } from '@/i18n'
 import { Button } from '@/components/ui/button'
+import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 import {
   ArrowRight,
   Check,
@@ -15,38 +17,38 @@ import {
 
 const activeDemo = ref<'forms' | 'sheets' | 'docs'>('forms')
 
-const productPillars = [
+const productPillars = computed(() => [
   {
     icon: FileText,
-    title: 'Docs',
-    description: 'Create and edit documents with rich formatting, comments, and Venmail file storage.',
+    title: t('LandingDemo.docs'),
+    description: t('LandingDemo.docs_desc'),
     accent: 'bg-sky-500',
   },
   {
     icon: Table2,
-    title: 'Sheets',
-    description: 'Work with spreadsheets, formulas, charts, CSV files, and XLSX workbooks.',
+    title: t('LandingDemo.sheets'),
+    description: t('LandingDemo.sheets_desc'),
     accent: 'bg-emerald-500',
   },
   {
     icon: Presentation,
-    title: 'Slides',
-    description: 'Build slide decks with themes, speaker notes, reusable layouts, and sharing.',
+    title: t('LandingDemo.slides'),
+    description: t('LandingDemo.slides_desc'),
     accent: 'bg-violet-500',
   },
   {
     icon: FolderKanban,
-    title: 'Forms',
-    description: 'Build forms, collect responses, configure payments, and manage sharing.',
+    title: t('LandingDemo.forms'),
+    description: t('LandingDemo.forms_desc'),
     accent: 'bg-amber-500',
   },
-]
+])
 
-const securityNotes = [
-  'Open source foundation',
-  'Self-host or managed cloud',
-  'Workspace-aware permissions',
-]
+const securityNotes = computed(() => [
+  t('LandingDemo.open_source'),
+  t('LandingDemo.hosted'),
+  t('LandingDemo.permissions'),
+])
 
 const goToApp = () => {
   window.location.href = 'https://venia.cloud'
@@ -69,23 +71,24 @@ const goToGithub = () => {
           <img src="/manifest-icon-512.maskable.png" alt="Venmail" class="h-9 w-9 rounded-lg" />
           <div class="text-left leading-tight">
             <span class="block text-sm font-semibold text-slate-500">VENMAIL</span>
-            <span class="block text-lg font-bold text-slate-950">Office Suite</span>
+            <span class="block text-lg font-bold text-slate-950">{{ $t('LandingExtra.office') }}</span>
           </div>
         </button>
 
         <nav class="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex" aria-label="Primary">
-          <a href="#workspace" class="transition hover:text-slate-950">Workspace</a>
-          <a href="#suite" class="transition hover:text-slate-950">Suite</a>
-          <a href="#security" class="transition hover:text-slate-950">Trust</a>
+          <a href="#workspace" class="transition hover:text-slate-950">{{ $t('LandingExtra.workspace') }}</a>
+          <a href="#suite" class="transition hover:text-slate-950">{{ $t('LandingExtra.suite') }}</a>
+          <a href="#security" class="transition hover:text-slate-950">{{ $t('LandingExtra.trust') }}</a>
         </nav>
 
         <div class="flex items-center gap-2">
+          <LanguageSwitcher />
           <Button variant="ghost" class="hidden text-slate-700 hover:bg-white/70 sm:inline-flex" @click="goToGithub">
             <Github class="mr-2 h-4 w-4" />
             GitHub
           </Button>
           <Button class="bg-slate-950 text-white hover:bg-slate-800" @click="goToLogin">
-            Open Suite
+            {{ $t('LandingExtra.open') }}
             <ArrowRight class="ml-2 h-4 w-4" />
           </Button>
         </div>
@@ -97,25 +100,25 @@ const goToGithub = () => {
 
       <div class="relative z-10 mx-auto max-w-4xl text-center">
         <div class="hero-eyebrow mb-5 inline-flex items-center gap-2 rounded-full border border-slate-900/10 bg-white/80 px-3 py-2 text-slate-700 shadow-sm">
-          Office suite for private teams
+          {{ $t('LandingExtra.hero_label') }}
         </div>
 
         <h1 class="landing-title mx-auto max-w-4xl text-slate-950">
-          Your private office suite.
+          {{ $t('LandingExtra.hero_title') }}
         </h1>
 
         <p class="hero-copy mx-auto mt-5 max-w-2xl text-slate-650">
-          Documents, spreadsheets, presentations, forms, and more for your team.
+          {{ $t('LandingExtra.hero_copy') }}
         </p>
 
         <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
           <Button size="lg" class="h-12 bg-cyan-600 px-6 text-base font-semibold text-white hover:bg-cyan-700" @click="goToLogin">
             <ArrowRight class="mr-2 h-5 w-5" />
-            Start in Venmail
+            {{ $t('LandingExtra.start') }}
           </Button>
           <Button size="lg" variant="outline" class="landing-secondary h-12 border-slate-300 bg-white/75 px-6 text-base font-semibold text-slate-900 hover:bg-white" @click="goToGithub">
             <Github class="mr-2 h-5 w-5" />
-            Self-host
+            {{ $t('LandingExtra.self_host') }}
           </Button>
         </div>
       </div>
@@ -125,16 +128,16 @@ const goToGithub = () => {
           <div class="workflow-bar">
             <span class="workflow-brand"><span class="workflow-mark">V</span> Venia</span>
             <div class="workflow-tabs" aria-label="Workflows">
-              <button v-for="demo in (['forms', 'sheets', 'docs'] as const)" :key="demo" type="button" :class="{ selected: activeDemo === demo }" :aria-pressed="activeDemo === demo" @click="activeDemo = demo">{{ demo }}</button>
+              <button v-for="demo in (['forms', 'sheets', 'docs'] as const)" :key="demo" type="button" :class="{ selected: activeDemo === demo }" :aria-pressed="activeDemo === demo" @click="activeDemo = demo">{{ t(`LandingDemo.${demo}`) }}</button>
             </div>
-            <span class="workflow-sample">SAMPLE WORKSPACE</span>
+            <span class="workflow-sample">{{ $t('LandingDemo.sample') }}</span>
           </div>
           <div class="workflow-body">
             <div class="workflow-intro">
-              <span class="workflow-kicker">{{ activeDemo === 'forms' ? 'FORMS' : activeDemo === 'sheets' ? 'SHEETS' : 'DOCS' }}</span>
-              <h2>{{ activeDemo === 'forms' ? 'Better questions, better answers.' : activeDemo === 'sheets' ? 'Turn numbers into decisions.' : 'Move ideas forward together.' }}</h2>
-              <p>{{ activeDemo === 'forms' ? 'Shape each response with conditional questions and calculated fields.' : activeDemo === 'sheets' ? 'Bring formulas and charts to your data.' : 'Write, format, and share work with your team.' }}</p>
-              <div class="workflow-tags"><span>{{ activeDemo === 'forms' ? 'Branching' : activeDemo === 'sheets' ? 'Formulas' : 'Rich formatting' }}</span><span>{{ activeDemo === 'forms' ? 'Calculations' : activeDemo === 'sheets' ? 'Charts' : 'Comments' }}</span></div>
+              <span class="workflow-kicker">{{ activeDemo === 'forms' ? t('LandingDemo.forms') : activeDemo === 'sheets' ? t('LandingDemo.sheets') : t('LandingDemo.docs') }}</span>
+              <h2>{{ activeDemo === 'forms' ? t('LandingDemo.forms_head') : activeDemo === 'sheets' ? t('LandingDemo.sheets_head') : t('LandingDemo.docs_head') }}</h2>
+              <p>{{ activeDemo === 'forms' ? t('LandingDemo.forms_sub') : activeDemo === 'sheets' ? t('LandingDemo.sheets_sub') : t('LandingDemo.docs_sub') }}</p>
+              <div class="workflow-tags"><span>{{ activeDemo === 'forms' ? t('LandingDemo.branching') : activeDemo === 'sheets' ? t('LandingDemo.formulas') : t('LandingDemo.rich') }}</span><span>{{ activeDemo === 'forms' ? t('LandingDemo.calculations') : activeDemo === 'sheets' ? t('LandingDemo.charts') : t('LandingDemo.comments') }}</span></div>
             </div>
             <div v-if="activeDemo === 'forms'" class="demo-window form-demo" aria-label="Sample form with a conditional question and calculated total">
               <div class="demo-top"><span class="demo-dot"></span> Project inquiry <span class="demo-status">Preview</span></div>
@@ -158,9 +161,9 @@ const goToGithub = () => {
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
-            <p class="text-sm font-extrabold uppercase text-cyan-700">One suite</p>
+            <p class="text-sm font-extrabold uppercase text-cyan-700">{{ $t('LandingExtra.one_suite') }}</p>
             <h2 class="section-title mt-3 max-w-2xl text-slate-950">
-              The tools your team needs.
+              {{ $t('LandingExtra.tools') }}
             </h2>
           </div>
 
@@ -184,10 +187,10 @@ const goToGithub = () => {
     <section id="security" class="bg-[#eef5f1] py-16">
       <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
         <div>
-          <p class="text-sm font-extrabold uppercase text-emerald-700">Trust model</p>
-          <h2 class="section-title mt-3 text-slate-950">The office suite should stay under your control.</h2>
+          <p class="text-sm font-extrabold uppercase text-emerald-700">{{ $t('LandingExtra.trust_model') }}</p>
+          <h2 class="section-title mt-3 text-slate-950">{{ $t('LandingExtra.trust_title') }}</h2>
           <p class="mt-5 text-base leading-7 text-slate-650">
-            Venmail Office keeps work tied to workspace access and deployment choice, so teams can move quickly without losing ownership of their tools.
+            {{ $t('LandingExtra.trust_copy') }}
           </p>
         </div>
 
@@ -207,18 +210,18 @@ const goToGithub = () => {
         <div>
           <div class="mb-5 flex items-center gap-3 text-sm font-bold text-cyan-300">
             <LockKeyhole class="h-5 w-5" />
-            <span>Private by default, built for daily work</span>
+            <span>{{ $t('LandingExtra.private') }}</span>
           </div>
-          <h2 class="section-title max-w-3xl">Make space for your best work.</h2>
+          <h2 class="section-title max-w-3xl">{{ $t('LandingExtra.best') }}</h2>
         </div>
         <div class="flex flex-col gap-3 sm:flex-row">
           <Button size="lg" class="h-12 bg-cyan-500 px-6 text-base font-semibold text-slate-950 hover:bg-cyan-400" @click="goToLogin">
-            Open Suite
+            {{ $t('LandingExtra.open') }}
             <ArrowRight class="ml-2 h-5 w-5" />
           </Button>
           <Button size="lg" variant="outline" class="h-12 border-white/25 bg-white/10 px-6 text-base font-semibold text-white hover:bg-white hover:text-slate-950" @click="goToGithub">
             <Globe2 class="mr-2 h-5 w-5" />
-            Deploy your way
+            {{ $t('LandingExtra.deploy') }}
           </Button>
         </div>
       </div>
@@ -228,9 +231,9 @@ const goToGithub = () => {
       <div class="mx-auto flex max-w-7xl flex-col justify-between gap-4 border-t border-white/10 pt-8 text-sm text-slate-400 md:flex-row md:items-center">
         <p>Copyright 2026 Venmail Office Suite.</p>
         <div class="flex flex-wrap gap-5">
-          <a href="#workspace" class="hover:text-white">Workspace</a>
-          <a href="#suite" class="hover:text-white">Suite</a>
-          <button type="button" class="hover:text-white" @click="goToGithub">Open source</button>
+          <a href="#workspace" class="hover:text-white">{{ $t('LandingExtra.workspace') }}</a>
+          <a href="#suite" class="hover:text-white">{{ $t('LandingExtra.suite') }}</a>
+          <button type="button" class="hover:text-white" @click="goToGithub">{{ $t('LandingExtra.source') }}</button>
         </div>
       </div>
     </footer>

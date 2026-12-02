@@ -1,0 +1,11 @@
+{
+  "DocsEditorExtra": {
+    "message_optional": "संदेश (वैकल्पिक)",
+    "request_placeholder": "मैं यह दस्तावेज़ देखना चाहता/चाहती हूँ।",
+    "is_editing": "{name} संपादन कर रहे हैं",
+    "contents": "विषय सूची",
+    "comments_chat": "टिप्पणियाँ और चैट",
+    "bytes": "{count} बाइट",
+    "difference": "अंतर: {count} बाइट"
+  }
+}

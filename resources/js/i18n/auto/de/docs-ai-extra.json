@@ -1,0 +1,21 @@
+{
+  "DocsAIExtra": {
+    "writer": "KI-Schreibassistent",
+    "custom_instruction": "Eigene Anweisung…",
+    "prompt_placeholder": "Sagen Sie der KI, was sie schreiben oder wie sie den markierten Text ändern soll…",
+    "generate_shortcut": "Generieren (Strg+Enter)",
+    "improve": "Text verbessern",
+    "grammar": "Grammatik korrigieren",
+    "longer": "Verlängern",
+    "shorter": "Kürzen",
+    "rewrite": "Umschreiben",
+    "tone": "Ton ändern",
+    "summarize": "Zusammenfassen",
+    "translate": "Übersetzen",
+    "write": "Inhalt schreiben",
+    "continue": "Weiterschreiben",
+    "brainstorm": "Ideen sammeln",
+    "add_list": "Liste hinzufügen",
+    "discard": "Verwerfen"
+  }
+}

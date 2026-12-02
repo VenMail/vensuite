@@ -1,3 +1,4 @@
+import { t } from '@/i18n'
 import { ref } from 'vue'
 import { toast } from '@/composables/useToast'
 
@@ -100,7 +101,7 @@ export function useSheetDataTools(vtableRef: any) {
       getTableInstance(sheet)?.scenegraph?.updateNextFrame?.()
     } catch (error) {
       console.error('Failed to update sheet data:', error)
-      toast.error('Unable to update the sheet right now')
+      toast.error(t('SheetOperations.update_failed'))
     }
   }
 
@@ -212,10 +213,10 @@ export function useSheetDataTools(vtableRef: any) {
         frozenRowCount: rowCount,
         frozenColCount: colCount,
       })
-      toast.success('Pane freeze updated')
+      toast.success(t('SheetOperations.freeze_updated'))
     } catch (error) {
       console.error('Failed to update frozen panes:', error)
-      toast.error('Unable to update frozen panes')
+      toast.error(t('SheetOperations.freeze_failed'))
     }
   }
 
@@ -230,7 +231,7 @@ export function useSheetDataTools(vtableRef: any) {
   function handleFreezePanes() {
     const selection = getSelection()
     if (!selection) {
-      toast.info('Select a cell first to freeze panes')
+      toast.info(t('SheetOperations.select_freeze'))
       return
     }
     applyFrozenCounts(selection.startRow, selection.startCol)
@@ -270,12 +271,12 @@ export function useSheetDataTools(vtableRef: any) {
   function executeFind() {
     const matches = findMatches()
     if (matches.length === 0) {
-      toast.info('No matching cells found')
+      toast.info(t('SheetOperations.no_matches'))
       return
     }
     const firstMatch = matches[0]
     focusCell(firstMatch.row, firstMatch.col)
-    toast.success(`Found a match at ${getCellAddress(firstMatch.row, firstMatch.col)}`)
+    toast.success(t('SheetOperations.found', { cell: getCellAddress(firstMatch.row, firstMatch.col) }))
   }
 
   function executeReplace() {
@@ -299,13 +300,13 @@ export function useSheetDataTools(vtableRef: any) {
         useRegex: useRegex.value,
       })
       sheet.setCellValue?.(selection.startCol, selection.startRow, nextValue)
-      toast.success(`Replaced match at ${getCellAddress(selection.startRow, selection.startCol)}`)
+      toast.success(t('SheetOperations.replaced_at', { cell: getCellAddress(selection.startRow, selection.startCol) }))
       return
     }
 
     const firstMatch = findMatches()[0]
     if (!firstMatch) {
-      toast.info('No matching cells found')
+      toast.info(t('SheetOperations.no_matches'))
       return
     }
 
@@ -316,7 +317,7 @@ export function useSheetDataTools(vtableRef: any) {
     })
     sheet.setCellValue?.(firstMatch.col, firstMatch.row, nextValue)
     focusCell(firstMatch.row, firstMatch.col, sheet)
-    toast.success(`Replaced match at ${getCellAddress(firstMatch.row, firstMatch.col)}`)
+    toast.success(t('SheetOperations.replaced_at', { cell: getCellAddress(firstMatch.row, firstMatch.col) }))
   }
 
   function executeReplaceAll() {
@@ -341,11 +342,11 @@ export function useSheetDataTools(vtableRef: any) {
     })
 
     if (replacements === 0) {
-      toast.info('No matching cells found')
+      toast.info(t('SheetOperations.no_matches'))
       return
     }
 
-    toast.success(`Replaced ${replacements} cell${replacements === 1 ? '' : 's'}`)
+    toast.success(t('SheetOperations.replaced_count', { count: replacements }))
   }
 
   function handleAdvancedSort() {
@@ -381,7 +382,7 @@ export function useSheetDataTools(vtableRef: any) {
     }, sheet)
 
     advancedSortOpen.value = false
-    toast.success('Rows sorted')
+    toast.success(t('SheetOperations.rows_sorted'))
   }
 
   function handleDataSort() {
@@ -404,7 +405,7 @@ export function useSheetDataTools(vtableRef: any) {
       sortState: [{ field: sortColumnIndex, order: nextOrder }],
     }, sheet)
 
-    toast.success(`Sorted column ${columnIndexToName(sortColumnIndex)} ${nextOrder === 'asc' ? 'A to Z' : 'Z to A'}`)
+    toast.success(t('SheetOperations.column_sorted', { column: columnIndexToName(sortColumnIndex), order: t(nextOrder === 'asc' ? 'SheetControlsExtra.sort_az' : 'SheetControlsExtra.sort_za') }))
   }
 
   function handleDataFilter() {
@@ -428,7 +429,7 @@ export function useSheetDataTools(vtableRef: any) {
     })
     getTableInstance(sheet)?.scenegraph?.updateNextFrame?.()
 
-    toast.success(nextEnabled ? 'Column filters enabled' : 'Column filters cleared')
+    toast.success(nextEnabled ? t('SheetOperations.filters_enabled') : t('SheetOperations.filters_cleared'))
   }
 
   function handleDataGroup() {
@@ -440,7 +441,7 @@ export function useSheetDataTools(vtableRef: any) {
 
     if (!sheet?.options?.showHeader) {
       sheet.setFirstRowAsHeader?.()
-      toast.success('First row promoted to headers for easier grouping')
+      toast.success(t('SheetOperations.header_grouped'))
       return
     }
 
@@ -458,8 +459,8 @@ export function useSheetDataTools(vtableRef: any) {
 
     toast.success(
       isActive
-        ? `Removed grouping from column ${columnIndexToName(groupColumnIndex)}`
-        : `Grouped rows by column ${columnIndexToName(groupColumnIndex)}`,
+        ? t('SheetOperations.grouping_removed', { column: columnIndexToName(groupColumnIndex) })
+        : t('SheetOperations.grouping_added', { column: columnIndexToName(groupColumnIndex) }),
     )
   }
 
@@ -476,7 +477,7 @@ export function useSheetDataTools(vtableRef: any) {
     try {
       instance?.resize?.()
     } catch {}
-    toast.info(`Zoom ${Math.round(currentZoom.value * 100)}%`)
+    toast.info(t('SheetOperations.zoom', { value: Math.round(currentZoom.value * 100) }))
   }
 
   function handleViewZoomIn() {
@@ -507,7 +508,7 @@ export function useSheetDataTools(vtableRef: any) {
     }
     const printWindow = window.open('', '_blank')
     if (!printWindow) {
-      toast.error('Allow popups to print')
+      toast.error(t('SheetOperations.allow_print'))
       return
     }
     const headers = columns.map((c: any) => c.title || c.field || '')
@@ -543,11 +544,11 @@ ${hasHeaders ? `<thead><tr>${headers.map((h: string) => `<th>${escapeHtml(String
     const sheet = getActiveSheet()
     const selection = getSelection(sheet)
     if (!sheet || !selection) {
-      toast.error('Select a range first')
+      toast.error(t('SheetOperations.select_range'))
       return
     }
     if (selection.startRow === selection.endRow && selection.startCol === selection.endCol) {
-      toast.info('Select more than one cell to merge')
+      toast.info(t('SheetOperations.select_merge'))
       return
     }
     const merges = getMergeArray(sheet)
@@ -555,25 +556,25 @@ ${hasHeaders ? `<thead><tr>${headers.map((h: string) => `<th>${escapeHtml(String
     filtered.push({ ...selection })
     sheet.updateSheetOption?.({ cellMerge: filtered })
     getTableInstance(sheet)?.scenegraph?.updateNextFrame?.()
-    toast.success('Cells merged')
+    toast.success(t('SheetOperations.merged'))
   }
 
   function handleUnmergeCells() {
     const sheet = getActiveSheet()
     const selection = getSelection(sheet)
     if (!sheet || !selection) {
-      toast.error('Select a merged cell first')
+      toast.error(t('SheetOperations.select_merged'))
       return
     }
     const merges = getMergeArray(sheet)
     const remaining = merges.filter((m: any) => !rangesOverlap(m as CellRange, selection))
     if (remaining.length === merges.length) {
-      toast.info('No merged cells in selection')
+      toast.info(t('SheetOperations.no_merged'))
       return
     }
     sheet.updateSheetOption?.({ cellMerge: remaining })
     getTableInstance(sheet)?.scenegraph?.updateNextFrame?.()
-    toast.success('Cells unmerged')
+    toast.success(t('SheetOperations.unmerged'))
   }
 
   function insertRow(position: 'above' | 'below') {
@@ -587,7 +588,7 @@ ${hasHeaders ? `<thead><tr>${headers.map((h: string) => `<th>${escapeHtml(String
     const insertAt = position === 'above' ? targetRow : targetRow + 1
     const nextData = [...data.slice(0, insertAt), blankRow, ...data.slice(insertAt)]
     updateSheetData(nextData, {}, sheet)
-    toast.success(`Row inserted ${position}`)
+    toast.success(t('SheetOperations.row_inserted'))
   }
 
   function insertColumn(position: 'left' | 'right') {
@@ -611,27 +612,27 @@ ${hasHeaders ? `<thead><tr>${headers.map((h: string) => `<th>${escapeHtml(String
       if (typeof col.field === 'number') col.field = idx
     })
     updateSheetData(nextData, { columns }, sheet)
-    toast.success(`Column inserted ${position}`)
+    toast.success(t('SheetOperations.column_inserted'))
   }
 
   function deleteSelectedRows() {
     const sheet = getActiveSheet()
     const selection = getSelection(sheet)
     if (!sheet || !selection) {
-      toast.error('Select row(s) first')
+      toast.error(t('SheetOperations.select_rows'))
       return
     }
     const data = getData(sheet)
     const nextData = [...data.slice(0, selection.startRow), ...data.slice(selection.endRow + 1)]
     updateSheetData(nextData, {}, sheet)
-    toast.success('Rows deleted')
+    toast.success(t('SheetOperations.rows_deleted'))
   }
 
   function deleteSelectedColumns() {
     const sheet = getActiveSheet()
     const selection = getSelection(sheet)
     if (!sheet || !selection) {
-      toast.error('Select column(s) first')
+      toast.error(t('SheetOperations.select_columns'))
       return
     }
     const data = getData(sheet)
@@ -643,7 +644,7 @@ ${hasHeaders ? `<thead><tr>${headers.map((h: string) => `<th>${escapeHtml(String
     const columns = cloneColumns(sheet, data)
     columns.splice(selection.startCol, selection.endCol - selection.startCol + 1)
     updateSheetData(nextData, { columns }, sheet)
-    toast.success('Columns deleted')
+    toast.success(t('SheetOperations.columns_deleted'))
   }
 
   function handleToggleFirstRowHeader() {
@@ -651,10 +652,10 @@ ${hasHeaders ? `<thead><tr>${headers.map((h: string) => `<th>${escapeHtml(String
     if (!sheet) return
     try {
       sheet.setFirstRowAsHeader?.()
-      toast.success('First row set as header')
+      toast.success(t('SheetOperations.header_set'))
     } catch (error) {
       console.error('Header toggle failed:', error)
-      toast.error('Unable to set header')
+      toast.error(t('SheetOperations.header_failed'))
     }
   }
 
@@ -666,10 +667,10 @@ ${hasHeaders ? `<thead><tr>${headers.map((h: string) => `<th>${escapeHtml(String
     try {
       table.updateOption?.({ ...table.options, autoWrapText: !current })
       sheet.updateSheetOption?.({ autoWrapText: !current } as any)
-      toast.success(current ? 'Wrap text off' : 'Wrap text on')
+      toast.success(current ? t('SheetOperations.wrap_off') : t('SheetOperations.wrap_on'))
     } catch (error) {
       console.error('Wrap text failed:', error)
-      toast.error('Unable to toggle wrap')
+      toast.error(t('SheetOperations.wrap_failed'))
     }
   }
 

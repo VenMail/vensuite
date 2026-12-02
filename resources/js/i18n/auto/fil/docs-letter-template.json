@@ -1,0 +1,18 @@
+{
+  "DocsLetterTemplate": {
+    "your_name": "[Iyong pangalan]",
+    "your_street": "123 Iyong Kalye",
+    "city": "Lungsod, Rehiyon 12345",
+    "contact": "your.email@example.com • (555) 123-4567",
+    "date": "[Kasalukuyang petsa]",
+    "recipient": "Pangalan ng tatanggap",
+    "job_company": "Tungkulin, pangalan ng kumpanya",
+    "company_street": "123 Kalye ng Kumpanya",
+    "greeting": "Mahal na [Pangalan ng Tatanggap],",
+    "intro": "Sumusulat ako upang ipahayag ang aking interes sa [posisyon/pagkakataon]. Sa [X taon] ng karanasan sa [larangan] at mga nagawa sa [pangunahing tagumpay], naniniwala akong makatutulong ako sa [organisasyon/layunin].",
+    "experience": "Sa [kasalukuyang kumpanya], nakamit ko ang [tiyak na tagumpay na may nasusukat na resulta]. Pinatatag ng karanasang ito ang aking kakayahan sa [mga kaugnay na kasanayan] at inihanda ako para sa [tungkulin/layunin].",
+    "interest": "Lalo akong interesado sa [tiyak na aspeto] at naniniwala akong ang aking [natatanging kwalipikasyon] ay angkop sa inyong pangangailangan. Nais kong pag-usapan ang aking maiaambag sa [tiyak na layunin].",
+    "thanks": "Salamat sa inyong pagsasaalang-alang. Umaasa akong makausap kayo sa lalong madaling panahon.",
+    "closing": "Lubos na gumagalang,"
+  }
+}

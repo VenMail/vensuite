@@ -1,0 +1,18 @@
+{
+  "FormResponseExtra": {
+    "auto_sync": "Synchronisation automatique",
+    "total_responses": "Total des réponses",
+    "showing_count": "{shown} réponses affichées sur {total}",
+    "page_count": "Page {page} sur {total}",
+    "response_id": "Réponse n° {id}",
+    "paid": "Payé",
+    "requires_action": "Action requise",
+    "pending": "En attente",
+    "cancelled": "Annulé",
+    "download_file": "Télécharger le fichier",
+    "untitled_question": "Question sans titre",
+    "submitted_at": "Envoyé le",
+    "payment_status": "Statut du paiement",
+    "question_id": "Question {id}"
+  }
+}

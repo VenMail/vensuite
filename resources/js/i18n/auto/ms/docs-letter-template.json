@@ -1,0 +1,18 @@
+{
+  "DocsLetterTemplate": {
+    "your_name": "[Nama anda]",
+    "your_street": "123 Jalan Anda",
+    "city": "Bandar, Negeri 12345",
+    "contact": "e-mel.anda@example.com • (555) 123-4567",
+    "date": "[Tarikh semasa]",
+    "recipient": "Nama penerima",
+    "job_company": "Jawatan, nama syarikat",
+    "company_street": "123 Jalan Syarikat",
+    "greeting": "Kepada [Nama Penerima],",
+    "intro": "Saya menulis untuk menyatakan minat terhadap [jawatan/peluang]. Dengan pengalaman [X tahun] dalam [bidang] dan pencapaian dalam [pencapaian utama], saya yakin dapat menyumbang kepada [organisasi/matlamat].",
+    "experience": "Di [syarikat semasa], saya telah mencapai [pencapaian khusus dengan hasil yang boleh diukur]. Pengalaman ini mengukuhkan kemahiran saya dalam [kemahiran berkaitan] dan menyediakan saya untuk [peranan/matlamat].",
+    "interest": "Saya amat berminat dengan [aspek khusus] dan percaya [kelayakan unik] saya memenuhi keperluan anda. Saya ingin berbincang tentang sumbangan saya kepada [matlamat khusus].",
+    "thanks": "Terima kasih atas pertimbangan anda. Saya berharap dapat berbincang dengan anda tidak lama lagi.",
+    "closing": "Yang benar,"
+  }
+}

@@ -30,7 +30,7 @@
               </div>
               <div class="flex items-center gap-2">
                 <span class="inline-flex h-2 w-2 rounded-full bg-amber-500"></span>
-                Incomplete: <span class="font-semibold text-foreground">{{ responseMeta.incomplete_responses }}</span>
+                {{ $t('Commons.text.incomplete') }}: <span class="font-semibold text-foreground">{{ responseMeta.incomplete_responses }}</span>
               </div>
               <Separator orientation="vertical" class="hidden h-5 lg:block" />
               <div class="flex items-center gap-2">
@@ -53,7 +53,7 @@
               {{$t('Views.FormResponses.button.export_to_sheet')}}
             </Button>
             <div class="flex items-center gap-3 rounded-full border border-border/60 bg-muted/40 px-3 py-2">
-              <Label for="auto-sync-switch" class="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Auto-sync</Label>
+              <Label for="auto-sync-switch" class="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{{ $t('FormResponseExtra.auto_sync') }}</Label>
               <Switch id="auto-sync-switch" :checked="sheetSettings.autoSync" @update:checked="toggleAutoSync" />
               <div class="hidden h-4 w-px bg-border/60 sm:block" />
               <Button size="sm" variant="ghost" class="px-2 text-sm" :disabled="!sheetSettings.sheetId" @click="openSheet">
@@ -80,7 +80,7 @@
             <Card class="border-none bg-gradient-to-br from-primary/10 via-primary/5 to-background shadow-sm ring-1 ring-primary/20 dark:via-primary/10 dark:to-background">
               <CardContent class="flex items-center justify-between gap-4 p-5">
                 <div>
-                  <span class="text-xs font-medium uppercase tracking-wide text-muted-foreground">{{$t('Commons.text.total_expenses')}}</span>
+                  <span class="text-xs font-medium uppercase tracking-wide text-muted-foreground">{{$t('FormResponseExtra.total_responses')}}</span>
                   <p class="mt-2 text-3xl font-semibold text-foreground">
                     {{ responseMeta.total_responses.toLocaleString() }}
                   </p>
@@ -149,7 +149,7 @@
               </Label>
               <Select :model-value="filters.status || 'all'" @update:model-value="handleStatusChange">
                 <SelectTrigger id="status-filter" class="w-44 border-none bg-background/60 text-sm shadow-none">
-                  <SelectValue placeholder="All responses" />
+                  <SelectValue :placeholder="$t('Commons.placeholder.all_responses')" />
                 </SelectTrigger>
                 <SelectContent class="rounded-lg border border-border bg-card shadow-md">
                   <SelectItem value="all">{{$t('Commons.placeholder.all_responses')}}</SelectItem>
@@ -161,11 +161,7 @@
             </div>
             <div class="hidden h-10 w-px bg-border/70 sm:block" />
             <div class="flex items-center gap-2 text-xs text-muted-foreground">
-              <span>{{$t('Commons.text.showing')}}</span>
-              <span class="rounded-full bg-muted px-2 py-1 font-medium text-foreground">{{ responseRows.length }}</span>
-              <span>of</span>
-              <span class="font-semibold text-foreground">{{ responseMeta.total_responses }}</span>
-              <span>responses</span>
+              <span>{{ $t('FormResponseExtra.showing_count', { shown: responseRows.length, total: responseMeta.total_responses }) }}</span>
             </div>
           </div>
         </CardHeader>
@@ -193,7 +189,7 @@
                       <th scope="col" class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide">ID</th>
                       <th scope="col" class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide">{{$t('Commons.text.status')}}</th>
                       <th scope="col" class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide">{{$t('Commons.text.submitted')}}</th>
-                      <th scope="col" class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide">Payment</th>
+                      <th scope="col" class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide">{{ $t('FormBuilderControls.payment') }}</th>
                       <th scope="col" class="px-6 py-4 text-right text-xs font-semibold uppercase tracking-wide"></th>
                     </tr>
                   </thead>
@@ -222,7 +218,7 @@
               </div>
 
               <div v-if="hasPagination" class="flex flex-col gap-3 border-t border-border/70 bg-muted/30 px-6 py-4 text-sm sm:flex-row sm:items-center sm:justify-between">
-                <span class="text-muted-foreground">Page {{ pagination.page }} of {{ totalPages }}</span>
+                <span class="text-muted-foreground">{{ $t('FormResponseExtra.page_count', { page: pagination.page, total: totalPages }) }}</span>
                 <div class="flex items-center gap-3">
                   <Button variant="outline" size="sm" class="min-w-[90px]" :disabled="pagination.page === 1" @click="changePage(pagination.page - 1)">
                     {{$t('Commons.button.previous')}}
@@ -242,7 +238,7 @@
       <DialogContent class="max-w-3xl border-none bg-card/95 p-0 shadow-xl shadow-primary/10 ring-1 ring-border/60">
         <DialogHeader class="space-y-1 rounded-t-xl border-b border-border/60 bg-muted/30 px-6 py-5">
           <DialogTitle class="text-lg font-semibold">
-            Response #{{ detailState.response?.id ?? activeResponseId ?? '' }}
+            {{ $t('FormResponseExtra.response_id', { id: detailState.response?.id ?? activeResponseId ?? '' }) }}
           </DialogTitle>
           <DialogDescription class="text-sm text-muted-foreground">
             {{$t('Views.FormResponses.heading.review_submission_metadata_and')}}
@@ -275,7 +271,7 @@
                 </p>
               </div>
               <div class="space-y-1">
-                <span class="text-xs font-medium uppercase tracking-wide text-muted-foreground">Payment</span>
+                <span class="text-xs font-medium uppercase tracking-wide text-muted-foreground">{{ $t('FormBuilderControls.payment') }}</span>
                 <p class="text-sm text-foreground">{{ formatPaymentStatus(detailState.response.payment_status ?? null) }}</p>
               </div>
             </div>
@@ -332,6 +328,7 @@
 
 <script setup lang="ts">
 import { computed, inject, onMounted, reactive, ref, watch } from 'vue';
+import { t, getLocale } from '@/i18n';
 import {
   useRoute,
   useRouter,
@@ -512,7 +509,7 @@ const doughnutData = computed(() => {
   const completed = summary.completed_responses || 0;
   const incomplete = Math.max((summary.total_responses || 0) - completed, 0);
   return {
-    labels: ['Completed', 'Incomplete'],
+    labels: [t('Commons.text.completed'), t('Commons.text.incomplete')],
     datasets: [
       {
         data: [completed, incomplete],
@@ -593,11 +590,11 @@ const mapResponseRow = (response: FormResponseSummary): ResponseRow => {
 const formatStatus = (status: string) => {
   switch (status) {
     case 'submitted':
-      return 'Submitted';
+      return t('Commons.text.submitted');
     case 'pending_payment':
-      return 'Pending Payment';
+      return t('Commons.text.pending_payment');
     case 'draft':
-      return 'Draft';
+      return t('Commons.text.draft');
     default:
       return status ?? 'Unknown';
   }
@@ -619,7 +616,7 @@ function statusBadgeClasses(status: string): string {
 const formatDate = (value: string) => {
   try {
     const date = new Date(value);
-    return date.toLocaleString();
+    return date.toLocaleString(getLocale());
   } catch (error) {
     return value;
   }
@@ -628,13 +625,13 @@ const formatDate = (value: string) => {
 const formatPaymentStatus = (status: string | null) => {
   switch (status) {
     case 'paid':
-      return 'Paid';
+      return t('FormResponseExtra.paid');
     case 'requires_action':
-      return 'Requires Action';
+      return t('FormResponseExtra.requires_action');
     case 'pending':
-      return 'Pending';
+      return t('FormResponseExtra.pending');
     case 'canceled':
-      return 'Cancelled';
+      return t('FormResponseExtra.cancelled');
     default:
       return status ? status.replace(/_/g, ' ') : '—';
   }
@@ -644,7 +641,7 @@ const responseAttachments = (answer: AppFormResponseAnswer): DetailAnswerItem['a
   const value = answer.meta?.attachments;
   const candidates = Array.isArray(value)
     ? value
-    : [{ name: answer.file_path?.split('/').pop() || 'Download file', url: answer.file_url }];
+    : [{ name: answer.file_path?.split('/').pop() || t('FormResponseExtra.download_file'), url: answer.file_url }];
   return candidates.filter((file) => {
     if (!file || typeof file.name !== 'string' || typeof file.url !== 'string') return false;
     try {
@@ -658,7 +655,7 @@ const responseAttachments = (answer: AppFormResponseAnswer): DetailAnswerItem['a
 const formatAnswerValue = (answer: AppFormResponseAnswer): string => {
   if (answer.file_url) {
     const fileName = answer.file_path?.split('/').pop();
-    return fileName ?? 'Download file';
+    return fileName ?? t('FormResponseExtra.download_file');
   }
 
   const attachments = answer.meta?.attachments;
@@ -674,8 +671,8 @@ const formatAnswerValue = (answer: AppFormResponseAnswer): string => {
 
   const question = answer.question ?? questionDefinitions.value[String(answer.question_id)];
   if (question?.type === 'yesno') {
-    if ([true, 'true', 1, '1'].includes(answer.value as string | number | boolean)) return 'Yes';
-    if ([false, 'false', 0, '0'].includes(answer.value as string | number | boolean)) return 'No';
+    if ([true, 'true', 1, '1'].includes(answer.value as string | number | boolean)) return t('Commons.button.yes');
+    if ([false, 'false', 0, '0'].includes(answer.value as string | number | boolean)) return t('Commons.button.no');
   }
   if (question && 'options' in question) {
     const labels = getChoiceLabels(answer.value, question.options, question.type === 'checkbox' || question.type === 'tags');
@@ -685,7 +682,7 @@ const formatAnswerValue = (answer: AppFormResponseAnswer): string => {
 };
 
 const registerQuestion = (id: string, title?: string | null) => {
-  const normalizedTitle = title?.trim() || `Question ${id}`;
+  const normalizedTitle = title?.trim() || t('FormResponseExtra.question_id', { id });
   if (questionLookup.value[id] !== normalizedTitle) {
     questionLookup.value = { ...questionLookup.value, [id]: normalizedTitle };
   }
@@ -703,7 +700,7 @@ const getQuestionTitle = (questionId: number | string | undefined, fallback?: st
     registerQuestion(idString, fallback ?? undefined);
     return questionLookup.value[idString];
   }
-  return fallback ?? 'Untitled Question';
+  return fallback ?? t('FormResponseExtra.untitled_question');
 };
 
 const buildQuestionLookup = (definition: FormDefinition | null | undefined) => {
@@ -716,7 +713,7 @@ const buildQuestionLookup = (definition: FormDefinition | null | undefined) => {
     if (!question?.id) return;
     const id = String(question.id);
     if (!map[id]) {
-      map[id] = question.question ?? `Question ${id}`;
+      map[id] = question.question ?? t('FormResponseExtra.question_id', { id });
       definitions[id] = question;
       order.push(id);
     }
@@ -741,7 +738,7 @@ const buildQuestionLookup = (definition: FormDefinition | null | undefined) => {
 
 const formatBasicValue = (value: unknown): string => {
   if (value === null || value === undefined || value === '') return '—';
-  if (typeof value === 'boolean') return value ? 'Yes' : 'No';
+  if (typeof value === 'boolean') return value ? t('Commons.button.yes') : t('Commons.button.no');
   if (Array.isArray(value)) {
     return value.length ? value.map((item) => formatBasicValue(item)).join(', ') : '—';
   }
@@ -912,10 +909,10 @@ const exportCsv = async () => {
 
     const header = [
       'ID',
-      'Status',
-      'Submitted At',
-      'Payment Status',
-      ...orderedQuestionIds.map((id) => questionLookup.value[id] ?? `Question ${id}`),
+      t('Commons.text.status'),
+      t('FormResponseExtra.submitted_at'),
+      t('FormResponseExtra.payment_status'),
+      ...orderedQuestionIds.map((id) => questionLookup.value[id] ?? t('FormResponseExtra.question_id', { id })),
     ];
 
     const csvRows = [
@@ -989,10 +986,10 @@ const exportToSheet = async () => {
 
       const header = [
         'ID',
-        'Status',
-        'Submitted At',
-        'Payment Status',
-        ...orderedQuestionIds.map((id) => questionLookup.value[id] ?? `Question ${id}`),
+        t('Commons.text.status'),
+        t('FormResponseExtra.submitted_at'),
+        t('FormResponseExtra.payment_status'),
+        ...orderedQuestionIds.map((id) => questionLookup.value[id] ?? t('FormResponseExtra.question_id', { id })),
       ];
 
       const matrix: string[][] = [

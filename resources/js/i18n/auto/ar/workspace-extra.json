@@ -1,0 +1,31 @@
+{
+  "WorkspaceExtra": {
+    "item_count": "العناصر: {count}",
+    "selected_count": "المحدد: {count}",
+    "file_summary": "ملخص الملفات",
+    "selected": "محدد",
+    "create_item": "إنشاء عنصر",
+    "syncing": "جارٍ المزامنة",
+    "online": "متصل",
+    "thumbnail": "صور مصغرة",
+    "create_folder": "إنشاء مجلد",
+    "upload_files": "رفع الملفات",
+    "open_selected": "فتح العنصر المحدد",
+    "rename_selected": "إعادة تسمية العنصر المحدد",
+    "download_selected": "تنزيل العناصر المحددة",
+    "trash_selected": "نقل العناصر المحددة إلى المهملات",
+    "clear_selection": "إلغاء التحديد",
+    "folder_created": "تم إنشاء المجلد",
+    "cannot_open": "لا يمكن فتح هذا الملف بعد",
+    "moved_to_trash": "تم نقل العناصر إلى المهملات",
+    "delete_failed": "تعذر حذف بعض العناصر",
+    "download_failed": "تعذر تنزيل {name}",
+    "downloading": "جارٍ تنزيل {count} من الملفات",
+    "downloaded": "تم تنزيل {name}",
+    "all_files": "كل الملفات",
+    "expand_header": "توسيع تفاصيل الرأس",
+    "collapse_header": "طي تفاصيل الرأس",
+    "up_level": "مستوى واحد للأعلى",
+    "more_actions": "المزيد من الإجراءات"
+  }
+}

@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
+import { t } from '@/i18n';
 import type { SigningSession, SigningField, SigningFieldValue, SigningCompletionResponse } from '@/types/signing';
 import {
   getApiErrorMessage,
@@ -141,7 +142,7 @@ export const useSigningPlayerStore = defineStore('signing-player', () => {
       signedDocumentStatusUrl.value = null;
       statusPollRun += 1;
     } catch (e: unknown) {
-      error.value = getApiErrorMessage(e, 'Failed to load signing session');
+      error.value = getApiErrorMessage(e, t('SigningGuest.unable_load'));
     } finally {
       isLoading.value = false;
     }
@@ -187,7 +188,7 @@ export const useSigningPlayerStore = defineStore('signing-player', () => {
 
       return true;
     } catch (e: unknown) {
-      submitError.value = getApiErrorMessage(e, 'Failed to submit signatures');
+      submitError.value = getApiErrorMessage(e, t('SigningGuest.submit_failed'));
       return false;
     } finally {
       isSubmitting.value = false;

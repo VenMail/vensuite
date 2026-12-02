@@ -1,0 +1,11 @@
+{
+  "FormBlockExtra": {
+    "drag": "Seret untuk mengurutkan",
+    "add_below": "Tambahkan di bawah",
+    "question_placeholder": "Ketik pertanyaan Anda di sini…",
+    "short_answer": "Jawaban singkat",
+    "long_answer": "Jawaban panjang…",
+    "your_answer": "Jawaban Anda",
+    "option": "Opsi {number}"
+  }
+}

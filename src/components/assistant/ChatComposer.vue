@@ -13,7 +13,7 @@
         type="button"
         class="group flex items-center gap-1.5 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 pl-2 pr-1 py-1 text-xs text-gray-700 dark:text-gray-200 hover:border-violet-300 dark:hover:border-violet-700 transition-colors max-w-[16rem]"
         :title="roleTooltip(attachment.role)"
-        :aria-label="`${attachment.name}, role ${attachment.role}. Click to change role.`"
+        :aria-label="$t('AssistantControls.role', { name: attachment.name, role: attachment.role })"
         @click="chatStore.cycleDraftAttachmentRole(attachment.id)"
       >
         <FileText class="h-3.5 w-3.5 text-violet-500 flex-shrink-0" />
@@ -28,7 +28,7 @@
           role="button"
           tabindex="0"
           class="p-0.5 rounded-md text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-200/70 dark:hover:bg-gray-700/70 transition-colors"
-          :aria-label="`Remove ${attachment.name}`"
+          :aria-label="$t('AssistantControls.remove_file', { name: attachment.name })"
           @click.stop="chatStore.removeDraftAttachment(attachment.id)"
           @keydown.enter.stop="chatStore.removeDraftAttachment(attachment.id)"
         >
@@ -54,8 +54,8 @@
       rows="1"
       class="block w-full resize-none bg-transparent px-4 pt-3 pb-1 text-sm text-gray-900 dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-none"
       :style="{ maxHeight: maxTextareaHeight }"
-      placeholder="Ask anything about your documents — attach files to work with them"
-      aria-label="Message the assistant"
+      :placeholder="$t('AssistantExtra.ask')"
+      :aria-label="$t('AssistantExtra.message')"
       @input="autogrow"
       @keydown="onKeydown"
     />
@@ -69,7 +69,7 @@
             <button
               type="button"
               class="flex h-8 w-8 items-center justify-center rounded-lg text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700/70 transition-colors"
-              aria-label="Attach documents"
+              :aria-label="$t('AssistantExtra.attach')"
             >
               <Paperclip class="h-4 w-4" />
             </button>
@@ -77,11 +77,11 @@
           <DropdownMenuContent align="start" class="w-56">
             <DropdownMenuItem class="gap-2 cursor-pointer" @click="triggerUpload">
               <Upload class="h-4 w-4 text-gray-500" />
-              Upload .docx
+              {{ $t('AssistantExtra.upload') }}
             </DropdownMenuItem>
             <DropdownMenuItem class="gap-2 cursor-pointer" @click="isPickerOpen = true">
               <FolderOpen class="h-4 w-4 text-gray-500" />
-              Choose from workspace
+              {{ $t('AssistantExtra.choose') }}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -126,7 +126,7 @@
         type="button"
         class="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-sm transition-all hover:from-violet-700 hover:to-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none"
         :disabled="!canSend"
-        aria-label="Send message"
+        :aria-label="$t('AssistantExtra.send')"
         @click="submit"
       >
         <ArrowUp class="h-4 w-4" />
@@ -135,7 +135,7 @@
         v-else
         type="button"
         class="flex h-8 w-8 items-center justify-center rounded-full bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 shadow-sm transition-colors hover:bg-gray-700 dark:hover:bg-gray-300"
-        aria-label="Stop generating"
+        :aria-label="$t('AssistantExtra.stop')"
         @click="emit('stop')"
       >
         <Square class="h-3 w-3 fill-current" />
@@ -171,16 +171,16 @@
         <div class="flex items-start justify-between px-4 pt-4 pb-2">
           <div>
             <h2 id="ws-picker-title" class="text-sm font-semibold text-gray-900 dark:text-gray-100">
-              Attach from workspace
+              {{ $t('AssistantExtra.picker_title') }}
             </h2>
             <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
-              Pick a document to use in this conversation.
+              {{ $t('AssistantExtra.picker_desc') }}
             </p>
           </div>
           <button
             type="button"
             class="ml-4 flex h-7 w-7 items-center justify-center rounded-md text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-            aria-label="Close"
+            :aria-label="$t('Commons.button.close')"
             @click="closePicker"
           >
             <X class="h-4 w-4" />
@@ -191,9 +191,9 @@
             <Search class="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-gray-400" />
             <Input
               v-model="pickerQuery"
-              placeholder="Search documents…"
+              :placeholder="$t('AssistantExtra.search')"
               class="h-9 pl-8 text-sm bg-gray-50 dark:bg-gray-900 border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100"
-              aria-label="Search workspace documents"
+              :aria-label="$t('AssistantExtra.search')"
             />
           </div>
         </div>
@@ -203,7 +203,7 @@
             class="flex items-center justify-center px-4 py-6 gap-2 text-sm text-gray-400 dark:text-gray-500"
           >
             <Loader2 class="h-4 w-4 motion-safe:animate-spin" />
-            Loading…
+            {{ $t('Commons.text.loading') }}
           </div>
           <template v-else>
             <button
@@ -220,7 +220,7 @@
               v-if="filteredWorkspaceDocs.length === 0"
               class="px-4 py-6 text-center text-sm text-gray-400 dark:text-gray-500"
             >
-              {{ pickerQuery ? 'No documents match your search' : 'No documents in your workspace yet' }}
+              {{ pickerQuery ? $t('AssistantExtra.no_match') : $t('AssistantExtra.no_docs') }}
             </p>
           </template>
         </div>

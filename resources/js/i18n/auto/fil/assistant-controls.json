@@ -1,0 +1,21 @@
+{
+  "AssistantControls": {
+    "prompt_update": "I-update ang proposal ko ayon sa mga kailangan sa bagong request.",
+    "prompt_summary": "Ibuod ang mahahalagang punto ng naka-attach na dokumento.",
+    "prompt_draft": "Gumawa ng maayos na dokumento mula sa mga note na ito: ",
+    "prompt_translate": "Isalin ang naka-attach na dokumento sa ",
+    "writing": "Nagsusulat…",
+    "ready": "Handa",
+    "expand": "Palawakin ang preview",
+    "collapse": "Paliitin ang preview",
+    "open": "Buksan ang dokumento",
+    "editor": "Buksan sa editor",
+    "created": "Nagawa ang dokumento",
+    "create_failed": "Hindi nagawa ang dokumento",
+    "copied": "Nakopya sa clipboard",
+    "copy_failed": "Hindi nakopya ang dokumento",
+    "wait": "Naghihintay ng content…",
+    "role": "{name}, role na {role}. I-click upang baguhin ang role.",
+    "remove_file": "Alisin ang {name}"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "AssistantControls": {
+    "prompt_update": "Aktualisiere mein Angebot gemäß den Anforderungen der neuen Ausschreibung.",
+    "prompt_summary": "Fasse die Kernaussagen des angehängten Dokuments zusammen.",
+    "prompt_draft": "Erstelle aus diesen Notizen ein ausgearbeitetes Dokument: ",
+    "prompt_translate": "Übersetze das angehängte Dokument in ",
+    "writing": "Wird geschrieben…",
+    "ready": "Bereit",
+    "expand": "Vorschau erweitern",
+    "collapse": "Vorschau einklappen",
+    "open": "Dokument öffnen",
+    "editor": "Im Editor öffnen",
+    "created": "Dokument erstellt",
+    "create_failed": "Dokument konnte nicht erstellt werden",
+    "copied": "In die Zwischenablage kopiert",
+    "copy_failed": "Dokument konnte nicht kopiert werden",
+    "wait": "Warten auf Inhalt…",
+    "role": "{name}, Rolle {role}. Zum Ändern klicken.",
+    "remove_file": "{name} entfernen"
+  }
+}

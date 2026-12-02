@@ -1,0 +1,31 @@
+{
+  "WorkspaceExtra": {
+    "item_count": "आइटम: {count}",
+    "selected_count": "चयनित: {count}",
+    "file_summary": "फ़ाइल सारांश",
+    "selected": "चयनित",
+    "create_item": "आइटम बनाएँ",
+    "syncing": "सिंक हो रहा है",
+    "online": "ऑनलाइन",
+    "thumbnail": "थंबनेल",
+    "create_folder": "फ़ोल्डर बनाएँ",
+    "upload_files": "फ़ाइलें अपलोड करें",
+    "open_selected": "चयनित आइटम खोलें",
+    "rename_selected": "चयनित आइटम का नाम बदलें",
+    "download_selected": "चयनित आइटम डाउनलोड करें",
+    "trash_selected": "चयनित आइटम ट्रैश में ले जाएँ",
+    "clear_selection": "चयन साफ़ करें",
+    "folder_created": "फ़ोल्डर बनाया गया",
+    "cannot_open": "यह फ़ाइल अभी नहीं खोली जा सकती",
+    "moved_to_trash": "आइटम ट्रैश में ले जाए गए",
+    "delete_failed": "कुछ आइटम हटाए नहीं जा सके",
+    "download_failed": "{name} डाउनलोड नहीं हो सका",
+    "downloading": "{count} फ़ाइलें डाउनलोड हो रही हैं",
+    "downloaded": "{name} डाउनलोड हुआ",
+    "all_files": "सभी फ़ाइलें",
+    "expand_header": "हेडर विवरण फैलाएँ",
+    "collapse_header": "हेडर विवरण समेटें",
+    "up_level": "एक स्तर ऊपर",
+    "more_actions": "और कार्रवाइयाँ"
+  }
+}

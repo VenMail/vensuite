@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue';
+import { t } from '@/i18n';
 import {
   getApiErrorMessage,
   retryOnSigningLock,
@@ -96,7 +97,7 @@ async function onImageSelected(e: Event) {
     const uploaded = await uploadWithRetry(file);
     emit('updateValue', props.field.id, uploaded.path);
   } catch (err: unknown) {
-    uploadError.value = getApiErrorMessage(err, 'Upload failed. Please try again.');
+    uploadError.value = getApiErrorMessage(err, t('SigningGuest.upload_failed'));
   } finally {
     isUploading.value = false;
   }
@@ -118,14 +119,14 @@ onMounted(() => {
         class="w-full h-full border-2 border-blue-400 rounded bg-white cursor-pointer flex items-center justify-center"
         @click="showSignaturePad = true"
       >
-        <img :src="value as string" class="max-w-full max-h-full object-contain" alt="Signature" />
+        <img :src="value as string" class="max-w-full max-h-full object-contain" :alt="t('SigningGuest.signature')" />
       </div>
       <button
         v-else
         class="w-full h-full border-2 border-dashed border-blue-400 rounded bg-blue-50 hover:bg-blue-100 transition-colors flex items-center justify-center text-blue-600 text-xs font-medium"
         @click="showSignaturePad = true"
       >
-        {{ field.type === 'signature' ? 'Click to Sign' : 'Click for Initials' }}
+        {{ field.type === 'signature' ? t('SigningGuest.click_sign') : t('SigningGuest.click_initials') }}
       </button>
 
       <SignatureCapture
@@ -151,7 +152,7 @@ onMounted(() => {
       <input
         type="text"
         :value="(value as string) || ''"
-        :placeholder="field.label || 'Enter text'"
+        :placeholder="field.label || t('SigningGuest.enter_text')"
         :class="formInputClass"
         @input="onTextChange"
       />
@@ -177,7 +178,7 @@ onMounted(() => {
           <img
             v-if="hasValue && typeof value === 'string'"
             :src="signingApi.signerImageUrl(signerToken, field.id)"
-            :alt="field.label || 'Uploaded image'"
+            :alt="field.label || t('SigningGuest.uploaded_image')"
             class="max-w-full max-h-full object-contain"
           />
           <label
@@ -185,8 +186,8 @@ onMounted(() => {
             :for="imageInputId"
             class="w-full h-full flex flex-col items-center justify-center gap-1 text-xs font-medium text-blue-700 cursor-pointer peer-focus:ring-2 peer-focus:ring-inset peer-focus:ring-blue-600"
           >
-            <span>{{ field.label || 'Upload image' }}</span>
-            <span class="text-[10px] font-normal text-blue-600">Click to choose a file</span>
+            <span>{{ field.label || t('SigningGuest.upload_image') }}</span>
+            <span class="text-[10px] font-normal text-blue-600">{{ t('SigningGuest.choose_file') }}</span>
           </label>
           <input
             v-if="!hasValue || typeof value !== 'string'"
@@ -203,7 +204,7 @@ onMounted(() => {
         v-if="isUploading"
         class="absolute inset-0 flex items-center justify-center rounded bg-white/80 text-xs font-medium text-blue-700"
       >
-        Uploading…
+        {{ t('SigningGuest.uploading') }}
       </p>
       <p
         v-if="uploadError"

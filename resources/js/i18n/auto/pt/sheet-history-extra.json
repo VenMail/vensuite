@@ -1,0 +1,31 @@
+{
+  "SheetHistoryExtra": {
+    "close": "Fechar histórico de versões",
+    "title": "Histórico de versões",
+    "description": "Compare uma versão salva com a planilha atual.",
+    "loading": "Carregando histórico de versões…",
+    "empty": "Nenhuma versão anterior disponível.",
+    "version": "Versão {number}",
+    "loading_selected": "Carregando versão selecionada…",
+    "current_sheet": "Planilha atual",
+    "live_workbook": "Pasta de trabalho ativa no editor",
+    "unavailable_summary": "Não foi possível resumir esta versão.",
+    "change_summary": "Resumo das alterações",
+    "comparison_description": "Comparação estrutural entre a versão selecionada e a pasta atual.",
+    "size_delta": "Diferença de tamanho: {size}",
+    "added": "Adicionadas",
+    "changed": "Alteradas",
+    "removed": "Removidas",
+    "unchanged": "Sem alterações",
+    "no_added": "Nenhuma planilha adicionada",
+    "no_changed": "Nenhuma planilha alterada",
+    "no_removed": "Nenhuma planilha removida",
+    "no_unchanged": "Nenhuma planilha inalterada",
+    "unavailable_comparison": "Os dados de comparação não estão disponíveis.",
+    "change_note": "Nota da alteração",
+    "select_version": "Selecione uma versão para comparar com a planilha atual.",
+    "sheet_count": "Planilhas: {count}",
+    "filled_count": "Células preenchidas: {count}",
+    "summary_unavailable": "Resumo indisponível."
+  }
+}

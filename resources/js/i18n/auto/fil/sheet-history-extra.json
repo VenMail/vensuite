@@ -1,0 +1,31 @@
+{
+  "SheetHistoryExtra": {
+    "close": "Isara ang kasaysayan ng bersyon",
+    "title": "Kasaysayan ng bersyon",
+    "description": "Ihambing ang naka-save na bersyon sa kasalukuyang spreadsheet.",
+    "loading": "Nilo-load ang kasaysayan ng bersyon…",
+    "empty": "Wala pang nakaraang bersyon.",
+    "version": "Bersyon {number}",
+    "loading_selected": "Nilo-load ang napiling bersyon…",
+    "current_sheet": "Kasalukuyang spreadsheet",
+    "live_workbook": "Aktibong workbook na nasa editor",
+    "unavailable_summary": "Hindi mabuod ang bersyong ito.",
+    "change_summary": "Buod ng mga pagbabago",
+    "comparison_description": "Paghahambing ng istruktura ng napiling bersyon at kasalukuyang workbook.",
+    "size_delta": "Pagkakaiba sa laki: {size}",
+    "added": "Idinagdag",
+    "changed": "Binago",
+    "removed": "Inalis",
+    "unchanged": "Hindi nagbago",
+    "no_added": "Walang idinagdag na sheet",
+    "no_changed": "Walang binagong sheet",
+    "no_removed": "Walang inalis na sheet",
+    "no_unchanged": "Walang sheet na hindi nagbago",
+    "unavailable_comparison": "Walang data ng paghahambing para sa bersyong ito.",
+    "change_note": "Tala ng pagbabago",
+    "select_version": "Pumili ng bersyon upang ihambing sa kasalukuyang spreadsheet.",
+    "sheet_count": "Mga sheet: {count}",
+    "filled_count": "Mga napunang cell: {count}",
+    "summary_unavailable": "Hindi available ang buod."
+  }
+}

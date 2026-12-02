@@ -1,0 +1,31 @@
+{
+  "SheetHistoryExtra": {
+    "close": "إغلاق سجل الإصدارات",
+    "title": "سجل الإصدارات",
+    "description": "قارن أي إصدار محفوظ بجدول البيانات الحالي.",
+    "loading": "جارٍ تحميل سجل الإصدارات…",
+    "empty": "لا تتوفر إصدارات سابقة بعد.",
+    "version": "الإصدار {number}",
+    "loading_selected": "جارٍ تحميل الإصدار المحدد…",
+    "current_sheet": "جدول البيانات الحالي",
+    "live_workbook": "المصنف الحالي المحمّل في المحرر",
+    "unavailable_summary": "تعذر تلخيص هذا الإصدار.",
+    "change_summary": "ملخص التغييرات",
+    "comparison_description": "مقارنة بنية الإصدار المحدد بالمصنف الحالي.",
+    "size_delta": "فرق الحجم: {size}",
+    "added": "أضيفت",
+    "changed": "تغيرت",
+    "removed": "أزيلت",
+    "unchanged": "لم تتغير",
+    "no_added": "لا توجد أوراق مضافة",
+    "no_changed": "لا توجد أوراق متغيرة",
+    "no_removed": "لا توجد أوراق محذوفة",
+    "no_unchanged": "لا توجد أوراق دون تغيير",
+    "unavailable_comparison": "بيانات المقارنة غير متوفرة لهذا الإصدار.",
+    "change_note": "ملاحظة التغيير",
+    "select_version": "حدد إصدارًا لمقارنته بجدول البيانات الحالي.",
+    "sheet_count": "الأوراق: {count}",
+    "filled_count": "الخلايا المعبأة: {count}",
+    "summary_unavailable": "الملخص غير متاح."
+  }
+}

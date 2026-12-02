@@ -27,7 +27,7 @@
             <div class="flex items-center justify-center w-5 h-5 rounded-md bg-gradient-to-br from-violet-500 to-indigo-500">
               <Sparkles class="h-3 w-3 text-white" />
             </div>
-            <span class="text-xs font-semibold text-gray-700 dark:text-gray-200">AI Writer</span>
+            <span class="text-xs font-semibold text-gray-700 dark:text-gray-200">{{ $t('DocsAIExtra.writer') }}</span>
           </div>
           <button
             class="p-1 rounded-md hover:bg-gray-200/60 dark:hover:bg-gray-700/60 text-gray-400 transition-colors"
@@ -48,7 +48,7 @@
               @click="executeAction(action.key, action.prompt)"
             >
               <component :is="action.icon" class="h-3.5 w-3.5 text-gray-400 flex-shrink-0" />
-              <span>{{ action.label }}</span>
+              <span>{{ $t(`DocsAIExtra.${action.labelKey}`) }}</span>
             </button>
           </div>
           <div v-else class="grid grid-cols-2 gap-1">
@@ -59,7 +59,7 @@
               @click="executeAction(action.key, action.prompt)"
             >
               <component :is="action.icon" class="h-3.5 w-3.5 text-gray-400 flex-shrink-0" />
-              <span>{{ action.label }}</span>
+              <span>{{ $t(`DocsAIExtra.${action.labelKey}`) }}</span>
             </button>
           </div>
 
@@ -69,7 +69,7 @@
             @click="showPromptInput = true"
           >
             <MessageSquare class="h-3.5 w-3.5" />
-            <span>Custom instruction...</span>
+            <span>{{ $t('DocsAIExtra.custom_instruction') }}</span>
           </button>
         </div>
 
@@ -79,7 +79,7 @@
             <textarea
               ref="promptInputRef"
               v-model="customPrompt"
-              placeholder="Tell AI what to write or how to transform the selected text..."
+              :placeholder="$t('DocsAIExtra.prompt_placeholder')"
               class="w-full h-20 px-3 py-2 text-sm bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg resize-none outline-none focus:border-violet-400 dark:focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 text-gray-900 dark:text-gray-100 placeholder-gray-400"
               @keydown.enter.ctrl.prevent="submitCustomPrompt"
               @keydown.escape.prevent="showPromptInput = false"
@@ -89,14 +89,14 @@
                 class="text-[11px] text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
                 @click="showPromptInput = false"
               >
-                Back
+                {{ $t('Commons.button.back') }}
               </button>
               <button
                 class="px-3 py-1.5 text-xs font-medium rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 text-white hover:from-violet-700 hover:to-indigo-700 disabled:opacity-50 transition-all"
                 :disabled="!customPrompt.trim()"
                 @click="submitCustomPrompt"
               >
-                Generate (Ctrl+Enter)
+                {{ $t('DocsAIExtra.generate_shortcut') }}
               </button>
             </div>
           </div>
@@ -127,13 +127,13 @@
             class="mt-3 text-[11px] text-gray-400 hover:text-red-500 transition-colors"
             @click="cancelGeneration"
           >
-            Cancel
+            {{ $t('Commons.button.cancel') }}
           </button>
         </div>
 
         <!-- Generated content preview -->
         <div v-if="generatedContent && !isGenerating" class="p-3">
-          <div class="text-[11px] font-medium text-gray-400 dark:text-gray-500 uppercase tracking-wide mb-2">Preview</div>
+          <div class="text-[11px] font-medium text-gray-400 dark:text-gray-500 uppercase tracking-wide mb-2">{{ $t('FormPlayer.preview') }}</div>
           <div
             class="text-sm text-gray-700 dark:text-gray-200 leading-relaxed max-h-[200px] overflow-y-auto custom-scrollbar whitespace-pre-wrap rounded-lg bg-gray-50 dark:bg-gray-800 p-3 border border-gray-100 dark:border-gray-700"
           >
@@ -145,20 +145,20 @@
               @click="acceptContent"
             >
               <Check class="h-3.5 w-3.5 inline mr-1" />
-              {{ hasSelection ? 'Replace' : 'Insert' }}
+              {{ hasSelection ? $t('DocsFind.replace') : $t('Commons.button.insert') }}
             </button>
             <button
               class="px-3 py-1.5 text-xs font-medium rounded-lg border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
               @click="regenerate"
             >
               <RefreshCw class="h-3.5 w-3.5 inline mr-1" />
-              Retry
+              {{ $t('FormWorkspace.retry') }}
             </button>
             <button
               class="px-3 py-1.5 text-xs font-medium rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
               @click="discardContent"
             >
-              Discard
+              {{ $t('DocsAIExtra.discard') }}
             </button>
           </div>
         </div>
@@ -176,6 +176,8 @@ import {
   Lightbulb, BookOpen,
 } from 'lucide-vue-next';
 import type { Editor } from '@tiptap/vue-3';
+import { useTranslation } from '@/composables/useTranslation';
+const { t: $t } = useTranslation();
 import { generateDocumentContent, streamDocumentContent, type AIWriteAction } from '@/services/ai';
 
 const props = defineProps<{
@@ -196,7 +198,7 @@ const customPrompt = ref('');
 const isGenerating = ref(false);
 const generatedContent = ref('');
 const streamedContent = ref('');
-const generatingLabel = ref('Generating...');
+const generatingLabel = ref('');
 const promptInputRef = ref<HTMLTextAreaElement | null>(null);
 let abortController: AbortController | null = null;
 let lastAction: AIWriteAction = 'generate';
@@ -236,27 +238,27 @@ const floatingStyle = computed(() => {
 // Quick actions for selected text
 interface AIAction {
   key: AIWriteAction;
-  label: string;
+  labelKey: string;
   icon: Component;
   prompt?: string;
 }
 
 const selectionActions: AIAction[] = [
-  { key: 'improve', label: 'Improve writing', icon: markRaw(Wand2) },
-  { key: 'fix_grammar', label: 'Fix grammar', icon: markRaw(SpellCheck) },
-  { key: 'expand', label: 'Make longer', icon: markRaw(ArrowUpRight) },
-  { key: 'shorten', label: 'Make shorter', icon: markRaw(ArrowDownRight) },
-  { key: 'rewrite', label: 'Rewrite', icon: markRaw(PenLine) },
-  { key: 'change_tone', label: 'Change tone', icon: markRaw(BookOpen) },
-  { key: 'summarize', label: 'Summarize', icon: markRaw(FileText) },
-  { key: 'translate', label: 'Translate', icon: markRaw(Languages) },
+  { key: 'improve', labelKey: 'improve', icon: markRaw(Wand2) },
+  { key: 'fix_grammar', labelKey: 'grammar', icon: markRaw(SpellCheck) },
+  { key: 'expand', labelKey: 'longer', icon: markRaw(ArrowUpRight) },
+  { key: 'shorten', labelKey: 'shorter', icon: markRaw(ArrowDownRight) },
+  { key: 'rewrite', labelKey: 'rewrite', icon: markRaw(PenLine) },
+  { key: 'change_tone', labelKey: 'tone', icon: markRaw(BookOpen) },
+  { key: 'summarize', labelKey: 'summarize', icon: markRaw(FileText) },
+  { key: 'translate', labelKey: 'translate', icon: markRaw(Languages) },
 ];
 
 const insertActions: AIAction[] = [
-  { key: 'generate', label: 'Write content', icon: markRaw(PenLine) },
-  { key: 'continue', label: 'Continue writing', icon: markRaw(ArrowUpRight) },
-  { key: 'generate', label: 'Brainstorm ideas', icon: markRaw(Lightbulb), prompt: 'Brainstorm ideas related to the document context' },
-  { key: 'generate', label: 'Add a list', icon: markRaw(ListPlus), prompt: 'Generate a relevant list based on the document context' },
+  { key: 'generate', labelKey: 'write', icon: markRaw(PenLine) },
+  { key: 'continue', labelKey: 'continue', icon: markRaw(ArrowUpRight) },
+  { key: 'generate', labelKey: 'brainstorm', icon: markRaw(Lightbulb), prompt: 'Brainstorm ideas related to the document context' },
+  { key: 'generate', labelKey: 'add_list', icon: markRaw(ListPlus), prompt: 'Generate a relevant list based on the document context' },
 ];
 
 // Actions
@@ -281,7 +283,7 @@ function collapse() {
 async function executeAction(action: AIWriteAction, prompt?: string) {
   lastAction = action;
   lastPrompt = prompt || '';
-  generatingLabel.value = getGeneratingLabel(action);
+  generatingLabel.value = $t('FormBuilderControls.generating');
   isGenerating.value = true;
   generatedContent.value = '';
   streamedContent.value = '';
@@ -373,22 +375,7 @@ function discardContent() {
   showPromptInput.value = false;
 }
 
-function getGeneratingLabel(action: AIWriteAction): string {
-  const labels: Record<AIWriteAction, string> = {
-    generate: 'Writing...',
-    rewrite: 'Rewriting...',
-    expand: 'Expanding...',
-    shorten: 'Shortening...',
-    improve: 'Improving...',
-    fix_grammar: 'Fixing grammar...',
-    change_tone: 'Changing tone...',
-    translate: 'Translating...',
-    summarize: 'Summarizing...',
-    continue: 'Continuing...',
-    update_from_reference: 'Updating...',
-  };
-  return labels[action] || 'Generating...';
-}
+
 
 // Focus prompt input when shown
 watch(showPromptInput, (show) => {

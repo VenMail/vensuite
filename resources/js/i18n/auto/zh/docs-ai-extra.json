@@ -1,0 +1,21 @@
+{
+  "DocsAIExtra": {
+    "writer": "AI 写作助手",
+    "custom_instruction": "自定义指令…",
+    "prompt_placeholder": "告诉 AI 要写什么或如何转换选中的文本…",
+    "generate_shortcut": "生成 (Ctrl+Enter)",
+    "improve": "改进写作",
+    "grammar": "修正语法",
+    "longer": "扩写",
+    "shorter": "缩短",
+    "rewrite": "改写",
+    "tone": "更改语气",
+    "summarize": "总结",
+    "translate": "翻译",
+    "write": "撰写内容",
+    "continue": "继续写作",
+    "brainstorm": "构思创意",
+    "add_list": "添加列表",
+    "discard": "舍弃"
+  }
+}

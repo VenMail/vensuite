@@ -7,6 +7,7 @@ import { useFileStore } from '@/store/files'
 import { useAuthStore } from '@/store/auth'
 import { toast } from '@/composables/useToast'
 import axios from 'axios'
+import { t } from '@/i18n'
 
 const route = useRoute()
 const router = useRouter()
@@ -31,7 +32,7 @@ const fileUrl = computed(() => file.value?.file_url || '')
 const filePublicUrl = computed(() => file.value?.file_public_url || '')
 const downloadUrl = computed(() => file.value?.download_url || '')
 const openOriginalUrl = computed(() => filePublicUrl.value || fileUrl.value)
-const title = computed(() => file.value?.title || file.value?.file_name || 'File')
+const title = computed(() => file.value?.title || file.value?.file_name || t('FileFlowsExtra.file'))
 
 const isPdf = computed(() => fileType.value === 'pdf')
 
@@ -57,10 +58,10 @@ async function loadFile(id: string) {
         requestEmail.value = authStore.email || ''
         return
       }
-      toast.error('File not found')
+      toast.error(t('FileFlowsExtra.file_missing'))
     }
   } catch (e) {
-    toast.error('Failed to load file')
+    toast.error(t('FileFlowsExtra.load_failed'))
   } finally {
     isLoading.value = false
   }
@@ -115,7 +116,7 @@ async function downloadFile() {
       document.body.removeChild(link)
       URL.revokeObjectURL(blobUrl)
     } catch {
-      toast.error('Failed to download file')
+      toast.error(t('FileFlowsExtra.download_failed'))
     }
     return
   }
@@ -136,10 +137,10 @@ async function importPdfToDocument() {
     if (converted?.id) {
       await router.push({ name: 'docs-edit', params: { appFileId: converted.id } })
     } else {
-      toast.error('Failed to import file')
+      toast.error(t('FileFlowsExtra.import_failed'))
     }
   } catch {
-    toast.error('Failed to import file')
+    toast.error(t('FileFlowsExtra.import_failed'))
   } finally {
     importing.value = false
   }
@@ -172,15 +173,15 @@ async function submitAccessRequest() {
     })
     const data = await res.json()
     if (res.ok && (data?.requested || data?.success)) {
-      requestSuccess.value = 'Access request sent. You will receive an email when approved.'
-      toast.success('Access request sent')
+      requestSuccess.value = t('FileFlowsExtra.request_sent')
+      toast.success(t('FileFlowsExtra.request_sent'))
     } else {
-      requestSuccess.value = data?.message || 'Request sent (if the email is valid).'
-      toast.info(requestSuccess.value || '')
+      requestSuccess.value = null
+      toast.error(data?.message || t('FileFlowsExtra.request_failed'))
     }
   } catch (e) {
-    requestSuccess.value = 'Request submitted. Please check your email later.'
-    toast.info(requestSuccess.value || '')
+    requestSuccess.value = null
+    toast.error(t('FileFlowsExtra.request_failed'))
   } finally {
     requestSubmitting.value = false
   }
@@ -246,7 +247,7 @@ onUnmounted(() => {
         </div>
         <form @submit.prevent="submitAccessRequest" class="space-y-3">
           <div>
-            <label class="block text-sm font-medium mb-1">Email</label>
+            <label class="block text-sm font-medium mb-1">{{ $t('FileFlowsExtra.email') }}</label>
             <input v-model="requestEmail" type="email" required class="w-full border rounded px-3 py-2 bg-white dark:bg-gray-950 border-gray-300 dark:border-gray-700" placeholder="you@example.com" />
           </div>
           <div>
@@ -258,8 +259,8 @@ onUnmounted(() => {
             </select>
           </div>
           <div>
-            <label class="block text-sm font-medium mb-1">Message (optional)</label>
-            <textarea v-model="requestMessage" rows="3" class="w-full border rounded px-3 py-2 bg-white dark:bg-gray-950 border-gray-300 dark:border-gray-700" placeholder="Add a note to the owner"></textarea>
+            <label class="block text-sm font-medium mb-1">{{ $t('FileFlowsExtra.message') }}</label>
+            <textarea v-model="requestMessage" rows="3" class="w-full border rounded px-3 py-2 bg-white dark:bg-gray-950 border-gray-300 dark:border-gray-700" :placeholder="$t('FileFlowsExtra.note')"></textarea>
           </div>
           <div class="flex items-center justify-between pt-2">
             <Button type="submit" :disabled="requestSubmitting || !requestEmail" variant="default">
@@ -278,7 +279,7 @@ onUnmounted(() => {
      
     <div v-else class="flex-1 flex items-center justify-center bg-gray-50 dark:bg-gray-950">
       <div class="max-w-6xl w-full p-4 flex items-center justify-center">
-        <iframe v-if="isPdf && pdfBlobUrl" :src="pdfBlobUrl" class="w-full h-[80vh] rounded shadow bg-white" title="PDF Preview" />
+        <iframe v-if="isPdf && pdfBlobUrl" :src="pdfBlobUrl" class="w-full h-[80vh] rounded shadow bg-white" :title="$t('FileFlowsExtra.pdf')" />
         <img v-else-if="isImage() && fileUrl" :src="fileUrl" :alt="title" class="max-h-[80vh] max-w-full object-contain rounded shadow" />
         <video v-else-if="isVideo() && fileUrl" :src="fileUrl" controls class="max-h-[80vh] max-w-full rounded shadow"></video>
         <audio v-else-if="isAudio() && fileUrl" :src="fileUrl" controls class="w-full"></audio>

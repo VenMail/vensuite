@@ -1,0 +1,22 @@
+{
+  "DocsNotices": {
+    "add_content": "Magdagdag ng nilalaman bago mag-save.",
+    "saved": "Na-save ang dokumento",
+    "saved_local": "Na-save sa device ang mga pagbabago at naghihintay na ma-sync.",
+    "save_failed": "Hindi ma-save ang dokumento",
+    "prepare_pdf": "Inihahanda ang PDF para sa pag-print…",
+    "print_opened": "Nabuksan ang print dialog. Piliin ang “Save as PDF”.",
+    "no_export": "Walang nilalamang ie-export",
+    "pdf_failed": "Hindi ma-export ang PDF",
+    "docx_exporting": "Ini-export ang DOCX…",
+    "docx_failed": "Hindi ma-export ang DOCX",
+    "export_failed": "Nabigo ang pag-export",
+    "created": "Nagawa ang dokumento",
+    "create_failed": "Hindi magawa ang dokumento",
+    "load_failed": "Hindi ma-load ang dokumento",
+    "invited": "Naanyayahan ang miyembro",
+    "version_failed": "Hindi ma-load ang nilalaman ng bersyon",
+    "exported": "Na-export ang {format}",
+    "version_loaded": "Na-load ang bersyon {version}"
+  }
+}

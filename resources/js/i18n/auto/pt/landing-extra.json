@@ -1,0 +1,23 @@
+{
+  "LandingExtra": {
+    "office": "Suíte de escritório",
+    "workspace": "Espaço de trabalho",
+    "suite": "Suíte",
+    "trust": "Confiança",
+    "open": "Abrir suíte",
+    "hero_label": "Suíte de escritório para equipes privadas",
+    "hero_title": "Sua suíte de escritório privada.",
+    "hero_copy": "Documentos, planilhas, apresentações, formulários e mais para sua equipe.",
+    "start": "Começar no Venmail",
+    "self_host": "Hospedar por conta própria",
+    "one_suite": "Uma suíte",
+    "tools": "As ferramentas de que sua equipe precisa.",
+    "trust_model": "Modelo de confiança",
+    "trust_title": "A suíte deve permanecer sob seu controle.",
+    "trust_copy": "O Venmail Office vincula o trabalho ao acesso ao espaço e à escolha de implantação, mantendo suas ferramentas sob controle.",
+    "private": "Privacidade por padrão, para o trabalho diário",
+    "best": "Abra espaço para seu melhor trabalho.",
+    "deploy": "Implante do seu jeito",
+    "source": "Código aberto"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "DocsAIExtra": {
+    "writer": "AI Writer",
+    "custom_instruction": "Custom instruction…",
+    "prompt_placeholder": "Tell AI what to write or how to transform the selected text…",
+    "generate_shortcut": "Generate (Ctrl+Enter)",
+    "improve": "Improve writing",
+    "grammar": "Fix grammar",
+    "longer": "Make longer",
+    "shorter": "Make shorter",
+    "rewrite": "Rewrite",
+    "tone": "Change tone",
+    "summarize": "Summarize",
+    "translate": "Translate",
+    "write": "Write content",
+    "continue": "Continue writing",
+    "brainstorm": "Brainstorm ideas",
+    "add_list": "Add a list",
+    "discard": "Discard"
+  }
+}

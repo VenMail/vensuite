@@ -1,0 +1,32 @@
+{
+  "DocsMeetingTemplate": {
+    "meeting": "Mga tala sa pulong",
+    "meeting_title": "[Pamagat ng pulong]",
+    "meeting_goal": "[Opsyonal: layunin ng pulong]",
+    "date_time": "Petsa / oras",
+    "facilitator": "Tagapangasiwa",
+    "name": "[Pangalan]",
+    "attendees": "Mga dumalo",
+    "attendee_names": "[Pangalan 1], [Pangalan 2], [Pangalan 3]",
+    "location": "Lugar",
+    "location_example": "[Zoom / silid / link]",
+    "agenda": "1. Adyenda",
+    "topic_1": "[Paksa 1]",
+    "topic_2": "[Paksa 2]",
+    "discussion": "2. Mga tala sa talakayan",
+    "topic": "[Paksa]:",
+    "points": "[Mahahalagang punto, konteksto at aral]",
+    "decisions": "3. Mga pasya",
+    "decision": "Pasya",
+    "owner": "Responsable",
+    "rationale": "Dahilan",
+    "decision_value": "[Pasya]",
+    "decision_reason": "[Dahilan ng pasya]",
+    "actions": "4. Mga gagawin",
+    "action": "[Gagawin]",
+    "action_details": "Responsable: [Pangalan] • Takdang petsa: [YYYY-MM-DD] • Prayoridad: [Mataas/Katamtaman/Mababa]",
+    "next_meeting": "5. Susunod na pulong",
+    "next_details": "[Petsa/oras] • [Paunang adyenda]",
+    "footer": "Mga tala ni [Pangalan] • [YYYY-MM-DD] • Kontak: [email@example.com]"
+  }
+}

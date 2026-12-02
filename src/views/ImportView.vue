@@ -2,8 +2,8 @@
   <div class="flex flex-col items-center justify-center h-screen bg-gray-50 dark:bg-gray-900 p-8">
     <div v-if="status === 'loading'" class="flex flex-col items-center gap-4 text-center">
       <div class="w-12 h-12 border-4 border-gray-300 border-t-blue-500 rounded-full animate-spin"></div>
-      <p class="text-lg font-medium text-gray-700 dark:text-gray-200">Importing document...</p>
-      <p class="text-sm text-gray-500 dark:text-gray-400">Converting and opening in VenSuite</p>
+      <p class="text-lg font-medium text-gray-700 dark:text-gray-200">{{ $t('FileFlowsExtra.importing') }}</p>
+      <p class="text-sm text-gray-500 dark:text-gray-400">{{ $t('FileFlowsExtra.converting') }}</p>
     </div>
 
     <div v-else-if="status === 'error'" class="flex flex-col items-center gap-4 text-center max-w-md">
@@ -12,7 +12,7 @@
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M12 3a9 9 0 110 18A9 9 0 0112 3z" />
         </svg>
       </div>
-      <p class="text-lg font-medium text-gray-800 dark:text-gray-100">Failed to import document</p>
+      <p class="text-lg font-medium text-gray-800 dark:text-gray-100">{{ $t('FileFlowsExtra.failed_import') }}</p>
       <p class="text-sm text-gray-500 dark:text-gray-400">{{ errorMsg }}</p>
       <div class="flex gap-3 mt-2">
         <a
@@ -21,13 +21,13 @@
           download
           class="inline-flex items-center gap-2 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800"
         >
-          Download file
+          {{ $t('FileFlowsExtra.download') }}
         </a>
         <button
           @click="router.push('/home')"
           class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-md text-sm font-medium hover:bg-blue-700"
         >
-          Go to home
+          {{ $t('FileFlowsExtra.home') }}
         </button>
       </div>
     </div>
@@ -39,6 +39,7 @@ import { onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useFileStore } from '@/store/files'
 import axios from 'axios'
+import { t } from '@/i18n'
 
 const route = useRoute()
 const router = useRouter()
@@ -55,7 +56,7 @@ onMounted(async () => {
 
   if (!fileUrl.value) {
     status.value = 'error'
-    errorMsg.value = 'No file URL was provided.'
+    errorMsg.value = t('FileFlowsExtra.no_file')
     return
   }
 
@@ -68,7 +69,7 @@ onMounted(async () => {
     const mammoth = (window as any).mammoth
     if (!mammoth) {
       status.value = 'error'
-      errorMsg.value = 'Document converter not available. Please try again later.'
+      errorMsg.value = t('FileFlowsExtra.converter')
       return
     }
 
@@ -77,7 +78,7 @@ onMounted(async () => {
 
     if (!html) {
       status.value = 'error'
-      errorMsg.value = 'The document appears to be empty or in an unsupported format.'
+      errorMsg.value = t('FileFlowsExtra.empty')
       return
     }
 
@@ -94,7 +95,7 @@ onMounted(async () => {
 
     if (!saved?.id) {
       status.value = 'error'
-      errorMsg.value = 'Failed to save document to VenSuite.'
+      errorMsg.value = t('FileFlowsExtra.save_error')
       return
     }
 
@@ -104,9 +105,9 @@ onMounted(async () => {
     const isNetworkError = e?.code === 'ERR_NETWORK' || e?.message === 'Network Error'
     const isCors = e?.response === undefined && isNetworkError
     if (isCors) {
-      errorMsg.value = 'Could not fetch the file due to a network or permission error. Download it below.'
+      errorMsg.value = t('FileFlowsExtra.network_error')
     } else {
-      errorMsg.value = 'An unexpected error occurred while importing the document.'
+      errorMsg.value = t('FileFlowsExtra.import_error')
     }
   }
 })

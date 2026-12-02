@@ -1,0 +1,23 @@
+{
+  "LandingExtra": {
+    "office": "Suite kantor",
+    "workspace": "Ruang kerja",
+    "suite": "Suite",
+    "trust": "Kepercayaan",
+    "open": "Buka suite",
+    "hero_label": "Suite kantor untuk tim privat",
+    "hero_title": "Suite kantor pribadi Anda.",
+    "hero_copy": "Dokumen, spreadsheet, presentasi, formulir, dan lainnya untuk tim Anda.",
+    "start": "Mulai di Venmail",
+    "self_host": "Host sendiri",
+    "one_suite": "Satu suite",
+    "tools": "Alat yang dibutuhkan tim Anda.",
+    "trust_model": "Model kepercayaan",
+    "trust_title": "Suite kantor harus tetap dalam kendali Anda.",
+    "trust_copy": "Venmail Office menghubungkan pekerjaan dengan akses ruang kerja dan pilihan penerapan agar tim tetap mengendalikan alatnya.",
+    "private": "Privat secara default, untuk pekerjaan sehari-hari",
+    "best": "Beri ruang untuk karya terbaik Anda.",
+    "deploy": "Terapkan sesuai kebutuhan",
+    "source": "Sumber terbuka"
+  }
+}

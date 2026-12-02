@@ -15,14 +15,14 @@
     <div class="block-item__handle-container absolute left-0 top-0 -ml-12 flex items-start gap-1 opacity-0 group-hover:opacity-100 transition-opacity pt-3">
       <button
         class="block-item__drag-handle p-1.5 rounded hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 cursor-grab active:cursor-grabbing"
-        title="Drag to reorder"
+        :title="$t('FormBlockExtra.drag')" :aria-label="$t('FormBlockExtra.drag')"
         @mousedown="isDragging = true"
       >
         <GripVertical class="w-4 h-4" />
       </button>
       <button
         class="block-item__add-button p-1.5 rounded hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300"
-        title="Add block below"
+        :title="$t('FormBlockExtra.add_below')" :aria-label="$t('FormBlockExtra.add_below')"
         @click="$emit('insert-below', block.id)"
       >
         <Plus class="w-4 h-4" />
@@ -78,7 +78,7 @@
               class="rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500 dark:bg-gray-700"
               @change="handleUpdate"
             />
-            <span>Required</span>
+            <span>{{ $t('FormPlayer.required') }}</span>
           </label>
         </div>
 
@@ -96,7 +96,7 @@
             <textarea
               v-else-if="localBlock.type === 'long'"
               rows="3"
-              placeholder="Long answer text..."
+              :placeholder="$t('FormBlockExtra.long_answer')"
               disabled
               class="w-full px-3 py-2 rounded-md border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-900 text-gray-500 dark:text-gray-400 text-sm resize-none"
             />
@@ -128,7 +128,7 @@
               <input
                 v-model="localBlock.options![index]"
                 type="text"
-                :placeholder="`Option ${index + 1}`"
+                :placeholder="$t('FormBlockExtra.option', { number: index + 1 })"
                 class="flex-1 px-2 py-1 text-sm bg-transparent border-none outline-none text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500"
                 @input="handleUpdate"
                 @keydown.enter.prevent="addOption(index + 1)"
@@ -190,21 +190,21 @@
       >
         <button
           class="p-1.5 rounded hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
-          title="Move up"
+          :title="$t('Avnac.move_up')" :aria-label="$t('Avnac.move_up')"
           @click="$emit('move-up', block.id)"
         >
           <ChevronUp class="w-4 h-4" />
         </button>
         <button
           class="p-1.5 rounded hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
-          title="Move down"
+          :title="$t('Avnac.move_down')" :aria-label="$t('Avnac.move_down')"
           @click="$emit('move-down', block.id)"
         >
           <ChevronDown class="w-4 h-4" />
         </button>
         <button
           class="p-1.5 rounded hover:bg-red-100 dark:hover:bg-red-900/30 text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400"
-          title="Delete block"
+          :title="$t('Commons.button.delete')" :aria-label="$t('Commons.button.delete')"
           @click="handleDelete"
         >
           <Trash2 class="w-4 h-4" />
@@ -233,6 +233,7 @@
 
 <script setup lang="ts">
 import { ref, watch, nextTick } from "vue";
+import { t } from "@/i18n";
 import {
   GripVertical,
   Plus,
@@ -297,59 +298,21 @@ if (
   (localBlock.value.category === "choice" || localBlock.value.category === "choices") &&
   (!localBlock.value.options || localBlock.value.options.length === 0)
 ) {
-  localBlock.value.options = ["Option 1"];
+  localBlock.value.options = [t("FormBlockExtra.option", { number: 1 })];
 }
 
-const getPlaceholder = () => {
-  const placeholders: Record<BlockType, string> = {
-    number: "Number",
-    calculated: "Calculation",
-    short: "Type your question here...",
-    long: "Type your question here...",
-    email: "What's your email address?",
-    phone: "What's your phone number?",
-    date: "Select a date",
-    time: "Select a time",
-    radio: "Choose one option",
-    checkbox: "Select all that apply",
-    select: "Select from dropdown",
-    rating: "Rate from 1 to 5",
-    slider: "Slide to select",
-    file: "Upload a file",
-    yesno: "Yes or No?",
-  };
-  return placeholders[localBlock.value.type] || "Type your question...";
-};
+const getPlaceholder = () => t("FormBlockExtra.question_placeholder");
 
 const getInputPlaceholder = () => {
   const placeholders: Record<string, string> = {
-    short: "Short answer text",
+    short: t("FormBlockExtra.short_answer"),
     email: "email@example.com",
     phone: "+1 (555) 000-0000",
   };
-  return placeholders[localBlock.value.type] || "Your answer";
+  return placeholders[localBlock.value.type] || t("FormBlockExtra.your_answer");
 };
 
-const getBlockLabel = () => {
-  const labels: Record<BlockType, string> = {
-    number: "Number",
-    calculated: "Calculation",
-    short: "Short Text",
-    long: "Long Text",
-    email: "Email",
-    phone: "Phone",
-    date: "Date",
-    time: "Time",
-    radio: "Multiple Choice",
-    checkbox: "Checkboxes",
-    select: "Dropdown",
-    rating: "Rating",
-    slider: "Slider",
-    file: "File Upload",
-    yesno: "Yes/No",
-  };
-  return labels[localBlock.value.type];
-};
+const getBlockLabel = () => t(`FormQuestionPicker.${localBlock.value.type}`);
 
 const getBlockIcon = () => {
   const icons: Record<BlockType, any> = {
@@ -441,7 +404,7 @@ const addOption = (atIndex?: number) => {
     localBlock.value.options = [];
   }
   const index = atIndex ?? localBlock.value.options.length;
-  localBlock.value.options.splice(index, 0, `Option ${localBlock.value.options.length + 1}`);
+  localBlock.value.options.splice(index, 0, t("FormBlockExtra.option", { number: localBlock.value.options.length + 1 }));
   handleUpdate();
 };
 
@@ -482,7 +445,7 @@ const handleTypeChange = (newType: BlockType) => {
     oldCategory !== "choice" &&
     oldCategory !== "choices"
   ) {
-    localBlock.value.options = ["Option 1"];
+    localBlock.value.options = [t("FormBlockExtra.option", { number: 1 })];
   }
   
   showTypeMenu.value = false;

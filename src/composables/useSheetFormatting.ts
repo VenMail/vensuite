@@ -1,3 +1,4 @@
+import { t } from '@/i18n'
 import { ref } from 'vue'
 import { toast } from '@/composables/useToast'
 
@@ -17,7 +18,7 @@ export function useSheetFormatting(vtableRef: any) {
   const validationValue1 = ref('')
   const validationValue2 = ref('')
   const validationInputMessage = ref('')
-  const validationErrorMessage = ref('Invalid input')
+  const validationErrorMessage = ref(t('SheetOperations.invalid_input'))
   const validationShowInputMessage = ref(true)
   const validationShowErrorMessage = ref(true)
 
@@ -143,7 +144,7 @@ export function useSheetFormatting(vtableRef: any) {
     const sheet = getActiveSheet()
     const selection = getSelection(sheet)
     if (!sheet || !selection) {
-      toast.error('Select one or more cells first')
+      toast.error(t('SheetControlsExtra.select_cells'))
       return false
     }
 
@@ -186,7 +187,7 @@ export function useSheetFormatting(vtableRef: any) {
     const sheet = getActiveSheet()
     const selection = getSelection(sheet)
     if (!sheet || !selection) {
-      toast.error('Select one or more cells first')
+      toast.error(t('SheetControlsExtra.select_cells'))
       return
     }
 
@@ -209,7 +210,7 @@ export function useSheetFormatting(vtableRef: any) {
         else next.fontWeight = 'bold'
         return next
       },
-      isActive ? 'Bold removed' : 'Bold applied',
+      isActive ? t('SheetOperations.formatting_updated') : t('SheetOperations.formatting_updated'),
     )
   }
 
@@ -222,7 +223,7 @@ export function useSheetFormatting(vtableRef: any) {
         else next.fontStyle = 'italic'
         return next
       },
-      isActive ? 'Italic removed' : 'Italic applied',
+      isActive ? t('SheetOperations.formatting_updated') : t('SheetOperations.formatting_updated'),
     )
   }
 
@@ -240,7 +241,7 @@ export function useSheetFormatting(vtableRef: any) {
         }
         return next
       },
-      isActive ? 'Underline removed' : 'Underline applied',
+      isActive ? t('SheetOperations.formatting_updated') : t('SheetOperations.formatting_updated'),
     )
   }
 
@@ -258,7 +259,7 @@ export function useSheetFormatting(vtableRef: any) {
         }
         return next
       },
-      isActive ? 'Strikethrough removed' : 'Strikethrough applied',
+      isActive ? t('SheetOperations.formatting_updated') : t('SheetOperations.formatting_updated'),
     )
   }
 
@@ -269,7 +270,7 @@ export function useSheetFormatting(vtableRef: any) {
     validationValue1.value = ''
     validationValue2.value = ''
     validationInputMessage.value = ''
-    validationErrorMessage.value = 'Invalid input'
+    validationErrorMessage.value = t('SheetOperations.invalid_input')
     validationShowInputMessage.value = true
     validationShowErrorMessage.value = true
   }
@@ -330,7 +331,7 @@ export function useSheetFormatting(vtableRef: any) {
     const sheet = getActiveSheet()
     const selectionValues = getSelectionValues(sheet)
     if (!sheet || selectionValues.length === 0) {
-      toast.error('Select one or more cells first')
+      toast.error(t('SheetControlsExtra.select_cells'))
       return
     }
 
@@ -359,11 +360,11 @@ export function useSheetFormatting(vtableRef: any) {
     if (firstInvalid) {
       const target = firstInvalid as { row: number; col: number }
       getTableInstance(sheet)?.selectCells?.({ row: target.row, col: target.col })
-      toast.error(validationErrorMessage.value || `${invalidCount} cells failed validation`)
+      toast.error(validationErrorMessage.value || t('SheetOperations.validation_failed', { count: invalidCount }))
       return
     }
 
-    toast.success('Selection passed validation')
+    toast.success(t('SheetOperations.validation_passed'))
   }
 
   function handleNumberFormat() {
@@ -414,7 +415,7 @@ export function useSheetFormatting(vtableRef: any) {
     const sheet = getActiveSheet()
     const selectionValues = getSelectionValues(sheet)
     if (!sheet || selectionValues.length === 0) {
-      toast.error('Select one or more cells first')
+      toast.error(t('SheetControlsExtra.select_cells'))
       return
     }
 
@@ -428,10 +429,10 @@ export function useSheetFormatting(vtableRef: any) {
 
     numberFormatOpen.value = false
     if (updated === 0) {
-      toast.info('No numeric cells were selected')
+      toast.info(t('SheetOperations.no_numeric'))
       return
     }
-    toast.success(`Formatted ${updated} cell${updated === 1 ? '' : 's'}`)
+    toast.success(t('SheetOperations.formatted', { count: updated }))
   }
 
   function handleConditionalFormat() {
@@ -488,7 +489,7 @@ export function useSheetFormatting(vtableRef: any) {
     const sheet = getActiveSheet()
     const selectionValues = getSelectionValues(sheet)
     if (!sheet || selectionValues.length === 0) {
-      toast.error('Select one or more cells first')
+      toast.error(t('SheetControlsExtra.select_cells'))
       return
     }
 
@@ -554,14 +555,14 @@ export function useSheetFormatting(vtableRef: any) {
     })
 
     conditionalFormatOpen.value = false
-    toast.success('Conditional formatting applied')
+    toast.success(t('SheetOperations.conditional_applied'))
   }
 
   function clearConditionalFormats() {
     const sheet = getActiveSheet()
     const selection = getSelection(sheet)
     if (!sheet || !selection) {
-      toast.error('Select one or more cells first')
+      toast.error(t('SheetControlsExtra.select_cells'))
       return
     }
 
@@ -572,7 +573,7 @@ export function useSheetFormatting(vtableRef: any) {
         applyRenderedStyle(row, col, sheet)
       }
     }
-    toast.success('Conditional formatting cleared')
+    toast.success(t('SheetOperations.conditional_cleared'))
   }
 
   // Font color
@@ -587,7 +588,7 @@ export function useSheetFormatting(vtableRef: any) {
         }
         return next
       },
-      'Font color applied',
+      t('SheetOperations.formatting_updated'),
     )
   }
 
@@ -603,7 +604,7 @@ export function useSheetFormatting(vtableRef: any) {
         }
         return next
       },
-      'Fill color applied',
+      t('SheetOperations.formatting_updated'),
     )
   }
 
@@ -611,7 +612,7 @@ export function useSheetFormatting(vtableRef: any) {
   function handleAlign(align: 'left' | 'center' | 'right') {
     updateManualStyle(
       current => ({ ...current, textAlign: align }),
-      `Aligned ${align}`,
+      t('SheetOperations.formatting_updated'),
     )
   }
 
@@ -619,7 +620,7 @@ export function useSheetFormatting(vtableRef: any) {
   function handleVerticalAlign(verticalAlign: 'top' | 'middle' | 'bottom') {
     updateManualStyle(
       current => ({ ...current, verticalAlign }),
-      `Vertical align ${verticalAlign}`,
+      t('SheetOperations.formatting_updated'),
     )
   }
 
@@ -651,7 +652,7 @@ export function useSheetFormatting(vtableRef: any) {
         }
         return next
       },
-      borderType === 'none' ? 'Borders cleared' : `${borderType} border applied`,
+      borderType === 'none' ? t('SheetOperations.formatting_updated') : t('SheetOperations.formatting_updated'),
     )
   }
 

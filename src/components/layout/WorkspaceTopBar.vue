@@ -54,8 +54,8 @@
         v-if="collapsible"
         variant="ghost"
         size="icon"
-        :aria-label="isCollapsed ? 'Expand header details' : 'Collapse header details'"
-        :title="isCollapsed ? 'Expand header details' : 'Collapse header details'"
+        :aria-label="isCollapsed ? $t('WorkspaceExtra.expand_header') : $t('WorkspaceExtra.collapse_header')"
+        :title="isCollapsed ? $t('WorkspaceExtra.expand_header') : $t('WorkspaceExtra.collapse_header')"
         @click="toggleDetails"
       >
         <ChevronDown v-if="isCollapsed" class="h-4 w-4" />
@@ -70,7 +70,7 @@
         :class="navigationButtonClass"
         :disabled="!canNavigateUp"
         aria-label="Up one level"
-        title="Up one level"
+        :title="$t('WorkspaceExtra.up_level')"
         @click="$emit('navigate-up')"
       >
         <ArrowUp class="h-3 w-3 text-primary-600" />
@@ -157,7 +157,7 @@
             <!-- Header -->
             <div class="px-3 py-2 bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-gray-700 dark:text-gray-300">More Actions</span>
+                <span class="text-xs font-medium text-gray-700 dark:text-gray-300">{{ $t('WorkspaceExtra.more_actions') }}</span>
                 <Button
                   variant="ghost"
                   size="sm"
@@ -235,7 +235,7 @@
               :class="navigationButtonClass"
               :disabled="!canNavigateUp"
               aria-label="Up one level"
-              title="Up one level"
+              :title="$t('WorkspaceExtra.up_level')"
               @click="$emit('navigate-up')"
             >
               <ArrowUp class="h-3 w-3 text-primary-600" />
@@ -301,8 +301,8 @@
           v-if="collapsible"
           variant="ghost"
           size="icon"
-          :aria-label="isCollapsed ? 'Expand header details' : 'Collapse header details'"
-          :title="isCollapsed ? 'Expand header details' : 'Collapse header details'"
+          :aria-label="isCollapsed ? $t('WorkspaceExtra.expand_header') : $t('WorkspaceExtra.collapse_header')"
+          :title="isCollapsed ? $t('WorkspaceExtra.expand_header') : $t('WorkspaceExtra.collapse_header')"
           @click="toggleDetails"
         >
           <ChevronDown v-if="isCollapsed" class="h-4 w-4" />
@@ -369,7 +369,7 @@
             :class="navigationButtonClass"
             :disabled="!canNavigateUp"
             aria-label="Up one level"
-            title="Up one level"
+            :title="$t('WorkspaceExtra.up_level')"
             @click="$emit('navigate-up')"
           >
             <ArrowUp class="h-4 w-4 text-primary-600" />
@@ -427,8 +427,8 @@
           v-if="collapsible"
           variant="ghost"
           size="icon"
-          :aria-label="isCollapsed ? 'Expand header details' : 'Collapse header details'"
-          :title="isCollapsed ? 'Expand header details' : 'Collapse header details'"
+          :aria-label="isCollapsed ? $t('WorkspaceExtra.expand_header') : $t('WorkspaceExtra.collapse_header')"
+          :title="isCollapsed ? $t('WorkspaceExtra.expand_header') : $t('WorkspaceExtra.collapse_header')"
           @click="toggleDetails"
         >
           <ChevronDown v-if="isCollapsed" class="h-4 w-4" />

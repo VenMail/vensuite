@@ -1,0 +1,22 @@
+{
+  "DocsNotices": {
+    "add_content": "Añade contenido antes de guardar.",
+    "saved": "Documento guardado",
+    "saved_local": "Cambios guardados localmente y pendientes de sincronización.",
+    "save_failed": "No se pudo guardar el documento",
+    "prepare_pdf": "Preparando PDF para imprimir…",
+    "print_opened": "Se abrió la impresión. Selecciona «Guardar como PDF».",
+    "no_export": "No hay contenido para exportar",
+    "pdf_failed": "No se pudo exportar el PDF",
+    "docx_exporting": "Exportando DOCX…",
+    "docx_failed": "No se pudo exportar el DOCX",
+    "export_failed": "Error al exportar",
+    "created": "Documento creado",
+    "create_failed": "No se pudo crear el documento",
+    "load_failed": "No se pudo cargar el documento",
+    "invited": "Miembro invitado",
+    "version_failed": "No se pudo cargar esta versión",
+    "exported": "{format} exportado",
+    "version_loaded": "Versión {version} cargada"
+  }
+}

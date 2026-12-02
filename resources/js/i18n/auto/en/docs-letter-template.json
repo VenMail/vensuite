@@ -1,0 +1,18 @@
+{
+  "DocsLetterTemplate": {
+    "your_name": "[Your Name]",
+    "your_street": "123 Your Street",
+    "city": "City, State 12345",
+    "contact": "your.email@example.com • (555) 123-4567",
+    "date": "[Current Date]",
+    "recipient": "Recipient Name",
+    "job_company": "Title, Company Name",
+    "company_street": "123 Company Street",
+    "greeting": "Dear [Recipient Name],",
+    "intro": "I am writing to express my strong interest in [position/opportunity]. With [X years] of experience in [field] and a proven track record in [key achievement], I am confident I can contribute meaningfully to [organization/goal].",
+    "experience": "At [Current Company], I have [specific accomplishment with quantifiable result]. This experience has strengthened my expertise in [relevant skills] and prepared me to excel in [target role/objective].",
+    "interest": "I am particularly drawn to [specific aspect] and believe my [unique qualification] aligns perfectly with your needs. I would welcome the opportunity to discuss how I can contribute to [specific goal].",
+    "thanks": "Thank you for your consideration. I look forward to speaking with you soon.",
+    "closing": "Sincerely,"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "FormResponseExtra": {
+    "auto_sync": "Auto-sync",
+    "total_responses": "Total responses",
+    "showing_count": "Showing {shown} of {total} responses",
+    "page_count": "Page {page} of {total}",
+    "response_id": "Response #{id}",
+    "paid": "Paid",
+    "requires_action": "Requires action",
+    "pending": "Pending",
+    "cancelled": "Cancelled",
+    "download_file": "Download file",
+    "untitled_question": "Untitled question",
+    "submitted_at": "Submitted at",
+    "payment_status": "Payment status",
+    "question_id": "Question {id}"
+  }
+}

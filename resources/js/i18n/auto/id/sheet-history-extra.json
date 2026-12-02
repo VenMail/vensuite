@@ -1,0 +1,31 @@
+{
+  "SheetHistoryExtra": {
+    "close": "Tutup riwayat versi",
+    "title": "Riwayat versi",
+    "description": "Bandingkan versi tersimpan dengan spreadsheet saat ini.",
+    "loading": "Memuat riwayat versi…",
+    "empty": "Belum ada versi sebelumnya.",
+    "version": "Versi {number}",
+    "loading_selected": "Memuat versi terpilih…",
+    "current_sheet": "Spreadsheet saat ini",
+    "live_workbook": "Buku kerja aktif di editor",
+    "unavailable_summary": "Versi ini tidak dapat diringkas.",
+    "change_summary": "Ringkasan perubahan",
+    "comparison_description": "Perbandingan struktur versi terpilih dengan buku kerja saat ini.",
+    "size_delta": "Selisih ukuran: {size}",
+    "added": "Ditambahkan",
+    "changed": "Diubah",
+    "removed": "Dihapus",
+    "unchanged": "Tidak berubah",
+    "no_added": "Tidak ada lembar tambahan",
+    "no_changed": "Tidak ada lembar yang diubah",
+    "no_removed": "Tidak ada lembar yang dihapus",
+    "no_unchanged": "Tidak ada lembar yang tetap",
+    "unavailable_comparison": "Data perbandingan tidak tersedia untuk versi ini.",
+    "change_note": "Catatan perubahan",
+    "select_version": "Pilih versi untuk dibandingkan dengan spreadsheet saat ini.",
+    "sheet_count": "Lembar: {count}",
+    "filled_count": "Sel terisi: {count}",
+    "summary_unavailable": "Ringkasan tidak tersedia."
+  }
+}

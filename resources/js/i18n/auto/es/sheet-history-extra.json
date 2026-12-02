@@ -1,0 +1,31 @@
+{
+  "SheetHistoryExtra": {
+    "close": "Cerrar historial de versiones",
+    "title": "Historial de versiones",
+    "description": "Compara una versión guardada con la hoja actual.",
+    "loading": "Cargando historial de versiones…",
+    "empty": "Aún no hay versiones anteriores.",
+    "version": "Versión {number}",
+    "loading_selected": "Cargando versión seleccionada…",
+    "current_sheet": "Hoja de cálculo actual",
+    "live_workbook": "Libro activo cargado en el editor",
+    "unavailable_summary": "No se pudo resumir esta versión.",
+    "change_summary": "Resumen de cambios",
+    "comparison_description": "Comparación estructural entre la versión seleccionada y el libro actual.",
+    "size_delta": "Diferencia de tamaño: {size}",
+    "added": "Añadidas",
+    "changed": "Modificadas",
+    "removed": "Eliminadas",
+    "unchanged": "Sin cambios",
+    "no_added": "No hay hojas añadidas",
+    "no_changed": "No hay hojas modificadas",
+    "no_removed": "No hay hojas eliminadas",
+    "no_unchanged": "No hay hojas sin cambios",
+    "unavailable_comparison": "No hay datos de comparación para esta versión.",
+    "change_note": "Nota del cambio",
+    "select_version": "Selecciona una versión para compararla con la hoja actual.",
+    "sheet_count": "Hojas: {count}",
+    "filled_count": "Celdas rellenadas: {count}",
+    "summary_unavailable": "Resumen no disponible."
+  }
+}

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue';
+import { getLocale, t } from '@/i18n';
 import { signingApi, type SigningRequestSummary } from '@/services/signing';
 import {
   filterSigningRequests,
@@ -61,12 +62,12 @@ const isDeleting = ref(false);
 const fileInputRef = ref<HTMLInputElement | null>(null);
 
 const statusConfig: Record<string, { label: string; icon: typeof Clock; class: string }> = {
-  draft: { label: 'Draft', icon: FileText, class: 'bg-gray-100 text-gray-600' },
-  pending: { label: 'Pending', icon: Clock, class: 'bg-amber-100 text-amber-700' },
-  partially_signed: { label: 'Partially Signed', icon: Clock, class: 'bg-blue-100 text-blue-700' },
-  completed: { label: 'Completed', icon: CheckCircle2, class: 'bg-green-100 text-green-700' },
-  declined: { label: 'Declined', icon: AlertCircle, class: 'bg-red-100 text-red-700' },
-  expired: { label: 'Expired', icon: AlertCircle, class: 'bg-gray-100 text-gray-500' },
+  draft: { label: 'SigningDashboard.draft', icon: FileText, class: 'bg-gray-100 text-gray-600' },
+  pending: { label: 'FormResponseExtra.pending', icon: Clock, class: 'bg-amber-100 text-amber-700' },
+  partially_signed: { label: 'SigningDashboard.partial', icon: Clock, class: 'bg-blue-100 text-blue-700' },
+  completed: { label: 'SigningDashboard.completed', icon: CheckCircle2, class: 'bg-green-100 text-green-700' },
+  declined: { label: 'SigningDashboard.declined', icon: AlertCircle, class: 'bg-red-100 text-red-700' },
+  expired: { label: 'SigningDashboard.expired', icon: AlertCircle, class: 'bg-gray-100 text-gray-500' },
 };
 
 function getStatusConfig(status: string) {
@@ -92,7 +93,7 @@ async function fetchRequests() {
     const response = await signingApi.listSigningRequests(1, 50);
     requests.value = response.data;
   } catch (e: any) {
-    error.value = e?.data?.message || e?.message || 'Failed to load signing requests';
+    error.value = e?.data?.message || e?.message || t('SigningDashboard.loading_error');
   } finally {
     isLoading.value = false;
   }
@@ -147,22 +148,22 @@ function removeSendSigner(index: number) {
 
 async function handleUpload() {
   if (!uploadFile.value) {
-    toast.error('Please select a document to upload');
+    toast.error(t('SigningDashboard.upload_select'));
     return;
   }
   if (!uploadName.value.trim()) {
-    toast.error('Please enter a document name');
+    toast.error(t('SigningDashboard.name_required'));
     return;
   }
 
   const validSigners = uploadSigners.value.filter(s => s.email.trim());
   if (validSigners.length === 0) {
-    toast.error('At least one signer is required');
+    toast.error(t('SigningDashboard.signer_needed'));
     return;
   }
   for (const s of validSigners) {
     if (!/^[^\s@]+@[^^\s@]+\.[^\s@]+$/.test(s.email)) {
-      toast.error(`Invalid email: ${s.email}`);
+      toast.error(t('SigningDashboard.invalid_email', { email: s.email }));
       return;
     }
   }
@@ -177,7 +178,7 @@ async function handleUpload() {
       send_email: false,
     });
 
-    toast.success('Document uploaded. Opening editor...');
+    toast.success(t('SigningDashboard.upload_open'));
     showUploadDialog.value = false;
 
     // Open the signing editor in a new tab
@@ -188,7 +189,7 @@ async function handleUpload() {
     // Refresh list
     await fetchRequests();
   } catch (e: any) {
-    toast.error(e?.data?.message || 'Failed to upload document');
+    toast.error(e?.data?.message || t('SigningDashboard.upload_error'));
   } finally {
     isUploading.value = false;
   }
@@ -196,7 +197,7 @@ async function handleUpload() {
 
 async function signSelf(req: SigningRequestSummary) {
   if (!currentUserEmail.value) {
-    toast.error('Unable to determine your email. Please ensure you are logged in.');
+    toast.error(t('SigningDashboard.login_needed'));
     return;
   }
 
@@ -219,15 +220,15 @@ async function signSelf(req: SigningRequestSummary) {
     // Get the signer URL for the current user
     const result = await signingApi.getSignerUrl(req.id, currentUserEmail.value);
     if (result.signing_url) {
-      toast.success('Opening signing view...');
+      toast.success(t('SigningDashboard.open_signing'));
       window.open(result.signing_url, '_blank');
     } else {
-      toast.error('Could not retrieve signing URL');
+      toast.error(t('SigningDashboard.signing_url_error'));
     }
 
     await fetchRequests();
   } catch (e: any) {
-    toast.error(e?.data?.message || 'Failed to start self-signing');
+    toast.error(e?.data?.message || t('SigningDashboard.self_error'));
   } finally {
     isSigningSelf.value = false;
   }
@@ -250,12 +251,12 @@ async function handleSend() {
 
   const validSigners = sendSigners.value.filter(s => s.email.trim());
   if (validSigners.length === 0) {
-    toast.error('At least one signer is required');
+    toast.error(t('SigningDashboard.signer_needed'));
     return;
   }
   for (const s of validSigners) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email)) {
-      toast.error(`Invalid email: ${s.email}`);
+      toast.error(t('SigningDashboard.invalid_email', { email: s.email }));
       return;
     }
   }
@@ -267,11 +268,11 @@ async function handleSend() {
       validSigners.map(s => ({ name: s.name.trim() || s.email.split('@')[0], email: s.email.trim() })),
       true
     );
-    toast.success('Signing invitations sent');
+    toast.success(t('SigningDashboard.sent'));
     showSendDialog.value = false;
     await fetchRequests();
   } catch (e: any) {
-    toast.error(e?.data?.message || 'Failed to send signing request');
+    toast.error(e?.data?.message || t('SigningDashboard.send_error'));
   } finally {
     isSending.value = false;
   }
@@ -282,11 +283,11 @@ async function handleDelete() {
   isDeleting.value = true;
   try {
     await signingApi.deleteSigningRequest(deleteTarget.value.id);
-    toast.success('Signing request deleted');
+    toast.success(t('SigningDashboard.deleted'));
     deleteTarget.value = null;
     await fetchRequests();
   } catch (e: any) {
-    toast.error(e?.data?.message || 'Failed to delete');
+    toast.error(e?.data?.message || t('SigningDashboard.delete_error'));
   } finally {
     isDeleting.value = false;
   }
@@ -309,7 +310,7 @@ async function openSignerUrl(req: SigningRequestSummary) {
       window.open(result.signing_url, '_blank');
     }
   } catch (e: any) {
-    toast.error(e?.data?.message || 'Could not get signing URL');
+    toast.error(e?.data?.message || t('SigningDashboard.signing_url_error'));
   }
 }
 
@@ -320,25 +321,25 @@ async function refreshStatus(req: SigningRequestSummary) {
     if (index >= 0) {
       requests.value[index] = updated;
     }
-    toast.success('Status updated');
+    toast.success(t('SigningDashboard.status_updated'));
   } catch (e: any) {
-    toast.error(e?.data?.message || 'Failed to refresh status');
+    toast.error(e?.data?.message || t('SigningDashboard.status_error'));
   }
 }
 
 function formatDate(dateStr: string | null): string {
   if (!dateStr) return '—';
   const d = new Date(dateStr);
-  return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+  return d.toLocaleDateString(getLocale(), { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
 function signerStatusSummary(signers: SigningRequestSummary['signers']): string {
-  if (!signers || signers.length === 0) return 'No signers';
+  if (!signers || signers.length === 0) return t('SigningDashboard.no_signers');
   const completed = signers.filter(s => s.status === 'completed').length;
   const declined = signers.filter(s => s.status === 'declined').length;
-  if (declined > 0) return `${declined} declined`;
-  if (completed === signers.length) return 'All signed';
-  return `${completed}/${signers.length} signed`;
+  if (declined > 0) return t('SigningDashboard.declined_count', { count: declined });
+  if (completed === signers.length) return t('SigningDashboard.all_signed');
+  return t('SigningDashboard.signed_count', { completed, total: signers.length });
 }
 
 onMounted(() => {
@@ -358,25 +359,25 @@ onMounted(() => {
       <div>
         <h1 class="flex items-center gap-2 text-xl font-bold text-gray-900 dark:text-white">
           <PenTool class="h-5 w-5 text-cyan-600" />
-          Document signing
+          {{ t('SigningDashboard.title') }}
         </h1>
-        <p class="mt-0.5 text-sm text-gray-500 dark:text-gray-400">Prepare, send, and download signed documents.</p>
+        <p class="mt-0.5 text-sm text-gray-500 dark:text-gray-400">{{ t('SigningDashboard.subtitle') }}</p>
       </div>
       <div class="grid grid-cols-4 gap-2 sm:gap-3">
         <div class="rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 dark:border-gray-700 dark:bg-gray-800">
-          <p class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">All</p>
+          <p class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ t('FormWorkspace.all') }}</p>
           <p class="text-lg font-bold text-gray-900 dark:text-white">{{ stats.all }}</p>
         </div>
         <div class="rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 dark:border-gray-700 dark:bg-gray-800">
-          <p class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">Drafts</p>
+          <p class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ t('SigningDashboard.drafts') }}</p>
           <p class="text-lg font-bold text-gray-900 dark:text-white">{{ stats.drafts }}</p>
         </div>
         <div class="rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 dark:border-gray-700 dark:bg-gray-800">
-          <p class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">Pending</p>
+          <p class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ t('FormResponseExtra.pending') }}</p>
           <p class="text-lg font-bold text-gray-900 dark:text-white">{{ stats.pending }}</p>
         </div>
         <div class="rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 dark:border-gray-700 dark:bg-gray-800">
-          <p class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">Signed</p>
+          <p class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ t('SigningDashboard.signed') }}</p>
           <p class="text-lg font-bold text-gray-900 dark:text-white">{{ stats.signed }}</p>
         </div>
       </div>
@@ -393,14 +394,14 @@ onMounted(() => {
         <AlertCircle class="w-12 h-12 text-red-400 mb-3" />
         <p class="text-red-600 font-medium">{{ error }}</p>
         <button class="mt-4 px-4 py-2 text-sm bg-gray-100 hover:bg-gray-200 rounded-lg" @click="fetchRequests">
-          Try again
+          {{ t('Avnac.retry') }}
         </button>
       </div>
 
       <div v-else class="mx-auto grid max-w-7xl grid-cols-1 gap-4 xl:grid-cols-[minmax(20rem,0.8fr)_minmax(0,2fr)]">
         <section class="h-fit rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-5">
-          <h2 class="text-sm font-semibold text-gray-900 dark:text-white">Send for signing</h2>
-          <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Signer email is required before sending.</p>
+          <h2 class="text-sm font-semibold text-gray-900 dark:text-white">{{ t('SigningDashboard.send_signing') }}</h2>
+          <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ t('SigningDashboard.signer_required') }}</p>
           <button
             class="mt-5 flex w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-200 px-5 py-8 text-center transition hover:border-cyan-400 hover:bg-cyan-50/50 dark:border-gray-700 dark:hover:bg-cyan-400/5"
             @click="openUploadDialog"
@@ -408,34 +409,34 @@ onMounted(() => {
             <span class="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-cyan-50 text-cyan-700 dark:bg-cyan-400/10 dark:text-cyan-300">
               <Upload class="h-5 w-5" />
             </span>
-            <span class="text-sm font-semibold text-gray-900 dark:text-white">Upload document</span>
-            <span class="mt-1 text-xs text-gray-500 dark:text-gray-400">PDF or DOCX</span>
+            <span class="text-sm font-semibold text-gray-900 dark:text-white">{{ t('SigningDashboard.upload_doc') }}</span>
+            <span class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ t('SigningDashboard.doc_format') }}</span>
           </button>
           <div class="mt-5 rounded-lg border border-gray-100 bg-gray-50 p-3 text-sm text-gray-600 dark:border-gray-800 dark:bg-gray-800/70 dark:text-gray-300">
-            <p class="font-medium text-gray-900 dark:text-white">Draft documents</p>
-            <p class="mt-1">Fields must be prepared before invitations are sent.</p>
+            <p class="font-medium text-gray-900 dark:text-white">{{ t('SigningDashboard.draft_docs') }}</p>
+            <p class="mt-1">{{ t('SigningDashboard.draft_help') }}</p>
           </div>
         </section>
 
         <section class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
           <div class="flex flex-col gap-3 border-b border-gray-200 px-4 py-4 dark:border-gray-800 sm:flex-row sm:items-center sm:justify-between sm:px-5">
             <div>
-              <h2 class="text-sm font-semibold text-gray-900 dark:text-white">Requests and signed documents</h2>
-              <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Completed documents include a final PDF.</p>
+              <h2 class="text-sm font-semibold text-gray-900 dark:text-white">{{ t('SigningDashboard.requests_title') }}</h2>
+              <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ t('SigningDashboard.requests_help') }}</p>
             </div>
             <div class="inline-flex rounded-lg border border-gray-200 p-1 text-sm dark:border-gray-700">
               <button
                 v-for="filter in ([
-                  { id: 'all', label: 'All' },
-                  { id: 'in-progress', label: 'In progress' },
-                  { id: 'signed', label: 'Signed' },
+                  { id: 'all', label: 'FormWorkspace.all' },
+                  { id: 'in-progress', label: 'SigningDashboard.in_progress' },
+                  { id: 'signed', label: 'SigningDashboard.signed' },
                 ] as Array<{ id: SigningFilter; label: string }>)"
                 :key="filter.id"
                 class="rounded-md px-3 py-1.5 font-medium transition"
                 :class="activeFilter === filter.id ? 'bg-slate-950 text-white dark:bg-cyan-400 dark:text-slate-950' : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'"
                 @click="activeFilter = filter.id"
               >
-                {{ filter.label }}
+                {{ t(filter.label) }}
               </button>
             </div>
           </div>
@@ -444,18 +445,18 @@ onMounted(() => {
             <span class="flex h-14 w-14 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800">
               <PenTool class="h-7 w-7 text-gray-400" />
             </span>
-            <h3 class="mt-4 text-base font-semibold text-gray-700 dark:text-gray-300">No signing requests</h3>
+            <h3 class="mt-4 text-base font-semibold text-gray-700 dark:text-gray-300">{{ t('SigningDashboard.no_requests') }}</h3>
             <button
               class="mt-5 inline-flex items-center gap-2 rounded-lg bg-slate-950 px-4 py-2 text-sm font-medium text-white transition hover:bg-cyan-700 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400"
               @click="openUploadDialog"
             >
               <Upload class="h-4 w-4" />
-              Upload document
+              {{ t('SigningDashboard.upload_doc') }}
             </button>
           </div>
 
           <div v-else-if="filteredRequests.length === 0" class="px-5 py-12 text-center text-sm text-gray-500 dark:text-gray-400">
-            No {{ activeFilter === 'signed' ? 'signed documents' : 'requests in progress' }}.
+            {{ activeFilter === 'signed' ? t('SigningDashboard.none_signed') : t('SigningDashboard.none_progress') }}
           </div>
 
           <div v-else class="divide-y divide-gray-100 dark:divide-gray-800">
@@ -477,7 +478,7 @@ onMounted(() => {
               :class="getStatusConfig(req.status).class"
             >
               <component :is="getStatusConfig(req.status).icon" class="w-3 h-3" />
-              {{ getStatusConfig(req.status).label }}
+              {{ t(getStatusConfig(req.status).label) }}
               </span>
               <span>{{ signerStatusSummary(req.signers) }}</span>
               <span>{{ formatDate(req.created_at) }}</span>
@@ -491,7 +492,7 @@ onMounted(() => {
               @click="openEditor(req)"
             >
               <PenTool class="w-3.5 h-3.5" />
-              Edit Fields
+              {{ t('SigningDashboard.edit_fields') }}
             </button>
             <button
               v-if="req.status === 'draft'"
@@ -501,7 +502,7 @@ onMounted(() => {
             >
               <Loader2 v-if="isSigningSelf" class="w-3.5 h-3.5 animate-spin" />
               <UserRound v-else class="w-3.5 h-3.5" />
-              Sign Myself
+              {{ t('SigningDashboard.sign_myself') }}
             </button>
             <button
               v-if="req.status === 'draft'"
@@ -509,7 +510,7 @@ onMounted(() => {
               @click="openSendDialog(req)"
             >
               <Send class="w-3.5 h-3.5" />
-              Send
+              {{ t('Commons.button.send') }}
             </button>
             <button
               v-if="req.status === 'pending' || req.status === 'partially_signed'"
@@ -517,7 +518,7 @@ onMounted(() => {
               @click="refreshStatus(req)"
             >
               <Eye class="w-3.5 h-3.5" />
-              Refresh
+              {{ t('Commons.button.refresh') }}
             </button>
             <button
               v-if="req.status === 'pending' || req.status === 'partially_signed'"
@@ -525,7 +526,7 @@ onMounted(() => {
               @click="openSignerUrl(req)"
             >
               <ExternalLink class="w-3.5 h-3.5" />
-              Sign
+              {{ t('SigningDashboard.sign') }}
             </button>
             <a
               v-if="req.signed_document_url"
@@ -534,7 +535,7 @@ onMounted(() => {
               class="inline-flex items-center gap-1.5 rounded-lg bg-green-50 dark:bg-green-400/10 px-3 py-1.5 text-xs font-medium text-green-700 dark:text-green-300 hover:bg-green-100 dark:hover:bg-green-400/20 transition"
             >
               <Download class="w-3.5 h-3.5" />
-              Download
+              {{ t('Commons.button.download') }}
             </a>
             <button
               class="inline-flex items-center gap-1.5 rounded-lg bg-red-50 dark:bg-red-400/10 px-3 py-1.5 text-xs font-medium text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-400/20 transition ml-auto"
@@ -558,7 +559,7 @@ onMounted(() => {
       >
         <div class="bg-white dark:bg-gray-900 rounded-xl shadow-2xl w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto">
           <div class="flex items-center justify-between px-5 py-4 border-b border-gray-200 dark:border-gray-800">
-            <h3 class="font-semibold text-gray-900 dark:text-white">Upload Document for Signing</h3>
+            <h3 class="font-semibold text-gray-900 dark:text-white">{{ t('SigningDashboard.upload_doc') }}</h3>
             <button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300" @click="showUploadDialog = false">
               <span class="text-xl">&times;</span>
             </button>
@@ -566,7 +567,7 @@ onMounted(() => {
           <div class="p-5 space-y-4">
             <!-- File input -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Document file</label>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">{{ t('SigningDashboard.document_file') }}</label>
               <div
                 class="border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-lg p-4 text-center cursor-pointer hover:border-cyan-400 transition"
                 @click="fileInputRef?.click()"
@@ -579,18 +580,18 @@ onMounted(() => {
                   @change="handleFileSelect"
                 />
                 <Upload class="w-8 h-8 text-gray-400 mx-auto mb-2" />
-                <p v-if="!uploadFile" class="text-sm text-gray-500">Click to select a PDF or DOCX</p>
+                <p v-if="!uploadFile" class="text-sm text-gray-500">{{ t('SigningDashboard.choose_document') }}</p>
                 <p v-else class="text-sm text-cyan-600 font-medium">{{ uploadFile.name }}</p>
               </div>
             </div>
 
             <!-- Document name -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Document name</label>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">{{ t('SigningDashboard.document_name') }}</label>
               <input
                 v-model="uploadName"
                 type="text"
-                placeholder="e.g. NDA with Acme Corp"
+                :placeholder="t('SigningDashboard.name_example')"
                 class="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white"
               />
             </div>
@@ -610,13 +611,13 @@ onMounted(() => {
               </button>
               <div class="flex items-center gap-1.5">
                 <UserRound class="w-4 h-4 text-gray-400" />
-                <span class="text-sm text-gray-600 dark:text-gray-300">Sign it myself</span>
+                <span class="text-sm text-gray-600 dark:text-gray-300">{{ t('SigningDashboard.sign_myself') }}</span>
               </div>
             </div>
 
             <!-- Signers (hidden in self-sign mode) -->
             <div v-if="!signSelfMode">
-              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Signers</label>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">{{ t('SigningEditorControls.signers') }}</label>
               <div class="space-y-2">
                 <div
                   v-for="(signer, i) in uploadSigners"
@@ -626,13 +627,13 @@ onMounted(() => {
                   <input
                     v-model="signer.name"
                     type="text"
-                    placeholder="Name"
+                    :placeholder="t('Commons.button.name')"
                     class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white"
                   />
                   <input
                     v-model="signer.email"
                     type="email"
-                    placeholder="Email"
+                    :placeholder="t('FormQuestionPicker.email')"
                     class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white"
                   />
                   <button
@@ -648,7 +649,7 @@ onMounted(() => {
                 class="mt-2 text-sm text-cyan-600 hover:text-cyan-700 font-medium"
                 @click="addSigner"
               >
-                + Add signer
+                + {{ t('SigningEditorControls.add_signer') }}
               </button>
             </div>
 
@@ -656,18 +657,18 @@ onMounted(() => {
             <div v-if="signSelfMode" class="rounded-lg bg-green-50 dark:bg-green-400/10 border border-green-200 dark:border-green-400/20 p-3">
               <div class="flex items-center gap-2 text-sm text-green-700 dark:text-green-300">
                 <UserRound class="w-4 h-4 shrink-0" />
-                <span>You will be the only signer: <strong>{{ currentUserEmail }}</strong></span>
+                <span>{{ t('SigningDashboard.only_signer', { email: currentUserEmail }) }}</span>
               </div>
-              <p class="text-xs text-green-600 dark:text-green-400 mt-1">After uploading, place your fields in the editor, then sign directly.</p>
+              <p class="text-xs text-green-600 dark:text-green-400 mt-1">{{ t('SigningDashboard.self_help') }}</p>
             </div>
 
             <!-- Message (only when sending to others) -->
             <div v-if="!signSelfMode">
-              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Message (optional)</label>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">{{ t('DocsEditorExtra.message_optional') }}</label>
               <textarea
                 v-model="uploadMessage"
                 rows="2"
-                placeholder="Add a note for the signers..."
+                :placeholder="t('SigningDashboard.note_placeholder')"
                 class="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white resize-none"
               />
             </div>
@@ -678,7 +679,7 @@ onMounted(() => {
               class="px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg"
               @click="showUploadDialog = false"
             >
-              Cancel
+              {{ t('Avnac.cancel') }}
             </button>
             <button
               class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-cyan-600 rounded-lg hover:bg-cyan-700 disabled:opacity-50 disabled:cursor-not-allowed"
@@ -687,7 +688,7 @@ onMounted(() => {
             >
               <Loader2 v-if="isUploading" class="w-4 h-4 animate-spin" />
               <Upload v-else class="w-4 h-4" />
-              {{ isUploading ? 'Uploading...' : (signSelfMode ? 'Upload & Prepare' : 'Upload & Prepare') }}
+              {{ isUploading ? t('SigningGuest.uploading') : t('SigningDashboard.upload_prepare') }}
             </button>
           </div>
         </div>
@@ -703,18 +704,17 @@ onMounted(() => {
       >
         <div class="bg-white dark:bg-gray-900 rounded-xl shadow-2xl w-full max-w-lg mx-4">
           <div class="flex items-center justify-between px-5 py-4 border-b border-gray-200 dark:border-gray-800">
-            <h3 class="font-semibold text-gray-900 dark:text-white">Send for Signature</h3>
+            <h3 class="font-semibold text-gray-900 dark:text-white">{{ t('SigningDashboard.send_signature') }}</h3>
             <button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300" @click="showSendDialog = false">
               <span class="text-xl">&times;</span>
             </button>
           </div>
           <div class="p-5 space-y-4">
             <p class="text-sm text-gray-500 dark:text-gray-400">
-              Sending <span class="font-medium text-gray-700 dark:text-gray-300">{{ sendTarget?.document_name }}</span>.
-              Signers will receive an email invitation to sign.
+              {{ t('SigningDashboard.sending_doc', { name: sendTarget?.document_name || '' }) }}
             </p>
             <div>
-              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Signers</label>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">{{ t('SigningEditorControls.signers') }}</label>
               <div class="space-y-2">
                 <div
                   v-for="(signer, i) in sendSigners"
@@ -724,13 +724,13 @@ onMounted(() => {
                   <input
                     v-model="signer.name"
                     type="text"
-                    placeholder="Name"
+                    :placeholder="t('Commons.button.name')"
                     class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white"
                   />
                   <input
                     v-model="signer.email"
                     type="email"
-                    placeholder="Email"
+                    :placeholder="t('FormQuestionPicker.email')"
                     class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white"
                   />
                   <button
@@ -746,7 +746,7 @@ onMounted(() => {
                 class="mt-2 text-sm text-cyan-600 hover:text-cyan-700 font-medium"
                 @click="addSendSigner"
               >
-                + Add signer
+                + {{ t('SigningEditorControls.add_signer') }}
               </button>
             </div>
           </div>
@@ -755,7 +755,7 @@ onMounted(() => {
               class="px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg"
               @click="showSendDialog = false"
             >
-              Cancel
+              {{ t('Avnac.cancel') }}
             </button>
             <button
               class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
@@ -764,7 +764,7 @@ onMounted(() => {
             >
               <Loader2 v-if="isSending" class="w-4 h-4 animate-spin" />
               <Send v-else class="w-4 h-4" />
-              {{ isSending ? 'Sending...' : 'Send Invitations' }}
+              {{ isSending ? t('SigningGuest.submitting') : t('SigningDashboard.send_invites') }}
             </button>
           </div>
         </div>
@@ -784,10 +784,10 @@ onMounted(() => {
               <div class="w-10 h-10 rounded-full bg-red-100 dark:bg-red-400/10 flex items-center justify-center">
                 <Trash2 class="w-5 h-5 text-red-600" />
               </div>
-              <h3 class="font-semibold text-gray-900 dark:text-white">Delete signing request?</h3>
+              <h3 class="font-semibold text-gray-900 dark:text-white">{{ t('SigningDashboard.delete_request') }}</h3>
             </div>
             <p class="text-sm text-gray-500 dark:text-gray-400">
-              "{{ deleteTarget.document_name }}" will be permanently deleted. This cannot be undone.
+              {{ t('SigningDashboard.delete_confirm', { name: deleteTarget.document_name }) }}
             </p>
           </div>
           <div class="flex justify-end gap-3 px-5 py-4 border-t border-gray-200 dark:border-gray-800">
@@ -795,7 +795,7 @@ onMounted(() => {
               class="px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg"
               @click="deleteTarget = null"
             >
-              Cancel
+              {{ t('Avnac.cancel') }}
             </button>
             <button
               class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-lg hover:bg-red-700 disabled:opacity-50"
@@ -804,7 +804,7 @@ onMounted(() => {
             >
               <Loader2 v-if="isDeleting" class="w-4 h-4 animate-spin" />
               <Trash2 v-else class="w-4 h-4" />
-              {{ isDeleting ? 'Deleting...' : 'Delete' }}
+              {{ isDeleting ? t('SigningGuest.submitting') : t('SigningGuest.delete') }}
             </button>
           </div>
         </div>

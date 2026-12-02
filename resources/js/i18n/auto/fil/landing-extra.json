@@ -1,0 +1,23 @@
+{
+  "LandingExtra": {
+    "office": "Office suite",
+    "workspace": "Workspace",
+    "suite": "Suite",
+    "trust": "Tiwala",
+    "open": "Buksan ang suite",
+    "hero_label": "Office suite para sa mga pribadong team",
+    "hero_title": "Ang iyong pribadong office suite.",
+    "hero_copy": "Mga dokumento, spreadsheet, presentasyon, form, at iba pa para sa iyong team.",
+    "start": "Magsimula sa Venmail",
+    "self_host": "Sariling hosting",
+    "one_suite": "Isang suite",
+    "tools": "Mga tool na kailangan ng iyong team.",
+    "trust_model": "Modelo ng tiwala",
+    "trust_title": "Dapat manatili sa iyong kontrol ang office suite.",
+    "trust_copy": "Iniuugnay ng Venmail Office ang trabaho sa access sa workspace at pagpili ng deployment upang mapanatili ang kontrol sa mga tool.",
+    "private": "Pribado bilang default, para sa araw-araw na trabaho",
+    "best": "Bigyan ng puwang ang pinakamahusay mong trabaho.",
+    "deploy": "I-deploy sa paraang gusto mo",
+    "source": "Open source"
+  }
+}

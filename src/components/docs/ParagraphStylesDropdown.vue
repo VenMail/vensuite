@@ -3,7 +3,7 @@
     <DropdownMenuTrigger as-child>
       <button
         class="inline-flex h-8 items-center gap-1 rounded-md border border-gray-300 bg-white px-2 text-xs font-medium text-gray-600 shadow-sm transition-colors hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700 min-w-[100px]"
-        title="Paragraph style"
+        :title="$t('DocsToolbarExtra.paragraph_style')" :aria-label="$t('DocsToolbarExtra.paragraph_style')"
       >
         <span class="truncate">{{ activeStyleLabel }}</span>
         <ChevronDown class="h-3 w-3 opacity-60 flex-shrink-0" />
@@ -21,7 +21,7 @@
           class="flex-1 truncate"
           :class="style.previewClass"
         >
-          {{ style.label }}
+          {{ styleLabel(style.key) }}
         </span>
         <span class="text-[10px] text-gray-400 dark:text-gray-500 whitespace-nowrap">
           {{ style.shortcut }}
@@ -40,6 +40,8 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import type { Editor } from '@tiptap/vue-3';
+import { useTranslation } from '@/composables/useTranslation';
+const { t: $t } = useTranslation();
 
 const props = defineProps<{
   editor: Editor | null | undefined;
@@ -113,6 +115,13 @@ const paragraphStyles: ParagraphStyle[] = [
   },
 ];
 
+function styleLabel(key: string) {
+  if (key === 'paragraph') return $t('DocsToolbarExtra.normal_text');
+  if (key === 'title') return $t('Commons.text.title');
+  if (key === 'subtitle') return $t('FormDesign.subtitle');
+  return $t('DocsToolbarExtra.heading', { number: key.replace('heading', '') });
+}
+
 const activeStyleKey = computed(() => {
   if (!props.editor) return 'paragraph';
   for (const style of paragraphStyles) {
@@ -122,8 +131,7 @@ const activeStyleKey = computed(() => {
 });
 
 const activeStyleLabel = computed(() => {
-  const style = paragraphStyles.find(s => s.key === activeStyleKey.value);
-  return style?.label || 'Normal text';
+  return styleLabel(activeStyleKey.value);
 });
 
 function applyStyle(style: ParagraphStyle) {

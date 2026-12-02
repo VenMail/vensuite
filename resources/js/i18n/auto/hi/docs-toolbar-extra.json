@@ -1,0 +1,33 @@
+{
+  "DocsToolbarExtra": {
+    "superscript": "ऊपरी सूचकांक",
+    "subscript": "निचला सूचकांक",
+    "font_family": "फ़ॉन्ट परिवार",
+    "increase_size": "फ़ॉन्ट आकार बढ़ाएँ",
+    "decrease_size": "फ़ॉन्ट आकार घटाएँ",
+    "highlight": "हाइलाइट रंग",
+    "paragraph": "अनुच्छेद",
+    "heading": "शीर्षक {number}",
+    "ordered_list": "क्रमांकित सूची",
+    "insert_link": "हाइपरलिंक जोड़ें",
+    "page_break": "पृष्ठ विराम जोड़ें",
+    "separator": "विभाजक जोड़ें",
+    "find_shortcut": "खोजें (Ctrl+F)",
+    "save_pdf": "PDF के रूप में सहेजने के लिए प्रिंट संवाद खोलें",
+    "export_word": "Word निर्यात करें",
+    "page_size": "पृष्ठ का आकार",
+    "letter": "लेटर",
+    "legal": "लीगल",
+    "orientation": "लैंडस्केप/पोर्ट्रेट बदलें",
+    "view_options": "दृश्य विकल्प",
+    "horizontal_ruler": "क्षैतिज रूलर",
+    "comments": "टिप्पणियाँ",
+    "paragraph_style": "अनुच्छेद शैली",
+    "normal_text": "सामान्य पाठ",
+    "recent": "हाल के",
+    "custom": "कस्टम",
+    "none": "कोई नहीं",
+    "zoom": "ज़ूम: {zoom}%",
+    "word_details": "{words} शब्द, {characters} अक्षर"
+  }
+}

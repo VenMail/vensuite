@@ -1,0 +1,22 @@
+{
+  "DocsNotices": {
+    "add_content": "Fügen Sie vor dem Speichern Inhalte hinzu.",
+    "saved": "Dokument gespeichert",
+    "saved_local": "Änderungen lokal gespeichert und zur Synchronisierung vorgemerkt.",
+    "save_failed": "Dokument konnte nicht gespeichert werden",
+    "prepare_pdf": "Druckfertiges PDF wird vorbereitet…",
+    "print_opened": "Druckdialog geöffnet. Wählen Sie „Als PDF speichern“.",
+    "no_export": "Keine Inhalte zum Exportieren",
+    "pdf_failed": "PDF konnte nicht exportiert werden",
+    "docx_exporting": "DOCX wird exportiert…",
+    "docx_failed": "DOCX konnte nicht exportiert werden",
+    "export_failed": "Export fehlgeschlagen",
+    "created": "Dokument erstellt",
+    "create_failed": "Dokument konnte nicht erstellt werden",
+    "load_failed": "Dokument konnte nicht geladen werden",
+    "invited": "Mitglied eingeladen",
+    "version_failed": "Versionsinhalt konnte nicht geladen werden",
+    "exported": "{format} exportiert",
+    "version_loaded": "Version {version} geladen"
+  }
+}

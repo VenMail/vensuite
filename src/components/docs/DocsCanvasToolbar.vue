@@ -19,22 +19,22 @@
         <button type="button" :title="$t('Commons.text.italic') + ' (Ctrl+I)'" :aria-label="$t('Commons.text.italic') + ' (Ctrl+I)'" :class="['toolbar-btn', rangeStyle.italic && 'toolbar-btn--active']" @click="cmd('executeItalic')"><Italic class="h-4 w-4" /></button>
         <button type="button" :title="$t('Commons.text.underline') + ' (Ctrl+U)'" :aria-label="$t('Commons.text.underline') + ' (Ctrl+U)'" :class="['toolbar-btn', rangeStyle.underline && 'toolbar-btn--active']" @click="cmd('executeUnderline')"><UnderlineIcon class="h-4 w-4" /></button>
         <button type="button" :title="$t('Commons.text.strikethrough')" :aria-label="$t('Commons.text.strikethrough')" :class="['toolbar-btn', rangeStyle.strikeout && 'toolbar-btn--active']" @click="cmd('executeStrikeout')"><Strikethrough class="h-4 w-4" /></button>
-        <button type="button" title="Superscript" :class="['toolbar-btn', rangeStyle.superscript && 'toolbar-btn--active']" @click="cmd('executeSuperscript')"><Superscript class="h-4 w-4" /></button>
-        <button type="button" title="Subscript" :class="['toolbar-btn', rangeStyle.subscript && 'toolbar-btn--active']" @click="cmd('executeSubscript')"><SubscriptIcon class="h-4 w-4" /></button>
+        <button type="button" :title="$t('DocsToolbarExtra.superscript')" :aria-label="$t('DocsToolbarExtra.superscript')" :class="['toolbar-btn', rangeStyle.superscript && 'toolbar-btn--active']" @click="cmd('executeSuperscript')"><Superscript class="h-4 w-4" /></button>
+        <button type="button" :title="$t('DocsToolbarExtra.subscript')" :aria-label="$t('DocsToolbarExtra.subscript')" :class="['toolbar-btn', rangeStyle.subscript && 'toolbar-btn--active']" @click="cmd('executeSubscript')"><SubscriptIcon class="h-4 w-4" /></button>
       </div>
 
       <span class="toolbar-divider" />
 
       <!-- Font + size -->
       <div class="flex items-center gap-0.5">
-        <select class="toolbar-select" :value="rangeStyle.font || 'Arial'" @change="(e) => cmd('executeFont', (e.target as HTMLSelectElement).value)" title="Font family">
+        <select class="toolbar-select" :value="rangeStyle.font || 'Arial'" @change="(e) => cmd('executeFont', (e.target as HTMLSelectElement).value)" :title="$t('DocsToolbarExtra.font_family')" :aria-label="$t('DocsToolbarExtra.font_family')">
           <option v-for="f in FONTS" :key="f" :value="f">{{ f }}</option>
         </select>
         <select class="toolbar-select w-16" :value="rangeStyle.size ?? 16" @change="(e) => cmd('executeSize', Number((e.target as HTMLSelectElement).value))" :title="$t('Commons.label.font_size')" :aria-label="$t('Commons.label.font_size')">
           <option v-for="s in FONT_SIZES" :key="s" :value="s">{{ s }}</option>
         </select>
-        <button type="button" title="Increase font size" class="toolbar-btn" @click="cmd('executeSizeAdd')"><span class="text-xs font-bold">A+</span></button>
-        <button type="button" title="Decrease font size" class="toolbar-btn" @click="cmd('executeSizeMinus')"><span class="text-xs font-bold">A−</span></button>
+        <button type="button" :title="$t('DocsToolbarExtra.increase_size')" :aria-label="$t('DocsToolbarExtra.increase_size')" class="toolbar-btn" @click="cmd('executeSizeAdd')"><span class="text-xs font-bold">A+</span></button>
+        <button type="button" :title="$t('DocsToolbarExtra.decrease_size')" :aria-label="$t('DocsToolbarExtra.decrease_size')" class="toolbar-btn" @click="cmd('executeSizeMinus')"><span class="text-xs font-bold">A−</span></button>
       </div>
 
       <span class="toolbar-divider" />
@@ -46,7 +46,7 @@
           <Type class="h-3.5 w-3.5" />
           <input type="color" class="sr-only" :value="textColor" @input="(e) => applyTextColor((e.target as HTMLInputElement).value)" />
         </label>
-        <label class="toolbar-color-btn" title="Highlight color">
+        <label class="toolbar-color-btn" :title="$t('DocsToolbarExtra.highlight')" :aria-label="$t('DocsToolbarExtra.highlight')">
           <span class="color-bar" :style="{ background: highlightColor }" />
           <Highlighter class="h-3.5 w-3.5" />
           <input type="color" class="sr-only" :value="highlightColor" @input="(e) => applyHighlight((e.target as HTMLInputElement).value)" />
@@ -68,11 +68,11 @@
       <!-- Title levels -->
       <div class="flex items-center gap-0.5">
         <select class="toolbar-select w-28" :value="titleLevel" @change="(e) => applyTitle((e.target as HTMLSelectElement).value)" :title="$t('Commons.label.heading_level')" :aria-label="$t('Commons.label.heading_level')">
-          <option value="">Paragraph</option>
-          <option value="first">Heading 1</option>
-          <option value="second">Heading 2</option>
-          <option value="third">Heading 3</option>
-          <option value="fourth">Heading 4</option>
+          <option value="">{{ $t('DocsToolbarExtra.paragraph') }}</option>
+          <option value="first">{{ $t('DocsToolbarExtra.heading', { number: 1 }) }}</option>
+          <option value="second">{{ $t('DocsToolbarExtra.heading', { number: 2 }) }}</option>
+          <option value="third">{{ $t('DocsToolbarExtra.heading', { number: 3 }) }}</option>
+          <option value="fourth">{{ $t('DocsToolbarExtra.heading', { number: 4 }) }}</option>
         </select>
       </div>
 
@@ -81,7 +81,7 @@
       <!-- Lists -->
       <div class="flex items-center gap-0.5">
         <button type="button" :title="$t('Avnac.app_bullets')" :aria-label="$t('Avnac.app_bullets')" class="toolbar-btn" @click="cmd('executeList', 'ul')"><List class="h-4 w-4" /></button>
-        <button type="button" title="Ordered list" class="toolbar-btn" @click="cmd('executeList', 'ol')"><ListOrdered class="h-4 w-4" /></button>
+        <button type="button" :title="$t('DocsToolbarExtra.ordered_list')" :aria-label="$t('DocsToolbarExtra.ordered_list')" class="toolbar-btn" @click="cmd('executeList', 'ol')"><ListOrdered class="h-4 w-4" /></button>
       </div>
 
       <span class="toolbar-divider" />
@@ -90,24 +90,24 @@
       <div class="flex items-center gap-0.5">
         <button type="button" :title="$t('Commons.heading.insert_table')" :aria-label="$t('Commons.heading.insert_table')" class="toolbar-btn" @click="insertTable"><TableIcon class="h-4 w-4" /></button>
         <button type="button" :title="$t('Commons.heading.insert_image')" :aria-label="$t('Commons.heading.insert_image')" class="toolbar-btn" @click="insertImage"><ImageIcon class="h-4 w-4" /></button>
-        <button type="button" title="Insert hyperlink" class="toolbar-btn" @click="insertLink"><Link2 class="h-4 w-4" /></button>
-        <button type="button" title="Insert page break" class="toolbar-btn" @click="cmd('executePageBreak')"><Scissors class="h-4 w-4" /></button>
-        <button type="button" title="Insert separator" class="toolbar-btn" @click="cmd('executeSeparator')"><Minus class="h-4 w-4" /></button>
+        <button type="button" :title="$t('DocsToolbarExtra.insert_link')" :aria-label="$t('DocsToolbarExtra.insert_link')" class="toolbar-btn" @click="insertLink"><Link2 class="h-4 w-4" /></button>
+        <button type="button" :title="$t('DocsToolbarExtra.page_break')" :aria-label="$t('DocsToolbarExtra.page_break')" class="toolbar-btn" @click="cmd('executePageBreak')"><Scissors class="h-4 w-4" /></button>
+        <button type="button" :title="$t('DocsToolbarExtra.separator')" :aria-label="$t('DocsToolbarExtra.separator')" class="toolbar-btn" @click="cmd('executeSeparator')"><Minus class="h-4 w-4" /></button>
       </div>
 
       <span class="toolbar-divider" />
 
       <!-- Find/Replace -->
       <div class="flex items-center gap-0.5">
-        <button type="button" title="Find (Ctrl+F)" class="toolbar-btn" @click="emit('toggleFindReplace')"><Search class="h-4 w-4" /></button>
+        <button type="button" :title="$t('DocsToolbarExtra.find_shortcut')" :aria-label="$t('DocsToolbarExtra.find_shortcut')" class="toolbar-btn" @click="emit('toggleFindReplace')"><Search class="h-4 w-4" /></button>
       </div>
 
       <span class="toolbar-divider" />
 
       <!-- Export -->
       <div class="flex items-center gap-0.5">
-        <button type="button" title="Open print dialog to save as PDF" class="toolbar-btn" @click="emit('export', 'pdf')"><FileDown class="h-4 w-4" /></button>
-        <button type="button" title="Export Word" class="toolbar-btn" @click="emit('export', 'docx')"><FileText class="h-4 w-4" /></button>
+        <button type="button" :title="$t('DocsToolbarExtra.save_pdf')" :aria-label="$t('DocsToolbarExtra.save_pdf')" class="toolbar-btn" @click="emit('export', 'pdf')"><FileDown class="h-4 w-4" /></button>
+        <button type="button" :title="$t('DocsToolbarExtra.export_word')" :aria-label="$t('DocsToolbarExtra.export_word')" class="toolbar-btn" @click="emit('export', 'docx')"><FileText class="h-4 w-4" /></button>
         <button type="button" :title="$t('Commons.text.print')" :aria-label="$t('Commons.text.print')" class="toolbar-btn" @click="emit('print')"><Printer class="h-4 w-4" /></button>
       </div>
 
@@ -115,20 +115,20 @@
 
       <!-- Page settings -->
       <div class="flex items-center gap-0.5">
-        <select class="toolbar-select w-24" :value="pageSize" @change="(e) => emit('update:pageSize', (e.target as HTMLSelectElement).value)" title="Page size">
+        <select class="toolbar-select w-24" :value="pageSize" @change="(e) => emit('update:pageSize', (e.target as HTMLSelectElement).value)" :title="$t('DocsToolbarExtra.page_size')" :aria-label="$t('DocsToolbarExtra.page_size')">
           <option value="a4">A4</option>
           <option value="a3">A3</option>
-          <option value="letter">Letter</option>
-          <option value="legal">Legal</option>
+          <option value="letter">{{ $t('DocsToolbarExtra.letter') }}</option>
+          <option value="legal">{{ $t('DocsToolbarExtra.legal') }}</option>
         </select>
-        <button type="button" title="Toggle landscape/portrait" class="toolbar-btn" @click="emit('update:pageOrientation', pageOrientation === 'landscape' ? 'portrait' : 'landscape')"><RotateCcw class="h-4 w-4" /></button>
+        <button type="button" :title="$t('DocsToolbarExtra.orientation')" :aria-label="$t('DocsToolbarExtra.orientation')" class="toolbar-btn" @click="emit('update:pageOrientation', pageOrientation === 'landscape' ? 'portrait' : 'landscape')"><RotateCcw class="h-4 w-4" /></button>
       </div>
 
       <span class="toolbar-divider" />
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button type="button" title="View options" class="toolbar-btn"><Ruler class="h-4 w-4" /></button>
+          <button type="button" :title="$t('DocsToolbarExtra.view_options')" :aria-label="$t('DocsToolbarExtra.view_options')" class="toolbar-btn"><Ruler class="h-4 w-4" /></button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuCheckboxItem
@@ -136,14 +136,14 @@
             @select.prevent
             @update:checked="emit('update:showHorizontalRuler', $event)"
           >
-            Horizontal ruler
+            {{ $t('DocsToolbarExtra.horizontal_ruler') }}
           </DropdownMenuCheckboxItem>
         </DropdownMenuContent>
       </DropdownMenu>
 
       <!-- Comments (right-aligned) -->
       <div class="ml-auto flex items-center gap-1">
-        <button type="button" title="Comments" class="toolbar-btn" @click="emit('toggleComments')">
+        <button type="button" :title="$t('DocsToolbarExtra.comments')" :aria-label="$t('DocsToolbarExtra.comments')" class="toolbar-btn" @click="emit('toggleComments')">
           <MessageSquare class="h-4 w-4" />
           <span v-if="unreadCount" class="ml-1 text-xs bg-red-500 text-white rounded-full px-1 leading-tight">{{ unreadCount }}</span>
         </button>
@@ -155,7 +155,7 @@
   <Teleport to="body">
     <div v-if="showLinkDialog" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40" @click.self="showLinkDialog = false">
       <div class="bg-white dark:bg-gray-900 rounded-xl shadow-2xl p-6 w-96 border border-gray-200 dark:border-gray-700">
-        <h3 class="font-semibold text-gray-900 dark:text-white mb-4">Insert Hyperlink</h3>
+        <h3 class="font-semibold text-gray-900 dark:text-white mb-4">{{ $t('DocsToolbarExtra.insert_link') }}</h3>
         <input
           v-model="linkUrl"
           type="url"

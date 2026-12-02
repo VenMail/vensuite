@@ -17,7 +17,7 @@
           <Search class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
           <Input
             v-model="searchQuery"
-            placeholder="Search files..."
+            :placeholder="$t('FileFlowsExtra.search')"
             class="pl-10 pr-4"
             @input="handleSearch"
           />
@@ -56,7 +56,7 @@
             <DropdownMenuTrigger asChild>
               <Button variant="outline" class="shrink-0">
                 <ArrowUpDown class="h-4 w-4 mr-2" />
-                Sort: {{ sortLabel }}
+                {{ $t('FileFlowsExtra.sort', { label: sortLabel }) }}
                 <ChevronDown class="h-4 w-4 ml-2" />
               </Button>
             </DropdownMenuTrigger>
@@ -77,6 +77,7 @@
             <Button
               variant="ghost"
               size="sm"
+              :aria-label="$t('FileFlowsExtra.grid')"
               :class="viewMode === 'grid' ? 'bg-white dark:bg-gray-700 shadow-sm' : ''"
               @click="viewMode = 'grid'"
             >
@@ -85,6 +86,7 @@
             <Button
               variant="ghost"
               size="sm"
+              :aria-label="$t('FileFlowsExtra.list')"
               :class="viewMode === 'list' ? 'bg-white dark:bg-gray-700 shadow-sm' : ''"
               @click="viewMode = 'list'"
             >
@@ -102,12 +104,12 @@
     >
       <div class="flex items-center gap-3 text-sm text-primary-700 dark:text-primary-200">
         <Check class="h-4 w-4" />
-        <span>{{ selectedIds.length }} selected</span>
+        <span>{{ $t('FileFlowsExtra.selected', { count: selectedIds.length }) }}</span>
       </div>
       <div class="flex items-center gap-2">
         <Button variant="ghost" size="sm" @click="clearSelection">{{$t('Commons.button.clear')}}</Button>
         <Button variant="ghost" size="sm" @click="handleConfirmSelection" :disabled="selectedIds.length === 0">
-          Select
+          {{ $t('FileFlowsExtra.select') }}
         </Button>
       </div>
     </div>
@@ -138,7 +140,7 @@
                     {{ file.title }}
                   </p>
                   <p class="text-sm text-gray-500 dark:text-gray-400 truncate">
-                    {{ file.file_type?.toUpperCase() || 'FILE' }}
+                    {{ file.file_type?.toUpperCase() || $t('FileFlowsExtra.file') }}
                     <span v-if="file.file_size"> • {{ formatFileSize(file.file_size) }}</span>
                   </p>
                 </div>
@@ -188,7 +190,7 @@
                 <span class="truncate text-sm text-gray-900 dark:text-gray-100">{{ file.title }}</span>
               </div>
               <div class="text-sm text-gray-500 dark:text-gray-400">
-                {{ file.file_type?.toUpperCase() || 'FILE' }}
+                {{ file.file_type?.toUpperCase() || $t('FileFlowsExtra.file') }}
               </div>
               <div class="text-sm text-gray-500 dark:text-gray-400">
                 {{ file.file_size ? formatFileSize(file.file_size) : '—' }}
@@ -213,14 +215,14 @@
      
     <div class="flex items-center justify-between p-6 bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800">
       <span class="text-sm text-gray-500 dark:text-gray-400">
-        {{ visibleFiles.length }} file{{ visibleFiles.length !== 1 ? 's' : '' }}
+        {{ $t('FileFlowsExtra.count', { count: visibleFiles.length }) }}
       </span>
       <div class="flex gap-3">
         <Button variant="outline" @click="cancel">
           {{$t('Commons.button.cancel')}}
         </Button>
         <Button :disabled="selectedIds.length === 0" @click="handleConfirmSelection">
-          Select {{ selectedIds.length > 1 ? `${selectedIds.length} files` : 'File' }}
+          {{ $t('FileFlowsExtra.select_files', { count: selectedIds.length }) }}
         </Button>
       </div>
     </div>
@@ -266,6 +268,7 @@ import FileContextMenu from '@/components/FileContextMenu.vue'
 import { useMediaTypes } from '@/composables/useMediaTypes'
 import { useFileExplorer } from '@/composables/useFileExplorer'
 import { cn } from '@/lib/utils'
+import { t } from '@/i18n'
 
 const router = useRouter()
 const route = useRoute()
@@ -340,7 +343,7 @@ const {
     const actions = []
 
     actions.push({
-      label: selectedFileItems.length > 1 ? `Select ${selectedFileItems.length}` : 'Select File',
+      label: t('FileFlowsExtra.select_files', { count: selectedFileItems.length }),
       icon: Check,
       action: () => {
         handleConfirmSelection()
@@ -350,7 +353,7 @@ const {
     })
 
     actions.push({
-      label: 'Clear Selection',
+      label: t('FileFlowsExtra.clear'),
       icon: X,
       action: () => {
         clearSelection()
@@ -366,19 +369,17 @@ const {
 const visibleFiles = filteredFiles
 
 const filterLabel = computed(() => {
-  if (currentFilter.value === 'all') return 'All Files'
-  const label = currentFilter.value
-  return `${label.charAt(0).toUpperCase()}${label.slice(1)}`
+  return t(({ all: 'Commons.text.all_files', documents: 'Commons.text.documents', media: 'Commons.text.media', sheets: 'Commons.text.sheets' })[currentFilter.value])
 })
 
 const sortLabel = computed(() => {
   switch (currentSort.value) {
     case 'date':
-      return 'Date'
+      return t('Commons.button.date')
     case 'size':
-      return 'Size'
+      return t('Commons.button.size')
     default:
-      return 'Name'
+      return t('Commons.button.name')
   }
 })
 

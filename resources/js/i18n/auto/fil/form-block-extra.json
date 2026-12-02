@@ -1,0 +1,11 @@
+{
+  "FormBlockExtra": {
+    "drag": "I-drag para muling ayusin",
+    "add_below": "Idagdag sa ibaba",
+    "question_placeholder": "I-type ang iyong tanong dito…",
+    "short_answer": "Maikling sagot",
+    "long_answer": "Mahabang sagot…",
+    "your_answer": "Iyong sagot",
+    "option": "Opsyon {number}"
+  }
+}

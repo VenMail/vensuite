@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
+import { t } from '@/i18n';
 import type { SigningField, SigningFieldType, SigningSigner } from '@/types/signing';
 import { FIELD_DEFAULTS, SIGNER_COLORS } from '@/types/signing';
 import type { PdfFormField } from '@/composables/usePdfRenderer';
@@ -176,7 +177,7 @@ export const useSigningEditorStore = defineStore('signing-editor', () => {
 
     if (signerEmail) {
       field.signerEmail = signerEmail;
-      field.label = options.label ?? 'Image';
+      field.label = options.label ?? t('SigningEditorControls.image');
     }
     if (options.src) field.src = options.src;
     if (options.path) field.path = options.path;

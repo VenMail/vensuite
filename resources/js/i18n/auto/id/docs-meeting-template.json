@@ -1,0 +1,32 @@
+{
+  "DocsMeetingTemplate": {
+    "meeting": "Catatan rapat",
+    "meeting_title": "[Judul rapat]",
+    "meeting_goal": "[Opsional: tujuan rapat]",
+    "date_time": "Tanggal / waktu",
+    "facilitator": "Fasilitator",
+    "name": "[Nama]",
+    "attendees": "Peserta",
+    "attendee_names": "[Nama 1], [Nama 2], [Nama 3]",
+    "location": "Lokasi",
+    "location_example": "[Zoom / ruang / tautan]",
+    "agenda": "1. Agenda",
+    "topic_1": "[Topik 1]",
+    "topic_2": "[Topik 2]",
+    "discussion": "2. Catatan diskusi",
+    "topic": "[Topik]:",
+    "points": "[Poin utama, konteks, dan kesimpulan]",
+    "decisions": "3. Keputusan",
+    "decision": "Keputusan",
+    "owner": "Penanggung jawab",
+    "rationale": "Alasan",
+    "decision_value": "[Keputusan]",
+    "decision_reason": "[Alasan keputusan]",
+    "actions": "4. Tindak lanjut",
+    "action": "[Tindakan]",
+    "action_details": "Penanggung jawab: [Nama] • Tenggat: [YYYY-MM-DD] • Prioritas: [Tinggi/Sedang/Rendah]",
+    "next_meeting": "5. Rapat berikutnya",
+    "next_details": "[Tanggal/waktu] • [Gambaran agenda]",
+    "footer": "Catatan oleh [Nama] • [YYYY-MM-DD] • Kontak: [email@example.com]"
+  }
+}

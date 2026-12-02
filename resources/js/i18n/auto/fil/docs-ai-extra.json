@@ -1,0 +1,21 @@
+{
+  "DocsAIExtra": {
+    "writer": "AI Writer",
+    "custom_instruction": "Pasadyang tagubilin…",
+    "prompt_placeholder": "Sabihin sa AI kung ano ang isusulat o kung paano babaguhin ang napiling teksto…",
+    "generate_shortcut": "Bumuo (Ctrl+Enter)",
+    "improve": "Pagandahin ang sulatin",
+    "grammar": "Ayusin ang gramatika",
+    "longer": "Pahabain",
+    "shorter": "Paikliin",
+    "rewrite": "Isulat muli",
+    "tone": "Baguhin ang tono",
+    "summarize": "Ibuod",
+    "translate": "Isalin",
+    "write": "Sumulat ng nilalaman",
+    "continue": "Ipagpatuloy ang pagsulat",
+    "brainstorm": "Mag-isip ng mga ideya",
+    "add_list": "Magdagdag ng listahan",
+    "discard": "Itapon"
+  }
+}

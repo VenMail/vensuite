@@ -1,0 +1,11 @@
+{
+  "DocsEditorExtra": {
+    "message_optional": "Mesej (pilihan)",
+    "request_placeholder": "Saya ingin melihat dokumen ini.",
+    "is_editing": "{name} sedang mengedit",
+    "contents": "Isi kandungan",
+    "comments_chat": "Komen dan sembang",
+    "bytes": "{count} bait",
+    "difference": "Perbezaan: {count} bait"
+  }
+}

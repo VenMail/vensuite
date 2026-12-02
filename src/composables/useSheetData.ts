@@ -1,3 +1,4 @@
+import { t } from '@/i18n'
 import { ref, computed, watch, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import type { IVTableSheetOptions } from '@visactor/vtable-sheet'
@@ -65,7 +66,7 @@ export function useSheetData() {
       const loadedData = await fileStore.loadDocument(id, 'xlsx')
       if (!loadedData) {
         console.error('Failed to load document:', id)
-        toast.error('Failed to load spreadsheet')
+        toast.error(t('SheetControlsExtra.load_failed'))
         router.push({ name: 'sheets-view' })
         return null
       }
@@ -124,7 +125,7 @@ export function useSheetData() {
           }
         } catch (parseError) {
           console.error('Error parsing spreadsheet contents:', parseError)
-          toast.error('Document data appears to be corrupted. Loading with default structure.')
+          toast.error(t('SheetControlsExtra.corrupted'))
         }
       }
 
@@ -132,7 +133,7 @@ export function useSheetData() {
       return { ...DEFAULT_WORKBOOK_DATA }
     } catch (error) {
       console.error('Error loading spreadsheet data:', error)
-      toast.error('Failed to load spreadsheet')
+      toast.error(t('SheetControlsExtra.load_failed'))
       return null
     } finally {
       isLoading.value = false
@@ -173,13 +174,13 @@ export function useSheetData() {
 
       if (result.syncStatus === 'synced') {
         lastSavedAt.value = new Date()
-        toast.success('Document saved successfully')
+        toast.success(t('SheetControlsExtra.saved'))
       } else {
-        toast.error('Changes queued locally — will sync when reconnected.')
+        toast.error(t('SheetControlsExtra.queued'))
       }
     } catch (error) {
       console.error('Error saving document:', error)
-      toast.error('Failed to save document. Please try again.')
+      toast.error(t('SheetControlsExtra.save_failed'))
     } finally {
       isSaving.value = false
       if (pendingSaveRequested) {

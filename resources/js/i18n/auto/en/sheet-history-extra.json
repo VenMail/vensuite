@@ -1,0 +1,31 @@
+{
+  "SheetHistoryExtra": {
+    "close": "Close version history",
+    "title": "Version history",
+    "description": "Compare any saved version with your current spreadsheet.",
+    "loading": "Loading version history…",
+    "empty": "No previous versions available yet.",
+    "version": "Version {number}",
+    "loading_selected": "Loading selected version…",
+    "current_sheet": "Current spreadsheet",
+    "live_workbook": "Live workbook loaded in the editor",
+    "unavailable_summary": "This version could not be summarized.",
+    "change_summary": "Change summary",
+    "comparison_description": "A quick structural comparison between the selected version and the current workbook.",
+    "size_delta": "Size difference: {size}",
+    "added": "Added now",
+    "changed": "Changed",
+    "removed": "Removed now",
+    "unchanged": "Unchanged",
+    "no_added": "No added sheets",
+    "no_changed": "No changed sheets",
+    "no_removed": "No removed sheets",
+    "no_unchanged": "No unchanged sheets",
+    "unavailable_comparison": "Comparison data is unavailable for this version.",
+    "change_note": "Change note",
+    "select_version": "Select a version to compare it with the current spreadsheet.",
+    "sheet_count": "Sheets: {count}",
+    "filled_count": "Filled cells: {count}",
+    "summary_unavailable": "Summary unavailable."
+  }
+}

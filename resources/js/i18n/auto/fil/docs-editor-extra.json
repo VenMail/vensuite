@@ -1,0 +1,11 @@
+{
+  "DocsEditorExtra": {
+    "message_optional": "Mensahe (opsyonal)",
+    "request_placeholder": "Gusto kong tingnan ang dokumentong ito.",
+    "is_editing": "Nag-e-edit si {name}",
+    "contents": "Talaan ng mga nilalaman",
+    "comments_chat": "Mga komento at chat",
+    "bytes": "{count} byte",
+    "difference": "Pagkakaiba: {count} byte"
+  }
+}

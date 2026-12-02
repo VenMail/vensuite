@@ -1,0 +1,11 @@
+{
+  "DocsEditorExtra": {
+    "message_optional": "Nachricht (optional)",
+    "request_placeholder": "Ich möchte dieses Dokument ansehen.",
+    "is_editing": "{name} bearbeitet das Dokument",
+    "contents": "Inhaltsverzeichnis",
+    "comments_chat": "Kommentare und Chat",
+    "bytes": "{count} Bytes",
+    "difference": "Unterschied: {count} Bytes"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "AssistantControls": {
+    "prompt_update": "Atualize minha proposta para atender aos requisitos da nova solicitação.",
+    "prompt_summary": "Resuma os pontos principais do documento anexado.",
+    "prompt_draft": "Crie um documento bem elaborado com estas notas: ",
+    "prompt_translate": "Traduza o documento anexado para ",
+    "writing": "Escrevendo…",
+    "ready": "Pronto",
+    "expand": "Expandir prévia",
+    "collapse": "Recolher prévia",
+    "open": "Abrir documento",
+    "editor": "Abrir no editor",
+    "created": "Documento criado",
+    "create_failed": "Não foi possível criar o documento",
+    "copied": "Copiado para a área de transferência",
+    "copy_failed": "Não foi possível copiar o documento",
+    "wait": "Aguardando conteúdo…",
+    "role": "{name}, função {role}. Clique para alterar.",
+    "remove_file": "Remover {name}"
+  }
+}

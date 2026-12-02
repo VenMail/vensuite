@@ -1,0 +1,32 @@
+{
+  "DocsMeetingTemplate": {
+    "meeting": "Besprechungsnotizen",
+    "meeting_title": "[Besprechungstitel]",
+    "meeting_goal": "[Optional: Ziel der Besprechung]",
+    "date_time": "Datum / Uhrzeit",
+    "facilitator": "Moderation",
+    "name": "[Name]",
+    "attendees": "Teilnehmende",
+    "attendee_names": "[Name 1], [Name 2], [Name 3]",
+    "location": "Ort",
+    "location_example": "[Zoom / Raum / Link]",
+    "agenda": "1. Tagesordnung",
+    "topic_1": "[Thema 1]",
+    "topic_2": "[Thema 2]",
+    "discussion": "2. Diskussionsnotizen",
+    "topic": "[Thema]:",
+    "points": "[Kernpunkte, Kontext und Ergebnisse]",
+    "decisions": "3. Entscheidungen",
+    "decision": "Entscheidung",
+    "owner": "Verantwortlich",
+    "rationale": "Begründung",
+    "decision_value": "[Entscheidung]",
+    "decision_reason": "[Grund der Entscheidung]",
+    "actions": "4. Aufgaben",
+    "action": "[Aufgabe]",
+    "action_details": "Verantwortlich: [Name] • Fällig: [JJJJ-MM-TT] • Priorität: [Hoch/Mittel/Niedrig]",
+    "next_meeting": "5. Nächste Besprechung",
+    "next_details": "[Datum/Uhrzeit] • [Vorschau der Tagesordnung]",
+    "footer": "Notizen von [Name] • [JJJJ-MM-TT] • Kontakt: [email@example.com]"
+  }
+}

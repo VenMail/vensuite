@@ -1,3 +1,4 @@
+import { t } from '@/i18n'
 import { ref, onBeforeUnmount } from 'vue'
 import { toast } from '@/composables/useToast'
 
@@ -29,7 +30,7 @@ export function useSheetHistory(vtableRef: any) {
   function handleUndo() {
     const instance = getInstance()
     if (!instance) {
-      toast.error('No active sheet for undo')
+      toast.error(t('SheetOperations.no_undo'))
       return
     }
 
@@ -38,14 +39,14 @@ export function useSheetHistory(vtableRef: any) {
       updateHistoryState()
     } catch (error) {
       console.error('Undo failed:', error)
-      toast.error('Undo failed')
+      toast.error(t('SheetOperations.undo_failed'))
     }
   }
 
   function handleRedo() {
     const instance = getInstance()
     if (!instance) {
-      toast.error('No active sheet for redo')
+      toast.error(t('SheetOperations.no_redo'))
       return
     }
 
@@ -54,7 +55,7 @@ export function useSheetHistory(vtableRef: any) {
       updateHistoryState()
     } catch (error) {
       console.error('Redo failed:', error)
-      toast.error('Redo failed')
+      toast.error(t('SheetOperations.redo_failed'))
     }
   }
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue';
+import { t } from '@/i18n';
 import { useRoute } from 'vue-router';
 import { useSigningPlayerStore } from '@/store/signingPlayer';
 import { usePdfRenderer } from '@/composables/usePdfRenderer';
@@ -232,10 +233,10 @@ function handleFieldUpdate(fieldId: string, value: string | boolean) {
     <header v-if="!store.isCompleted" class="sticky top-0 z-10 flex items-center justify-between px-4 py-3 bg-white border-b shadow-sm">
       <div>
         <h1 class="text-sm font-semibold text-gray-800">
-          {{ store.session?.documentName || 'Sign Document' }}
+          {{ store.session?.documentName || t('SigningGuest.sign_document') }}
         </h1>
         <p class="text-xs text-gray-500">
-          Signing as {{ store.session?.signerName || store.session?.signerEmail }}
+          {{ t('SigningGuest.signing_as', { name: store.session?.signerName || store.session?.signerEmail || '' }) }}
         </p>
       </div>
 
@@ -258,7 +259,7 @@ function handleFieldUpdate(fieldId: string, value: string | boolean) {
           :disabled="!store.canSubmit || store.isSubmitting || isProcessing"
           @click="handleSubmit"
         >
-          {{ isProcessing || store.isSubmitting ? 'Submitting...' : 'Complete Signing' }}
+          {{ isProcessing || store.isSubmitting ? t('SigningGuest.submitting') : t('SigningGuest.complete_signing') }}
         </button>
       </div>
     </header>
@@ -267,14 +268,14 @@ function handleFieldUpdate(fieldId: string, value: string | boolean) {
     <div v-if="store.isLoading" class="flex items-center justify-center h-64">
       <div class="text-center">
         <div class="w-8 h-8 border-2 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
-        <p class="text-sm text-gray-500">Loading document...</p>
+        <p class="text-sm text-gray-500">{{ t('SigningGuest.loading_document') }}</p>
       </div>
     </div>
 
     <!-- Error -->
     <div v-else-if="store.error" class="flex items-center justify-center h-64">
       <div class="text-center max-w-md">
-        <p class="text-red-600 font-medium mb-2">Unable to load document</p>
+        <p class="text-red-600 font-medium mb-2">{{ t('SigningGuest.unable_load') }}</p>
         <p class="text-sm text-gray-500">{{ store.error }}</p>
       </div>
     </div>
@@ -286,12 +287,12 @@ function handleFieldUpdate(fieldId: string, value: string | boolean) {
           <span class="text-2xl text-green-600">OK</span>
         </div>
         <h2 class="text-lg font-semibold text-gray-900 mb-2">
-          {{ store.isAlreadyCompleted ? 'Already Signed' : 'Signing Complete' }}
+          {{ store.isAlreadyCompleted ? t('SigningGuest.already_signed') : t('SigningGuest.signing_complete') }}
         </h2>
         <p class="text-sm text-gray-500">
           {{ store.isAlreadyCompleted
-            ? 'Your completed responses are saved and this signing session is read-only.'
-            : 'Thank you for signing this document. All parties will be notified once everyone has signed.'
+            ? t('SigningGuest.completed_readonly')
+            : t('SigningGuest.thank_you')
           }}
         </p>
         <div class="mt-6">
@@ -300,13 +301,13 @@ function handleFieldUpdate(fieldId: string, value: string | boolean) {
             :href="store.downloadUrl"
             class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700"
           >
-            Download signed document
+            {{ t('SigningGuest.download_signed') }}
           </a>
           <p v-else-if="store.signedDocumentStatusUrl" class="text-xs text-gray-500">
-            Preparing the final signed document...
+            {{ t('SigningGuest.preparing_final') }}
           </p>
           <p v-else class="text-xs text-gray-500">
-            The final signed document will be emailed to all parties once it is ready.
+            {{ t('SigningGuest.final_emailed') }}
           </p>
         </div>
       </div>
@@ -322,7 +323,7 @@ function handleFieldUpdate(fieldId: string, value: string | boolean) {
         <p class="min-w-0 flex-1">{{ store.submitError }}</p>
         <button
           type="button"
-          aria-label="Dismiss submission error"
+          :aria-label="t('SigningGuest.dismiss_error')"
           class="shrink-0 rounded px-1 text-lg leading-none text-red-600 hover:text-red-800"
           @click="store.clearSubmitError"
         >
@@ -336,25 +337,25 @@ function handleFieldUpdate(fieldId: string, value: string | boolean) {
       >
         <img
           :src="suggestedSignature.dataUrl"
-          alt="Remembered signature"
+          :alt="t('SigningGuest.remembered_signature')"
           class="h-10 w-24 object-contain"
         />
         <p class="min-w-0 flex-1 text-sm text-blue-900">
-          Use your saved signature <span class="text-blue-700">({{ suggestedSignature.label }})</span>?
+          {{ t('SigningGuest.use_saved_question', { label: suggestedSignature.label }) }}
         </p>
         <button
           type="button"
           class="px-4 py-1.5 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700"
           @click="applyRememberedSignature(suggestedSignature.dataUrl)"
         >
-          Use my saved signature
+          {{ t('SigningGuest.use_saved') }}
         </button>
         <button
           type="button"
           class="px-4 py-1.5 text-sm text-gray-600 hover:text-gray-800 rounded-lg"
           @click="showSavedSignaturePicker = true"
         >
-          Choose another
+          {{ t('SigningGuest.choose_another') }}
         </button>
       </div>
 
@@ -408,7 +409,7 @@ function handleFieldUpdate(fieldId: string, value: string | boolean) {
           :disabled="!store.canSubmit || store.isSubmitting || isProcessing"
           @click="handleSubmit"
         >
-          {{ isProcessing || store.isSubmitting ? 'Submitting...' : 'Complete Signing' }}
+          {{ isProcessing || store.isSubmitting ? t('SigningGuest.submitting') : t('SigningGuest.complete_signing') }}
         </button>
       </div>
     </main>

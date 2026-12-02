@@ -1,0 +1,23 @@
+{
+  "LandingExtra": {
+    "office": "Office-Suite",
+    "workspace": "Arbeitsbereich",
+    "suite": "Suite",
+    "trust": "Vertrauen",
+    "open": "Suite öffnen",
+    "hero_label": "Office-Suite für private Teams",
+    "hero_title": "Ihre private Office-Suite.",
+    "hero_copy": "Dokumente, Tabellen, Präsentationen, Formulare und mehr für Ihr Team.",
+    "start": "Mit Venmail starten",
+    "self_host": "Selbst hosten",
+    "one_suite": "Eine Suite",
+    "tools": "Die Werkzeuge für Ihr Team.",
+    "trust_model": "Vertrauensmodell",
+    "trust_title": "Die Office-Suite sollte unter Ihrer Kontrolle bleiben.",
+    "trust_copy": "Venmail Office verbindet Arbeit mit Arbeitsbereichszugriff und Bereitstellungswahl, damit Teams ihre Werkzeuge selbst kontrollieren.",
+    "private": "Standardmäßig privat, für die tägliche Arbeit",
+    "best": "Schaffen Sie Raum für Ihre beste Arbeit.",
+    "deploy": "Nach Ihren Vorstellungen bereitstellen",
+    "source": "Open Source"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "LandingExtra": {
+    "office": "Office Suite",
+    "workspace": "Workspace",
+    "suite": "Suite",
+    "trust": "Trust",
+    "open": "Open Suite",
+    "hero_label": "Office suite for private teams",
+    "hero_title": "Your private office suite.",
+    "hero_copy": "Documents, spreadsheets, presentations, forms, and more for your team.",
+    "start": "Start in Venmail",
+    "self_host": "Self-host",
+    "one_suite": "One suite",
+    "tools": "The tools your team needs.",
+    "trust_model": "Trust model",
+    "trust_title": "The office suite should stay under your control.",
+    "trust_copy": "Venmail Office keeps work tied to workspace access and deployment choice, so teams can move quickly without losing ownership of their tools.",
+    "private": "Private by default, built for daily work",
+    "best": "Make space for your best work.",
+    "deploy": "Deploy your way",
+    "source": "Open source"
+  }
+}

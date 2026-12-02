@@ -1,0 +1,33 @@
+{
+  "DocsToolbarExtra": {
+    "superscript": "Hochgestellt",
+    "subscript": "Tiefgestellt",
+    "font_family": "Schriftfamilie",
+    "increase_size": "Schriftgröße erhöhen",
+    "decrease_size": "Schriftgröße verringern",
+    "highlight": "Hervorhebungsfarbe",
+    "paragraph": "Absatz",
+    "heading": "Überschrift {number}",
+    "ordered_list": "Nummerierte Liste",
+    "insert_link": "Hyperlink einfügen",
+    "page_break": "Seitenumbruch einfügen",
+    "separator": "Trennlinie einfügen",
+    "find_shortcut": "Suchen (Strg+F)",
+    "save_pdf": "Druckdialog zum Speichern als PDF öffnen",
+    "export_word": "Als Word exportieren",
+    "page_size": "Seitengröße",
+    "letter": "Letter",
+    "legal": "Legal",
+    "orientation": "Querformat/Hochformat wechseln",
+    "view_options": "Ansichtsoptionen",
+    "horizontal_ruler": "Horizontales Lineal",
+    "comments": "Kommentare",
+    "paragraph_style": "Absatzstil",
+    "normal_text": "Normaler Text",
+    "recent": "Zuletzt verwendet",
+    "custom": "Benutzerdefiniert",
+    "none": "Keine",
+    "zoom": "Zoom: {zoom}%",
+    "word_details": "{words} Wörter, {characters} Zeichen"
+  }
+}

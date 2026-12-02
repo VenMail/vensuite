@@ -1,3 +1,4 @@
+import { t } from '@/i18n'
 import { ref } from 'vue'
 import { toast } from '@/composables/useToast'
 
@@ -56,7 +57,7 @@ export function useSheetClipboard(vtableRef: any) {
   function handleCopy() {
     const selection = getSelection()
     if (!selection) {
-      toast.error('Select cells to copy')
+      toast.error(t('SheetOperations.select_copy'))
       return
     }
 
@@ -85,17 +86,17 @@ export function useSheetClipboard(vtableRef: any) {
         document.body.removeChild(textarea)
       }
 
-      toast.success(`Copied ${data.length}×${data[0]?.length || 0} selection`)
+      toast.success(t('SheetOperations.copied', { rows: data.length, columns: data[0]?.length || 0 }))
     } catch (error) {
       console.error('Copy failed:', error)
-      toast.error('Copy failed')
+      toast.error(t('SheetOperations.copy_failed'))
     }
   }
 
   function handleCut() {
     const selection = getSelection()
     if (!selection) {
-      toast.error('Select cells to cut')
+      toast.error(t('SheetOperations.select_cut'))
       return
     }
 
@@ -118,17 +119,17 @@ export function useSheetClipboard(vtableRef: any) {
       const instance = getInstance()
       instance?.scenegraph?.updateNextFrame?.()
 
-      toast.success(`Cut ${clearedCount} cells`)
+      toast.success(t('SheetOperations.cut_count', { count: clearedCount }))
     } catch (error) {
       console.error('Cut failed:', error)
-      toast.error('Cut failed')
+      toast.error(t('SheetOperations.cut_failed'))
     }
   }
 
   function handlePaste() {
     const selection = getSelection()
     if (!selection) {
-      toast.error('Select a cell to paste into')
+      toast.error(t('SheetOperations.select_paste'))
       return
     }
 
@@ -138,10 +139,10 @@ export function useSheetClipboard(vtableRef: any) {
         navigator.clipboard.readText().then(text => {
           pasteTextData(text, selection)
         }).catch(() => {
-          toast.error('Nothing to paste')
+          toast.error(t('SheetOperations.nothing_to_paste'))
         })
       } else {
-        toast.error('Nothing to paste')
+        toast.error(t('SheetOperations.nothing_to_paste'))
       }
       return
     }
@@ -167,10 +168,10 @@ export function useSheetClipboard(vtableRef: any) {
       const instance = getInstance()
       instance?.scenegraph?.updateNextFrame?.()
 
-      toast.success(`Pasted ${pastedCount} cells`)
+      toast.success(t('SheetOperations.pasted', { count: pastedCount }))
     } catch (error) {
       console.error('Paste failed:', error)
-      toast.error('Paste failed')
+      toast.error(t('SheetOperations.paste_failed'))
     }
   }
 
@@ -193,17 +194,17 @@ export function useSheetClipboard(vtableRef: any) {
       const instance = getInstance()
       instance?.scenegraph?.updateNextFrame?.()
 
-      toast.success(`Pasted ${pastedCount} cells`)
+      toast.success(t('SheetOperations.pasted', { count: pastedCount }))
     } catch (error) {
       console.error('Paste failed:', error)
-      toast.error('Paste failed')
+      toast.error(t('SheetOperations.paste_failed'))
     }
   }
 
   function handleDelete() {
     const selection = getSelection()
     if (!selection) {
-      toast.error('Select cells to delete')
+      toast.error(t('SheetOperations.select_delete'))
       return
     }
 
@@ -222,10 +223,10 @@ export function useSheetClipboard(vtableRef: any) {
       const instance = getInstance()
       instance?.scenegraph?.updateNextFrame?.()
 
-      toast.success(`Deleted ${deletedCount} cells`)
+      toast.success(t('SheetOperations.deleted', { count: deletedCount }))
     } catch (error) {
       console.error('Delete failed:', error)
-      toast.error('Delete failed')
+      toast.error(t('SheetOperations.delete_failed'))
     }
   }
 

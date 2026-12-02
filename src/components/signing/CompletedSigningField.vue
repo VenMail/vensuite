@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { t } from '@/i18n';
 import type { SigningField } from '@/types/signing';
 
 const props = defineProps<{
@@ -24,9 +25,11 @@ const signatureImage = computed(() => {
   return null;
 });
 
+const fieldLabels: Record<string, string> = { signature: 'SigningGuest.signature', initials: 'SigningEditorControls.initials', date: 'Commons.text.date', text: 'Commons.text.text', checkbox: 'FormQuestionPicker.checkbox', image: 'SigningEditorControls.image' };
+
 const displayValue = computed(() => {
   if (props.field.type === 'checkbox') return props.field.value === true || props.field.value === 'true' ? '✓' : '';
-  if (props.field.type === 'signature' || props.field.type === 'initials') return 'Signed';
+  if (props.field.type === 'signature' || props.field.type === 'initials') return t('SigningDashboard.signed');
   return String(props.field.value ?? '');
 });
 </script>
@@ -35,9 +38,9 @@ const displayValue = computed(() => {
   <div
     class="absolute pointer-events-none z-[1] flex items-center overflow-hidden bg-white text-slate-950"
     :style="style"
-    :aria-label="`${field.label || field.type}: completed by ${field.signerEmail}`"
+    :aria-label="t('SigningGuest.completed_by', { field: field.label || t(fieldLabels[field.type] || 'SigningEditorControls.image'), email: field.signerEmail || '' })"
   >
-    <img v-if="signatureImage" :src="signatureImage" class="max-w-full max-h-full object-contain" alt="Completed signature" />
+    <img v-if="signatureImage" :src="signatureImage" class="max-w-full max-h-full object-contain" :alt="t('SigningGuest.completed_signature')" />
     <span v-else class="px-1 text-xs leading-tight">{{ displayValue }}</span>
   </div>
 </template>

@@ -1,0 +1,11 @@
+{
+  "FormBlockExtra": {
+    "drag": "拖动以重新排序",
+    "add_below": "在下方添加",
+    "question_placeholder": "在此输入问题…",
+    "short_answer": "简短回答",
+    "long_answer": "长回答…",
+    "your_answer": "您的回答",
+    "option": "选项 {number}"
+  }
+}

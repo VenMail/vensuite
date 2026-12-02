@@ -1,0 +1,22 @@
+{
+  "DocsNotices": {
+    "add_content": "Tambahkan konten sebelum menyimpan.",
+    "saved": "Dokumen tersimpan",
+    "saved_local": "Perubahan disimpan secara lokal dan menunggu sinkronisasi.",
+    "save_failed": "Gagal menyimpan dokumen",
+    "prepare_pdf": "Menyiapkan PDF untuk dicetak…",
+    "print_opened": "Dialog cetak dibuka. Pilih “Simpan sebagai PDF”.",
+    "no_export": "Tidak ada konten untuk diekspor",
+    "pdf_failed": "Gagal mengekspor PDF",
+    "docx_exporting": "Mengekspor DOCX…",
+    "docx_failed": "Gagal mengekspor DOCX",
+    "export_failed": "Ekspor gagal",
+    "created": "Dokumen dibuat",
+    "create_failed": "Gagal membuat dokumen",
+    "load_failed": "Gagal memuat dokumen",
+    "invited": "Anggota diundang",
+    "version_failed": "Gagal memuat konten versi",
+    "exported": "{format} diekspor",
+    "version_loaded": "Versi {version} dimuat"
+  }
+}

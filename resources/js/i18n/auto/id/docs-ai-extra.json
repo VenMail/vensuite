@@ -1,0 +1,21 @@
+{
+  "DocsAIExtra": {
+    "writer": "Penulis AI",
+    "custom_instruction": "Instruksi khusus…",
+    "prompt_placeholder": "Beri tahu AI apa yang harus ditulis atau cara mengubah teks yang dipilih…",
+    "generate_shortcut": "Buat (Ctrl+Enter)",
+    "improve": "Perbaiki tulisan",
+    "grammar": "Perbaiki tata bahasa",
+    "longer": "Perpanjang",
+    "shorter": "Persingkat",
+    "rewrite": "Tulis ulang",
+    "tone": "Ubah nada",
+    "summarize": "Ringkas",
+    "translate": "Terjemahkan",
+    "write": "Tulis konten",
+    "continue": "Lanjutkan menulis",
+    "brainstorm": "Cari ide",
+    "add_list": "Tambahkan daftar",
+    "discard": "Buang"
+  }
+}

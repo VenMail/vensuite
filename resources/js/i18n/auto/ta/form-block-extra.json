@@ -1,0 +1,11 @@
+{
+  "FormBlockExtra": {
+    "drag": "வரிசையை மாற்ற இழுக்கவும்",
+    "add_below": "கீழே சேர்",
+    "question_placeholder": "உங்கள் கேள்வியை இங்கே தட்டச்சு செய்க…",
+    "short_answer": "சுருக்கமான பதில்",
+    "long_answer": "நீண்ட பதில்…",
+    "your_answer": "உங்கள் பதில்",
+    "option": "விருப்பம் {number}"
+  }
+}
