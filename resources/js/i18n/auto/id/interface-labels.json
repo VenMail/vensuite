@@ -1,0 +1,18 @@
+{
+  "InterfaceLabels": {
+    "search_images": "Cari gambar…",
+    "search_field_types": "Cari jenis bidang…",
+    "collapse_categories": "Ciutkan menu kategori",
+    "expand_categories": "Perluas menu kategori",
+    "search_trash": "Cari item di sampah…",
+    "breadcrumb": "Jejak navigasi",
+    "open_navigation": "Buka navigasi",
+    "clear_search": "Hapus pencarian",
+    "filter_search": "Filter hasil pencarian",
+    "dataset_name": "Nama kumpulan data",
+    "chart": "Grafik",
+    "edit_chart": "Edit grafik",
+    "delete_chart": "Hapus grafik",
+    "search_media": "Cari file media…"
+  }
+}

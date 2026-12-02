@@ -1,0 +1,18 @@
+{
+  "InterfaceLabels": {
+    "search_images": "Cari imej…",
+    "search_field_types": "Cari jenis medan…",
+    "collapse_categories": "Tutup menu kategori",
+    "expand_categories": "Kembangkan menu kategori",
+    "search_trash": "Cari item dalam sampah…",
+    "breadcrumb": "Laluan navigasi",
+    "open_navigation": "Buka navigasi",
+    "clear_search": "Kosongkan carian",
+    "filter_search": "Tapis hasil carian",
+    "dataset_name": "Nama set data",
+    "chart": "Carta",
+    "edit_chart": "Edit carta",
+    "delete_chart": "Padam carta",
+    "search_media": "Cari fail media…"
+  }
+}

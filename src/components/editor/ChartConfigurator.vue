@@ -97,7 +97,7 @@
                 <input
                   v-model="dataset.label"
                   type="text"
-                  placeholder="Dataset name"
+                  :placeholder="$t('InterfaceLabels.dataset_name')"
                   class="flex-1 rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-2.5 py-1.5 text-sm font-medium focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 />
                 <button

@@ -1,0 +1,18 @@
+{
+  "InterfaceLabels": {
+    "search_images": "चित्र खोजें…",
+    "search_field_types": "फ़ील्ड प्रकार खोजें…",
+    "collapse_categories": "श्रेणी मेनू समेटें",
+    "expand_categories": "श्रेणी मेनू खोलें",
+    "search_trash": "ट्रैश में आइटम खोजें…",
+    "breadcrumb": "नेविगेशन पथ",
+    "open_navigation": "नेविगेशन खोलें",
+    "clear_search": "खोज साफ़ करें",
+    "filter_search": "खोज परिणाम फ़िल्टर करें",
+    "dataset_name": "डेटासेट का नाम",
+    "chart": "चार्ट",
+    "edit_chart": "चार्ट संपादित करें",
+    "delete_chart": "चार्ट हटाएँ",
+    "search_media": "मीडिया फ़ाइलें खोजें…"
+  }
+}

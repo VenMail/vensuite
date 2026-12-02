@@ -1,0 +1,18 @@
+{
+  "InterfaceLabels": {
+    "search_images": "Pesquisar imagens…",
+    "search_field_types": "Pesquisar tipos de campo…",
+    "collapse_categories": "Recolher menu de categorias",
+    "expand_categories": "Expandir menu de categorias",
+    "search_trash": "Pesquisar itens da lixeira…",
+    "breadcrumb": "Caminho de navegação",
+    "open_navigation": "Abrir navegação",
+    "clear_search": "Limpar pesquisa",
+    "filter_search": "Filtrar resultados da pesquisa",
+    "dataset_name": "Nome do conjunto de dados",
+    "chart": "Gráfico",
+    "edit_chart": "Editar gráfico",
+    "delete_chart": "Excluir gráfico",
+    "search_media": "Pesquisar arquivos de mídia…"
+  }
+}

@@ -69,7 +69,7 @@
         class="inline-flex items-center justify-center h-7 w-7 rounded-md border transition-colors shrink-0"
         :class="navigationButtonClass"
         :disabled="!canNavigateUp"
-        aria-label="Up one level"
+        :aria-label="$t('WorkspaceExtra.up_level')"
         :title="$t('WorkspaceExtra.up_level')"
         @click="$emit('navigate-up')"
       >
@@ -234,7 +234,7 @@
               class="inline-flex items-center justify-center h-7 w-7 rounded-md border transition-colors shrink-0"
               :class="navigationButtonClass"
               :disabled="!canNavigateUp"
-              aria-label="Up one level"
+              :aria-label="$t('WorkspaceExtra.up_level')"
               :title="$t('WorkspaceExtra.up_level')"
               @click="$emit('navigate-up')"
             >
@@ -243,7 +243,7 @@
 
             <nav
               v-if="breadcrumbs?.length"
-              aria-label="Breadcrumb"
+              :aria-label="$t('InterfaceLabels.breadcrumb')"
               class="flex items-center text-sm"
             >
               <template v-for="(crumb, idx) in breadcrumbs.slice(0, -1)" :key="crumb.id ?? idx">
@@ -368,7 +368,7 @@
             class="inline-flex items-center justify-center h-8 w-8 rounded-md border transition-colors shrink-0"
             :class="navigationButtonClass"
             :disabled="!canNavigateUp"
-            aria-label="Up one level"
+            :aria-label="$t('WorkspaceExtra.up_level')"
             :title="$t('WorkspaceExtra.up_level')"
             @click="$emit('navigate-up')"
           >
@@ -377,7 +377,7 @@
 
           <nav
             v-if="breadcrumbs?.length"
-            aria-label="Breadcrumb"
+            :aria-label="$t('InterfaceLabels.breadcrumb')"
             class="flex items-center text-sm"
           >
             <template v-for="(crumb, idx) in breadcrumbs.slice(0, -1)" :key="crumb.id ?? idx">

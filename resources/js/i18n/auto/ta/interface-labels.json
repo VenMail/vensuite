@@ -1,0 +1,18 @@
+{
+  "InterfaceLabels": {
+    "search_images": "படங்களைத் தேடு…",
+    "search_field_types": "புல வகைகளைத் தேடு…",
+    "collapse_categories": "வகைப் பட்டியலைச் சுருக்கு",
+    "expand_categories": "வகைப் பட்டியலை விரி",
+    "search_trash": "குப்பையில் உருப்படிகளைத் தேடு…",
+    "breadcrumb": "வழிசெலுத்தல் பாதை",
+    "open_navigation": "வழிசெலுத்தலைத் திற",
+    "clear_search": "தேடலை அழி",
+    "filter_search": "தேடல் முடிவுகளை வடிகட்டு",
+    "dataset_name": "தரவுத்தொகுப்பின் பெயர்",
+    "chart": "விளக்கப்படம்",
+    "edit_chart": "விளக்கப்படத்தைத் திருத்து",
+    "delete_chart": "விளக்கப்படத்தை நீக்கு",
+    "search_media": "ஊடகக் கோப்புகளைத் தேடு…"
+  }
+}

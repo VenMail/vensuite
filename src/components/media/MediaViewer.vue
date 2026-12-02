@@ -40,7 +40,7 @@
               v-if="pdfBlobUrl"
               :src="pdfBlobUrl"
               class="w-full h-full rounded"
-              title="PDF Preview"
+              :title="$t('FileFlowsExtra.pdf')"
             />
             <div v-else class="w-full h-full flex items-center justify-center">
               <div class="text-white text-center">

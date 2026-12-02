@@ -9,8 +9,7 @@
          
         <button
           class="flex items-center justify-center w-14 h-14 text-white bg-gray-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-          @click="toggleExpand" :aria-label="isExpanded ? 'Collapse category menu' : 'Expand category menu'
-            " :class="{
+          @click="toggleExpand" :aria-label="isExpanded ? $t('InterfaceLabels.collapse_categories') : $t('InterfaceLabels.expand_categories')" :class="{
                           'rounded-full': isDropdown,
                           'rounded-l-full rounded-r-none': !isDropdown,
                         }">
@@ -61,7 +60,7 @@
                 class="absolute left-16 top-14 z-50 bg-white rounded-lg shadow-lg w-64 max-w-full"
                 :style="{ maxHeight: '50vh', overflowY: 'auto' }">
                 <Command>
-                  <CommandInput placeholder="Search field types..." />
+                  <CommandInput :placeholder="$t('InterfaceLabels.search_field_types')" />
                   <CommandList>
                     <CommandEmpty>{{$t('Buttons.AddFieldButton.text.no_field_types_found')}}</CommandEmpty>
                     <CommandGroup>

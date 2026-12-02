@@ -1,0 +1,18 @@
+{
+  "InterfaceLabels": {
+    "search_images": "Buscar imágenes…",
+    "search_field_types": "Buscar tipos de campo…",
+    "collapse_categories": "Contraer menú de categorías",
+    "expand_categories": "Expandir menú de categorías",
+    "search_trash": "Buscar en la papelera…",
+    "breadcrumb": "Ruta de navegación",
+    "open_navigation": "Abrir navegación",
+    "clear_search": "Borrar búsqueda",
+    "filter_search": "Filtrar resultados de búsqueda",
+    "dataset_name": "Nombre del conjunto de datos",
+    "chart": "Gráfico",
+    "edit_chart": "Editar gráfico",
+    "delete_chart": "Eliminar gráfico",
+    "search_media": "Buscar archivos multimedia…"
+  }
+}

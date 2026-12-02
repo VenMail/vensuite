@@ -182,8 +182,8 @@ watch(() => route.path, () => {
       <button
         v-if="searchValue"
         type="button"
-        aria-label="Clear search"
-        title="Clear search"
+        :aria-label="$t('InterfaceLabels.clear_search')"
+        :title="$t('InterfaceLabels.clear_search')"
         @click="clearSearch"
         :class="cn(
           'inline-flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 flex-shrink-0',
@@ -195,7 +195,7 @@ watch(() => route.path, () => {
       
       <DropdownMenu v-if="!props.isMobile">
         <DropdownMenuTrigger as-child>
-          <button type="button" class="relative cursor-pointer" aria-label="Filter search results" title="Filter search results">
+          <button type="button" class="relative cursor-pointer" :aria-label="$t('InterfaceLabels.filter_search')" :title="$t('InterfaceLabels.filter_search')">
             <Filter 
               :class="cn(
                 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 flex-shrink-0',
