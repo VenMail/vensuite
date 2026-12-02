@@ -1,0 +1,7 @@
+{
+  "SigningSuggestions": {
+    "review": "{count} champs suggérés. Vérifiez chaque champ et signataire, puis enregistrez vos modifications.",
+    "none": "Aucun champ n’a pu être suggéré avec certitude. Ajoutez les champs de signature manuellement.",
+    "assign": "Attribuer le champ sélectionné à"
+  }
+}

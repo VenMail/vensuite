@@ -1,5 +1,5 @@
 import { test, expect, type Page, type Request, type Route } from '@playwright/test';
-import { minimalPdfBytes, multiPagePdfBytes, onePixelPng } from './fixtures/pdfFixtures';
+import { labeledSigningPdfBytes, minimalPdfBytes, multiPagePdfBytes, onePixelPng } from './fixtures/pdfFixtures';
 
 const APP = process.env.TEST_BASE_URL || 'http://localhost:5173';
 const SIGNING_ORIGIN = (process.env.VITE_SIGNING_API_BASE_URL || 'http://localhost:8000').replace(
@@ -1570,4 +1570,37 @@ test('hides the banner with no saved signatures, no empty signature field, or a 
   await page.goto(signingUrl);
   await expect(page.getByText('Already Signed')).toBeVisible();
   await expect(page.getByText(/Use your saved signature/)).toHaveCount(0);
+});
+
+
+test('suggests reviewable fields from an ordinary two-signer PDF only for a new Meza draft', async ({ page }) => {
+  await mockDocument(page, labeledSigningPdfBytes());
+  await mockEditorSession(page, [], [
+    { email: 'alice@example.com', name: 'Alice', color: '#3B82F6' },
+    { email: 'bob@example.com', name: 'Bob', color: '#10B981' },
+  ]);
+  const saved = await captureSavedTemplate(page);
+  await page.goto(`${APP}/signing/editor/${REQUEST_ID}?token=${EDITOR_TOKEN}&suggest_fields=1`);
+  await expect(page.getByRole('status')).toContainText('Suggested 8 fields');
+  await expect(page.locator('.signing-field-overlay')).toHaveCount(8);
+  expect(saved.value).toBeNull(); // suggestions never send or save a draft automatically
+  await page.locator('.signing-field-overlay').first().click();
+  await page.getByLabel('Assign selected field to').selectOption('bob@example.com');
+  await page.getByRole('button', { name: 'Done' }).click();
+  await expect.poll(() => saved.value?.signing_fields.length).toBe(8);
+  expect(saved.value!.signing_fields[0].signerEmail).toBe('bob@example.com');
+});
+
+
+test('never replaces existing signing fields when Meza suggestions are requested', async ({ page }) => {
+  await mockDocument(page, labeledSigningPdfBytes());
+  await mockEditorSession(page, [signatureField('existing')], [
+    { email: 'alice@example.com', name: 'Alice', color: '#3B82F6' },
+    { email: 'bob@example.com', name: 'Bob', color: '#10B981' },
+  ]);
+  await page.goto(`${APP}/signing/editor/${REQUEST_ID}?token=${EDITOR_TOKEN}&suggest_fields=1`);
+  await expect(page.locator('.pdf-page')).toHaveCount(1);
+  await expect(page.locator('.signing-field-overlay')).toHaveCount(1);
+  const ids = await page.evaluate(async () => (await import('/src/store/signingEditor.ts')).useSigningEditorStore().fields.map(field => field.id));
+  expect(ids).toEqual(['existing']);
 });

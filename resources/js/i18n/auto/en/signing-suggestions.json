@@ -1,0 +1,7 @@
+{
+  "SigningSuggestions": {
+    "review": "Suggested {count} fields. Check each field and signer, then save your changes.",
+    "none": "No fields could be suggested confidently. Add the signing fields manually.",
+    "assign": "Assign selected field to"
+  }
+}

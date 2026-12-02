@@ -249,6 +249,25 @@ export const useSigningEditorStore = defineStore('signing-editor', () => {
     return added;
   }
 
+  function addSuggestedFields(suggestions: Array<Omit<SigningField, 'id'>>): number {
+    // Suggestions are only for new drafts; never overwrite saved or in-progress work.
+    if (fields.value.length || !signers.value.length) return 0;
+    const validEmails = new Set(signers.value.map(s => s.email));
+    for (const suggestion of suggestions) {
+      if (!suggestion.signerEmail || !validEmails.has(suggestion.signerEmail)) continue;
+      fields.value.push({ ...suggestion, id: generateId() });
+    }
+    if (fields.value.length) isDirty.value = true;
+    return fields.value.length;
+  }
+
+  function assignFieldSigner(fieldId: string, email: string) {
+    const field = fields.value.find(item => item.id === fieldId);
+    if (!field || !signers.value.some(signer => signer.email === email)) return;
+    field.signerEmail = email;
+    isDirty.value = true;
+  }
+
   function moveField(fieldId: string, x: number, y: number) {
     const field = fields.value.find(f => f.id === fieldId);
     if (!field) return;
@@ -332,6 +351,8 @@ export const useSigningEditorStore = defineStore('signing-editor', () => {
     addField,
     addImageField,
     addFieldsFromAnnotations,
+    addSuggestedFields,
+    assignFieldSigner,
     moveField,
     resizeField,
     removeField,

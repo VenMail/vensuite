@@ -1,0 +1,7 @@
+{
+  "SigningSuggestions": {
+    "review": "{count} campos sugeridos. Confira cada campo e signatário e salve as alterações.",
+    "none": "Não foi possível sugerir campos com segurança. Adicione os campos de assinatura manualmente.",
+    "assign": "Atribuir campo selecionado a"
+  }
+}

@@ -134,6 +134,29 @@ export function usePdfRenderer() {
     return fields;
   }
 
+  /** Extract only positional text; no document content leaves the browser. */
+  async function getPositionedText(): Promise<Array<{ pageIndex: number; text: string; x: number; y: number; width: number; height: number }>> {
+    if (!pdfDoc.value) return [];
+    const result: Array<{ pageIndex: number; text: string; x: number; y: number; width: number; height: number }> = [];
+    for (let i = 1; i <= pdfDoc.value.numPages; i++) {
+      const page = await pdfDoc.value.getPage(i);
+      // Avoid placing fields on rotated pages until their text orientation can be verified.
+      if (page.rotate % 360 !== 0) continue;
+      const viewport = page.getViewport({ scale: 1 });
+      const content = await page.getTextContent();
+      for (const item of content.items) {
+        if (!('str' in item) || !item.str.trim()) continue;
+        const [left, baseline] = viewport.convertToViewportPoint(item.transform[4], item.transform[5]);
+        const height = Math.abs(item.height) || Math.abs(item.transform[3]) || 1;
+        result.push({ pageIndex: i - 1, text: item.str, x: left / viewport.width * 100,
+          y: (baseline - height) / viewport.height * 100,
+          width: Math.abs(item.width) / viewport.width * 100, height: height / viewport.height * 100 });
+      }
+      page.cleanup();
+    }
+    return result;
+  }
+
   onUnmounted(() => {
     pdfDoc.value?.destroy();
     pdfDoc.value = null;
@@ -147,5 +170,6 @@ export function usePdfRenderer() {
     loadPdf,
     getPageDimensions,
     detectFormFields,
+    getPositionedText,
   };
 }

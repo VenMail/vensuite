@@ -13,6 +13,7 @@ import SignerList from '@/components/signing/SignerList.vue';
 import type { SigningFieldType } from '@/types/signing';
 import { toast } from '@/composables/useToast';
 import { sendSigningCompletion } from '@/utils/signingCompletion.js';
+import { suggestSigningFields } from '@/utils/signingFieldSuggestions.js';
 
 const route = useRoute();
 const store = useSigningEditorStore();
@@ -23,6 +24,7 @@ const signingRequestId = computed(() => route.params.signingRequestId as string)
 const token = computed(() => (route.query.token as string) || undefined);
 const isSaving = ref(false);
 const isDetecting = ref(false);
+const suggestionNotice = ref<string | null>(null);
 const saveError = ref<string | null>(null);
 const containerWidth = ref(700);
 const containerRef = ref<HTMLElement | null>(null);
@@ -100,6 +102,17 @@ onMounted(async () => {
     }
     if (pdf.error.value) {
       saveError.value = pdf.error.value;
+    } else if (route.query.suggest_fields === '1' && !store.fields.length && store.signers.length) {
+      try {
+        const items = await pdf.getPositionedText();
+        // The user may have begun editing while text extraction was in progress.
+        if (!store.fields.length && !store.isDirty) {
+          const added = store.addSuggestedFields(suggestSigningFields(items, store.signers));
+          suggestionNotice.value = added ? t('SigningSuggestions.review', { count: added }) : t('SigningSuggestions.none');
+        }
+      } catch {
+        suggestionNotice.value = t('SigningSuggestions.none');
+      }
     }
   } catch (e: any) {
     if (isAuthFailure(e)) {
@@ -383,6 +396,17 @@ async function handleSave() {
           @remove-signer="store.removeSigner"
         />
 
+        <label v-if="store.selectedField && store.selectedField.signerEmail" class="block space-y-1 text-sm font-medium text-stone-700">
+          <span>{{ t('SigningSuggestions.assign') }}</span>
+          <select
+            class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2"
+            :value="store.selectedField.signerEmail"
+            @change="store.assignFieldSigner(store.selectedField.id, ($event.target as HTMLSelectElement).value)"
+          >
+            <option v-for="signer in store.signers" :key="signer.email" :value="signer.email">{{ signer.name || signer.email }}</option>
+          </select>
+        </label>
+
         <input
           ref="stampInputRef"
           type="file"
@@ -421,6 +445,9 @@ async function handleSave() {
 
       <!-- PDF area -->
       <main ref="containerRef" class="flex-1 overflow-auto p-6">
+        <div v-if="suggestionNotice" role="status" class="mb-4 rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
+          {{ suggestionNotice }}
+        </div>
         <!-- Error -->
         <div v-if="saveError" class="mb-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700 shadow-sm">
           {{ saveError }}

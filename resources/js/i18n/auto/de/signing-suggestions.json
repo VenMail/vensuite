@@ -1,0 +1,7 @@
+{
+  "SigningSuggestions": {
+    "review": "{count} Felder vorgeschlagen. Prüfen Sie jedes Feld und jede unterzeichnende Person und speichern Sie die Änderungen.",
+    "none": "Es konnten keine Felder zuverlässig vorgeschlagen werden. Fügen Sie die Unterschriftsfelder manuell hinzu.",
+    "assign": "Ausgewähltes Feld zuweisen an"
+  }
+}

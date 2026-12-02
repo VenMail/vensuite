@@ -1,0 +1,7 @@
+{
+  "SigningSuggestions": {
+    "review": "{count} kolom disarankan. Periksa setiap kolom dan penanda tangan, lalu simpan perubahan.",
+    "none": "Tidak ada kolom yang dapat disarankan dengan yakin. Tambahkan kolom tanda tangan secara manual.",
+    "assign": "Tetapkan kolom yang dipilih kepada"
+  }
+}
