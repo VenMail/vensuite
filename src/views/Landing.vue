@@ -127,7 +127,7 @@ const goToGithub = () => {
         <div class="workflow-showcase">
           <div class="workflow-bar">
             <span class="workflow-brand"><span class="workflow-mark">V</span> Venia</span>
-            <div class="workflow-tabs" aria-label="Workflows">
+            <div class="workflow-tabs" :aria-label="t('LandingSamples.workflows')">
               <button v-for="demo in (['forms', 'sheets', 'docs'] as const)" :key="demo" type="button" :class="{ selected: activeDemo === demo }" :aria-pressed="activeDemo === demo" @click="activeDemo = demo">{{ t(`LandingDemo.${demo}`) }}</button>
             </div>
             <span class="workflow-sample">{{ $t('LandingDemo.sample') }}</span>
@@ -139,18 +139,18 @@ const goToGithub = () => {
               <p>{{ activeDemo === 'forms' ? t('LandingDemo.forms_sub') : activeDemo === 'sheets' ? t('LandingDemo.sheets_sub') : t('LandingDemo.docs_sub') }}</p>
               <div class="workflow-tags"><span>{{ activeDemo === 'forms' ? t('LandingDemo.branching') : activeDemo === 'sheets' ? t('LandingDemo.formulas') : t('LandingDemo.rich') }}</span><span>{{ activeDemo === 'forms' ? t('LandingDemo.calculations') : activeDemo === 'sheets' ? t('LandingDemo.charts') : t('LandingDemo.comments') }}</span></div>
             </div>
-            <div v-if="activeDemo === 'forms'" class="demo-window form-demo" aria-label="Sample form with a conditional question and calculated total">
-              <div class="demo-top"><span class="demo-dot"></span> Project inquiry <span class="demo-status">Preview</span></div>
-              <div class="demo-content"><div class="demo-overline">LET’S GET STARTED</div><h3>Tell us about your project</h3><p>What do you need?</p><div class="demo-choice"><span class="choice-radio"></span> Design <span class="choice-check">✓</span></div><div class="demo-reveal"><p>What should we create?</p><div class="demo-input">A new brand identity<span class="demo-cursor"></span></div></div><div class="demo-total"><span>Estimated total</span><strong>$2,400</strong></div></div>
-              <div class="demo-rule"><span class="rule-icon">↳</span><span><b>When</b> Design is selected<br><b>Show</b> project details</span><span class="rule-badge">ACTIVE</span></div>
+            <div v-if="activeDemo === 'forms'" class="demo-window form-demo" :aria-label="t('LandingSamples.form_aria')">
+              <div class="demo-top"><span class="demo-dot"></span> {{ t('LandingSamples.inquiry') }} <span class="demo-status">{{ t('LandingSamples.preview') }}</span></div>
+              <div class="demo-content"><div class="demo-overline">{{ t('LandingSamples.start') }}</div><h3>{{ t('LandingSamples.project_question') }}</h3><p>{{ t('LandingSamples.needs') }}</p><div class="demo-choice"><span class="choice-radio"></span> {{ t('LandingSamples.design') }} <span class="choice-check">✓</span></div><div class="demo-reveal"><p>{{ t('LandingSamples.create') }}</p><div class="demo-input">{{ t('LandingSamples.identity') }}<span class="demo-cursor"></span></div></div><div class="demo-total"><span>{{ t('LandingSamples.estimate') }}</span><strong>$2,400</strong></div></div>
+              <div class="demo-rule"><span class="rule-icon">↳</span><span><b>{{ t('LandingSamples.when') }}</b> {{ t('LandingSamples.design_selected') }}<br><b>{{ t('LandingSamples.show') }}</b> {{ t('LandingSamples.details') }}</span><span class="rule-badge">{{ t('LandingSamples.active') }}</span></div>
             </div>
-            <div v-else-if="activeDemo === 'sheets'" class="demo-window sheet-demo" aria-label="Sample spreadsheet with a total and chart">
-              <div class="demo-top"><span class="demo-dot green"></span> Quarterly budget <span class="demo-status">Sheet</span></div>
-              <div class="sheet-grid"><span></span><b>A</b><b>B</b><b>C</b><span>1</span><strong>Category</strong><strong>Budget</strong><strong>Actual</strong><span>2</span><label>Design</label><label>$4,000</label><label>$3,600</label><span>3</span><label>Campaign</label><label>$6,000</label><label>$5,800</label><span>4</span><strong>Total</strong><strong>$10,000</strong><strong class="sheet-result">$9,400</strong></div>
+            <div v-else-if="activeDemo === 'sheets'" class="demo-window sheet-demo" :aria-label="t('LandingSamples.sheet_aria')">
+              <div class="demo-top"><span class="demo-dot green"></span> {{ t('LandingSamples.quarterly') }} <span class="demo-status">{{ t('LandingSamples.sheet') }}</span></div>
+              <div class="sheet-grid"><span></span><b>A</b><b>B</b><b>C</b><span>1</span><strong>{{ t('LandingSamples.category') }}</strong><strong>{{ t('LandingSamples.budget') }}</strong><strong>{{ t('LandingSamples.actual') }}</strong><span>2</span><label>{{ t('LandingSamples.design') }}</label><label>$4,000</label><label>$3,600</label><span>3</span><label>{{ t('LandingSamples.campaign') }}</label><label>$6,000</label><label>$5,800</label><span>4</span><strong>{{ t('LandingSamples.total') }}</strong><strong>$10,000</strong><strong class="sheet-result">$9,400</strong></div>
               <div class="sheet-formula">ƒx &nbsp; =SUM(C2:C3)</div><div class="sheet-chart"><span></span><span></span><span></span><span></span><span></span></div>
             </div>
-            <div v-else class="demo-window doc-demo" aria-label="Sample document with a team comment">
-              <div class="demo-top"><span class="demo-dot blue"></span> Project brief <span class="demo-status">Document</span></div><div class="doc-toolbar">B &nbsp; <i>I</i> &nbsp; U &nbsp; | &nbsp; ≡ &nbsp; ☰</div><div class="doc-paper"><div class="demo-overline">PROJECT BRIEF</div><h3>A clearer story for our next chapter.</h3><p>Our goal is to bring the new identity to life across every customer touchpoint.</p><div class="doc-line"></div><div class="doc-line short"></div><div class="doc-comment"><b>AM</b><span>Love this direction ✨</span></div></div>
+            <div v-else class="demo-window doc-demo" :aria-label="t('LandingSamples.doc_aria')">
+              <div class="demo-top"><span class="demo-dot blue"></span> {{ t('LandingSamples.brief') }} <span class="demo-status">{{ t('LandingSamples.document') }}</span></div><div class="doc-toolbar">B &nbsp; <i>I</i> &nbsp; U &nbsp; | &nbsp; ≡ &nbsp; ☰</div><div class="doc-paper"><div class="demo-overline">{{ t('LandingSamples.brief') }}</div><h3>{{ t('LandingSamples.story') }}</h3><p>{{ t('LandingSamples.goal') }}</p><div class="doc-line"></div><div class="doc-line short"></div><div class="doc-comment"><b>AM</b><span>{{ t('LandingSamples.comment') }} ✨</span></div></div>
             </div>
           </div>
         </div>

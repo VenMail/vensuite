@@ -1,0 +1,20 @@
+{
+  "FormSlashDesc": {
+    "number": "Numerische Antwort",
+    "calculated": "Wert berechnen",
+    "short": "Einzeiliger Text",
+    "long": "Mehrzeiliger Text",
+    "email": "E-Mail-Adresse",
+    "phone": "Telefonnummer",
+    "date": "Datum auswählen",
+    "time": "Uhrzeit auswählen",
+    "radio": "Eine Option auswählen",
+    "checkbox": "Mehrere Optionen auswählen",
+    "select": "Aus Dropdown auswählen",
+    "rating": "Sterne- oder Zahlenbewertung",
+    "slider": "Numerischer Schieberegler",
+    "file": "Datei anhängen",
+    "yesno": "Ja- oder Nein-Auswahl",
+    "add_description": "Beschreibung hinzufügen…"
+  }
+}

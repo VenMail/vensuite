@@ -1,0 +1,20 @@
+{
+  "FormSlashDesc": {
+    "number": "Jawaban angka",
+    "calculated": "Hitung nilai",
+    "short": "Teks satu baris",
+    "long": "Teks beberapa baris",
+    "email": "Alamat email",
+    "phone": "Nomor telepon",
+    "date": "Pilih tanggal",
+    "time": "Pilih waktu",
+    "radio": "Pilih satu opsi",
+    "checkbox": "Pilih beberapa opsi",
+    "select": "Pilih dari menu",
+    "rating": "Penilaian bintang atau angka",
+    "slider": "Penggeser angka",
+    "file": "Lampirkan file",
+    "yesno": "Pilihan ya atau tidak",
+    "add_description": "Tambahkan deskripsi…"
+  }
+}

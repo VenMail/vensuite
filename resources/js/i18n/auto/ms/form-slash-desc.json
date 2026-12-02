@@ -1,0 +1,20 @@
+{
+  "FormSlashDesc": {
+    "number": "Jawapan berangka",
+    "calculated": "Kira nilai",
+    "short": "Teks satu baris",
+    "long": "Teks berbilang baris",
+    "email": "Alamat e-mel",
+    "phone": "Nombor telefon",
+    "date": "Pilih tarikh",
+    "time": "Pilih masa",
+    "radio": "Pilih satu pilihan",
+    "checkbox": "Pilih beberapa pilihan",
+    "select": "Pilih daripada senarai",
+    "rating": "Penilaian bintang atau nombor",
+    "slider": "Gelangsar angka",
+    "file": "Lampirkan fail",
+    "yesno": "Pilihan ya atau tidak",
+    "add_description": "Tambah penerangan…"
+  }
+}

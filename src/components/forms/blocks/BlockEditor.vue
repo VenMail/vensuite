@@ -6,14 +6,14 @@
         <input
           v-model="formTitle"
           type="text"
-          placeholder="Untitled Form"
+          :placeholder="$t('Commons.heading.untitled_form')"
           class="block-editor__title-input text-4xl font-bold w-full bg-transparent border-none outline-none text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
           @input="handleTitleChange"
         />
         <input
           v-model="formDescription"
           type="text"
-          placeholder="Add a description..."
+          :placeholder="$t('FormSlashDesc.add_description')"
           class="block-editor__description-input mt-2 text-lg w-full bg-transparent border-none outline-none text-gray-600 dark:text-gray-400 placeholder-gray-400 dark:placeholder-gray-500"
           @input="handleDescriptionChange"
         />

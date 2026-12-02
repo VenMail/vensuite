@@ -35,7 +35,7 @@
               {{ $t(`FormQuestionPicker.${item.id}`) }}
             </div>
             <div class="text-xs text-gray-500 dark:text-gray-400 truncate">
-              {{ item.description }}
+              {{ $t(`FormSlashDesc.${item.id}`) }}
             </div>
           </div>
         </div>
@@ -117,6 +117,7 @@ const filteredItems = computed(() => {
     return (
       t(`FormQuestionPicker.${item.id}`).toLowerCase().includes(query) ||
       item.label.toLowerCase().includes(query) ||
+      t(`FormSlashDesc.${item.id}`).toLowerCase().includes(query) ||
       item.description.toLowerCase().includes(query) ||
       item.keywords.some((keyword) => keyword.toLowerCase().includes(query))
     );
