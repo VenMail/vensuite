@@ -1,0 +1,20 @@
+{
+  "SheetFormConversion": {
+    "more": "+{count} المزيد",
+    "options": "الخيارات",
+    "form_title": "{title} - نموذج",
+    "page": "الصفحة {number}",
+    "email": "أدخل البريد الإلكتروني",
+    "phone": "أدخل رقم الهاتف",
+    "date": "اختر التاريخ",
+    "time": "اختر الوقت",
+    "address": "أدخل العنوان",
+    "age": "أدخل العمر",
+    "quantity": "أدخل الكمية",
+    "number": "أدخل رقماً",
+    "details": "أدخل التفاصيل",
+    "enter": "أدخل {field}",
+    "yes": "نعم",
+    "no": "لا"
+  }
+}

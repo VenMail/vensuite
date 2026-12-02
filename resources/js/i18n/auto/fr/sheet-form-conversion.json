@@ -1,0 +1,20 @@
+{
+  "SheetFormConversion": {
+    "more": "+{count} de plus",
+    "options": "Options",
+    "form_title": "{title} - Formulaire",
+    "page": "Page {number}",
+    "email": "Saisissez une adresse e-mail",
+    "phone": "Saisissez un numéro de téléphone",
+    "date": "Sélectionnez une date",
+    "time": "Sélectionnez une heure",
+    "address": "Saisissez une adresse",
+    "age": "Saisissez un âge",
+    "quantity": "Saisissez une quantité",
+    "number": "Saisissez un nombre",
+    "details": "Saisissez les détails",
+    "enter": "Saisissez {field}",
+    "yes": "Oui",
+    "no": "Non"
+  }
+}

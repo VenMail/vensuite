@@ -1,0 +1,20 @@
+{
+  "SheetFormConversion": {
+    "more": "+{count} lainnya",
+    "options": "Opsi",
+    "form_title": "{title} - Formulir",
+    "page": "Halaman {number}",
+    "email": "Masukkan alamat email",
+    "phone": "Masukkan nomor telepon",
+    "date": "Pilih tanggal",
+    "time": "Pilih waktu",
+    "address": "Masukkan alamat",
+    "age": "Masukkan usia",
+    "quantity": "Masukkan jumlah",
+    "number": "Masukkan angka",
+    "details": "Masukkan informasi terperinci",
+    "enter": "Masukkan {field}",
+    "yes": "Ya",
+    "no": "Tidak"
+  }
+}

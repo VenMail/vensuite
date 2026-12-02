@@ -1,0 +1,20 @@
+{
+  "SheetFormConversion": {
+    "more": "+{count} lagi",
+    "options": "Pilihan",
+    "form_title": "{title} - Borang",
+    "page": "Halaman {number}",
+    "email": "Masukkan alamat e-mel",
+    "phone": "Masukkan nombor telefon",
+    "date": "Pilih tarikh",
+    "time": "Pilih masa",
+    "address": "Masukkan alamat",
+    "age": "Masukkan umur",
+    "quantity": "Masukkan kuantiti",
+    "number": "Masukkan nombor",
+    "details": "Masukkan maklumat terperinci",
+    "enter": "Masukkan {field}",
+    "yes": "Ya",
+    "no": "Tidak"
+  }
+}

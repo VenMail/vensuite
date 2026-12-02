@@ -1,0 +1,20 @@
+{
+  "SheetFormConversion": {
+    "more": "+{count} más",
+    "options": "Opciones",
+    "form_title": "{title} - Formulario",
+    "page": "Página {number}",
+    "email": "Introduce el correo electrónico",
+    "phone": "Introduce el número de teléfono",
+    "date": "Selecciona una fecha",
+    "time": "Selecciona una hora",
+    "address": "Introduce la dirección",
+    "age": "Introduce la edad",
+    "quantity": "Introduce la cantidad",
+    "number": "Introduce un número",
+    "details": "Introduce información detallada",
+    "enter": "Introduce {field}",
+    "yes": "Sí",
+    "no": "No"
+  }
+}

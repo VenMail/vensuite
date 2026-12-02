@@ -39,7 +39,7 @@ import type { FormDefinition } from '@/types'
 import { useFileStore } from '@/store/files'
 import { toast } from '@/composables/useToast'
 import type { ShareMember, ShareLevel } from '@/utils/sharing'
-import { t } from '@/i18n'
+import { getLocale, t } from '@/i18n'
 
 // Import composables
 import axios from 'axios'
@@ -1084,7 +1084,7 @@ async function createFormFromQuestions() {
   try {
     // Create proper FormDefinition structure
     const formDefinition: Partial<FormDefinition> = {
-      title: `${title.value} - Form`,
+      title: t('SheetFormConversion.form_title', { title: title.value }),
       description: t('SheetControlsExtra.generated_description', { title: title.value }),
       layout_mode: 'focus',
       status: 'draft',
@@ -1095,7 +1095,7 @@ async function createFormFromQuestions() {
         show_question_number: true,
         collect_email: false,
         save_partial_responses: true,
-        locale: 'en',
+        locale: getLocale(),
         timezone: 'UTC',
         label_placement: 'stacked',
         form_density: 'comfortable'
@@ -1103,7 +1103,7 @@ async function createFormFromQuestions() {
       pages: [
         {
           id: 'page_1',
-          title: 'Page 1',
+          title: t('SheetFormConversion.page', { number: 1 }),
           description: '',
           position: 1,
           question_order: generatedFormQuestions.value.map(q => q.id),
@@ -2232,7 +2232,7 @@ function onChartAction(key: string) {
                     </div>
                     
                     <div class="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400">
-                      <span class="capitalize">{{ question.type.replace('_', ' ') }}</span>
+                      <span>{{ $t(`FormQuestionPicker.${question.type}`) }}</span>
                       <span v-if="question.confidence" class="text-xs">
                         {{ $t('SheetControlsExtra.confidence', { value: Math.round(question.confidence * 100) }) }}
                       </span>
@@ -2256,14 +2256,14 @@ function onChartAction(key: string) {
                           v-if="question.sampleData.length > 3"
                           class="text-xs text-gray-500"
                         >
-                          +{{ question.sampleData.length - 3 }} more
+                          {{ $t('SheetFormConversion.more', { count: question.sampleData.length - 3 }) }}
                         </span>
                       </div>
                     </div>
 
                     <!-- Show options for select/radio fields -->
                     <div v-if="question.options && question.options.length > 0" class="mt-2">
-                      <span class="text-xs text-gray-500">Options:</span>
+                      <span class="text-xs text-gray-500">{{ $t('SheetFormConversion.options') }}:</span>
                       <div class="flex flex-wrap gap-1 mt-1">
                         <span
                           v-for="option in question.options.slice(0, 5)"
@@ -2276,7 +2276,7 @@ function onChartAction(key: string) {
                           v-if="question.options.length > 5"
                           class="text-xs text-gray-500"
                         >
-                          +{{ question.options.length - 5 }} more
+                          {{ $t('SheetFormConversion.more', { count: question.options.length - 5 }) }}
                         </span>
                       </div>
                     </div>
