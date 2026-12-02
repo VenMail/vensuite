@@ -330,6 +330,8 @@ const THEME_COLORS: Record<ThemeKey, ThemeColors> = {
 function textbox(opts: TextBox) {
   return {
     type: 'Textbox',
+    originX: 'left',
+    originY: 'top',
     left: opts.left,
     top: opts.top,
     width: opts.width,
@@ -349,6 +351,8 @@ function textbox(opts: TextBox) {
 function rect(opts: { left: number; top: number; width: number; height: number; fill: string; rx?: number; opacity?: number }) {
   return {
     type: 'Rect',
+    originX: 'left',
+    originY: 'top',
     left: opts.left,
     top: opts.top,
     width: opts.width,

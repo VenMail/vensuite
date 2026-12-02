@@ -27,7 +27,7 @@
       class="block-item-new__content bg-white dark:bg-gray-800 rounded-xl border-2 transition-all p-6"
       :class="[
         isFocused
-          ? 'border-teal-600 dark:border-teal-400'
+          ? 'border-primary-600 dark:border-primary-400'
           : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600',
       ]"
     >
@@ -281,10 +281,13 @@ watch(
   (focused) => {
     if (focused && questionInput.value) {
       nextTick(() => {
-        questionInput.value?.focus();
-        // Move cursor to end
-        const length = questionInput.value?.value.length || 0;
-        questionInput.value?.setSelectionRange(length, length);
+        // Do not move the caret when the user has already focused the input.
+        // This also preserves selection during typing and replacement.
+        const input = questionInput.value;
+        if (!input || document.activeElement === input) return;
+        input.focus();
+        const length = input.value.length;
+        input.setSelectionRange(length, length);
       });
     }
   }

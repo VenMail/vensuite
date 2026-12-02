@@ -8,6 +8,7 @@ const store: MessagesByLocale = {};
 
 export function initI18n(initialLocale: string, messagesByLocale: MessagesByLocale): void {
   currentLocale.value = initialLocale || 'en';
+  if (typeof document !== 'undefined') document.documentElement.lang = currentLocale.value;
   for (const k of Object.keys(messagesByLocale || {})) {
     store[k] = { ...(messagesByLocale as any)[k] };
   }
@@ -20,7 +21,7 @@ export function t(key: string, params?: Record<string, string | number>): string
     // Simple interpolation for {param} syntax
     if (params) {
       return value.replace(/\{(\w+)\}/g, (match, param) => {
-        return String(params[param] || match);
+        return String(params[param] ?? match);
       });
     }
     return value;
@@ -30,6 +31,7 @@ export function t(key: string, params?: Record<string, string | number>): string
 
 export function setLocale(locale: string): void {
   currentLocale.value = locale;
+  if (typeof document !== 'undefined') document.documentElement.lang = locale;
   if (typeof window !== 'undefined') {
     try {
       window.localStorage.setItem('app-locale', locale);

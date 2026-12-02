@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 import { defaultValidations, type FormQuestion, type TextValidation } from '@/types';
 
 export function isEmptyAnswer(value: unknown): boolean {
@@ -28,16 +29,16 @@ export function getAnswerRules(question: FormQuestion): Partial<TextValidation> 
 
 export function getAnswerError(question: FormQuestion, value: unknown): string {
   if (question.type === 'calculated' || question.type === 'statement') return '';
-  if (isEmptyAnswer(value)) return question.required ? 'An answer is required.' : '';
+  if (isEmptyAnswer(value)) return question.required ? t('FormPlayer.required_error') : '';
   if (typeof value !== 'string') return '';
   const rules = getAnswerRules(question);
   if (rules.regex instanceof RegExp && !rules.regex.test(value)) {
-    if (question.type === 'email') return 'Enter a valid email address.';
-    if (question.type === 'phone') return 'Enter a valid phone number.';
-    if (question.type === 'website') return 'Enter a valid URL.';
-    return 'Check the answer format.';
+    if (question.type === 'email') return t('FormPlayer.email_error');
+    if (question.type === 'phone') return t('FormPlayer.phone_error');
+    if (question.type === 'website') return t('FormPlayer.url_error');
+    return t('FormPlayer.format_error');
   }
-  if (rules.minLength && value.length < rules.minLength) return `Enter at least ${rules.minLength} characters.`;
-  if (rules.maxLength && value.length > rules.maxLength) return `Enter no more than ${rules.maxLength} characters.`;
+  if (rules.minLength && value.length < rules.minLength) return t('FormPlayer.min_error', { count: rules.minLength });
+  if (rules.maxLength && value.length > rules.maxLength) return t('FormPlayer.max_error', { count: rules.maxLength });
   return '';
 }

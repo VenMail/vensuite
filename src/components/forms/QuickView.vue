@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import { currentLocale, t } from "@/i18n";
 import { PropType } from "vue";
 import { AppForm, FormDefinition, FormData } from "@/types";
 import { Button } from "@/components/ui/button";
@@ -85,17 +86,17 @@ const statusConfig = computed(() => {
   switch (props.form.status) {
     case "published":
       return {
-        label: "Published",
+        label: t("FormWorkspace.published"),
         classes: "text-emerald-600 dark:text-emerald-400",
       };
     case "archived":
       return {
-        label: "Archived",
+        label: t("FormWorkspace.archived"),
         classes: "text-slate-500 dark:text-slate-400",
       };
     default:
       return {
-        label: "Draft",
+        label: t("FormWorkspace.draft"),
         classes: "text-amber-600 dark:text-amber-400",
       };
   }
@@ -108,7 +109,7 @@ const lastResponseLabel = computed(() =>
 
 // Mobile-first responsive classes
 const cardClass = computed(() => [
-  "group relative flex flex-col rounded-xl border bg-white shadow-sm transition-all duration-200 hover:shadow-md overflow-hidden",
+  "group relative flex min-w-0 flex-col rounded-xl border border-[#dde5ed] bg-white shadow-sm transition-all duration-200 hover:border-[#ffae9c] hover:shadow-md overflow-hidden",
   "dark:bg-slate-900 dark:border-slate-800",
   "p-4 sm:p-5",
   isList.value
@@ -127,7 +128,7 @@ const headerClass = computed(() => [
 
 const statsClass = computed(() => [
   "grid grid-cols-2 gap-3 sm:gap-4",
-  isList.value ? "sm:flex sm:gap-4 lg:w-auto lg:gap-6" : "sm:flex sm:justify-start sm:gap-6 md:gap-8",
+  isList.value ? "sm:grid-cols-3 lg:w-auto lg:gap-6" : "sm:grid-cols-3",
 ]);
 
 const actionsClass = computed(() => [
@@ -183,7 +184,7 @@ function formatDate(value?: string | Date | null) {
   if (!value) return "--";
   try {
     const date = typeof value === "string" ? new Date(value) : value;
-    return date.toLocaleDateString(undefined, {
+    return date.toLocaleDateString(currentLocale.value, {
       month: "short",
       day: "numeric",
       year: "numeric",
@@ -205,18 +206,18 @@ function formatRelative(value?: string | Date | null) {
     const day = 24 * hour;
     const week = 7 * day;
 
-    if (diff < minute) return "Just now";
+    if (diff < minute) return t("FormWorkspace.just_now");
     if (diff < hour) {
       const minutes = Math.floor(diff / minute);
-      return `${minutes}m ago`;
+      return new Intl.RelativeTimeFormat(currentLocale.value, { numeric: "auto", style: "short" }).format(-minutes, "minute");
     }
     if (diff < day) {
       const hours = Math.floor(diff / hour);
-      return `${hours}h ago`;
+      return new Intl.RelativeTimeFormat(currentLocale.value, { numeric: "auto", style: "short" }).format(-hours, "hour");
     }
     if (diff < week) {
       const days = Math.floor(diff / day);
-      return `${days}d ago`;
+      return new Intl.RelativeTimeFormat(currentLocale.value, { numeric: "auto", style: "short" }).format(-days, "day");
     }
     return formatDate(date);
   } catch (error) {
@@ -258,7 +259,7 @@ function formatRelative(value?: string | Date | null) {
       <div :class="statsClass">
         <div class="flex flex-col gap-1 min-w-0">
           <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500 whitespace-nowrap">
-            Fields
+            {{ t('FormWorkspace.fields') }}
           </span>
           <span class="text-sm font-medium tabular-nums text-slate-900 dark:text-white truncate">
             {{ fieldCount }}
@@ -312,7 +313,7 @@ function formatRelative(value?: string | Date | null) {
           class="h-8 w-8 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
           :disabled="!hasResponses || deleting"
           @click="handleResponsesClick"
-          aria-label="View responses"
+          :aria-label="t('FormWorkspace.view_responses')"
         >
           <BarChart2 class="h-4 w-4" />
         </Button>
@@ -324,7 +325,7 @@ function formatRelative(value?: string | Date | null) {
           class="h-8 w-8 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
           :disabled="deleting"
           @click="previewForm"
-          aria-label="Preview form"
+          :aria-label="t('FormWorkspace.preview_form')"
         >
           <Eye class="h-4 w-4" />
         </Button>
@@ -336,7 +337,7 @@ function formatRelative(value?: string | Date | null) {
           class="h-8 w-8 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
           :disabled="deleting"
           @click="handleShareClick"
-          aria-label="Share form"
+          :aria-label="t('FormWorkspace.share_form')"
         >
           <Share2 class="h-4 w-4" />
         </Button>
@@ -347,23 +348,23 @@ function formatRelative(value?: string | Date | null) {
           class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-slate-100 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-slate-400 flex-shrink-0"
           :disabled="deleting"
           @click.stop="requestDeleteDraft"
-          aria-label="Delete draft form"
+          :aria-label="t('FormWorkspace.delete_draft')"
         >
           <Trash2 class="h-4 w-4" />
         </button>
       </div>
 
       <span v-if="deleting" class="mt-2 text-xs font-medium text-slate-400 dark:text-slate-500 whitespace-nowrap">
-        Deleting...
+        {{ t('FormWorkspace.deleting') }}
       </span>
     </footer>
 
     <Dialog v-model:open="isDeleteDialogOpen">
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Delete draft form?</DialogTitle>
+          <DialogTitle>{{ t('FormWorkspace.delete_title') }}</DialogTitle>
           <DialogDescription>
-            This will permanently delete "{{ form.title || $t('Commons.heading.untitled_form') }}". This action cannot be undone.
+            {{ t('FormWorkspace.delete_description', { title: form.title || $t('Commons.heading.untitled_form') }) }}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
@@ -371,7 +372,7 @@ function formatRelative(value?: string | Date | null) {
             {{ $t('Commons.button.cancel') }}
           </Button>
           <Button variant="destructive" :disabled="deleting" @click="deleteDraft">
-            {{ deleting ? 'Deleting...' : $t('Commons.button.delete') }}
+            {{ deleting ? t('FormWorkspace.deleting') : $t('Commons.button.delete') }}
           </Button>
         </DialogFooter>
       </DialogContent>

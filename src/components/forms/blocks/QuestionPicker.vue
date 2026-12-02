@@ -90,8 +90,8 @@ const handleSearchKey = (event: KeyboardEvent) => {
 .picker-search { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.9rem; padding-inline: 0.75rem; border: 1px solid var(--picker-line); border-radius: 0.65rem; }
 .picker-search input { width: 100%; min-height: 44px; background: transparent; outline: none; }
 .picker-search:focus-within, .picker-grid button:focus-visible { outline: 2px solid var(--picker-accent); outline-offset: 2px; }
-.picker-header, .picker-list { --picker-line: #dce2e7; --picker-accent: #0f766e; }
-:global(.dark) .picker-header, :global(.dark) .picker-list { --picker-line: #475569; --picker-accent: #5eead4; }
+.picker-header, .picker-list { --picker-line: #dce2e7; --picker-accent: #bf452b; }
+:global(.dark) .picker-header, :global(.dark) .picker-list { --picker-line: #475569; --picker-accent: #ffae9c; }
 .picker-list { display: grid; gap: 1.1rem; max-height: min(57dvh, 30rem); overflow: auto; overscroll-behavior: contain; padding: 1rem 1.25rem 1.4rem; }
 .picker-list h3 { margin-bottom: 0.45rem; font-size: 0.8rem; font-weight: 700; }
 .picker-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; }

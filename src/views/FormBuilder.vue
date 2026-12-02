@@ -88,7 +88,7 @@
 
            
           <button
-            class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-primary-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-primary-600 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 dark:bg-primary-600 dark:hover:bg-primary-700 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             :disabled="isPublishing || blocks.length === 0"
             @click="handlePublish"
           >
@@ -796,7 +796,7 @@
                   {{$t('Commons.button.cancel')}}
                 </button>
                 <button
-                  class="px-4 py-2 text-sm font-medium text-white bg-primary-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-primary-600 rounded-lg"
+                  class="px-4 py-2 text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 dark:bg-primary-600 dark:hover:bg-primary-700 rounded-lg"
                   @click="updatePaymentAmount"
                 >
                   {{$t('Commons.button.save_settings')}}
@@ -938,7 +938,7 @@
                     </button>
                     <div class="flex items-center gap-3">
                       <button
-                        class="px-4 py-2 text-sm font-medium text-white bg-primary-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-primary-600 rounded-lg"
+                        class="px-4 py-2 text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 dark:bg-primary-600 dark:hover:bg-primary-700 rounded-lg"
                         @click="webhookStep = 'configure'"
                       >
                         {{$t('Views.FormBuilder.button.set_up_webhooks')}}
@@ -959,7 +959,7 @@
                     </button>
                     <div class="flex items-center gap-3">
                       <button
-                        class="px-4 py-2 text-sm font-medium text-white bg-primary-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-primary-600 rounded-lg"
+                        class="px-4 py-2 text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 dark:bg-primary-600 dark:hover:bg-primary-700 rounded-lg"
                         @click="closeWebhooksModal"
                       >
                         {{$t('Commons.button.done')}}
@@ -1042,7 +1042,7 @@
               {{$t('Commons.button.cancel')}}
             </button>
             <button
-              class="px-4 py-2 text-sm font-medium text-white bg-primary-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-primary-600 rounded-lg disabled:opacity-50"
+              class="px-4 py-2 text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 dark:bg-primary-600 dark:hover:bg-primary-700 rounded-lg disabled:opacity-50"
               :disabled="!aiPrompt.trim() || isGenerating"
               @click="handleGenerateAI"
             >
@@ -2193,6 +2193,12 @@ const performSave = async () => {
         header: settingsStore.state.header,
         typography: settingsStore.state.typography,
         theme: settingsStore.state.theme,
+        navigation: {
+          ...settingsStore.state.navigation,
+          label_placement: settingsStore.state.settings.label_placement,
+          form_density: settingsStore.state.settings.form_density,
+          show_question_number: settingsStore.state.settings.show_question_number,
+        },
         welcome_screen: settingsStore.state.welcomeScreen,
         completion_screen: settingsStore.state.completionScreen,
         sharing: settingsStore.state.sharing,
@@ -2958,7 +2964,7 @@ onBeforeUnmount(() => {
 .form-builder-new__header { margin-bottom: 2rem; }
 .form-builder-new__header > .builder-title { field-sizing: content; min-height: 1.2em; max-height: 6em; resize: none; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.035em; line-height: 1.15; }
 .form-builder-new__header > textarea { font-size: 1rem; line-height: 1.6; }
-.form-builder-new :deep(button:focus-visible), .form-builder-new :deep(input:focus-visible), .form-builder-new :deep(textarea:focus-visible), .form-builder-new :deep(select:focus-visible) { outline: 2px solid #0f766e; outline-offset: 2px; }
+.form-builder-new :deep(button:focus-visible), .form-builder-new :deep(input:focus-visible), .form-builder-new :deep(textarea:focus-visible), .form-builder-new :deep(select:focus-visible) { outline: 2px solid #bf452b; outline-offset: 2px; }
 @media (max-width: 640px) { .form-builder-new__content { padding-left: 1rem; padding-right: 1rem; } }
 
 .builder-modes {

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import Button from '@/components/ui/button/Button.vue';
-import type { FormTemplate } from '@/composables/useFormTemplates';
+import { templateText, type FormTemplate } from '@/composables/useFormTemplates';
 
 interface Props {
   isOpen: boolean;
@@ -31,7 +31,7 @@ const handleClose = () => {
   <Dialog :open="isOpen" @update:open="handleClose">
     <DialogContent
       :class="[
-        'rounded-lg shadow-2xl border',
+        'max-h-[85dvh] overflow-y-auto rounded-2xl shadow-2xl border',
         'bg-white border-gray-200',
         'dark:bg-gray-800 dark:border-gray-700'
       ]"
@@ -59,7 +59,7 @@ const handleClose = () => {
           @click="handleTemplateSelect(template)"
         >
           <component :is="template.icon" class="w-8 h-8 text-primary-600" />
-          <span class="mt-2 text-sm font-medium">{{ template.name }}</span>
+          <span class="mt-2 text-sm font-medium">{{ templateText(template, 'name') }}</span>
         </Button>
       </div>
     </DialogContent>

@@ -68,9 +68,9 @@ const createDefaultTypography = (): FormTypography => ({
 });
 
 const createDefaultTheme = (): FormTheme => ({
-  primary_color: "#2563EB",
-  secondary_color: "#1E40AF",
-  accent_color: "#D946EF",
+  primary_color: "#FF5C39",
+  secondary_color: "#BF452B",
+  accent_color: "#307FE2",
   button_style: "solid",
   border_radius: "0.75rem",
   background_color: "#FFFFFF",
@@ -240,6 +240,9 @@ export const useFormSettingsStore = defineStore("form-settings", () => {
     state.value.settings = {
       ...createDefaultSettings(),
       ...definition.settings,
+      label_placement: definition.navigation?.label_placement ?? definition.settings?.label_placement ?? 'stacked',
+      form_density: definition.navigation?.form_density ?? definition.settings?.form_density ?? 'comfortable',
+      show_question_number: definition.navigation?.show_question_number ?? definition.settings?.show_question_number ?? false,
     };
     state.value.header = {
       ...createDefaultHeader(),

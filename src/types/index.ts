@@ -196,6 +196,9 @@ export interface FormTheme {
 }
 
 export interface FormNavigation {
+  label_placement?: FormLabelPlacement;
+  form_density?: FormDensity;
+  show_question_number?: boolean;
   allow_back: boolean;
   allow_skip: boolean;
   show_progress?: boolean;

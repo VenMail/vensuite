@@ -13,23 +13,21 @@
         <span class="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">{{$t('Commons.text.amount')}}</span>
         <span class="text-lg font-semibold text-slate-900 dark:text-slate-100">{{ formattedAmount }}</span>
       </div>
-      <div class="flex flex-col gap-1">
-        <span class="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">{{$t('Commons.text.more')}}</span>
-        <span class="text-lg font-semibold text-slate-900 dark:text-slate-100">{{ paymentModeLabel }}</span>
-      </div>
     </section>
 
     <section
       v-if="isPreparing"
       class="flex flex-col items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900"
     >
-      <div class="h-6 w-40 animate-pulse rounded bg-slate-200 dark:bg-slate-700"></div>
-      <div class="h-20 w-full animate-pulse rounded-md bg-slate-100 dark:bg-slate-800"></div>
-      <p class="text-sm text-slate-500 dark:text-slate-400">{{ statusText }}</p>
+      <div v-if="!errorMessage" class="h-6 w-40 animate-pulse motion-reduce:animate-none rounded bg-slate-200 dark:bg-slate-700"></div>
+      <div v-if="!errorMessage" class="h-20 w-full animate-pulse motion-reduce:animate-none rounded-md bg-slate-100 dark:bg-slate-800"></div>
+      <p v-if="errorMessage" role="alert" class="text-sm text-red-700 dark:text-red-300">{{ errorMessage }}</p>
+      <p v-else class="text-sm text-slate-500 dark:text-slate-400">{{ statusText }}</p>
+      <button v-if="errorMessage && !isLoadingStripe && !isMountingElements && !client.isLoadingIntent.value" type="button" class="rounded-lg border px-4 py-2 text-sm font-semibold" @click="retryPayment">{{ $t('Commons.button.retry') }}</button>
     </section>
 
     <section
-      v-else
+      v-show="!isPreparing || (!errorMessage && Boolean(publishableKey && clientSecret))"
       class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900"
     >
       <div class="min-h-[80px]" ref="cardElementContainer"></div>
@@ -59,6 +57,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { currentLocale, t } from '@/i18n';
 import type { FormDefinition } from '@/types';
 import type { PaymentClient } from '@/composables/usePaymentClient';
 import { useFormPlayerStore } from '@/store/formPlayer';
@@ -124,6 +123,7 @@ const getStripeInstance = async (publishableKey: string): Promise<StripeInstance
     await loadStripeScript();
   } catch (error) {
     console.error(error);
+    stripeScriptPromise = null;
     return null;
   }
 
@@ -169,15 +169,15 @@ const clientSecret = computed(() => props.client.clientSecret.value);
 const isCardReady = computed(() => !!publishableKey.value && !!clientSecret.value && !!cardElement.value);
 const isPreparing = computed(() => props.client.isLoadingIntent.value || isLoadingStripe.value || isMountingElements.value || !isCardReady.value);
 const statusText = computed(() => {
-  if (props.client.isLoadingIntent.value) return 'Creating payment intent…';
-  if (isLoadingStripe.value) return 'Loading Stripe…';
-  if (isMountingElements.value) return 'Preparing payment form…';
-  if (!isCardReady.value) return 'Payment is not ready. Please retry.';
+  if (props.client.isLoadingIntent.value) return t('FormPlayer.payment_preparing');
+  if (isLoadingStripe.value) return t('FormPlayer.payment_loading');
+  if (isMountingElements.value) return t('FormPlayer.payment_preparing');
+  if (!isCardReady.value) return t('FormPlayer.payment_not_ready');
   return '';
 });
 
 const centsToCurrency = (amount: number, currency: string) => {
-  return new Intl.NumberFormat(undefined, {
+  return new Intl.NumberFormat(currentLocale.value, {
     style: 'currency',
     currency,
   }).format(amount / 100);
@@ -188,15 +188,11 @@ const formattedAmount = computed(() => {
   return centsToCurrency(props.form.payment.amount_cents, props.form.payment.currency);
 });
 
-const paymentModeLabel = computed(() => {
-  if (!props.form.payment) return 'Unknown';
-  return props.form.payment.mode === 'custom' ? 'Custom (creator account)' : 'Platform (VenSuite)';
-});
-
 const mountCard = async () => {
-  if (!publishableKey.value || !clientSecret.value || !cardElementContainer.value) return;
+  if (!publishableKey.value || !clientSecret.value || !cardElementContainer.value || isLoadingStripe.value || isMountingElements.value || cardElement.value) return;
 
   try {
+    errorMessage.value = null;
     isLoadingStripe.value = true;
     stripeInstance.value = await getStripeInstance(publishableKey.value);
     if (!stripeInstance.value) {
@@ -212,8 +208,11 @@ const mountCard = async () => {
     });
   } catch (error) {
     console.error('Failed to mount Stripe payment element', error);
-    errorMessage.value = 'Unable to render payment form. Please refresh and try again.';
-    emit('retry');
+    try { cardElement.value?.unmount(); } catch { /* Mount may have failed before attachment. */ }
+    cardElement.value = null;
+    stripeElements.value = null;
+    if (publishableKey.value) stripeInstanceCache.delete(publishableKey.value);
+    errorMessage.value = t('FormPlayer.payment_render_error');
   } finally {
     isLoadingStripe.value = false;
     isMountingElements.value = false;
@@ -226,13 +225,24 @@ const destroyCard = () => {
   stripeElements.value = null;
 };
 
+const retryPayment = async () => {
+  if (!publishableKey.value || !clientSecret.value) {
+    emit('retry');
+    return;
+  }
+  errorMessage.value = null;
+  destroyCard();
+  await nextTick();
+  await mountCard();
+};
+
 const emitCancel = () => {
   emit('cancel');
 };
 
 const confirmPayment = async () => {
   if (!stripeInstance.value || !stripeElements.value || !clientSecret.value || !props.responseId) {
-    toast.error('Payment is not ready. Please retry.');
+    toast.error(t('FormPlayer.payment_not_ready'));
     emit('retry');
     return;
   }
@@ -261,16 +271,16 @@ const confirmPayment = async () => {
     });
 
     if (result.error) {
-      errorMessage.value = result.error.message ?? 'Payment failed. Please try again.';
+      errorMessage.value = result.error.message ?? t('FormPlayer.payment_failed');
       playerStore.setPaymentState('failed', errorMessage.value);
       return;
     }
 
     playerStore.setPaymentState('succeeded');
-    toast.success('Payment successful.');
+    toast.success(t('FormPlayer.payment_success'));
     emit('success');
   } catch (error) {
-    const message = (error as Error)?.message ?? 'Payment confirmation failed.';
+    const message = (error as Error)?.message ?? t('FormPlayer.payment_confirmation_failed');
     errorMessage.value = message;
     playerStore.setPaymentState('failed', message);
   } finally {

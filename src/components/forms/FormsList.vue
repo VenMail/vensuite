@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import Button from '@/components/ui/button/Button.vue';
 import QuickViewCard from '@/components/forms/QuickView.vue';
 import { Plus, FileText, MessageSquare } from 'lucide-vue-next';
@@ -12,6 +11,8 @@ interface Props {
   viewMode: 'grid' | 'list';
   loading: boolean;
   hasMore: boolean;
+  hasActiveFilter: boolean;
+  error: string | null;
   computeFieldCount: (form: AppForm) => number | null;
   computeResponseCount: (form: AppForm) => number | null;
 }
@@ -22,6 +23,7 @@ interface Emits {
   (e: 'create-blank'): void;
   (e: 'create-template'): void;
   (e: 'load-more'): void;
+  (e: 'retry'): void;
 }
 
 const props = defineProps<Props>();
@@ -33,7 +35,7 @@ const cardsContainerClass = computed(() => {
   if (props.viewMode === 'list') {
     return 'flex flex-col gap-3 sm:gap-4';
   }
-  return 'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4';
+  return 'grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4';
 });
 
 const handleQuickViewResponses = (form: AppForm) => {
@@ -62,9 +64,9 @@ const setupLoadMoreObserver = async () => {
   disconnectObserver();
 
   const sentinel = loadMoreSentinel.value;
-  if (!sentinel || !props.hasMore) return;
+  if (!sentinel || !props.hasMore || props.error) return;
 
-  const scrollRoot = sentinel.closest('[data-radix-scroll-area-viewport]') as HTMLElement | null;
+  const scrollRoot = sentinel.closest('[data-forms-scroll-root]') as HTMLElement | null;
   observer = new IntersectionObserver(
     ([entry]) => {
       if (entry?.isIntersecting && props.hasMore && !props.loading) {
@@ -82,16 +84,11 @@ const setupLoadMoreObserver = async () => {
 
 onMounted(setupLoadMoreObserver);
 onBeforeUnmount(disconnectObserver);
-watch(() => [props.hasMore, props.loading, props.forms.length, props.viewMode], setupLoadMoreObserver);
+watch(() => [props.hasMore, props.loading, props.forms.length, props.viewMode, props.error], setupLoadMoreObserver);
 </script>
 
 <template>
-  <ScrollArea
-    :class="[
-      'flex-1 min-h-0 rounded-lg shadow-sm border',
-      'bg-white border-gray-200 dark:bg-gray-800 dark:border-gray-700',
-    ]"
-  >
+  <section class="min-w-0 rounded-2xl border border-[#dde5ed] bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800" :aria-label="t('FormWorkspace.your_forms')">
     <div v-if="forms.length > 0">
       <div
         :class="[
@@ -102,7 +99,7 @@ watch(() => [props.hasMore, props.loading, props.forms.length, props.viewMode], 
         <span
           :class="['text-sm font-medium text-gray-700 dark:text-gray-300']"
         >
-          {{ forms.length }} form{{ forms.length !== 1 ? 's' : '' }}
+          {{ t(forms.length === 1 ? 'FormWorkspace.form_count' : 'FormWorkspace.forms_count', { count: forms.length }) }}
         </span>
       </div>
 
@@ -123,15 +120,15 @@ watch(() => [props.hasMore, props.loading, props.forms.length, props.viewMode], 
     </div>
 
     <!-- Empty state -->
-    <div v-else class="empty-state">
+    <div v-else-if="!loading && !error" class="empty-state">
       <div class="empty-icon-wrapper">
         <FileText class="empty-icon" />
       </div>
-      <h3 class="empty-title">{{$t('Components.Forms.heading.no_forms_found')}}</h3>
+      <h3 class="empty-title">{{ hasActiveFilter ? t('FormWorkspace.no_matches') : $t('Components.Forms.heading.no_forms_found') }}</h3>
       <p class="empty-description">
-        {{$t('Components.Forms.text.get_started_by_creating')}}
+        {{ hasActiveFilter ? t('FormWorkspace.adjust_filters') : $t('Components.Forms.text.get_started_by_creating') }}
       </p>
-      <div class="empty-actions">
+      <div v-if="!hasActiveFilter" class="empty-actions">
         <Button
           @click="handleCreateBlank"
           class="bg-primary-600 hover:bg-primary-700"
@@ -150,6 +147,11 @@ watch(() => [props.hasMore, props.loading, props.forms.length, props.viewMode], 
       </div>
     </div>
 
+    <div v-if="error" class="m-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200" role="alert">
+      <p>{{ t('FormWorkspace.load_failed') }}</p>
+      <button type="button" class="mt-2 font-semibold underline" @click="emit('retry')">{{ t('FormWorkspace.retry') }}</button>
+    </div>
+
     <!-- Loading state -->
     <div v-if="loading && hasMore" class="text-center mt-6 sm:mt-8 p-4">
       <div class="inline-block w-8 h-8 rounded-full border-4 border-gray-300 dark:border-gray-600 border-r-transparent animate-spin" role="status"></div>
@@ -158,7 +160,7 @@ watch(() => [props.hasMore, props.loading, props.forms.length, props.viewMode], 
     </div>
 
     <div v-if="hasMore" ref="loadMoreSentinel" class="h-px" aria-hidden="true"></div>
-  </ScrollArea>
+  </section>
 </template>
 
 <style scoped>

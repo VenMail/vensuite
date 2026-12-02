@@ -10,9 +10,10 @@
       >
         <!-- Header -->
         <div class="flex items-center justify-between border-b border-gray-200 px-5 py-4 dark:border-gray-800">
-          <h2 class="text-base font-semibold text-gray-900 dark:text-gray-100">Design</h2>
+          <h2 class="text-base font-semibold text-gray-900 dark:text-gray-100">{{ t('FormDesign.design') }}</h2>
           <button
             class="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800"
+            :aria-label="t('FormDesign.close')"
             @click="emit('close')"
           >
             <X class="h-4 w-4" />
@@ -26,11 +27,12 @@
             :key="tab.id"
             class="flex-1 px-3 py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors"
             :class="activeTab === tab.id
-              ? 'border-b-2 border-blue-600 text-blue-600 dark:border-blue-400 dark:text-blue-400'
+              ? 'border-b-2 border-primary-600 text-primary-600 dark:border-primary-400 dark:text-primary-400'
               : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'"
+            :aria-pressed="activeTab === tab.id"
             @click="activeTab = tab.id"
           >
-            {{ tab.label }}
+            {{ t(`FormDesign.${tab.id === 'typography' ? 'fonts' : tab.id}`) }}
           </button>
         </div>
 
@@ -38,26 +40,39 @@
         <div class="flex-1 overflow-y-auto px-5 py-5">
           <!-- THEME TAB -->
           <div v-if="activeTab === 'theme'" class="space-y-6">
+            <FieldGroup :label="t('FormDesign.presets')">
+              <div class="grid grid-cols-2 gap-2">
+                <button v-for="preset in themePresets" :key="preset.id" type="button"
+                  class="theme-preset rounded-xl border border-gray-200 p-2.5 text-left transition hover:border-primary-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600 dark:border-gray-700"
+                  :aria-pressed="settingsStore.state.theme.primary_color === preset.theme.primary_color && settingsStore.state.theme.background_color === preset.theme.background_color && settingsStore.state.theme.background_pattern === preset.theme.background_pattern"
+                  @click="updateTheme(preset.theme)">
+                  <span class="theme-preset__swatch" :style="{ backgroundColor: preset.theme.background_color, color: preset.theme.primary_color }" aria-hidden="true"><span /></span>
+                  <span class="mt-2 block text-xs font-semibold text-gray-800 dark:text-gray-100">{{ t(`FormDesign.${preset.id}`) }}</span>
+                </button>
+              </div>
+            </FieldGroup>
+
             <!-- Primary Color -->
-            <FieldGroup label="Primary Color">
+            <FieldGroup :label="t('FormDesign.primary_color')">
               <div class="flex flex-wrap gap-2">
                 <button
                   v-for="preset in colorPresets"
                   :key="preset.value"
                   class="h-8 w-8 rounded-full border-2 transition-transform hover:scale-110"
-                  :class="settingsStore.state.theme.primary_color === preset.value ? 'border-gray-900 dark:border-white scale-110 ring-2 ring-offset-2 ring-blue-500' : 'border-transparent'"
+                  :class="settingsStore.state.theme.primary_color === preset.value ? 'border-gray-900 dark:border-white scale-110 ring-2 ring-offset-2 ring-primary-500' : 'border-transparent'"
                   :style="{ background: preset.value }"
-                  :title="preset.label"
+                  :title="t(`FormDesign.${preset.label.toLowerCase()}`)" :aria-label="t(`FormDesign.${preset.label.toLowerCase()}`)" :aria-pressed="settingsStore.state.theme.primary_color === preset.value"
                   @click="updateTheme({ primary_color: preset.value })"
                 />
                 <label
                   class="relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-2 border-dashed border-gray-300 text-gray-400 transition hover:border-gray-400 dark:border-gray-600 dark:hover:border-gray-500"
-                  title="Custom color"
+                  :title="t('FormDesign.custom_color')"
                 >
                   <Plus class="h-3.5 w-3.5" />
                   <input
                     type="color"
                     class="absolute inset-0 cursor-pointer opacity-0"
+                    :aria-label="t('FormDesign.custom_color')"
                     :value="settingsStore.state.theme.primary_color"
                     @input="updateTheme({ primary_color: ($event.target as HTMLInputElement).value })"
                   />
@@ -66,13 +81,14 @@
             </FieldGroup>
 
             <!-- Background Color -->
-            <FieldGroup label="Background">
+            <FieldGroup :label="t('FormDesign.background')">
               <div class="flex items-center gap-3">
                 <label class="relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600">
                   <div class="h-6 w-6 rounded" :style="{ background: settingsStore.state.theme.background_color || '#FFFFFF' }" />
                   <input
                     type="color"
                     class="absolute inset-0 cursor-pointer opacity-0"
+                    :aria-label="t('FormDesign.background')"
                     :value="settingsStore.state.theme.background_color || '#FFFFFF'"
                     @input="updateTheme({ background_color: ($event.target as HTMLInputElement).value })"
                   />
@@ -80,60 +96,63 @@
                 <input
                   type="text"
                   class="flex-1 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-mono text-gray-700 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-300"
+                  :aria-label="t('FormDesign.background')"
                   :value="settingsStore.state.theme.background_color || '#FFFFFF'"
                   @change="updateTheme({ background_color: ($event.target as HTMLInputElement).value })"
                 />
               </div>
             </FieldGroup>
 
-            <FieldGroup label="Background pattern">
+            <FieldGroup :label="t('FormDesign.background_pattern')">
               <div class="grid grid-cols-3 gap-2">
                 <button
                   v-for="pattern in formPatterns"
                   :key="pattern.value"
                   type="button"
-                  class="overflow-hidden rounded-lg border text-left text-xs font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
-                  :class="(settingsStore.state.theme.background_pattern || 'grid') === pattern.value ? 'border-blue-600 ring-1 ring-blue-600' : 'border-gray-200 dark:border-gray-700'"
+                  class="overflow-hidden rounded-lg border text-left text-xs font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600"
+                  :class="(settingsStore.state.theme.background_pattern || 'grid') === pattern.value ? 'border-primary-600 ring-1 ring-primary-600' : 'border-gray-200 dark:border-gray-700'"
                   :aria-pressed="(settingsStore.state.theme.background_pattern || 'grid') === pattern.value"
                   @click="updateTheme({ background_pattern: pattern.value })"
                 >
                   <span class="block h-12 bg-slate-50 text-slate-300" :style="{ backgroundImage: pattern.image, backgroundSize: pattern.size }" aria-hidden="true" />
-                  <span class="block px-2 py-2 text-gray-700 dark:text-gray-200">{{ pattern.label }}</span>
+                  <span class="block px-2 py-2 text-gray-700 dark:text-gray-200">{{ t(`FormDesign.pattern_${pattern.value}`) }}</span>
                 </button>
               </div>
             </FieldGroup>
 
             <!-- Button Style -->
-            <FieldGroup label="Button Style">
+            <FieldGroup :label="t('FormDesign.button_style')">
               <div class="grid grid-cols-3 gap-2">
                 <button
                   v-for="style in buttonStyles"
                   :key="style.value"
                   class="rounded-lg border px-3 py-2 text-xs font-medium transition-colors"
                   :class="(settingsStore.state.theme.button_style || 'solid') === style.value
-                    ? 'border-blue-500 bg-blue-50 text-blue-700 dark:border-blue-400 dark:bg-blue-900/30 dark:text-blue-300'
+                    ? 'border-primary-500 bg-primary-50 text-primary-700 dark:border-primary-400 dark:bg-primary-900/30 dark:text-primary-300'
                     : 'border-gray-200 text-gray-600 hover:border-gray-300 dark:border-gray-700 dark:text-gray-400 dark:hover:border-gray-600'"
+                  :aria-pressed="(settingsStore.state.theme.button_style || 'solid') === style.value"
                   @click="updateTheme({ button_style: style.value })"
                 >
-                  {{ style.label }}
+                  {{ t(`FormDesign.${style.value}`) }}
                 </button>
               </div>
             </FieldGroup>
 
             <!-- Border Radius -->
-            <FieldGroup label="Corner Radius">
+            <FieldGroup :label="t('FormDesign.corner_radius')">
               <div class="grid grid-cols-3 gap-2">
                 <button
                   v-for="radius in borderRadii"
                   :key="radius.value"
                   class="flex flex-col items-center gap-1.5 rounded-lg border px-3 py-2.5 text-xs font-medium transition-colors"
                   :class="(settingsStore.state.theme.border_radius || '0.75rem') === radius.value
-                    ? 'border-blue-500 bg-blue-50 text-blue-700 dark:border-blue-400 dark:bg-blue-900/30 dark:text-blue-300'
+                    ? 'border-primary-500 bg-primary-50 text-primary-700 dark:border-primary-400 dark:bg-primary-900/30 dark:text-primary-300'
                     : 'border-gray-200 text-gray-600 hover:border-gray-300 dark:border-gray-700 dark:text-gray-400 dark:hover:border-gray-600'"
+                  :aria-pressed="(settingsStore.state.theme.border_radius || '0.75rem') === radius.value"
                   @click="updateTheme({ border_radius: radius.value })"
                 >
                   <div class="h-5 w-8 border-2 border-current" :style="{ borderRadius: radius.value }" />
-                  {{ radius.label }}
+                  {{ t(`FormDesign.${radius.label.toLowerCase()}`) }}
                 </button>
               </div>
             </FieldGroup>
@@ -142,64 +161,64 @@
           <!-- TYPOGRAPHY TAB -->
           <div v-if="activeTab === 'typography'" class="space-y-6">
             <!-- Heading Font -->
-            <FieldGroup label="Heading Font">
+            <FieldGroup :label="t('FormDesign.heading_font')">
               <select
                 class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200"
-                :value="settingsStore.state.typography.heading_font_family"
+                :aria-label="t('FormDesign.heading_font')" :value="settingsStore.state.typography.heading_font_family"
                 @change="updateTypography({ heading_font_family: ($event.target as HTMLSelectElement).value })"
               >
                 <option v-for="font in fontOptions" :key="font.value" :value="font.value" :style="{ fontFamily: font.value }">
-                  {{ font.label }}
+                  {{ font.value === 'system-ui' ? t('FormDesign.system_default') : font.label }}
                 </option>
               </select>
               <p class="mt-1.5 text-lg font-semibold text-gray-800 dark:text-gray-200" :style="{ fontFamily: settingsStore.state.typography.heading_font_family }">
-                The quick brown fox
+                {{ t('FormDesign.font_sample') }}
               </p>
             </FieldGroup>
 
             <!-- Body Font -->
-            <FieldGroup label="Body Font">
+            <FieldGroup :label="t('FormDesign.body_font')">
               <select
                 class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200"
-                :value="settingsStore.state.typography.body_font_family"
+                :aria-label="t('FormDesign.body_font')" :value="settingsStore.state.typography.body_font_family"
                 @change="updateTypography({ body_font_family: ($event.target as HTMLSelectElement).value })"
               >
                 <option v-for="font in fontOptions" :key="font.value" :value="font.value" :style="{ fontFamily: font.value }">
-                  {{ font.label }}
+                  {{ font.value === 'system-ui' ? t('FormDesign.system_default') : font.label }}
                 </option>
               </select>
               <p class="mt-1.5 text-sm text-gray-600 dark:text-gray-400" :style="{ fontFamily: settingsStore.state.typography.body_font_family }">
-                The quick brown fox jumps over the lazy dog
+                {{ t('FormDesign.font_sample') }}
               </p>
             </FieldGroup>
 
             <!-- Font Weight -->
-            <FieldGroup label="Heading Weight">
+            <FieldGroup :label="t('FormDesign.heading_weight')">
               <div class="grid grid-cols-3 gap-2">
                 <button
                   v-for="weight in fontWeights"
                   :key="weight.value"
                   class="rounded-lg border px-3 py-2 text-xs font-medium transition-colors"
                   :class="(settingsStore.state.typography.heading_font_weight || '600') === weight.value
-                    ? 'border-blue-500 bg-blue-50 text-blue-700 dark:border-blue-400 dark:bg-blue-900/30 dark:text-blue-300'
+                    ? 'border-primary-500 bg-primary-50 text-primary-700 dark:border-primary-400 dark:bg-primary-900/30 dark:text-primary-300'
                     : 'border-gray-200 text-gray-600 hover:border-gray-300 dark:border-gray-700 dark:text-gray-400 dark:hover:border-gray-600'"
                   @click="updateTypography({ heading_font_weight: weight.value })"
                 >
-                  {{ weight.label }}
+                  {{ t(`FormDesign.${weight.value === '400' ? 'regular' : weight.value === '600' ? 'semibold' : 'bold'}`) }}
                 </button>
               </div>
             </FieldGroup>
 
             <!-- Line Height -->
-            <FieldGroup label="Line Height">
+            <FieldGroup :label="t('FormDesign.line_height')">
               <div class="flex items-center gap-3">
                 <input
                   type="range"
                   min="1.2"
                   max="2.0"
                   step="0.1"
-                  class="flex-1 accent-blue-600"
-                  :value="settingsStore.state.typography.line_height ?? 1.6"
+                  class="flex-1 accent-primary-600"
+                  :aria-label="t('FormDesign.line_height')" :value="settingsStore.state.typography.line_height ?? 1.6"
                   @input="updateTypography({ line_height: parseFloat(($event.target as HTMLInputElement).value) })"
                 />
                 <span class="w-10 text-right text-xs font-mono text-gray-500 dark:text-gray-400">
@@ -212,87 +231,90 @@
           <!-- LAYOUT TAB -->
           <div v-if="activeTab === 'layout'" class="space-y-6">
             <!-- Layout Mode -->
-            <FieldGroup label="Player Mode">
+            <FieldGroup :label="t('FormDesign.player_mode')">
               <div class="grid grid-cols-3 gap-2">
                 <button
                   v-for="mode in layoutModes"
                   :key="mode.value"
                   class="flex flex-col items-center gap-1.5 rounded-lg border px-3 py-3 text-xs font-medium transition-colors"
                   :class="settingsStore.state.layoutMode === mode.value
-                    ? 'border-blue-500 bg-blue-50 text-blue-700 dark:border-blue-400 dark:bg-blue-900/30 dark:text-blue-300'
+                    ? 'border-primary-500 bg-primary-50 text-primary-700 dark:border-primary-400 dark:bg-primary-900/30 dark:text-primary-300'
                     : 'border-gray-200 text-gray-600 hover:border-gray-300 dark:border-gray-700 dark:text-gray-400 dark:hover:border-gray-600'"
+                  :aria-pressed="settingsStore.state.layoutMode === mode.value"
                   @click="settingsStore.setLayoutMode(mode.value); triggerSave()"
                 >
                   <component :is="mode.icon" class="h-5 w-5" />
-                  {{ mode.label }}
+                  {{ t(`FormDesign.${mode.value}`) }}
                 </button>
               </div>
             </FieldGroup>
 
             <!-- Label Placement -->
-            <FieldGroup label="Label Placement">
+            <FieldGroup :label="t('FormDesign.label_placement')">
               <div class="grid grid-cols-2 gap-2">
                 <button
                   v-for="placement in labelPlacements"
                   :key="placement.value"
                   class="rounded-lg border px-3 py-2 text-xs font-medium transition-colors"
                   :class="(settingsStore.state.settings.label_placement || 'stacked') === placement.value
-                    ? 'border-blue-500 bg-blue-50 text-blue-700 dark:border-blue-400 dark:bg-blue-900/30 dark:text-blue-300'
+                    ? 'border-primary-500 bg-primary-50 text-primary-700 dark:border-primary-400 dark:bg-primary-900/30 dark:text-primary-300'
                     : 'border-gray-200 text-gray-600 hover:border-gray-300 dark:border-gray-700 dark:text-gray-400 dark:hover:border-gray-600'"
+                  :aria-pressed="(settingsStore.state.settings.label_placement || 'stacked') === placement.value"
                   @click="settingsStore.updateSettings({ label_placement: placement.value }); triggerSave()"
                 >
-                  {{ placement.label }}
+                  {{ t(`FormDesign.${placement.value}`) }}
                 </button>
               </div>
             </FieldGroup>
 
             <!-- Density -->
-            <FieldGroup label="Density">
+            <FieldGroup :label="t('FormDesign.density')">
               <div class="grid grid-cols-2 gap-2">
                 <button
                   v-for="d in densities"
                   :key="d.value"
                   class="rounded-lg border px-3 py-2 text-xs font-medium transition-colors"
                   :class="(settingsStore.state.settings.form_density || 'comfortable') === d.value
-                    ? 'border-blue-500 bg-blue-50 text-blue-700 dark:border-blue-400 dark:bg-blue-900/30 dark:text-blue-300'
+                    ? 'border-primary-500 bg-primary-50 text-primary-700 dark:border-primary-400 dark:bg-primary-900/30 dark:text-primary-300'
                     : 'border-gray-200 text-gray-600 hover:border-gray-300 dark:border-gray-700 dark:text-gray-400 dark:hover:border-gray-600'"
+                  :aria-pressed="(settingsStore.state.settings.form_density || 'comfortable') === d.value"
                   @click="settingsStore.updateSettings({ form_density: d.value }); triggerSave()"
                 >
-                  {{ d.label }}
+                  {{ t(`FormDesign.${d.value}`) }}
                 </button>
               </div>
             </FieldGroup>
 
             <!-- Progress Bar -->
-            <FieldGroup label="Progress Bar">
+            <FieldGroup :label="t('FormDesign.progress_bar')">
               <label class="flex cursor-pointer items-center justify-between">
-                <span class="text-sm text-gray-700 dark:text-gray-300">Show progress bar</span>
+                <span class="text-sm text-gray-700 dark:text-gray-300">{{ t('FormDesign.show_progress') }}</span>
                 <button
                   type="button"
                   role="switch"
-                  :aria-checked="settingsStore.state.settings.progress_bar?.show ?? true"
-                  class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-                  :class="(settingsStore.state.settings.progress_bar?.show ?? true) ? 'bg-blue-600' : 'bg-gray-200 dark:bg-gray-700'"
+                  :aria-checked="settingsStore.state.navigation.show_progress ?? true" :aria-label="t('FormDesign.show_progress')"
+                  class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                  :class="(settingsStore.state.navigation.show_progress ?? true) ? 'bg-primary-600' : 'bg-gray-200 dark:bg-gray-700'"
                   @click="toggleProgressBar"
                 >
                   <span
                     class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition-transform"
-                    :class="(settingsStore.state.settings.progress_bar?.show ?? true) ? 'translate-x-5' : 'translate-x-0'"
+                    :class="(settingsStore.state.navigation.show_progress ?? true) ? 'translate-x-5' : 'translate-x-0'"
                   />
                 </button>
               </label>
             </FieldGroup>
 
             <!-- Question Numbers -->
-            <FieldGroup label="Question Numbers">
+            <FieldGroup :label="t('FormDesign.question_numbers')">
               <label class="flex cursor-pointer items-center justify-between">
-                <span class="text-sm text-gray-700 dark:text-gray-300">Show question numbers</span>
+                <span class="text-sm text-gray-700 dark:text-gray-300">{{ t('FormDesign.show_numbers') }}</span>
                 <button
                   type="button"
                   role="switch"
-                  :aria-checked="settingsStore.state.settings.show_question_number ?? false"
-                  class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-                  :class="(settingsStore.state.settings.show_question_number ?? false) ? 'bg-blue-600' : 'bg-gray-200 dark:bg-gray-700'"
+                  :aria-checked="settingsStore.state.settings.show_question_number ?? false" :aria-label="t('FormDesign.show_numbers')"
+                  class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                  :class="(settingsStore.state.settings.show_question_number ?? false) ? 'bg-primary-600' : 'bg-gray-200 dark:bg-gray-700'"
                   @click="settingsStore.updateSettings({ show_question_number: !(settingsStore.state.settings.show_question_number ?? false) }); triggerSave()"
                 >
                   <span
@@ -309,13 +331,13 @@
             <!-- Welcome Screen -->
             <div class="space-y-4">
               <div class="flex items-center justify-between">
-                <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100">Welcome Screen</h3>
+                <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100">{{ t('FormDesign.welcome_screen') }}</h3>
                 <button
                   type="button"
                   role="switch"
-                  :aria-checked="settingsStore.state.welcomeScreen.enabled"
-                  class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-                  :class="settingsStore.state.welcomeScreen.enabled ? 'bg-blue-600' : 'bg-gray-200 dark:bg-gray-700'"
+                  :aria-checked="settingsStore.state.welcomeScreen.enabled" :aria-label="t('FormDesign.welcome_screen')"
+                  class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                  :class="settingsStore.state.welcomeScreen.enabled ? 'bg-primary-600' : 'bg-gray-200 dark:bg-gray-700'"
                   @click="settingsStore.updateWelcomeScreen({ enabled: !settingsStore.state.welcomeScreen.enabled }); triggerSave()"
                 >
                   <span
@@ -328,34 +350,40 @@
               <template v-if="settingsStore.state.welcomeScreen.enabled">
                 <div class="space-y-3">
                   <div>
-                    <label class="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Title</label>
-                    <input
+                    <label class="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400" for="welcome-title">{{ t('FormDesign.title') }}</label>
+                    <input id="welcome-title"
                       type="text"
                       class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200"
                       :value="settingsStore.state.welcomeScreen.title || ''"
-                      placeholder="Welcome"
+                      :placeholder="t('FormDesign.welcome_example')"
                       @input="settingsStore.updateWelcomeScreen({ title: ($event.target as HTMLInputElement).value }); debouncedSave()"
                     />
                   </div>
                   <div>
-                    <label class="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Subtitle</label>
-                    <input
+                    <label class="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400" for="welcome-subtitle">{{ t('FormDesign.subtitle') }}</label>
+                    <input id="welcome-subtitle"
                       type="text"
                       class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200"
                       :value="settingsStore.state.welcomeScreen.subtitle || ''"
-                      placeholder="Let's get to know you better"
+                      :placeholder="t('FormDesign.subtitle_example')"
                       @input="settingsStore.updateWelcomeScreen({ subtitle: ($event.target as HTMLInputElement).value }); debouncedSave()"
                     />
                   </div>
                   <div>
-                    <label class="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Button Text</label>
-                    <input
+                    <label class="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400" for="welcome-button-text">{{ t('FormDesign.button_text') }}</label>
+                    <input id="welcome-button-text"
                       type="text"
                       class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200"
                       :value="settingsStore.state.welcomeScreen.button_text || ''"
-                      placeholder="Start"
+                      :placeholder="t('FormDesign.start_example')"
                       @input="settingsStore.updateWelcomeScreen({ button_text: ($event.target as HTMLInputElement).value }); debouncedSave()"
                     />
+                  </div>
+                  <div>
+                    <label class="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400" for="welcome-image-url">{{ t('FormDesign.welcome_image') }}</label>
+                    <input id="welcome-image-url" type="url" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200"
+                      :value="settingsStore.state.welcomeScreen.background_url || ''" :placeholder="t('FormDesign.url_hint')"
+                      @input="settingsStore.updateWelcomeScreen({ background_url: ($event.target as HTMLInputElement).value }); debouncedSave()" />
                   </div>
                 </div>
               </template>
@@ -366,13 +394,13 @@
             <!-- Completion Screen -->
             <div class="space-y-4">
               <div class="flex items-center justify-between">
-                <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100">Completion Screen</h3>
+                <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100">{{ t('FormDesign.completion_screen') }}</h3>
                 <button
                   type="button"
                   role="switch"
-                  :aria-checked="settingsStore.state.completionScreen.enabled"
-                  class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-                  :class="settingsStore.state.completionScreen.enabled ? 'bg-blue-600' : 'bg-gray-200 dark:bg-gray-700'"
+                  :aria-checked="settingsStore.state.completionScreen.enabled" :aria-label="t('FormDesign.completion_screen')"
+                  class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                  :class="settingsStore.state.completionScreen.enabled ? 'bg-primary-600' : 'bg-gray-200 dark:bg-gray-700'"
                   @click="settingsStore.updateCompletionScreen({ enabled: !settingsStore.state.completionScreen.enabled }); triggerSave()"
                 >
                   <span
@@ -385,51 +413,41 @@
               <template v-if="settingsStore.state.completionScreen.enabled">
                 <div class="space-y-3">
                   <div>
-                    <label class="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Title</label>
-                    <input
+                    <label class="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400" for="completion-title-input">{{ t('FormDesign.title') }}</label>
+                    <input id="completion-title-input"
                       type="text"
                       class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200"
                       :value="settingsStore.state.completionScreen.title || ''"
-                      placeholder="Thank you!"
+                      :placeholder="t('FormPlayer.thank_you')"
                       @input="settingsStore.updateCompletionScreen({ title: ($event.target as HTMLInputElement).value }); debouncedSave()"
                     />
                   </div>
                   <div>
-                    <label class="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Message</label>
-                    <textarea
+                    <label class="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400" for="completion-message-input">{{ t('FormDesign.message') }}</label>
+                    <textarea id="completion-message-input"
                       rows="2"
                       class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200 resize-none"
                       :value="settingsStore.state.completionScreen.message || ''"
-                      placeholder="We've received your response."
+                      :placeholder="t('FormDesign.message_example')"
                       @input="settingsStore.updateCompletionScreen({ message: ($event.target as HTMLTextAreaElement).value }); debouncedSave()"
                     />
                   </div>
                   <div>
-                    <label class="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">Button Text</label>
-                    <input
+                    <label class="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400" for="completion-button-text">{{ t('FormDesign.button_text') }}</label>
+                    <input id="completion-button-text"
                       type="text"
                       class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200"
                       :value="settingsStore.state.completionScreen.button_text || ''"
-                      placeholder="Continue"
+                      :placeholder="t('FormDesign.continue_example')"
                       @input="settingsStore.updateCompletionScreen({ button_text: ($event.target as HTMLInputElement).value }); debouncedSave()"
                     />
                   </div>
-                  <label class="flex cursor-pointer items-center justify-between">
-                    <span class="text-sm text-gray-700 dark:text-gray-300">Show response summary</span>
-                    <button
-                      type="button"
-                      role="switch"
-                      :aria-checked="settingsStore.state.completionScreen.show_summary ?? false"
-                      class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-                      :class="(settingsStore.state.completionScreen.show_summary ?? false) ? 'bg-blue-600' : 'bg-gray-200 dark:bg-gray-700'"
-                      @click="settingsStore.updateCompletionScreen({ show_summary: !(settingsStore.state.completionScreen.show_summary ?? false) }); triggerSave()"
-                    >
-                      <span
-                        class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition-transform"
-                        :class="(settingsStore.state.completionScreen.show_summary ?? false) ? 'translate-x-5' : 'translate-x-0'"
-                      />
-                    </button>
-                  </label>
+                  <div>
+                    <label class="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400" for="completion-url">{{ t('FormDesign.completion_url') }}</label>
+                    <input id="completion-url" type="url" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200"
+                      :value="settingsStore.state.completionScreen.button_url || ''" :placeholder="t('FormDesign.url_hint')"
+                      @input="settingsStore.updateCompletionScreen({ button_url: ($event.target as HTMLInputElement).value }); debouncedSave()" />
+                  </div>
                 </div>
               </template>
             </div>
@@ -441,7 +459,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { defineComponent, h, ref } from 'vue';
+import { t } from '@/i18n';
 import { formPatterns } from '@/utils/formPatterns';
 import { X, Plus, Maximize2, Columns, Wand2 } from 'lucide-vue-next';
 import { useFormSettingsStore } from '@/store/formSettings';
@@ -467,12 +486,19 @@ const tabs = [
   { id: 'screens' as const, label: 'Screens' },
 ];
 
+const themePresets: { id: string; theme: Partial<FormTheme> }[] = [
+  { id: 'signature', theme: { primary_color: '#FF5C39', secondary_color: '#BF452B', background_color: '#FFF1EB', text_color: '#212322', surface_color: '#FFFFFF', background_pattern: 'dots' } },
+  { id: 'coastal', theme: { primary_color: '#307FE2', secondary_color: '#245FAA', background_color: '#F3F9FF', text_color: '#212322', surface_color: '#FFFFFF', background_pattern: 'lines' } },
+  { id: 'botanical', theme: { primary_color: '#1C9C5D', secondary_color: '#13683E', background_color: '#F3FFF9', text_color: '#212322', surface_color: '#FFFFFF', background_pattern: 'orbits' } },
+  { id: 'ink', theme: { primary_color: '#212322', secondary_color: '#595A59', background_color: '#F7F9FB', text_color: '#212322', surface_color: '#FFFFFF', background_pattern: 'grid' } },
+];
+
 const colorPresets = [
   { value: '#2563EB', label: 'Blue' },
   { value: '#7C3AED', label: 'Purple' },
   { value: '#059669', label: 'Green' },
   { value: '#DC2626', label: 'Red' },
-  { value: '#EA580C', label: 'Orange' },
+  { value: '#FF5C39', label: 'Orange' },
   { value: '#DB2777', label: 'Pink' },
   { value: '#0D9488', label: 'Teal' },
   { value: '#0F172A', label: 'Slate' },
@@ -543,24 +569,34 @@ const updateTypography = (partial: Partial<FormTypography>) => {
 };
 
 const toggleProgressBar = () => {
-  const current = settingsStore.state.settings.progress_bar?.show ?? true;
+  const current = settingsStore.state.navigation.show_progress ?? true;
   settingsStore.updateSettings({
     progress_bar: {
       ...(settingsStore.state.settings.progress_bar ?? { type: 'percentage' as const }),
       show: !current,
     },
   });
+  settingsStore.updateNavigation({ show_progress: !current });
   triggerSave();
 };
 
 // Simple field group component
-const FieldGroup = {
+const FieldGroup = defineComponent({
   props: { label: String },
-  template: `<div class="space-y-2"><label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">{{ label }}</label><slot /></div>`,
-};
+  setup(props, { slots }) {
+    return () => h('div', { class: 'space-y-2' }, [
+      h('p', { class: 'block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400' }, props.label),
+      slots.default?.(),
+    ]);
+  },
+});
 </script>
 
 <style scoped>
+.theme-preset[aria-pressed="true"] { border-color: #ff5c39; box-shadow: 0 0 0 1px #ff5c39; }
+.theme-preset__swatch { display: flex; align-items: center; height: 3.25rem; padding: 0.65rem; border-radius: 0.55rem; }
+.theme-preset__swatch span { width: 2.4rem; height: 0.55rem; border-radius: 1rem; background: currentColor; box-shadow: 0 0.9rem 0 -0.15rem currentColor; }
+
 .design-panel-slide-enter-active,
 .design-panel-slide-leave-active {
   transition: all 0.25s ease;

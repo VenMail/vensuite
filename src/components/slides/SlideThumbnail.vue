@@ -1,6 +1,10 @@
 <template>
-  <div
+  <button
+    type="button"
     class="avthumb"
+    :aria-label="`Slide ${index + 1}`"
+    :aria-current="active ? 'true' : undefined"
+    :disabled="disabled"
     :class="{ 'avthumb--active': active }"
     @click="$emit('click')"
     @contextmenu.prevent="openMenu"
@@ -11,7 +15,7 @@
       <span v-else class="avthumb__num">{{ index + 1 }}</span>
     </div>
     <span class="avthumb__label">{{ index + 1 }}</span>
-  </div>
+  </button>
 
   <Teleport to="body">
     <div v-if="menuOpen" class="avthumb-ctx-bd" @click="menuOpen = false" @contextmenu.prevent="menuOpen = false" />
@@ -33,6 +37,7 @@ const props = defineProps<{
   doc: AvnacDocumentV1
   index: number
   active: boolean
+  disabled?: boolean
   persistId?: string
   canDelete?: boolean
   isLast?: boolean
@@ -107,6 +112,8 @@ function act(ev: 'duplicate' | 'delete' | 'move-up' | 'move-down') {
 <style scoped>
 .avthumb {
   position: relative;
+  padding: 0;
+  text-align: left;
   width: 100%;
   aspect-ratio: 16/9;
   border-radius: 6px;

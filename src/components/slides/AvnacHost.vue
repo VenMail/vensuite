@@ -9,6 +9,7 @@
           :doc="doc"
           :index="i"
           :active="i === currentIndex"
+          :disabled="!ready || pendingLoads > 0"
           :persist-id="persistId"
           :can-delete="!props.readOnly && slides.length > 1"
           :is-last="i === slides.length - 1"
@@ -20,7 +21,7 @@
         />
       </div>
       <div class="avnac-slide-strip__actions">
-        <button class="avnac-slide-action-btn" title="Add slide" :disabled="props.readOnly" @click="addSlide">
+        <button class="avnac-slide-action-btn" title="Add slide" :disabled="props.readOnly || !ready || pendingLoads > 0" @click="addSlide">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
           </svg>
@@ -28,7 +29,7 @@
         <button
           class="avnac-slide-action-btn"
           title="Delete slide"
-          :disabled="props.readOnly || slides.length <= 1"
+          :disabled="props.readOnly || !ready || pendingLoads > 0 || slides.length <= 1"
           @click="deleteSlide"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -182,9 +183,11 @@
       :start-index="currentIndex"
     />
 
-    <div v-if="!ready" class="avnac-host__loading">
-        <div class="avnac-host__spinner" />
-        <span>Loading editor...</span>
+    <div v-if="!ready || pendingLoads || documentLoadError" class="avnac-host__loading" role="status">
+        <div v-if="!documentLoadError" class="avnac-host__spinner" />
+        <span v-if="documentLoadError">This slide could not be loaded.</span>
+        <span v-else>{{ ready ? 'Loading slide...' : 'Loading editor...' }}</span>
+        <button v-if="documentLoadError && !pendingLoads" type="button" class="avnac-retry" @click="retrySlideLoad">Try again</button>
       </div>
     </div>
 
@@ -263,6 +266,7 @@ const emit = defineEmits<{
   (e: 'ready'): void
   (e: 'generated-title', title: string): void
   (e: 'notes-change', index: number, text: string): void
+  (e: 'history-restore', slides: AvnacDocumentV1[], index: number, notes: string[]): void
   (e: 'slide-change', index: number, doc: AvnacDocumentV1): void
   (e: 'slide-index-change', index: number): void
   (e: 'slides-mutate', op: { type: 'delete' | 'duplicate' | 'move' | 'add'; from?: number; to?: number; index?: number }): void
@@ -270,6 +274,27 @@ const emit = defineEmits<{
 
 const editorRef = ref<InstanceType<typeof CanvasEditor> | null>(null)
 const ready = ref(false)
+const pendingLoads = ref(0)
+let documentLoadQueue: Promise<void> = Promise.resolve()
+let documentLoadError: unknown = null
+
+// Fabric loads images asynchronously. Never let overlapping loads or a save
+// capture a half-populated canvas as the current slide.
+function queueDocumentLoad(doc: AvnacDocumentV1): Promise<void> {
+  const snapshot = cloneAvnacPlain(doc)
+  pendingLoads.value++
+  const task = documentLoadQueue.then(async () => {
+    if (!editorRef.value) throw new Error('Slide editor is unavailable')
+    await editorRef.value.setDocument(snapshot)
+    documentLoadError = null
+    editorRef.value.fitToViewport()
+  }).catch((error) => {
+    documentLoadError = error
+    console.error('Failed to load slide', error)
+  }).finally(() => { pendingLoads.value-- })
+  documentLoadQueue = task
+  return task
+}
 const chartsStore = useChartsStore()
 const slides = ref<AvnacDocumentV1[]>([])
 const currentIndex = ref(0)
@@ -297,6 +322,7 @@ function onSpeakerNotesClose() {
 let deckMutationEventActive = false
 
 function syncCurrentSlideFromEditor() {
+  if (pendingLoads.value || documentLoadError) return
   const current = editorRef.value?.getDocument()
   if (current) slides.value[currentIndex.value] = current
 }
@@ -362,7 +388,7 @@ function scheduleChange() {
 }
 
 // ─── Deck-level history ──────────────────────────────────────────────────────
-interface DeckSnapshot { slides: AvnacDocumentV1[]; index: number }
+interface DeckSnapshot { slides: AvnacDocumentV1[]; index: number; notes: string[] }
 const deckUndoStack: DeckSnapshot[] = []
 const deckRedoStack: DeckSnapshot[] = []
 let lastOpType: 'deck' | 'canvas' = 'canvas'
@@ -371,7 +397,7 @@ function pushDeckSnapshot() {
   if (props.readOnly) return
   const current = editorRef.value?.getDocument()
   if (current) slides.value[currentIndex.value] = current
-  deckUndoStack.push({ slides: cloneAvnacPlain(slides.value), index: currentIndex.value })
+  deckUndoStack.push({ slides: cloneAvnacPlain(slides.value), index: currentIndex.value, notes: [...props.notes] })
   if (deckUndoStack.length > 50) deckUndoStack.shift()
   deckRedoStack.length = 0
   lastOpType = 'deck'
@@ -380,19 +406,20 @@ function pushDeckSnapshot() {
 function restoreSnapshot(snap: DeckSnapshot) {
   slides.value = snap.slides
   currentIndex.value = snap.index
+  emitSlideIndexChange()
   if (editorRef.value) {
-    void editorRef.value.setDocument(slides.value[snap.index])
-    setTimeout(() => editorRef.value?.fitToViewport(), 60)
+    void queueDocumentLoad(slides.value[snap.index])
   }
+  emit('history-restore', cloneAvnacPlain(slides.value), snap.index, [...snap.notes])
   scheduleChange()
 }
 
 function undo() {
-  if (props.readOnly) return
+  if (props.readOnly || !ready.value || pendingLoads.value || documentLoadError) return
   if (lastOpType === 'deck' && deckUndoStack.length) {
     const current = editorRef.value?.getDocument()
     if (current) slides.value[currentIndex.value] = current
-    deckRedoStack.push({ slides: cloneAvnacPlain(slides.value), index: currentIndex.value })
+    deckRedoStack.push({ slides: cloneAvnacPlain(slides.value), index: currentIndex.value, notes: [...props.notes] })
     const snap = deckUndoStack.pop()!
     restoreSnapshot(snap)
     // Keep lastOpType = 'deck' so that redo() (which guards on deckRedoStack.length)
@@ -404,11 +431,11 @@ function undo() {
 }
 
 function redo() {
-  if (props.readOnly) return
+  if (props.readOnly || !ready.value || pendingLoads.value || documentLoadError) return
   if (deckRedoStack.length) {
     const current = editorRef.value?.getDocument()
     if (current) slides.value[currentIndex.value] = current
-    deckUndoStack.push({ slides: cloneAvnacPlain(slides.value), index: currentIndex.value })
+    deckUndoStack.push({ slides: cloneAvnacPlain(slides.value), index: currentIndex.value, notes: [...props.notes] })
     const snap = deckRedoStack.pop()!
     restoreSnapshot(snap)
     lastOpType = 'deck'
@@ -422,16 +449,37 @@ async function ensureFonts() {
   const fc = (canvas as any)?.value ?? canvas
   if (!fc) return
   const mod = await import('fabric')
-  await loadCanvasGoogleFontsAndRelayout(fc, mod as any)
+  // A blocked font stylesheet must not leave the editor unusable indefinitely.
+  // The font task can still finish and relayout the canvas in the background.
+  const loading = loadCanvasGoogleFontsAndRelayout(fc, mod as any).catch((error) => {
+    console.warn('Could not load slide fonts', error)
+  })
+  await Promise.race([loading, new Promise<void>((resolve) => setTimeout(resolve, 2000))])
 }
 
-function onEditorReady() {
+async function retrySlideLoad() {
+  const slide = slides.value[currentIndex.value]
+  if (!slide) return
+  await queueDocumentLoad(slide)
+  if (!documentLoadError) await ensureFonts()
+}
+
+async function onEditorReady() {
+  // The deck can arrive while CanvasEditor is still loading its initial document.
+  // Apply the latest slide before exposing readiness or allowing an autosave.
+  if (editorRef.value) {
+    let loaded: AvnacDocumentV1 | undefined
+    do {
+      loaded = slides.value[currentIndex.value]
+      if (loaded) {
+        await queueDocumentLoad(loaded)
+        if (!documentLoadError) await ensureFonts()
+      }
+    } while (loaded !== slides.value[currentIndex.value])
+    editorRef.value.fitToViewport()
+  }
   ready.value = true
   emit('ready')
-  setTimeout(() => {
-    editorRef.value?.fitToViewport()
-    void ensureFonts()
-  }, 50)
 }
 
 function onDocumentChange(doc: AvnacDocumentV1) {
@@ -442,18 +490,22 @@ function onDocumentChange(doc: AvnacDocumentV1) {
   scheduleChange()
 }
 
+let switchingSlide = false
 async function switchSlide(index: number) {
-  if (index === currentIndex.value) return
-  syncCurrentSlideFromEditor()
-  currentIndex.value = index
-  emitSlideIndexChange()
-  const next = slides.value[index]
-  if (next && editorRef.value) {
-    await editorRef.value.setDocument(next)
-    setTimeout(async () => {
-      editorRef.value?.fitToViewport()
-      await ensureFonts()   // await so canvas re-renders after fonts ready (prevents reflow jump)
-    }, 60)
+  if (!ready.value || switchingSlide || pendingLoads.value || index === currentIndex.value || !slides.value[index]) return
+  switchingSlide = true
+  try {
+    syncCurrentSlideFromEditor()
+    currentIndex.value = index
+    emitSlideIndexChange()
+    const next = slides.value[index]
+    if (next && editorRef.value) {
+      await queueDocumentLoad(next)
+      await ensureFonts()
+      editorRef.value.fitToViewport()
+    }
+  } finally {
+    switchingSlide = false
   }
 }
 
@@ -467,6 +519,8 @@ function createDefaultSlide(): AvnacDocumentV1 {
       objects: [
         {
           type: 'Textbox',
+          originX: 'left',
+          originY: 'top',
           left: 200,
           top: 220,
           width: 3600,
@@ -483,6 +537,8 @@ function createDefaultSlide(): AvnacDocumentV1 {
         } as any,
         {
           type: 'Textbox',
+          originX: 'left',
+          originY: 'top',
           left: 200,
           top: 500,
           width: 3600,
@@ -503,15 +559,14 @@ function createDefaultSlide(): AvnacDocumentV1 {
 }
 
 function addSlide() {
-  if (props.readOnly) return
+  if (props.readOnly || !ready.value || pendingLoads.value || documentLoadError) return
   pushDeckSnapshot()
   slides.value.push(createDefaultSlide())
   const newIndex = slides.value.length - 1
   currentIndex.value = newIndex
   const next = slides.value[newIndex]
   if (next && editorRef.value) {
-    editorRef.value.setDocument(next)
-    setTimeout(() => editorRef.value?.fitToViewport(), 60)
+    void queueDocumentLoad(next)
   }
   emitSlideIndexChange()
   emitSlidesMutate({ type: 'add', index: newIndex })
@@ -523,7 +578,7 @@ function deleteSlide() {
 }
 
 function deleteSlideAt(i: number) {
-  if (props.readOnly) return
+  if (props.readOnly || !ready.value || pendingLoads.value || documentLoadError) return
   if (slides.value.length <= 1) return
   pushDeckSnapshot()
   slides.value.splice(i, 1)
@@ -537,15 +592,14 @@ function deleteSlideAt(i: number) {
   emitSlideIndexChange()
   const next = slides.value[nextIdx]
   if (next && editorRef.value) {
-    editorRef.value.setDocument(next)
-    setTimeout(() => editorRef.value?.fitToViewport(), 60)
+    void queueDocumentLoad(next)
   }
   emitSlidesMutate({ type: 'delete', index: i })
   scheduleChange()
 }
 
 function duplicateSlideAt(i: number) {
-  if (props.readOnly) return
+  if (props.readOnly || !ready.value || pendingLoads.value || documentLoadError) return
   pushDeckSnapshot()
   const dup: AvnacDocumentV1 = cloneAvnacPlain(slides.value[i])
   const insertAt = i + 1
@@ -553,8 +607,7 @@ function duplicateSlideAt(i: number) {
   if (i >= currentIndex.value) {
     currentIndex.value = insertAt
     if (editorRef.value) {
-      editorRef.value.setDocument(slides.value[insertAt])
-      setTimeout(() => editorRef.value?.fitToViewport(), 60)
+      void queueDocumentLoad(slides.value[insertAt])
     }
   } else {
     currentIndex.value = currentIndex.value + 1
@@ -565,7 +618,7 @@ function duplicateSlideAt(i: number) {
 }
 
 function moveSlide(from: number, to: number) {
-  if (props.readOnly) return
+  if (props.readOnly || !ready.value || pendingLoads.value || documentLoadError) return
   if (to < 0 || to >= slides.value.length || from === to) return
   pushDeckSnapshot()
   const [moved] = slides.value.splice(from, 1)
@@ -583,7 +636,7 @@ function moveSlide(from: number, to: number) {
 }
 
 function selectAll() {
-  if (props.readOnly) return
+  if (props.readOnly || pendingLoads.value || documentLoadError) return
   const canvas = getCanvas()
   if (!canvas) return
   import('fabric').then((mod: any) => {
@@ -633,8 +686,9 @@ function onAddImageFromFile(file: File) {
 function onTemplateInsert(doc: AvnacDocumentV1) {
   if (props.readOnly) return
   if (!editorRef.value) return
-  editorRef.value.setDocument(cloneAvnacPlain(doc))
-  setTimeout(() => editorRef.value?.fitToViewport(), 60)
+  slides.value[currentIndex.value] = cloneAvnacPlain(doc)
+  void queueDocumentLoad(slides.value[currentIndex.value])
+  scheduleChange()
 }
 
 function inferGeneratedDeckTitle(doc: AvnacDocumentV1): string | null {
@@ -664,7 +718,7 @@ async function onAiGenerate(docs: AvnacDocumentV1[]) {
   currentIndex.value = 0
   initialDoc.value = generated[0]
   if (editorRef.value) {
-    await editorRef.value.setDocument(generated[0])
+    await queueDocumentLoad(generated[0])
     setTimeout(() => editorRef.value?.fitToViewport(), 60)
   }
   activePanel.value = null
@@ -673,7 +727,7 @@ async function onAiGenerate(docs: AvnacDocumentV1[]) {
 
 // ─── Bottom bar / shape insertion ───────────────────────────────────────────
 function onShapePick(kind: string) {
-  if (props.readOnly) return
+  if (props.readOnly || pendingLoads.value || documentLoadError) return
   if (kind === 'line' || kind === 'arrow') {
     editorRef.value?.shapeTools.startLineDrawMode(kind)
     return
@@ -682,17 +736,17 @@ function onShapePick(kind: string) {
 }
 
 function onLinePick(kind: 'line' | 'curved-line' | 'connector') {
-  if (props.readOnly) return
+  if (props.readOnly || pendingLoads.value || documentLoadError) return
   editorRef.value?.shapeTools.startLineDrawMode(kind as any)
 }
 
 function onAddText() {
-  if (props.readOnly) return
+  if (props.readOnly || pendingLoads.value || documentLoadError) return
   editorRef.value?.shapeTools.addText()
 }
 
 function onAddImage() {
-  if (props.readOnly) return
+  if (props.readOnly || pendingLoads.value || documentLoadError) return
   const input = document.createElement('input')
   input.type = 'file'
   input.accept = 'image/*'
@@ -737,7 +791,7 @@ function scaleObjectForCanvasSize(obj: any, scaleX: number, scaleY: number) {
 }
 
 async function setCanvasSize(size: { width: number; height: number; label?: string }, scaleContent = true) {
-  if (props.readOnly) return
+  if (props.readOnly || pendingLoads.value || documentLoadError) return
   const current = editorRef.value?.getDocument() ?? slides.value[currentIndex.value]
   if (!current) return
   const prevW = current.artboard.width || size.width
@@ -754,7 +808,7 @@ async function setCanvasSize(size: { width: number; height: number; label?: stri
 
   slides.value[currentIndex.value] = next
   if (editorRef.value) {
-    await editorRef.value.setDocument(next)
+    await queueDocumentLoad(next)
     setTimeout(() => editorRef.value?.fitToViewport(), 60)
   }
   scheduleChange()
@@ -1199,9 +1253,9 @@ function onRenameLayer(stackIndex: number, name: string) {
 
 // ─── PPTX import / export (current slide only at this stage) ────────────────
 async function onExportPptx() {
-  // Persist current first
-  const current = editorRef.value?.getDocument()
-  if (current) slides.value[currentIndex.value] = current
+  await documentLoadQueue
+  if (documentLoadError) return
+  syncCurrentSlideFromEditor()
   await exportDocumentsToPptx(cloneAvnacPlain(slides.value))
 }
 
@@ -1214,7 +1268,7 @@ async function onImportPptx() {
     currentIndex.value = 0
     initialDoc.value = slides.value[0]
     if (editorRef.value) {
-      await editorRef.value.setDocument(slides.value[0])
+      await queueDocumentLoad(slides.value[0])
       setTimeout(() => editorRef.value?.fitToViewport(), 60)
     }
     scheduleChange()
@@ -1381,8 +1435,7 @@ watch(() => props.initialSlides, (next) => {
   currentIndex.value = 0
   initialDoc.value = cloned[0]
   if (ready.value && editorRef.value) {
-    void editorRef.value.setDocument(cloned[0])
-    setTimeout(() => editorRef.value?.fitToViewport(), 60)
+    void queueDocumentLoad(cloned[0])
   }
 }, { deep: false })
 
@@ -1392,24 +1445,31 @@ onBeforeUnmount(() => {
 })
 
 defineExpose({
+  async getSlidesForSave(): Promise<AvnacDocumentV1[]> {
+    // Include loads queued while waiting (for example, a remote update).
+    let pending: Promise<void>
+    do { pending = documentLoadQueue; await pending } while (pending !== documentLoadQueue)
+    if (documentLoadError) throw documentLoadError
+    syncCurrentSlideFromEditor()
+    return cloneAvnacPlain(slides.value)
+  },
   getSlides(): AvnacDocumentV1[] {
     if (!deckMutationEventActive) syncCurrentSlideFromEditor()
     return cloneAvnacPlain(slides.value)
   },
-  setSlides(docs: AvnacDocumentV1[]) {
+  setSlides(docs: AvnacDocumentV1[], index = 0) {
     if (!docs.length) return
     slides.value = cloneAvnacPlain(docs)
-    currentIndex.value = 0
-    initialDoc.value = slides.value[0]
-    editorRef.value?.setDocument(slides.value[0])
-    setTimeout(() => editorRef.value?.fitToViewport(), 60)
+    currentIndex.value = Math.max(0, Math.min(index, slides.value.length - 1))
+    initialDoc.value = slides.value[currentIndex.value]
+    if (editorRef.value) void queueDocumentLoad(slides.value[currentIndex.value])
   },
   setSlideAt(index: number, doc: AvnacDocumentV1) {
     if (index < 0 || !doc) return
     while (slides.value.length <= index) slides.value.push(createDefaultSlide())
     slides.value[index] = cloneAvnacPlain(doc)
     if (index === currentIndex.value && editorRef.value) {
-      void editorRef.value.setDocument(slides.value[index])
+      void queueDocumentLoad(slides.value[index])
     }
   },
   getCurrentIndex(): number {
@@ -1532,6 +1592,15 @@ defineExpose({
   font-size: 14px;
   background: var(--bg-canvas, #f4f4f5);
   z-index: 100;
+}
+
+.avnac-retry {
+  padding: 8px 14px;
+  border: 1px solid #dde5ed;
+  border-radius: 8px;
+  background: white;
+  color: #212322;
+  cursor: pointer;
 }
 
 .avnac-host__spinner {

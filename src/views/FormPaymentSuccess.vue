@@ -6,6 +6,9 @@
           <svg viewBox="0 0 52 52" aria-hidden="true">
             <circle cx="26" cy="26" r="25" />
             <polyline v-if="isSuccess" points="16 26 23 33 36 20" />
+            <template v-else-if="isPending">
+              <polyline points="26 14 26 26 34 30" />
+            </template>
             <template v-else>
               <line x1="16" y1="20" x2="36" y2="32" />
               <line x1="16" y1="32" x2="36" y2="20" />
@@ -34,10 +37,6 @@
             <div v-if="amountLabel">
               <dt>{{$t('Commons.text.amount_paid')}}</dt>
               <dd>{{ amountLabel }}</dd>
-            </div>
-            <div v-if="paymentIntentId">
-              <dt>{{$t('Commons.text.payment_intent')}}</dt>
-              <dd>{{ paymentIntentId }}</dd>
             </div>
             <!-- <div v-if="normalizedSlug">
               <dt>Form</dt>
@@ -71,6 +70,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { currentLocale, t } from '@/i18n';
 
 const route = useRoute();
 const router = useRouter();
@@ -84,33 +84,28 @@ const isSuccess = computed(() => paymentStatus.value === 'succeeded' || paymentS
 const isPending = computed(() => paymentStatus.value === 'pending');
 
 const statusLabel = computed(() => {
-  if (isSuccess.value) return 'Payment confirmed';
-  if (isPending.value) return 'Pending confirmation';
-  if (paymentStatus.value === 'failed') return 'Payment failed';
-  return paymentStatus.value ? paymentStatus.value : 'Completed';
+  if (isSuccess.value) return t('FormPlayer.payment_confirmed_status');
+  if (isPending.value) return t('FormPlayer.payment_pending_status');
+  if (paymentStatus.value === 'failed') return t('FormPlayer.payment_failed_status');
+  return paymentStatus.value ? paymentStatus.value : t('FormPlayer.completed_status');
 });
 
-const titleText = computed(() => (isSuccess.value ? 'Thank you for your payment' : 'Submission received'));
+const titleText = computed(() => isSuccess.value ? t('FormPlayer.payment_success_title') : isPending.value ? t('FormPlayer.payment_pending_title') : paymentStatus.value === 'failed' ? t('FormPlayer.payment_failed_title') : t('FormPlayer.submission_received'));
 const subtitleText = computed(() => {
   if (isSuccess.value) {
-    return 'Your response has been submitted and the payment is confirmed.';
+    return t('FormPlayer.payment_success_detail');
   }
   if (isPending.value) {
-    return 'We are still processing your payment. You will receive an update shortly.';
+    return t('FormPlayer.payment_pending_detail');
   }
   if (paymentStatus.value === 'failed') {
-    return 'Something went wrong while confirming the payment. Please try again.';
+    return t('FormPlayer.payment_failed_detail');
   }
-  return 'Your response was submitted successfully.';
+  return t('FormPlayer.submission_success_detail');
 });
 
 const responseId = computed(() => {
   const id = route.query.responseId;
-  return typeof id === 'string' ? id : null;
-});
-
-const paymentIntentId = computed(() => {
-  const id = route.query.intentId;
   return typeof id === 'string' ? id : null;
 });
 
@@ -124,7 +119,7 @@ const normalizedSlug = computed(() => {
   return null;
 });
 
-const completedAtLabel = computed(() => new Intl.DateTimeFormat(undefined, {
+const completedAtLabel = computed(() => new Intl.DateTimeFormat(currentLocale.value, {
   dateStyle: 'medium',
   timeStyle: 'short',
 }).format(new Date()));

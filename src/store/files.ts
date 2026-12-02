@@ -1,4 +1,5 @@
 import { defineStore } from "pinia";
+import { toRaw } from "vue";
 import axios from "axios";
 import { useAuthStore } from "./auth";
 import type { DocumentFormat, LoadDocumentOptions, LoadDocumentResult, FileData } from "@/types";
@@ -24,6 +25,19 @@ const BASE_URL = API_BASE_URL.replace('/api/v1', '');
 const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
 const SYNC_INTERVAL = 30 * 1000; // 30 seconds
 const MAX_RETRIES = 3;
+
+// Keep writes to the same file ordered, including background retries. A stale
+// queued copy must never reach the server after a newer foreground save.
+const documentSaveTails = new Map<string, Promise<unknown>>();
+function serializeDocumentSave<T>(id: string, task: () => Promise<T>): Promise<T> {
+  const previous = documentSaveTails.get(id) ?? Promise.resolve();
+  const result = previous.catch(() => undefined).then(task);
+  documentSaveTails.set(id, result);
+  void result.finally(() => {
+    if (documentSaveTails.get(id) === result) documentSaveTails.delete(id);
+  }).catch(() => undefined);
+  return result;
+}
 
 export const useFileStore = defineStore("files", {
   state: () => ({
@@ -1079,9 +1093,17 @@ export const useFileStore = defineStore("files", {
       // Then attempt online sync if connected
       if (this.isOnline) {
         const isLocalDoc = this.isLocalDocument(doc.id);
+        // Publish the newest pending revision before starting the write, so a
+        // concurrent retry cannot later submit an older copy.
+        this.queueForSync(doc);
+        const pendingRevision = this.pendingChanges.get(doc.id);
         const saveResult = await this.saveToAPI(doc);
 
         if (saveResult) {
+          if (this.pendingChanges.get(doc.id) === pendingRevision) {
+            this.pendingChanges.delete(doc.id);
+            this.syncStatus.set(doc.id, 'synced');
+          }
           // Save was successful online
           if (isLocalDoc) {
             // This was a local document that now has a server ID
@@ -1095,15 +1117,19 @@ export const useFileStore = defineStore("files", {
               redirectId: saveResult.id
             };
           } else {
-            // This was already a server document, just update cache
-            this.cacheDocument(saveResult);
-            this.updateFiles(saveResult);
+            // A newer local revision may have arrived while the request ran.
+            const pending = this.pendingChanges.get(doc.id);
+            if (!pending || toRaw(pending.data) === toRaw(doc)) {
+              this.cacheDocument(saveResult);
+              this.updateFiles(saveResult);
+            }
             return { document: saveResult, syncStatus: 'synced' };
           }
         } else {
           // Online save failed - mark as dirty for later sync
           doc.isDirty = true;
-          this.queueForSync(doc);
+          // A newer save may already have replaced this pending revision.
+          if (this.pendingChanges.get(doc.id) === pendingRevision) this.queueForSync(doc);
           return { document: doc, syncStatus: 'queued' };
         }
       } else {
@@ -1131,6 +1157,11 @@ export const useFileStore = defineStore("files", {
 
     /** Save document to the API */
     async saveToAPI(document: FileData): Promise<FileData | null> {
+      if (!document.id) return this.performSaveToAPI(document);
+      return serializeDocumentSave(document.id, () => this.performSaveToAPI(document));
+    },
+
+    async performSaveToAPI(document: FileData): Promise<FileData | null> {
       try {
         const payload = { ...document } as any;
         // Ensure ownership set if available
@@ -1178,9 +1209,12 @@ export const useFileStore = defineStore("files", {
           savedDoc.isNew = false;
           savedDoc.isDirty = false;
 
-          // Persist refreshed version locally so offline cache always has latest server ID
-          this.saveToLocalCache(savedDoc);
-          this.updateFiles(savedDoc);
+          // Do not replace a newer local revision with an older response.
+          const pending = document.id ? this.pendingChanges.get(document.id) : undefined;
+          if (!pending || toRaw(pending.data) === toRaw(document)) {
+            this.saveToLocalCache(savedDoc);
+            this.updateFiles(savedDoc);
+          }
           return savedDoc;
         }
         return null;
@@ -1284,7 +1318,8 @@ export const useFileStore = defineStore("files", {
 
       const failedIds: string[] = [];
 
-      for (const [id, { data, attempts }] of this.pendingChanges.entries()) {
+      for (const [id, revision] of this.pendingChanges.entries()) {
+        const { data, attempts } = revision;
         if (attempts >= MAX_RETRIES) {
           this.pendingChanges.delete(id);
           this.syncStatus.set(id, 'failed');
@@ -1295,6 +1330,8 @@ export const useFileStore = defineStore("files", {
 
         const saved = await this.saveToAPI(data);
         if (saved) {
+          // A foreground save may have replaced the revision while this was in flight.
+          if (this.pendingChanges.get(id) !== revision) continue;
           this.pendingChanges.delete(id);
           this.syncStatus.set(id, 'synced');
 
@@ -1305,6 +1342,7 @@ export const useFileStore = defineStore("files", {
             this.syncStatus.delete(id);
           }
         } else {
+          if (this.pendingChanges.get(id) !== revision) continue;
           this.pendingChanges.set(id, { data, attempts: attempts + 1 });
           this.syncStatus.set(id, 'pending');
           failedIds.push(id);

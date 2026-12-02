@@ -4,8 +4,8 @@
       <h1>{{ definition?.title || $t('Commons.heading.untitled_form') }}</h1>
       <p v-if="definition?.description">{{ definition.description }}</p>
       <div v-if="showProgress && totalQuestions" class="classic-progress">
-        <span>{{ answeredCount }} of {{ totalQuestions }} answered</span>
-        <progress :value="answeredCount" :max="totalQuestions" aria-label="Form progress" />
+        <span>{{ t('FormPlayer.answered_progress', { answered: answeredCount, total: totalQuestions }) }}</span>
+        <progress :value="answeredCount" :max="totalQuestions" :aria-label="t('FormPlayer.progress')" />
       </div>
     </header>
 
@@ -16,6 +16,7 @@
       </header>
       <div :class="['classic-questions', { 'classic-questions--compact': resolvedDensity === 'compact' }]">
         <div v-for="question in section.questions" :id="`answer-${question.id}`" :key="question.id">
+          <p v-if="showQuestionNumber" class="question-number">{{ t('FormPlayer.question_number', { number: playerStore.questionOrder.indexOf(question.id) + 1 }) }}</p>
           <QuestionRenderer
             :question="question"
             :model-value="playerStore.getAnswerValue(question.id)"
@@ -32,7 +33,7 @@
     <footer class="classic-footer">
       <p v-if="submissionError" role="alert">{{ submissionError }}</p>
       <button type="button" :disabled="isSubmitting" @click="emitSubmit">
-        {{ isSubmitting ? 'Submitting…' : $t('Commons.button.submit_form') }}
+        {{ isSubmitting ? t('FormPlayer.submitting') : $t('Commons.button.submit_form') }}
         <ArrowRight v-if="!isSubmitting" :size="17" aria-hidden="true" />
       </button>
     </footer>
@@ -42,6 +43,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue';
+import { t } from '@/i18n';
 import { ArrowRight } from 'lucide-vue-next';
 import { getAnswerError, isEmptyAnswer } from '@/utils/formAnswerValidation';
 import { storeToRefs } from 'pinia';
@@ -71,7 +73,8 @@ const resolvedDensity = computed<FormDensity>(() => props.density ?? 'comfortabl
 type AnswerValue = Parameters<typeof playerStore.answerQuestion>[1];
 
 const navigationSettings = computed(() => playerState.value.formDefinition?.navigation);
-const showProgress = computed(() => navigationSettings.value?.show_progress ?? true);
+const showProgress = computed(() => navigationSettings.value?.show_progress ?? playerState.value.formDefinition?.settings?.progress_bar?.show ?? true);
+const showQuestionNumber = computed(() => navigationSettings.value?.show_question_number ?? playerState.value.formDefinition?.settings?.show_question_number ?? false);
 
 const definition = computed(() => playerState.value.formDefinition ?? null);
 const allQuestions = computed<FormQuestion[]>(() => (definition.value?.questions ?? []).filter((question) => playerStore.questionOrder.includes(question.id)));
@@ -139,7 +142,7 @@ const answeredCount = computed(() =>
 );
 const attempted = ref(false);
 
-const defaultSectionTitle = (index: number): string => `Section ${index + 1}`;
+const defaultSectionTitle = (index: number): string => t('FormPlayer.section', { number: index + 1 });
 
 const GENERIC_SECTION_TITLE = /^page\s+\d+$/i;
 
@@ -208,7 +211,7 @@ const emitSubmit = async () => {
 .classic-heading h1 {
   font-family: var(--player-heading-font, inherit);
   font-size: clamp(1.9rem, 5vw, 3rem);
-  font-weight: 720;
+  font-weight: var(--player-heading-weight, 720);
   letter-spacing: -0.03em;
   line-height: 1.12;
 }
@@ -234,6 +237,7 @@ const emitSubmit = async () => {
 .classic-section { margin-top: 2rem; }
 .classic-section + .classic-section { padding-top: 2rem; border-top: 1px solid var(--player-surface-border); }
 .classic-section h2 { font-size: 1.25rem; font-weight: 700; }
+.question-number { margin-bottom: 0.65rem; color: var(--player-accent-strong); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; }
 .classic-questions { gap: 1.85rem; }
 .classic-questions--compact { gap: 1.2rem; }
 .classic-questions :deep(.form-control) { min-height: 44px; font-size: 1rem; }
@@ -252,7 +256,8 @@ const emitSubmit = async () => {
   justify-self: start;
   min-height: 44px;
   padding: 0.6rem 0.95rem;
-  border-radius: 0.6rem;
+  border: 1px solid var(--player-action-border, transparent);
+  border-radius: var(--player-control-radius, 0.75rem);
   background: var(--player-action-bg, #0f172a);
   color: var(--player-action-text, #fff);
   font-weight: 650;

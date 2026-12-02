@@ -1,0 +1,91 @@
+{
+  "FormTemplates": {
+    "project_inquiry": {
+      "name": "Project inquiry",
+      "subtitle": "Qualify new projects",
+      "title": "Tell us about your project",
+      "questions": {
+        "0": "Your name",
+        "1": "Email address",
+        "2": "What do you need?",
+        "3": "Tell us about your project",
+        "4": "Estimated budget"
+      },
+      "options": {
+        "2": {
+          "0": "Strategy",
+          "1": "Design",
+          "2": "Development",
+          "3": "Other"
+        },
+        "4": {
+          "0": "Under $5,000",
+          "1": "$5,000–$15,000",
+          "2": "$15,000–$50,000",
+          "3": "$50,000+"
+        }
+      }
+    },
+    "event_rsvp": {
+      "name": "Event RSVP",
+      "subtitle": "Plan your guest list",
+      "title": "Join us",
+      "questions": {
+        "0": "Your name",
+        "1": "Email address",
+        "2": "Will you attend?",
+        "3": "Dietary requirements"
+      },
+      "options": {
+        "2": {
+          "0": "Yes",
+          "1": "No"
+        }
+      }
+    },
+    "customer_feedback": {
+      "name": "Customer feedback",
+      "subtitle": "Understand the experience",
+      "title": "Share your feedback",
+      "questions": {
+        "0": "How was your experience?",
+        "1": "What worked well?",
+        "2": "What could be better?",
+        "3": "Email address"
+      },
+      "options": {}
+    },
+    "contact": {
+      "name": "Contact Form",
+      "subtitle": "Collect contact information"
+    },
+    "feedback": {
+      "name": "Feedback Form",
+      "subtitle": "Gather user feedback"
+    },
+    "registration": {
+      "name": "Registration Form",
+      "subtitle": "Event or service signup"
+    },
+    "order": {
+      "name": "Order Form",
+      "subtitle": "Product or service orders"
+    },
+    "survey": {
+      "name": "Survey Form",
+      "subtitle": "Research and opinions"
+    },
+    "event": {
+      "name": "Event Registration",
+      "subtitle": "Conference or meetup signup"
+    },
+    "application": {
+      "name": "Application Form",
+      "subtitle": "Job or program applications"
+    },
+    "blank": {
+      "name": "Blank Form",
+      "subtitle": "Start from scratch"
+    }
+  }
+}

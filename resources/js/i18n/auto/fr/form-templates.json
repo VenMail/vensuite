@@ -1,0 +1,91 @@
+{
+  "FormTemplates": {
+    "application": {
+      "name": "Formulaire de candidature",
+      "subtitle": "Candidatures à un emploi ou programme"
+    },
+    "blank": {
+      "name": "Formulaire vierge",
+      "subtitle": "Partir de zéro"
+    },
+    "contact": {
+      "name": "Formulaire de contact",
+      "subtitle": "Recueillir les coordonnées"
+    },
+    "customer_feedback": {
+      "name": "Avis client",
+      "options": {},
+      "questions": {
+        "0": "Comment s’est passée votre expérience ?",
+        "1": "Qu’avez-vous apprécié ?",
+        "2": "Que pourrions-nous améliorer ?",
+        "3": "Adresse e-mail"
+      },
+      "subtitle": "Comprendre l’expérience",
+      "title": "Partagez votre avis"
+    },
+    "event": {
+      "name": "Inscription à un événement",
+      "subtitle": "Inscription à une conférence ou rencontre"
+    },
+    "event_rsvp": {
+      "name": "Réponse à une invitation",
+      "options": {
+        "2": {
+          "0": "Oui",
+          "1": "Non"
+        }
+      },
+      "questions": {
+        "0": "Votre nom",
+        "1": "Adresse e-mail",
+        "2": "Serez-vous présent ?",
+        "3": "Restrictions alimentaires"
+      },
+      "subtitle": "Préparer la liste des invités",
+      "title": "Rejoignez-nous"
+    },
+    "feedback": {
+      "name": "Formulaire d’avis",
+      "subtitle": "Recueillir des avis"
+    },
+    "order": {
+      "name": "Bon de commande",
+      "subtitle": "Commandes de produits ou services"
+    },
+    "project_inquiry": {
+      "name": "Demande de projet",
+      "options": {
+        "2": {
+          "0": "Stratégie",
+          "1": "Design",
+          "2": "Développement",
+          "3": "Autre"
+        },
+        "4": {
+          "0": "Moins de 5 000 $",
+          "1": "5 000–15 000 $",
+          "2": "15 000–50 000 $",
+          "3": "50 000 $ et plus"
+        }
+      },
+      "questions": {
+        "0": "Votre nom",
+        "1": "Adresse e-mail",
+        "2": "De quoi avez-vous besoin ?",
+        "3": "Parlez-nous de votre projet",
+        "4": "Budget estimé"
+      },
+      "subtitle": "Qualifier les nouveaux projets",
+      "title": "Parlez-nous de votre projet"
+    },
+    "registration": {
+      "name": "Formulaire d’inscription",
+      "subtitle": "Inscription à un événement ou service"
+    },
+    "survey": {
+      "name": "Questionnaire",
+      "subtitle": "Recherche et opinions"
+    }
+  }
+}

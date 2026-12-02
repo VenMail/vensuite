@@ -59,6 +59,7 @@ const normalizeQuestion = (question: any, pageId: string, fallbackIndex: number)
     category: typeof config.category === "string" ? config.category : CATEGORY_BY_TYPE[normalizedType] ?? "text",
     question: question?.prompt ?? question?.question ?? "Untitled question",
     description: (config.description as string) ?? question?.description ?? "",
+    rich_text: config.rich_text ?? question?.rich_text,
     placeholder: (config.placeholder as string) ?? question?.placeholder ?? "",
     required: Boolean(question?.required),
     position: question?.position ?? fallbackIndex,

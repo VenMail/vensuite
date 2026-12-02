@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 import { premiumFormTemplates } from '@/utils/premiumFormTemplates.js';
 import { getFormPattern } from '@/utils/formPatterns';
 import {
@@ -19,6 +20,12 @@ export type FormTemplate = {
   previewStyle: string;
   preset?: string;
 };
+
+export function templateText(template: FormTemplate, field: 'name' | 'subtitle'): string {
+  const key = `FormTemplates.${template.slug.replaceAll('-', '_')}.${field}`;
+  const translated = t(key);
+  return translated === key ? template[field] : translated;
+}
 
 export const useFormTemplates = () => {
   const TEMPLATE_STORAGE_PREFIX = 'VENX_FORM_TEMPLATE_';

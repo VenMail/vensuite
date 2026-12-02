@@ -54,6 +54,7 @@
         @change="onSlidesChange"
         @generated-title="onGeneratedTitle"
         @notes-change="onNotesChange"
+        @history-restore="onHistoryRestore"
         @slide-change="onLocalSlideChange"
         @slide-index-change="onLocalSlideIndexChange"
         @slides-mutate="onLocalSlidesMutate"
@@ -273,6 +274,7 @@ const canEditDeck = computed(() => {
 
 let saveTimer: ReturnType<typeof setTimeout> | null = null
 let pendingSaveAfterFlight = false
+let changeRevision = 0
 const applyingRemote = ref(false)
 
 const API_BASE_URI = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1'
@@ -314,9 +316,9 @@ const collaboration = useSlidesCollaboration({
         avnacRef.value.setSlideAt(data.slideIndex, data.doc)
       } else if (operation.type === 'slides_mutate' && Array.isArray(data.slides)) {
         const remoteCurrent = typeof data.currentIndex === 'number' ? data.currentIndex : 0
-        avnacRef.value.setSlides(data.slides)
+        avnacRef.value.setSlides(data.slides, remoteCurrent)
         if (Array.isArray(data.notes)) notes.value = [...data.notes]
-        currentSlideIndex.value = Math.min(remoteCurrent, data.slides.length - 1)
+        currentSlideIndex.value = Math.max(0, Math.min(remoteCurrent, data.slides.length - 1))
       } else if (operation.type === 'notes_change' && typeof data.index === 'number') {
         while (notes.value.length <= data.index) notes.value.push('')
         notes.value[data.index] = data.text ?? ''
@@ -393,6 +395,7 @@ function handleOffline() {
 function scheduleSave() {
   if (!canEditDeck.value) return
   hasUnsaved.value = true
+  changeRevision++
   if (saveTimer) clearTimeout(saveTimer)
   saveTimer = setTimeout(() => persistDeck(), 4000)
 }
@@ -408,8 +411,10 @@ async function persistDeck(): Promise<boolean> {
     return false
   }
   isSaving.value = true
+  const savingRevision = changeRevision
   try {
-    const slides = cloneAvnacPlain(avnacRef.value?.getSlides() ?? [])
+    const slides = await avnacRef.value?.getSlidesForSave()
+    if (!slides?.length) throw new Error('Presentation has no loaded slides')
     const payload = { version: 3, title: title.value, slides, notes: notes.value }
     const content = JSON.stringify(payload)
     const routeId = route.params.deckId as string
@@ -426,20 +431,26 @@ async function persistDeck(): Promise<boolean> {
       } as any)
       if (!result?.document) throw new Error('Presentation save returned no document')
       applyLoadedDeckDoc(result.document)
+      if (result.shouldRedirect && result.redirectId) {
+        deckId.value = result.redirectId
+        await router.replace(`/slides/${result.redirectId}`)
+      }
+      if (result.syncStatus === 'queued') throw new Error('Presentation is saved locally but has not synced')
     } else {
       const doc = await fileStore.createNewDocument('pptx', title.value, content)
       if (!doc?.id) throw new Error('Presentation create returned no document id')
       deckId.value = doc.id
       applyLoadedDeckDoc(doc)
-      hasUnsaved.value = false
       lastSavedAt.value = new Date()
       await router.replace(`/slides/${doc.id}`)
+      if (doc.isNew || doc.isDirty) throw new Error('Presentation is saved locally but has not synced')
     }
-    hasUnsaved.value = false
+    hasUnsaved.value = changeRevision !== savingRevision
     lastSavedAt.value = new Date()
-    return true
+    return !hasUnsaved.value
   } catch {
-    toast.error('Failed to save presentation')
+    hasUnsaved.value = true
+    toast.error('Could not sync presentation. Your changes are not yet saved to the server.')
     return false
   } finally {
     isSaving.value = false
@@ -484,6 +495,7 @@ function onSlidesChange(slides: AvnacDocumentV1[]) {
 
 function onLocalSlideChange(index: number, doc: AvnacDocumentV1) {
   if (applyingRemote.value) return
+  if (canEditDeck.value) scheduleSave()
   onLocalSlideIndexChange(index)
   if (canEditDeck.value && canJoinRealtime.value && isJoined.value) {
     broadcastSlideOperation({ type: 'slide_change', data: { slideIndex: index, doc: cloneAvnacPlain(doc) } })
@@ -525,6 +537,15 @@ function onLocalSlidesMutate(op: { type: string; from?: number; to?: number; ind
         op,
       },
     })
+  }
+  scheduleSave()
+}
+
+function onHistoryRestore(slides: AvnacDocumentV1[], index: number, restored: string[]) {
+  if (!canEditDeck.value) return
+  notes.value = restored
+  if (canJoinRealtime.value && isJoined.value) {
+    broadcastSlideOperation({ type: 'slides_mutate', data: { slides, notes: [...restored], currentIndex: index, op: { type: 'history' } } })
   }
   scheduleSave()
 }
@@ -708,8 +729,7 @@ async function startNewDeckFromTemplate(theme: AvnacDeckTheme) {
   await router.replace('/slides/new')
   avnacRef.value?.setSlides(slides)
   hasUnsaved.value = true
-  await persistDeck()
-  toast.success('Template deck created')
+  if (await persistDeck()) toast.success('Template deck created')
 }
 
 function onPresent() {
@@ -760,8 +780,10 @@ onMounted(async () => {
     deckId.value = id
     try {
       const raw = await fileStore.loadDocument(id, 'pptx') as any
+      if (!raw) throw new Error('Presentation not found')
+      const migrated = migrateDeckPayload(raw.content)
+      if (raw.content && (!migrated.slides.length || migrated.invalidSlides)) throw new Error('Presentation content is unsupported or invalid')
       applyLoadedDeckDoc(raw)
-      const migrated = migrateDeckPayload(raw?.content)
       if (migrated.slides.length) initialSlides.value = migrated.slides
       if (migrated.notes.length || migrated.slides.length) notes.value = migrated.notes
       if (migrated.title) {

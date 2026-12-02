@@ -3,7 +3,7 @@
     <div :class="labelWrapperClass">
       <label :id="`${inputId}-label`" :for="inputId" class="question-label flex items-baseline gap-1.5 text-base font-semibold leading-tight text-slate-950 dark:text-white">
         <span>{{ label }}</span>
-        <span v-if="required" class="text-rose-500" aria-label="required">*</span>
+        <span v-if="required" class="text-rose-500" :aria-label="t('FormPlayer.required')">*</span>
       </label>
 
       <p v-if="description" :id="`${inputId}-description`" class="question-note">
@@ -46,7 +46,7 @@
     />
 
      
-      <fieldset v-else-if="type === 'radio'" :aria-labelledby="`${inputId}-label`" :aria-describedby="describedBy" class="space-y-2.5">
+      <fieldset v-else-if="type === 'radio'" :aria-labelledby="`${inputId}-label`" :aria-describedby="describedBy" :aria-required="required || undefined" :aria-invalid="hasError || undefined" class="space-y-2.5">
         <label
         v-for="(option, idx) in options"
         :key="option.value"
@@ -92,7 +92,7 @@
     </select>
 
        
-      <fieldset v-else-if="isMultiChoice" :aria-labelledby="`${inputId}-label`" :aria-describedby="describedBy" class="space-y-2.5">
+      <fieldset v-else-if="isMultiChoice" :aria-labelledby="`${inputId}-label`" :aria-describedby="describedBy" :aria-required="required || undefined" :aria-invalid="hasError || undefined" class="space-y-2.5">
         <label
         v-for="(option, idx) in options"
         :key="option.value"
@@ -132,7 +132,7 @@
           @click="updateValue(true)"
         >
           <kbd v-if="showShortcutLabels" class="inline-flex h-5 w-5 items-center justify-center rounded border text-[10px] font-bold" :class="booleanValue === true ? 'border-white/30 bg-white/10' : 'border-slate-300 dark:border-slate-600'">Y</kbd>
-          Yes
+          {{ t('FormPlayer.yes') }}
         </button>
         <button
           type="button"
@@ -147,7 +147,7 @@
           @click="updateValue(false)"
         >
           <kbd v-if="showShortcutLabels" class="inline-flex h-5 w-5 items-center justify-center rounded border text-[10px] font-bold" :class="booleanValue === false && modelValue != null ? 'border-white/30 bg-white/10' : 'border-slate-300 dark:border-slate-600'">N</kbd>
-          No
+          {{ t('FormPlayer.no') }}
         </button>
       </div>
 
@@ -251,6 +251,8 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import DOMPurify from 'dompurify';
+import { t } from '@/i18n';
 import type { FormDensity, FormLabelPlacement, FormQuestion, Option } from '@/types';
 import { getAnswerError, getAnswerRules, isEmptyAnswer } from '@/utils/formAnswerValidation';
 import { getOptionShortcutLabel } from '@/composables/useFormKeyboard';
@@ -273,7 +275,7 @@ const emit = defineEmits<{
 
 const inputId = computed(() => `question-${props.question.id}`);
 const type = computed(() => props.question.type);
-const label = computed(() => props.question.question ?? 'Untitled question');
+const label = computed(() => props.question.question ?? t('FormPlayer.untitled_question'));
 const description = computed(() => props.question.description ?? '');
 const placeholder = computed(() => props.question.placeholder ?? '');
 const required = computed(() => props.question.required);
@@ -316,8 +318,8 @@ const isMultipleFiles = computed(() => {
 });
 
 const statementHtml = computed(() => {
-  if (type.value !== 'statement') return props.question.description ?? '';
-  return (props.question as unknown as { rich_text?: string }).rich_text ?? props.question.description ?? '';
+  const html = (props.question as unknown as { rich_text?: string }).rich_text ?? props.question.description ?? '';
+  return DOMPurify.sanitize(html, { USE_PROFILES: { html: true }, FORBID_TAGS: ['style'], FORBID_ATTR: ['style'] });
 });
 
 const stringValue = computed(() => {
@@ -345,7 +347,7 @@ const booleanValue = computed(() => props.modelValue === true || props.modelValu
 const fileNames = computed(() => {
   const value = props.modelValue;
   if (!value) return [];
-  if (Array.isArray(value)) return value.map((file) => (file as File).name ?? 'Selected file');
+  if (Array.isArray(value)) return value.map((file) => (file as File).name ?? t('FormPlayer.selected_file'));
   if (value instanceof File) return [value.name];
   return [];
 });
@@ -451,9 +453,9 @@ const lengthHint = computed(() => {
   if (!isLongInput.value) return '';
   const rules = activeValidation.value;
   const hints: string[] = [];
-  if (rules?.minLength && rules.minLength > 1) hints.push(`Min ${rules.minLength}`);
-  if (rules?.maxLength) hints.push(`Max ${rules.maxLength}`);
-  return hints.length ? `${hints.join(' · ')} characters` : '';
+  if (rules?.minLength && rules.minLength > 1) hints.push(t('FormPlayer.min_characters', { count: rules.minLength }));
+  if (rules?.maxLength) hints.push(t('FormPlayer.max_characters', { count: rules.maxLength }));
+  return hints.join(' · ');
 });
 </script>
 
@@ -472,7 +474,7 @@ const lengthHint = computed(() => {
 }
 
 .form-control {
-  border-radius: 8px;
+  border-radius: var(--player-control-radius, 0.75rem);
   border: 1px solid color-mix(in srgb, var(--player-text-color, #0f172a) 18%, transparent);
   background: var(--player-surface, #fff);
   padding: 0.85rem 1rem;
@@ -482,6 +484,8 @@ const lengthHint = computed(() => {
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.75);
   transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
+
+textarea.form-control { border-radius: min(var(--player-control-radius, 0.75rem), 1rem); }
 
 .form-control::placeholder {
   color: color-mix(in srgb, var(--player-text-color) 70%, var(--player-surface));
@@ -506,6 +510,7 @@ const lengthHint = computed(() => {
 }
 .choice-option:hover {
   border-color: var(--player-accent);
+  background: color-mix(in srgb, var(--player-accent) 4%, var(--player-surface));
 }
 .choice-option--active {
   border-color: var(--player-accent);
@@ -568,4 +573,14 @@ const lengthHint = computed(() => {
   background-color: color-mix(in srgb, var(--player-accent, #3b82f6) 25%, transparent);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .form-control:focus-visible { animation: focus-hint 450ms ease-out; }
+  @keyframes focus-hint {
+    from { box-shadow: 0 0 0 6px color-mix(in srgb, var(--player-accent) 24%, transparent); }
+    to { box-shadow: 0 0 0 3px color-mix(in srgb, var(--player-accent) 16%, transparent); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .form-control, .choice-option, .yesno-btn, .rating-btn { transition: none; }
+}
 </style>

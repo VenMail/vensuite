@@ -4,12 +4,17 @@
     :style="rootStyle"
   >
     <div class="player-host__shell">
-      <header
-        v-if="showBrand"
-        class="player-host__brand"
-        :class="`player-host__brand--${logoAlignment}`"
-      >
-        <img :src="logoSrc" :style="logoStyle" alt="Form logo" />
+      <header class="player-host__topline">
+        <div class="player-host__brand" :class="`player-host__brand--${logoAlignment}`">
+          <img v-if="showBrand" :src="logoSrc" :style="logoStyle" :alt="t('FormPlayer.organization_logo')" @error="logoFailed = true" />
+        </div>
+        <label class="player-host__language">
+          <span class="sr-only">{{ t('FormPlayer.language') }}</span>
+          <Globe2 :size="16" aria-hidden="true" />
+          <select :value="currentLocale" @change="setLocale(($event.target as HTMLSelectElement).value)">
+            <option value="en">English</option><option value="fr">Français</option><option value="zh">中文</option>
+          </select>
+        </label>
       </header>
 
       <div
@@ -25,7 +30,7 @@
           <h1>{{ formTitle }}</h1>
           <p v-if="formDescription">{{ formDescription }}</p>
         </div>
-        <span v-if="isPreview" class="player-host__preview">Preview</span>
+        <span v-if="isPreview" class="player-host__preview">{{ t('FormPlayer.preview') }}</span>
       </header>
 
       <div
@@ -45,27 +50,28 @@
             : 'player-host__body--focus'
         ]"
       >
-        <section v-if="stage === 'loading'" class="player-host__state">
-          <span>{{$t('commons.text.loading_form')}}</span>
+        <section v-if="stage === 'loading'" class="player-host__state" role="status" aria-live="polite">
+          <span class="player-host__spinner" aria-hidden="true"></span>
+          <span>{{ t('FormPlayer.loading_form') }}</span>
         </section>
 
         <section v-else-if="stage === 'error'" class="player-host__state player-host__state--error">
           <p>{{ loadError }}</p>
-          <button type="button" class="player-host__button" @click="reload">{{$t('Commons.button.retry')}}</button>
+          <button type="button" class="player-host__button player-host__button--secondary" @click="reload">{{$t('Commons.button.retry')}}</button>
         </section>
 
         <section v-else-if="stage === 'welcome' && showResumePrompt" class="player-host__welcome">
           <div class="welcome-card welcome-card--intro">
             <p class="welcome-card__form">{{ formTitle }}</p>
-            <h1>Continue your response</h1>
-            <p class="welcome-card__description">Your draft is saved on this device.</p>
+            <h1>{{ t('FormPlayer.continue_response') }}</h1>
+            <p class="welcome-card__description">{{ t('FormPlayer.draft_saved') }}</p>
             <div class="welcome-card__actions">
               <button type="button" class="player-host__button player-host__button--primary" @click="resumeForm">
-                {{ $t('Commons.button.resume') ?? 'Resume' }}
+                {{ t('FormPlayer.resume') }}
                 <ArrowRight :size="17" aria-hidden="true" />
               </button>
               <button type="button" class="player-host__button player-host__button--secondary" @click="startFresh">
-                {{ $t('Commons.button.start_over') ?? 'Start over' }}
+                {{ t('FormPlayer.start_over') }}
               </button>
             </div>
           </div>
@@ -73,12 +79,13 @@
 
         <section v-else-if="stage === 'welcome'" class="player-host__welcome">
           <div class="welcome-card welcome-card--intro">
-            <span v-if="isPreview" class="player-host__preview">Preview</span>
+            <img v-if="welcomeImage && !welcomeImageFailed" class="welcome-card__image" :src="welcomeImage" alt="" @error="welcomeImageFailed = true" />
+            <span v-if="isPreview" class="player-host__preview">{{ t('FormPlayer.preview') }}</span>
             <p v-if="welcomeTitle !== formTitle" class="welcome-card__form">{{ formTitle }}</p>
             <h1>{{ welcomeTitle }}</h1>
             <p v-if="welcomeDescription" class="welcome-card__description">{{ welcomeDescription }}</p>
             <button type="button" class="player-host__button player-host__button--primary" @click="startForm">
-              {{ welcomeScreen?.button_text || $t('Commons.text.start') }}
+              {{ welcomeButtonText }}
               <ArrowRight :size="17" aria-hidden="true" />
             </button>
           </div>
@@ -119,28 +126,29 @@
             <span class="completion-card__mark" aria-hidden="true">
               <Check :size="21" :stroke-width="2.5" />
             </span>
-            <p v-if="isPreview" class="completion-card__mode">Preview</p>
+            <p v-if="isPreview" class="completion-card__mode">{{ t('FormPlayer.preview') }}</p>
             <h2 id="completion-title" ref="completionHeading" tabindex="-1">{{ completionTitle }}</h2>
             <p v-if="completionMessage" class="completion-card__message">{{ completionMessage }}</p>
-            <button
-              v-if="completionButtonText"
-              type="button"
-              class="completion-card__action"
-              @click="reload"
-            >
-              {{ completionButtonText }}
-              <ArrowRight :size="16" aria-hidden="true" />
+            <a v-if="completionButtonText && completionUrl" class="completion-card__action" :href="completionUrl">
+              {{ completionButtonText }} <ArrowRight :size="16" aria-hidden="true" />
+            </a>
+            <button v-else-if="completionButtonText" type="button" class="completion-card__action" @click="reload">
+              {{ completionButtonText }} <ArrowRight :size="16" aria-hidden="true" />
             </button>
           </div>
         </section>
       </main>
+      <footer v-if="footerImage && !footerImageFailed && stage !== 'loading' && stage !== 'error'" class="player-host__footer">
+        <img :src="footerImage" alt="" @error="footerImageFailed = true" />
+      </footer>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { ArrowRight, Check } from 'lucide-vue-next';
+import { ArrowRight, Check, Globe2 } from 'lucide-vue-next';
+import { currentLocale, setLocale, t } from '@/i18n';
 import { useRoute, useRouter } from 'vue-router';
 import { storeToRefs } from 'pinia';
 import FocusPlayer from '@/components/forms/player/FocusPlayer.vue';
@@ -191,13 +199,28 @@ const completionScreen = computed<FormCompletionScreen | null>(() => {
   return screen?.enabled ? screen : null;
 });
 
-const completionTitle = computed(() => completionScreen.value?.title ?? 'Thank you!');
-const completionMessage = computed(() => isPreview.value ? 'No response was submitted.' : completionScreen.value?.message ?? 'Your response has been recorded.');
+const completionUrl = computed(() => {
+  if (isPreview.value || !completionScreen.value?.button_url) return '';
+  try {
+    const url = new URL(completionScreen.value.button_url, window.location.href);
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+  } catch { return ''; }
+});
+const completionTitle = computed(() => {
+  const title = completionScreen.value?.title?.trim();
+  return !title || title === 'Thank you!' ? t('FormPlayer.thank_you') : title;
+});
+const completionMessage = computed(() => {
+  if (isPreview.value) return t('FormPlayer.preview_complete');
+  const message = completionScreen.value?.message?.trim();
+  return !message || message === 'We’ve received your response.' ? t('FormPlayer.response_recorded') : message;
+});
 const completionButtonText = computed(() => {
-  if (isPreview.value) return 'Restart preview';
+  if (isPreview.value) return t('FormPlayer.restart_preview');
   const label = completionScreen.value?.button_text?.trim();
   if (label && label !== 'Continue') return label;
-  return formDefinition.value?.sharing?.allow_resubmit ? 'Submit another response' : null;
+  if (completionUrl.value) return t('FormPlayer.continue');
+  return formDefinition.value?.sharing?.allow_resubmit ? t('FormPlayer.submit_another') : null;
 });
 const completionHeading = ref<HTMLHeadingElement | null>(null);
 watch(stage, (nextStage) => {
@@ -214,6 +237,10 @@ const welcomeDescription = computed(() => {
   return subtitle && subtitle !== 'Let’s get to know you better' ? subtitle : formDescription.value;
 });
 
+const welcomeButtonText = computed(() => {
+  const text = welcomeScreen.value?.button_text?.trim();
+  return !text || text === 'Start' ? t('Commons.text.start') : text;
+});
 const theme = computed(() => formDefinition.value?.theme);
 const typography = computed(() => formDefinition.value?.typography);
 const header = computed(() => formDefinition.value?.header);
@@ -221,12 +248,12 @@ const settings = computed(() => formDefinition.value?.settings);
 const paymentSettings = computed(() => formDefinition.value?.payment);
 
 const labelPlacement = computed<FormLabelPlacement>(() => {
-  const setting = settings.value?.label_placement;
+  const setting = formDefinition.value?.navigation?.label_placement ?? settings.value?.label_placement;
   return setting === 'inline' ? 'inline' : 'stacked';
 });
 
 const formDensity = computed<FormDensity>(() => {
-  const setting = settings.value?.form_density;
+  const setting = formDefinition.value?.navigation?.form_density ?? settings.value?.form_density;
   return setting === 'compact' ? 'compact' : 'comfortable';
 });
 
@@ -249,10 +276,10 @@ const adjustColor = (hex: string | undefined, percent: number): string | undefin
   return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
 };
 
-const accentColor = computed(() => theme.value?.primary_color || '#2563eb');
+const accentColor = computed(() => theme.value?.primary_color || '#FF5C39');
 const accentColorStrong = computed(() => {
   if (theme.value?.secondary_color) return theme.value.secondary_color;
-  return adjustColor(accentColor.value, -12) || '#1d4ed8';
+  return adjustColor(accentColor.value, -12) || '#BF452B';
 });
 
 const apiOrigin = computed(() => {
@@ -269,10 +296,11 @@ const resolveAssetUrl = (value?: string | null): string => {
   if (!value) return '';
   const raw = value.trim();
   if (!raw) return '';
-  if (raw.startsWith('data:') || raw.startsWith('blob:')) return raw;
+  if (raw.startsWith('data:image/') || raw.startsWith('blob:')) return raw;
 
   try {
-    return new URL(raw).toString();
+    const absolute = new URL(raw);
+    return ['http:', 'https:'].includes(absolute.protocol) ? absolute.toString() : '';
   } catch {
     // continue
   }
@@ -288,9 +316,25 @@ const resolveAssetUrl = (value?: string | null): string => {
   return `${origin}/${raw}`;
 };
 
+const welcomeImage = computed(() => resolveAssetUrl(welcomeScreen.value?.background_url));
+const welcomeImageFailed = ref(false);
+watch(welcomeImage, () => { welcomeImageFailed.value = false; });
+
+// Pick readable text for a solid custom accent; unknown CSS colors retain the
+// form's text/surface pairing rather than guessing at contrast.
+function contrastTextForColor(color: string, fallback: string): string {
+  const hex = color.trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i)?.[1];
+  if (!hex) return fallback;
+  const value = hex.length === 3 ? [...hex].map((c) => c + c).join('') : hex;
+  const rgb = [0, 2, 4].map((index) => parseInt(value.slice(index, index + 2), 16) / 255)
+    .map((channel) => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4);
+  const luminance = rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722;
+  return luminance > 0.179 ? '#111211' : '#ffffff';
+}
+
 const rootStyle = computed(() => {
-  const backgroundColor = theme.value?.background_color ?? '#f4f5f9';
-  const textColor = theme.value?.text_color ?? '#0f172a';
+  const backgroundColor = theme.value?.background_color ?? '#F7F9FB';
+  const textColor = theme.value?.text_color ?? '#212322';
   const surfaceColor = theme.value?.surface_color ?? 'rgba(255, 255, 255, 0.96)';
   const surfaceBorder = (theme.value as any)?.surface_border_color ?? 'rgba(100, 116, 139, 0.26)';
   const mutedSurface = (theme.value as any)?.muted_surface_color ?? 'rgba(248, 250, 252, 0.88)';
@@ -299,10 +343,17 @@ const rootStyle = computed(() => {
   const elevation = (theme.value as any)?.elevation ?? '0 24px 70px rgba(15, 23, 42, 0.13)';
   const mutedElevation = (theme.value as any)?.muted_elevation ?? '0 14px 36px rgba(15, 23, 42, 0.08)';
 
+  const buttonStyle = theme.value?.button_style ?? 'solid';
+  const solid = buttonStyle === 'solid';
+  const actionBg = solid ? accentColor.value : surfaceColor;
+  const actionText = solid ? contrastTextForColor(accentColor.value, textColor) : textColor;
+  const hoverBase = actionText === '#111211' ? '#ffffff' : '#000000';
   const styles: Record<string, string> = {
-    '--player-action-bg': textColor,
-    '--player-action-text': surfaceColor,
-    '--player-action-hover': `color-mix(in srgb, ${textColor} 88%, ${surfaceColor})`,
+    '--player-action-bg': actionBg,
+    '--player-action-text': actionText,
+    '--player-action-border': buttonStyle === 'ghost' ? 'transparent' : (solid ? accentColor.value : textColor),
+    '--player-action-hover': `color-mix(in srgb, ${accentColor.value} ${solid ? 78 : 10}%, ${solid ? hoverBase : surfaceColor})`,
+    '--player-control-radius': theme.value?.border_radius || '0.75rem',
     '--player-bg': backgroundColor,
     '--player-pattern': getFormPattern(theme.value?.background_pattern).image,
     '--player-pattern-size': getFormPattern(theme.value?.background_pattern).size,
@@ -324,6 +375,9 @@ const rootStyle = computed(() => {
     styles['--player-body-font'] = typography.value.body_font_family;
   }
 
+  if (typography.value?.heading_font_weight) styles['--player-heading-weight'] = typography.value.heading_font_weight;
+  if (typography.value?.line_height) styles['--player-body-line-height'] = String(typography.value.line_height);
+
   if (typography.value?.heading_font_family) {
     styles['--player-heading-font'] = typography.value.heading_font_family;
   }
@@ -331,8 +385,13 @@ const rootStyle = computed(() => {
   return styles;
 });
 
+const footerImage = computed(() => resolveAssetUrl(header.value?.footer_image_url));
+const footerImageFailed = ref(false);
+watch(footerImage, () => { footerImageFailed.value = false; });
 const logoSrc = computed(() => resolveAssetUrl(header.value?.logo_url ?? ''));
-const showBrand = computed(() => Boolean(header.value?.enabled && logoSrc.value));
+const logoFailed = ref(false);
+watch(logoSrc, () => { logoFailed.value = false; });
+const showBrand = computed(() => Boolean(header.value?.enabled && logoSrc.value && !logoFailed.value));
 const logoWidth = computed(() => header.value?.logo_width ?? 120);
 const logoStyle = computed(() => ({
   width: `${Math.min(Math.max(40, logoWidth.value), 220)}px`,
@@ -341,12 +400,17 @@ const logoAlignment = computed(() => header.value?.alignment ?? 'center');
 
 const emailRequired = computed(() => Boolean(settings.value?.collect_email));
 
-const showPaymentReminder = computed(() => Boolean(!isPreview.value && paymentSettings.value?.enabled && paymentSettings.value.amount_cents));
+const showPaymentReminder = computed(() => Boolean(!isPreview.value && ['welcome', 'playing'].includes(stage.value) && paymentSettings.value?.enabled && paymentSettings.value.amount_cents));
 const paymentSummaryText = computed(() => {
   if (!paymentSettings.value?.amount_cents) return '';
-  const amount = (paymentSettings.value.amount_cents / 100).toFixed(2);
   const currency = paymentSettings.value.currency ?? 'USD';
-  return `You’ll be asked to pay ${currency.toUpperCase()} ${amount} before submitting.`;
+  let amount: string;
+  try {
+    amount = new Intl.NumberFormat(currentLocale.value, { style: 'currency', currency }).format(paymentSettings.value.amount_cents / 100);
+  } catch {
+    amount = `${currency.toUpperCase()} ${(paymentSettings.value.amount_cents / 100).toFixed(2)}`;
+  }
+  return t('FormPlayer.payment_reminder', { amount });
 });
 
 const findCustomerEmail = (): string | null => {
@@ -436,7 +500,7 @@ const isValidGoogleFontUrl = (value: string): boolean => {
     const url = new URL(value);
     if (url.protocol !== 'https:') return false;
     const host = url.hostname.toLowerCase();
-    return host.endsWith('fonts.googleapis.com') || host.endsWith('fonts.gstatic.com');
+    return host === 'fonts.googleapis.com' || host === 'fonts.gstatic.com';
   } catch {
     return false;
   }
@@ -470,8 +534,8 @@ const loadForm = async () => {
     } else if (formIdParam.value) {
       const authOptions = resolveAuthOptions();
       if (!authOptions) {
-        toast.error('Authentication required to preview this form.');
-        throw { data: { message: 'Authentication required to preview this form.' } };
+        toast.error(t('FormPlayer.auth_required'));
+        throw { data: { message: t('FormPlayer.auth_required') } };
       }
       definition = await fetchForm(formIdParam.value, authOptions);
     } else {
@@ -479,7 +543,7 @@ const loadForm = async () => {
     }
     applyDefinition(definition);
   } catch (error: any) {
-    loadError.value = error?.data?.message ?? 'Failed to load form.';
+    loadError.value = error?.data?.message ?? t('FormPlayer.load_error');
     stage.value = 'error';
   }
 };
@@ -513,7 +577,7 @@ const startFresh = () => {
 
 const startPaymentFlow = async (responseId: string) => {
   if (!responseId || Number(responseId) <= 0) {
-    toast.error('Invalid response. Please retry submission.');
+    toast.error(t('FormPlayer.payment_invalid'));
     stage.value = 'playing';
     return;
   }
@@ -538,7 +602,7 @@ const startPaymentFlow = async (responseId: string) => {
     });
     stage.value = 'payment';
   } catch (error) {
-    toast.error('Could not start payment flow. Please retry.');
+    toast.error(t('FormPlayer.payment_start_error'));
     stage.value = 'playing';
   }
 };
@@ -567,7 +631,7 @@ const submitAnswers = async () => {
 
   const currentSlug = submissionSlug.value;
   if (!currentSlug) {
-    loadError.value = 'This form is currently unavailable for submissions.';
+    loadError.value = t('FormPlayer.unavailable');
     isSubmitting.value = false;
     return;
   }
@@ -610,7 +674,7 @@ const submitAnswers = async () => {
 
     const responseId = String(responseResult.response.id);
     if (!responseId || Number(responseId) <= 0) {
-      loadError.value = 'Couldn’t submit your response. Try again.';
+      loadError.value = t('FormPlayer.submit_error');
       stage.value = 'playing';
       return;
     }
@@ -635,7 +699,7 @@ const submitAnswers = async () => {
         captcha_token: playerState.value.captchaToken ?? undefined,
       });
     } catch (error: any) {
-      const message = error?.data?.message ?? 'Couldn’t submit your response. Try again.';
+      const message = error?.data?.message ?? t('FormPlayer.submit_error');
       loadError.value = message;
       stage.value = 'playing';
       return;
@@ -678,7 +742,7 @@ const submitAnswers = async () => {
     progressCache.stopWatching();
     stage.value = 'completed';
   } catch (error: any) {
-    const message = error?.data?.message ?? 'Couldn’t submit your response. Try again.';
+    const message = error?.data?.message ?? t('FormPlayer.submit_error');
     loadError.value = message;
     stage.value = 'playing';
   } finally {
@@ -746,7 +810,7 @@ const handlePaymentSuccess = () => {
   progressCache.clearProgress();
   progressCache.stopWatching();
   stage.value = 'completed';
-  toast.success('Payment confirmed. Thank you!');
+  toast.success(t('FormPlayer.payment_confirmed'));
   const target = buildSuccessRoute();
   paymentClient.clearPayment();
   if (target) {
@@ -813,6 +877,7 @@ watch(
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  line-height: var(--player-body-line-height, 1.5);
   background:
     linear-gradient(135deg, color-mix(in srgb, var(--player-accent, #2563eb) 7%, transparent), transparent 38%),
     linear-gradient(180deg, color-mix(in srgb, var(--player-accent-strong, #1d4ed8) 5%, transparent), transparent 62%),
@@ -829,7 +894,7 @@ watch(
   background-image: var(--player-pattern);
   background-size: var(--player-pattern-size);
   mask-image: linear-gradient(180deg, rgba(0,0,0,0.38), transparent 72%);
-  opacity: 0.0224;
+  opacity: 0.12;
 }
 
 .player-host__shell {
@@ -839,15 +904,40 @@ watch(
   gap: 1.5rem;
 }
 
+.player-host__topline {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.75rem;
+}
 .player-host__brand {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
 }
+.player-host__language {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--player-surface-border);
+  border-radius: 999px;
+  background: var(--player-surface);
+  color: var(--player-text-color);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.player-host__language select { max-width: 6.8rem; background: transparent; cursor: pointer; }
+.player-host__language:focus-within { outline: 2px solid var(--player-accent); outline-offset: 3px; }
 
 .player-host__brand img {
   max-height: 72px;
+  max-width: 100%;
   object-fit: contain;
 }
+.player-host__footer { width: min(100%, 46rem); margin: 0 auto; }
+.player-host__footer img { display: block; width: 100%; max-height: 14rem; object-fit: contain; border-radius: 1rem; }
 
 .player-host__brand--left {
   justify-content: flex-start;
@@ -922,7 +1012,7 @@ watch(
   color: inherit;
   font-family: var(--player-heading-font, inherit);
   font-size: clamp(1.15rem, 2vw, 1.4rem);
-  font-weight: 720;
+  font-weight: var(--player-heading-weight, 720);
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
@@ -984,8 +1074,21 @@ watch(
   padding: 2rem;
 }
 
+.player-host__spinner {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid color-mix(in srgb, var(--player-accent) 22%, transparent);
+  border-top-color: var(--player-accent);
+  border-radius: 50%;
+  animation: player-spin 800ms linear infinite;
+}
+.player-host__state { gap: 0.75rem; }
+@keyframes player-spin { to { transform: rotate(360deg); } }
+
 .player-host__state--error {
   flex-direction: column;
+  border: 1px solid var(--player-surface-border);
+  background: var(--player-surface);
   gap: 1.5rem;
   text-align: center;
 }
@@ -1069,31 +1172,47 @@ watch(
 }
 
 .welcome-card--intro {
+  position: relative;
+  overflow: hidden;
   width: min(42rem, 100%);
   gap: 1rem;
   padding: clamp(2rem, 6.5vw, 4.5rem);
-  border-top: 3px solid var(--player-accent);
+  border-top: 4px solid var(--player-accent);
   border-radius: 1.25rem;
   text-align: start;
 }
 
+.welcome-card--intro::after {
+  content: '';
+  position: absolute;
+  width: 13rem;
+  height: 13rem;
+  right: -7rem;
+  top: -7rem;
+  border: 1px solid color-mix(in srgb, var(--player-accent) 20%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.6rem color-mix(in srgb, var(--player-accent) 4%, transparent), 0 0 0 3.2rem color-mix(in srgb, var(--player-accent) 3%, transparent);
+  pointer-events: none;
+}
+.welcome-card__image { width: 100%; max-height: 12rem; object-fit: cover; border-radius: 0.85rem; }
 .welcome-card--intro .player-host__preview { margin-inline-start: 0; }
 .welcome-card--intro .welcome-card__form { margin: 0; font-size: 0.875rem; font-weight: 650; }
 .welcome-card--intro h1 {
   max-width: 18ch;
   font-family: var(--player-heading-font, inherit);
   font-size: clamp(2rem, 6vw, 3.25rem);
-  font-weight: 720;
+  font-weight: var(--player-heading-weight, 720);
   letter-spacing: -0.035em;
   line-height: 1.1;
   overflow-wrap: anywhere;
 }
-.welcome-card--intro .welcome-card__description { max-width: 42ch; margin: 0; line-height: 1.6; }
+.welcome-card--intro .welcome-card__description { max-width: 42ch; margin: 0; line-height: var(--player-body-line-height, 1.6); }
 .welcome-card__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .welcome-card--intro .player-host__button {
   justify-self: start;
   margin-top: 0.5rem;
-  border-radius: 0.6rem;
+  border: 1px solid var(--player-action-border);
+  border-radius: var(--player-control-radius);
   background: var(--player-action-bg);
   color: var(--player-action-text);
   box-shadow: none;
@@ -1157,7 +1276,7 @@ watch(
   color: inherit;
   font-family: var(--player-heading-font, inherit);
   font-size: clamp(2rem, 6vw, 3.25rem);
-  font-weight: 720;
+  font-weight: var(--player-heading-weight, 720);
   letter-spacing: -0.035em;
   line-height: 1.1;
   overflow-wrap: anywhere;
@@ -1197,6 +1316,12 @@ watch(
 .completion-card__action:focus-visible {
   outline: 2px solid var(--player-accent);
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-host__spinner { animation: none; }
+  .player-host__button { transition: none; }
+  .player-host__button:hover { transform: none; }
 }
 
 @media (max-width: 720px) {

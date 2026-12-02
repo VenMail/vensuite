@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount, computed, toRef } from "vue";
+import { t } from "@/i18n";
 import { useFormStore } from "@/store/forms";
 import { useFormTemplates } from "@/composables/useFormTemplates";
 import { useFormFilters } from "@/composables/useFormFilters";
@@ -80,9 +81,19 @@ const createNewForm = (preset?: string) => {
 const createNewFormFromTemplate = (template: FormTemplate) => {
   const premium = premiumFormTemplates.find((item) => item.slug === template.slug);
   if (premium) {
+    const prefix = `FormTemplates.${premium.slug.replaceAll('-', '_')}`;
+    const translated = (key: string, fallback: string) => {
+      const value = t(`${prefix}.${key}`);
+      return value === `${prefix}.${key}` ? fallback : value;
+    };
     void handleWizardCreate({
-      title: premium.title, description: premium.description, theme: premium.theme,
-      blocks: premium.blocks.map((block) => ({ ...block, id: crypto.randomUUID() })),
+      title: translated('title', premium.title), description: premium.description, theme: premium.theme,
+      blocks: premium.blocks.map((block, index) => ({
+        ...block,
+        id: crypto.randomUUID(),
+        question: translated(`questions.${index}`, block.question),
+        ...(block.options ? { options: block.options.map((option, optionIndex) => translated(`options.${index}.${optionIndex}`, option)) } : {}),
+      })),
     });
     return;
   }
@@ -93,8 +104,8 @@ const handleViewChange = (mode: "grid" | "list") => {
   viewMode.value = mode;
 };
 
-const currentTitle = computed(() => "Forms");
-const breadcrumbs = computed(() => [{ id: null, title: "Forms" }]);
+const currentTitle = computed(() => t("FormWorkspace.forms"));
+const breadcrumbs = computed(() => [{ id: null, title: currentTitle.value }]);
 const canNavigateUp = computed(() => false);
 const topBarActions = computed(() => [
   {
@@ -105,18 +116,18 @@ const topBarActions = computed(() => [
   },
 ]);
 const stats = computed(() => [
-  { value: sortedForms.value.length, label: sortedForms.value.length === 1 ? "form" : "forms" },
+  { value: sortedForms.value.length, label: sortedForms.value.length === 1 ? t("FormWorkspace.form") : t("FormWorkspace.forms").toLowerCase() },
 ]);
 const filterOptions = computed(() => [
-  { key: "all", label: "All", value: "all", icon: FileText, active: currentFilter.value === "all" },
-  { key: "contact", label: "Contact", value: "contact", icon: UserPlus, active: currentFilter.value === "contact" },
-  { key: "feedback", label: "Feedback", value: "feedback", icon: MessageSquare, active: currentFilter.value === "feedback" },
-  { key: "registration", label: "Registration", value: "registration", icon: FileText, active: currentFilter.value === "registration" },
-  { key: "survey", label: "Survey", value: "survey", icon: FileText, active: currentFilter.value === "survey" },
+  { key: "all", label: t("FormWorkspace.all"), value: "all", icon: FileText, active: currentFilter.value === "all" },
+  { key: "contact", label: t("FormWorkspace.contact"), value: "contact", icon: UserPlus, active: currentFilter.value === "contact" },
+  { key: "feedback", label: t("FormWorkspace.feedback"), value: "feedback", icon: MessageSquare, active: currentFilter.value === "feedback" },
+  { key: "registration", label: t("FormWorkspace.registration"), value: "registration", icon: FileText, active: currentFilter.value === "registration" },
+  { key: "survey", label: t("FormWorkspace.survey"), value: "survey", icon: FileText, active: currentFilter.value === "survey" },
 ]);
 const viewOptions = computed(() => [
-  { value: "grid", icon: Grid, label: "Grid", active: viewMode.value === "grid" },
-  { value: "list", icon: List, label: "List", active: viewMode.value === "list" },
+  { value: "grid", icon: Grid, label: t("FormWorkspace.grid"), active: viewMode.value === "grid" },
+  { value: "list", icon: List, label: t("FormWorkspace.list"), active: viewMode.value === "list" },
 ]);
 const handleFilter = (filter: string) => {
   setFilter(filter);
@@ -151,7 +162,7 @@ onBeforeUnmount(() => {
   <div
     :class="[
       'h-full min-h-0 flex flex-col overflow-hidden text-gray-900 transition-colors duration-200',
-      'bg-gradient-to-br from-gray-50 to-gray-100',
+      'bg-[#f7f9fb]',
       'dark:bg-gradient-to-br dark:from-gray-900 to-gray-800'
     ]"
   >
@@ -173,8 +184,8 @@ onBeforeUnmount(() => {
           variant="ghost"
           size="icon"
           :class="actionIconClass"
-          title="Create form"
-          aria-label="Create form"
+          :title="t('FormWorkspace.create_form')"
+          :aria-label="t('FormWorkspace.create_form')"
           @click="showTemplateDialog = true"
         >
           <Plus class="h-5 w-5 text-primary-600" />
@@ -183,7 +194,8 @@ onBeforeUnmount(() => {
     </WorkspaceTopBar>
 
     <!-- Main Content -->
-    <div class="flex-1 min-h-0 flex flex-col gap-4 sm:gap-6 p-3 sm:p-4 md:p-6 overflow-hidden">
+    <div class="forms-content flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 lg:p-8" data-forms-scroll-root>
+      <div class="mx-auto flex w-full max-w-[1600px] flex-col gap-6">
       <!-- Template previews -->
       <TemplatePreview
         :templates="formTemplates"
@@ -196,15 +208,19 @@ onBeforeUnmount(() => {
         :forms="sortedForms"
         :view-mode="viewMode"
         :loading="loading"
+        :error="formStore.error"
         :has-more="hasMore"
+        :has-active-filter="currentFilter !== 'all' || Boolean(searchValue.trim())"
         :compute-field-count="computeFieldCount"
         :compute-response-count="computeResponseCount"
         @view-responses="handleQuickViewResponses"
         @share="handleQuickViewShare"
         @load-more="fetchMoreForms"
+        @retry="fetchMoreForms"
         @create-blank="createNewForm"
         @create-template="() => createNewFormFromTemplate(formTemplates.find((template) => template.slug === 'contact')!)"
       />
+      </div>
     </div>
 
     <!-- Share Modal -->

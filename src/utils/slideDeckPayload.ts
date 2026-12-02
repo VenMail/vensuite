@@ -4,6 +4,7 @@ export interface MigratedDeckPayload {
   slides: AvnacDocumentV1[]
   notes: string[]
   title: string
+  invalidSlides: number
 }
 
 function parseRawDeckPayload(rawContent: unknown): unknown {
@@ -28,8 +29,25 @@ function isValidAvnacDocument(value: unknown): value is AvnacDocumentV1 {
   )
 }
 
+// Fabric 7 defaults to a centered origin; older template documents were authored
+// with Fabric 6's left/top defaults but did not serialize those defaults.
+function normalizeLegacyOrigins(slide: AvnacDocumentV1): AvnacDocumentV1 {
+  const copy = cloneAvnacPlain(slide)
+  const fabric = copy.fabric as { version?: string; objects?: Record<string, unknown>[] }
+  if (!fabric.version || !/^([1-6])\./.test(fabric.version)) return copy
+  const normalize = (objects: Record<string, unknown>[]) => {
+    for (const object of objects) {
+      object.originX ??= 'left'
+      object.originY ??= 'top'
+      if (Array.isArray(object.objects)) normalize(object.objects as Record<string, unknown>[])
+    }
+  }
+  if (Array.isArray(fabric.objects)) normalize(fabric.objects)
+  return copy
+}
+
 export function migrateDeckPayload(rawContent: unknown): MigratedDeckPayload {
-  const fallback: MigratedDeckPayload = { slides: [], notes: [], title: '' }
+  const fallback: MigratedDeckPayload = { slides: [], notes: [], title: '', invalidSlides: 0 }
   const parsed = parseRawDeckPayload(rawContent)
   if (!parsed || typeof parsed !== 'object') return fallback
 
@@ -39,20 +57,19 @@ export function migrateDeckPayload(rawContent: unknown): MigratedDeckPayload {
   else if (Array.isArray(payload.documents)) slidesIn = payload.documents
   else if (Array.isArray(parsed)) slidesIn = parsed
 
-  const slides = slidesIn
-    .filter(isValidAvnacDocument)
-    .map((slide) => cloneAvnacPlain(slide))
-
-  const notes = Array.isArray(payload.notes)
-    ? payload.notes.map((note) => (typeof note === 'string' ? note : ''))
-    : []
-
-  while (notes.length < slides.length) notes.push('')
-  if (notes.length > slides.length) notes.length = slides.length
+  const slides: AvnacDocumentV1[] = []
+  const notes: string[] = []
+  const inputNotes = Array.isArray(payload.notes) ? payload.notes : []
+  slidesIn.forEach((slide, index) => {
+    if (!isValidAvnacDocument(slide)) return
+    slides.push(normalizeLegacyOrigins(slide))
+    notes.push(typeof inputNotes[index] === 'string' ? inputNotes[index] : '')
+  })
 
   return {
     slides,
     notes,
     title: typeof payload.title === 'string' ? payload.title : '',
+    invalidSlides: slidesIn.length - slides.length,
   }
 }

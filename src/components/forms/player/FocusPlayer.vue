@@ -1,8 +1,8 @@
 <template>
   <section v-if="currentQuestion" class="focus-player">
     <div v-if="showProgress" class="focus-progress">
-      <span>Question {{ currentStep }} of {{ totalSteps }}</span>
-      <progress :value="currentStep" :max="totalSteps" aria-label="Form progress" />
+      <span>{{ t('FormPlayer.question_progress', { current: currentStep, total: totalSteps }) }}</span>
+      <progress :value="currentStep" :max="totalSteps" :aria-label="t('FormPlayer.progress')" />
     </div>
 
     <div
@@ -13,6 +13,7 @@
       tabindex="-1"
       :aria-labelledby="`question-${currentQuestion.id}-label`"
     >
+      <p v-if="showQuestionNumber" class="question-number">{{ t('FormPlayer.question_number', { number: currentStep }) }}</p>
       <QuestionRenderer
         :question="currentQuestion"
         :model-value="answerValue"
@@ -22,7 +23,6 @@
         :show-errors="attempted"
         @update:model-value="updateAnswer"
         @enter="handleNext"
-        @advance="scheduleAdvance"
       />
     </div>
 
@@ -33,7 +33,7 @@
         {{ $t('Commons.button.back_2') }}
       </button>
       <button type="button" class="focus-button focus-button--primary" :disabled="isSubmitting" @click="handleNext">
-        {{ isSubmitting ? 'Submitting…' : showSkip ? $t('Commons.button.skip') : hasNextQuestion ? $t('Commons.button.next') : $t('Commons.button.submit_form') }}
+        {{ isSubmitting ? t('FormPlayer.submitting') : showSkip ? $t('Commons.button.skip') : hasNextQuestion ? $t('Commons.button.next') : $t('Commons.button.submit_form') }}
         <ArrowRight v-if="!isSubmitting" :size="17" aria-hidden="true" />
       </button>
     </div>
@@ -43,7 +43,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
+import { t } from '@/i18n';
 import { ArrowLeft, ArrowRight } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
 import QuestionRenderer from '@/components/forms/player/QuestionRenderer.vue';
@@ -69,7 +70,8 @@ const labelPlacement = computed<FormLabelPlacement>(() => props.labelPlacement ?
 const density = computed<FormDensity>(() => props.density ?? 'comfortable');
 
 const navigationSettings = computed(() => playerState.value.formDefinition?.navigation);
-const showProgress = computed(() => navigationSettings.value?.show_progress ?? true);
+const showProgress = computed(() => navigationSettings.value?.show_progress ?? playerState.value.formDefinition?.settings?.progress_bar?.show ?? true);
+const showQuestionNumber = computed(() => navigationSettings.value?.show_question_number ?? playerState.value.formDefinition?.settings?.show_question_number ?? false);
 const currentIndex = computed(() => questionOrder.value.indexOf(currentQuestion.value?.id ?? ''));
 const currentStep = computed(() => Math.max(1, currentIndex.value + 1));
 const totalSteps = computed(() => Math.max(currentStep.value, questionOrder.value.length));
@@ -83,12 +85,8 @@ const showSkip = computed(() =>
 
 const attempted = ref(false);
 const questionStep = ref<HTMLElement | null>(null);
-let advanceTimer: ReturnType<typeof setTimeout> | undefined;
-const cancelAdvance = () => clearTimeout(advanceTimer);
-onBeforeUnmount(cancelAdvance);
 watch(() => currentQuestion.value?.id, () => {
   attempted.value = false;
-  cancelAdvance();
 });
 watch(questionStep, (step) => step?.focus(), { flush: 'post' });
 
@@ -101,7 +99,6 @@ const updateAnswer = (value: unknown) => {
 };
 
 const handleNext = () => {
-  cancelAdvance();
   const question = currentQuestion.value;
   if (!question || props.isSubmitting) return;
   if (getAnswerError(question, answerValue.value)) {
@@ -119,16 +116,7 @@ const handleNext = () => {
   }
 };
 
-const scheduleAdvance = () => {
-  cancelAdvance();
-  const questionId = currentQuestion.value?.id;
-  advanceTimer = setTimeout(() => {
-    if (currentQuestion.value?.id === questionId && hasNextQuestion.value) handleNext();
-  }, 200);
-};
-
 const handleBack = () => {
-  cancelAdvance();
   if (canGoBack.value) playerStore.advanceToQuestion(questionOrder.value[currentIndex.value - 1]);
 };
 </script>
@@ -169,10 +157,11 @@ const handleBack = () => {
 .focus-progress progress::-moz-progress-bar { background: var(--player-accent); }
 
 .focus-question:focus { outline: none; }
+.question-number { margin-bottom: 0.75rem; color: var(--player-accent-strong); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; }
 .focus-question :deep(.question-label) {
   font-family: var(--player-heading-font, inherit);
   font-size: clamp(1.5rem, 4vw, 2.25rem);
-  font-weight: 720;
+  font-weight: var(--player-heading-weight, 720);
   letter-spacing: -0.028em;
   line-height: 1.2;
 }
@@ -202,11 +191,14 @@ const handleBack = () => {
 }
 .focus-button--primary {
   margin-inline-start: auto;
-  border-color: transparent;
+  border-color: var(--player-action-border, transparent);
+  border-radius: var(--player-control-radius, 0.75rem);
   background: var(--player-action-bg, #0f172a);
   color: var(--player-action-text, #fff);
 }
-.focus-button--primary:hover:not(:disabled) { background: var(--player-action-hover, #24324b); }
+.focus-button--primary:hover:not(:disabled) { background: var(--player-action-hover, #24324b); transform: translateY(-1px); }
+.focus-button { transition: background 180ms ease, border-color 180ms ease, transform 180ms ease; }
+.focus-button:active:not(:disabled) { transform: translateY(0); }
 .focus-button:focus-visible { outline: 2px solid var(--player-accent); outline-offset: 3px; }
 .focus-button:disabled { opacity: 0.7; cursor: wait; }
 .focus-error { padding: 0.75rem; border: 1px solid currentColor; border-radius: 0.5rem; font-size: 0.9rem; }
@@ -218,5 +210,7 @@ const handleBack = () => {
 }
 @media (prefers-reduced-motion: reduce) {
   .focus-question { animation: none; }
+  .focus-button { transition: none; }
+  .focus-button:hover:not(:disabled) { transform: none; }
 }
 </style>

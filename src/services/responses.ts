@@ -65,6 +65,7 @@ const normalizePublicQuestion = (question: any, pageId: string, fallbackIndex: n
     category: (CATEGORY_BY_TYPE[type] ?? "text") as any,
     question: titleCandidate && typeof titleCandidate === "string" && titleCandidate.length > 0 ? titleCandidate : "Untitled question",
     description: (config.description as string) ?? (question?.description as string) ?? "",
+    rich_text: (config.rich_text as string) ?? question?.rich_text,
     placeholder: (config.placeholder as string) ?? (question?.placeholder as string) ?? "",
     required: Boolean(question?.required ?? question?.is_required),
     help_text: (question?.help_text as string) ?? undefined,

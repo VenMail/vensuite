@@ -1,4 +1,5 @@
 import { ref, computed, watch, unref, type MaybeRef } from 'vue';
+import { t } from '@/i18n';
 import type { AppForm, FormDefinition } from '@/types';
 
 export const useFormFilters = (forms: MaybeRef<AppForm[]>) => {
@@ -111,15 +112,15 @@ export const useFormFilters = (forms: MaybeRef<AppForm[]>) => {
   const formsSubtitle = computed(() => {
     switch (currentFilter.value) {
       case 'contact':
-        return 'Contact forms';
+        return t('FormWorkspace.contact_forms');
       case 'feedback':
-        return 'Feedback forms';
+        return t('FormWorkspace.feedback_forms');
       case 'registration':
-        return 'Registration forms';
+        return t('FormWorkspace.registration_forms');
       case 'survey':
-        return 'Survey forms';
+        return t('FormWorkspace.survey_forms');
       default:
-        return 'All forms';
+        return t('FormWorkspace.all_forms');
     }
   });
 

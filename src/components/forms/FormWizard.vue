@@ -7,7 +7,7 @@
         <div class="flex items-center justify-between">
           <div>
             <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100">
-              {{ currentStep === 'describe' ? $t('Forms.FormWizard.heading.create_your_form') : currentStep === 'generating' ? 'Generating Form...' :
+              {{ currentStep === 'describe' ? $t('Forms.FormWizard.heading.create_your_form') : currentStep === 'generating' ? $t('FormWizardPolish.generating') :
               $t('Forms.FormWizard.heading.review_your_form') }}
             </h2>
             <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
@@ -17,7 +17,7 @@
           </div>
           <button v-if="currentStep !== 'generating'"
             class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400"
-            @click="$emit('close')">
+            :aria-label="$t('FormWizardPolish.close')" @click="$emit('close')">
             <X class="w-5 h-5" />
           </button>
         </div>
@@ -32,8 +32,8 @@
               {{$t('Forms.FormWizard.label.what_kind_of_form')}}
             </label>
             <textarea ref="descriptionInput" v-model="description" rows="3"
-              placeholder="Example: A customer feedback form with name, email, rating, and comments..."
-              class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent resize-none"
+              :placeholder="$t('FormWizardPolish.example')"
+              class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-primary-500 dark:focus:ring-primary-400 focus:border-transparent resize-none"
               @keydown.meta.enter="handleGenerate" @keydown.ctrl.enter="handleGenerate" />
             <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">
               {{$t('Commons.text.less')}} <kbd
@@ -52,7 +52,7 @@
             </p>
             <div class="grid grid-cols-2 gap-3">
               <button v-for="template in quickTemplates" :key="template.name"
-                class="p-4 rounded-lg border-2 border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all text-left"
+                class="p-4 rounded-lg border-2 border-gray-200 dark:border-gray-700 hover:border-primary-500 dark:hover:border-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-all text-left"
                 @click="useTemplate(template)">
                 <component :is="template.icon" class="w-5 h-5 text-gray-600 dark:text-gray-400 mb-2" />
                 <div class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ template.name }}</div>
@@ -65,22 +65,22 @@
          
         <div v-else-if="currentStep === 'generating'" class="py-12 text-center">
           <div
-            class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-100 dark:bg-blue-900/30 mb-4 animate-pulse">
-            <Sparkles class="w-8 h-8 text-blue-600 dark:text-blue-400" />
+            class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-100 dark:bg-primary-900/30 mb-4 motion-safe:animate-pulse">
+            <Sparkles class="w-8 h-8 text-primary-600 dark:text-primary-400" />
           </div>
           <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">
-            Creating your form...
+            {{ $t('FormWizardPolish.creating') }}
           </h3>
           <p class="text-sm text-gray-600 dark:text-gray-400">
             {{$t('Forms.FormWizard.text.ai_is_analyzing_your')}}
           </p>
           <div class="mt-6 flex justify-center">
             <div class="flex gap-1">
-              <div class="w-2 h-2 bg-primary-600 dark:bg-blue-400 rounded-full animate-bounce"
+              <div class="w-2 h-2 bg-primary-600 dark:bg-primary-400 rounded-full motion-safe:animate-bounce"
                 style="animation-delay: 0ms"></div>
-              <div class="w-2 h-2 bg-primary-600 dark:bg-blue-400 rounded-full animate-bounce"
+              <div class="w-2 h-2 bg-primary-600 dark:bg-primary-400 rounded-full motion-safe:animate-bounce"
                 style="animation-delay: 150ms"></div>
-              <div class="w-2 h-2 bg-primary-600 dark:bg-blue-400 rounded-full animate-bounce"
+              <div class="w-2 h-2 bg-primary-600 dark:bg-primary-400 rounded-full motion-safe:animate-bounce"
                 style="animation-delay: 300ms"></div>
             </div>
           </div>
@@ -95,18 +95,19 @@
                   v-model="generatedForm.title"
                   type="text"
                   class="text-xl font-semibold w-full bg-transparent border-none outline-none text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
-                  placeholder="Form Title"
+                  :placeholder="$t('FormWizardPolish.form_title')"
                 />
                 <input
                   v-model="generatedForm.description"
                   type="text"
                   class="text-sm w-full bg-transparent border-none outline-none text-gray-600 dark:text-gray-400 placeholder-gray-400 dark:placeholder-gray-500"
-                  placeholder="Form description"
+                  :placeholder="$t('FormWizardPolish.form_description')"
                 />
               </div>
               <button
                 class="p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400"
-                title="Regenerate"
+                :title="$t('FormWizardPolish.regenerate')"
+                :aria-label="$t('FormWizardPolish.regenerate')"
                 @click="handleRegenerate"
               >
                 <RefreshCw class="w-4 h-4" />
@@ -137,7 +138,7 @@
                         {{ option }}
                       </div>
                       <div v-if="block.options.length > 3" class="text-xs text-gray-500 dark:text-gray-400 ml-5">
-                        +{{ block.options.length - 3 }} more
+                        {{ $t('FormWizardPolish.more', { count: block.options.length - 3 }) }}
                       </div>
                     </div>
                   </div>
@@ -149,15 +150,15 @@
             </div>
           </div>
 
-          <div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 border border-blue-200 dark:border-blue-800">
+          <div class="bg-primary-50 dark:bg-primary-900/20 rounded-lg p-4 border border-primary-200 dark:border-primary-800">
             <div class="flex gap-3">
-              <Lightbulb class="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" />
+              <Lightbulb class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5" />
               <div>
-                <p class="text-sm font-medium text-blue-900 dark:text-blue-100">
-                  Form draft ready
+                <p class="text-sm font-medium text-primary-900 dark:text-primary-100">
+                  {{ $t('FormWizardPolish.draft_ready') }}
                 </p>
-                <p class="text-xs text-blue-700 dark:text-blue-300 mt-1">
-                  You can edit any question after creating the form.
+                <p class="text-xs text-primary-700 dark:text-primary-300 mt-1">
+                  {{ $t('FormWizardPolish.edit_after') }}
                 </p>
               </div>
             </div>
@@ -188,7 +189,7 @@
             </button>
             <button
               v-if="currentStep === 'describe'"
-              class="px-6 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
+              class="px-6 py-2 text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 dark:bg-primary-500 dark:hover:bg-primary-600 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
               :disabled="!description.trim()"
               @click="handleGenerate"
             >
@@ -196,7 +197,7 @@
             </button>
             <button
               v-if="currentStep === 'preview'"
-              class="px-6 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 rounded-lg"
+              class="px-6 py-2 text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 dark:bg-primary-500 dark:hover:bg-primary-600 rounded-lg"
               @click="handleCreateForm"
             >
               {{$t('Commons.button.create_form')}}
@@ -264,65 +265,65 @@ const makeBlock = (block: Omit<FormBlock, "id">): FormBlock => ({
 
 const quickTemplates = [
   {
-    name: "Contact Form",
-    description: "Name, email, phone, message",
+    name: t('FormWizardPolish.contact'),
+    description: t('FormWizardPolish.contact_summary'),
     icon: FileText,
     form: {
-      title: "Contact Form",
+      title: t('FormWizardPolish.contact'),
       description: t('Forms.FormWizard.text.get_in_touch_with'),
       blocks: [
-        makeBlock({ type: "short", category: "text", question: "Full Name", placeholder: "Full name", required: true }),
-        makeBlock({ type: "email", category: "text", question: "Email Address", placeholder: "name@example.com", required: true }),
-        makeBlock({ type: "phone", category: "text", question: "Phone Number", placeholder: "+1 (555) 000-0000", required: false }),
-        makeBlock({ type: "long", category: "text", question: "Message", placeholder: "How can we help you?", required: true }),
+        makeBlock({ type: "short", category: "text", question: t('FormWizardPolish.full_name'), placeholder: t('FormWizardPolish.full_name'), required: true }),
+        makeBlock({ type: "email", category: "text", question: t('FormWizardPolish.email'), placeholder: "name@example.com", required: true }),
+        makeBlock({ type: "phone", category: "text", question: t('FormWizardPolish.phone'), placeholder: "+1 (555) 000-0000", required: false }),
+        makeBlock({ type: "long", category: "text", question: t('FormWizardPolish.message'), placeholder: t('FormWizardPolish.help'), required: true }),
       ],
     },
   },
   {
-    name: "Feedback Survey",
+    name: t('FormWizardPolish.feedback'),
     description: t('Forms.FormWizard.text.rating_and_comments'),
     icon: MessageSquare,
     form: {
-      title: "Feedback Survey",
+      title: t('FormWizardPolish.feedback'),
       description: t('Forms.FormWizard.text.help_us_improve_by'),
       blocks: [
-        makeBlock({ type: "rating", category: "rating", question: "How would you rate your overall experience?", required: true, max: 5 }),
-        makeBlock({ type: "long", category: "text", question: "What did you like most?", required: false }),
-        makeBlock({ type: "long", category: "text", question: "What could we improve?", required: false }),
-        makeBlock({ type: "yesno", category: "switch", question: "Would you recommend us to others?", required: true }),
+        makeBlock({ type: "rating", category: "rating", question: t('FormWizardPolish.rate'), required: true, max: 5 }),
+        makeBlock({ type: "long", category: "text", question: t('FormWizardPolish.liked'), required: false }),
+        makeBlock({ type: "long", category: "text", question: t('FormWizardPolish.improve'), required: false }),
+        makeBlock({ type: "yesno", category: "switch", question: t('FormWizardPolish.recommend'), required: true }),
       ],
     },
   },
   {
-    name: "Registration",
+    name: t('FormWizardPolish.registration'),
     description: t('Forms.FormWizard.text.user_signup_details'),
     icon: UserCheck,
     form: {
-      title: "Registration Form",
+      title: t('FormWizardPolish.registration_form'),
       description: t('Forms.FormWizard.text.create_your_account'),
       blocks: [
-        makeBlock({ type: "short", category: "text", question: "First Name", required: true }),
-        makeBlock({ type: "short", category: "text", question: "Last Name", required: true }),
-        makeBlock({ type: "email", category: "text", question: "Email Address", required: true }),
-        makeBlock({ type: "phone", category: "text", question: "Phone Number", required: false }),
-        makeBlock({ type: "short", category: "text", question: "Company Name", required: false }),
+        makeBlock({ type: "short", category: "text", question: t('FormWizardPolish.first_name'), required: true }),
+        makeBlock({ type: "short", category: "text", question: t('FormWizardPolish.last_name'), required: true }),
+        makeBlock({ type: "email", category: "text", question: t('FormWizardPolish.email'), required: true }),
+        makeBlock({ type: "phone", category: "text", question: t('FormWizardPolish.phone'), required: false }),
+        makeBlock({ type: "short", category: "text", question: t('FormWizardPolish.company'), required: false }),
       ],
     },
   },
   {
-    name: "Order Form",
+    name: t('FormWizardPolish.order'),
     description: t('Forms.FormWizard.text.product_and_shipping_info'),
     icon: ShoppingCart,
     form: {
-      title: "Order Form",
+      title: t('FormWizardPolish.order'),
       description: t('Forms.FormWizard.text.product_and_shipping_info'),
       blocks: [
-        makeBlock({ type: "short", category: "text", question: "Customer Name", required: true }),
-        makeBlock({ type: "email", category: "text", question: "Email Address", required: true }),
-        makeBlock({ type: "long", category: "text", question: "Shipping Address", required: true }),
-        makeBlock({ type: "select", category: "choice", question: "Product", options: ["Core plan", "Team plan", "Enterprise plan"], required: true }),
-        makeBlock({ type: "short", category: "text", question: "Quantity", placeholder: "1", required: true }),
-        makeBlock({ type: "long", category: "text", question: "Special Instructions", required: false }),
+        makeBlock({ type: "short", category: "text", question: t('FormWizardPolish.customer'), required: true }),
+        makeBlock({ type: "email", category: "text", question: t('FormWizardPolish.email'), required: true }),
+        makeBlock({ type: "long", category: "text", question: t('FormWizardPolish.shipping'), required: true }),
+        makeBlock({ type: "select", category: "choice", question: t('FormWizardPolish.product'), options: [t('FormWizardPolish.core'), t('FormWizardPolish.team'), t('FormWizardPolish.enterprise')], required: true }),
+        makeBlock({ type: "short", category: "text", question: t('FormWizardPolish.quantity'), placeholder: "1", required: true }),
+        makeBlock({ type: "long", category: "text", question: t('FormWizardPolish.instructions'), required: false }),
       ],
     },
   },
@@ -350,19 +351,19 @@ const getBlockIcon = (type: string) => {
 
 const getBlockTypeLabel = (type: string): string => {
   const labels: Record<string, string> = {
-    short: "Short Text",
-    long: "Long Text",
-    email: "Email",
-    phone: "Phone",
-    date: "Date",
-    time: "Time",
-    radio: "Multiple Choice",
-    checkbox: "Checkboxes",
-    select: "Dropdown",
-    rating: "Rating",
-    slider: "Slider",
-    file: "File Upload",
-    yesno: "Yes/No",
+    short: t('FormWizardPolish.short_text'),
+    long: t('FormWizardPolish.long_text'),
+    email: t('FormWizardPolish.email'),
+    phone: t('FormWizardPolish.phone'),
+    date: t('FormWizardPolish.date'),
+    time: t('FormWizardPolish.time'),
+    radio: t('FormWizardPolish.multiple_choice'),
+    checkbox: t('FormWizardPolish.checkboxes'),
+    select: t('FormWizardPolish.dropdown'),
+    rating: t('FormWizardPolish.rating'),
+    slider: t('FormWizardPolish.slider'),
+    file: t('FormWizardPolish.file_upload'),
+    yesno: t('FormWizardPolish.yes_no'),
   };
   return labels[type] || type;
 };
@@ -394,7 +395,7 @@ const handleGenerate = async () => {
     console.error("Failed to generate form:", error);
     generationError.value = error instanceof Error && error.message
       ? error.message
-      : "AI form generation failed. Please try again or create a blank form.";
+      : t('FormWizardPolish.generation_error');
     currentStep.value = "describe";
   }
 };
@@ -445,7 +446,9 @@ onMounted(() => {
   }
 }
 
-.animate-bounce {
+@media (prefers-reduced-motion: no-preference) {
+.motion-safe\:animate-bounce {
   animation: bounce 0.6s infinite;
+}
 }
 </style>
