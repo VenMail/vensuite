@@ -1,0 +1,12 @@
+{
+  "FormAnalytics": {
+    "title": "Analisis respons",
+    "description": "Grafik merangkum semua respons yang dikirim, terlepas dari filter atau halaman tabel.",
+    "loading": "Memuat analisis respons…",
+    "failed": "Analisis respons tidak dapat dimuat.",
+    "empty": "Grafik muncul saat respons yang dikirim berisi jawaban pilihan, penilaian, atau skala.",
+    "answered": "{count} respons menjawab pertanyaan ini",
+    "chart_label": "Hasil untuk {question}",
+    "additional": "{count} pilihan tambahan tidak ditampilkan."
+  }
+}

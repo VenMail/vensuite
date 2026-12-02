@@ -1,6 +1,6 @@
 <template>
-  <div class="flex h-full w-full flex-col gap-6 overflow-hidden bg-background text-foreground">
-    <div class="relative overflow-hidden border-b border-border/80 bg-gradient-to-br from-background via-background to-background dark:from-background dark:via-background">
+  <div class="flex h-full w-full flex-col gap-6 overflow-y-auto bg-background text-foreground">
+    <div class="relative shrink-0 overflow-hidden border-b border-border/80 bg-gradient-to-br from-background via-background to-background dark:from-background dark:via-background">
       <div class="pointer-events-none absolute inset-y-0 right-0 hidden w-2/5 -z-10 rounded-l-full bg-primary/10 blur-3xl dark:bg-primary/15 lg:block" aria-hidden="true" />
       <div class="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-10">
         <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -133,7 +133,32 @@
       </div>
     </div>
 
-    <div class="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-6 pb-10">
+    <div class="mx-auto flex w-full max-w-6xl shrink-0 flex-col gap-6 px-4 pb-10 sm:px-6">
+      <section class="space-y-4" aria-labelledby="response-analysis-title">
+        <div class="space-y-1">
+          <h2 id="response-analysis-title" class="text-xl font-semibold">{{ $t('FormAnalytics.title') }}</h2>
+          <p class="text-sm text-muted-foreground">{{ $t('FormAnalytics.description') }}</p>
+        </div>
+        <div v-if="analyticsLoading" class="rounded-xl border border-border p-6 text-sm text-muted-foreground" role="status">{{ $t('FormAnalytics.loading') }}</div>
+        <div v-else-if="analyticsError" class="flex flex-wrap items-center gap-3 rounded-xl border border-destructive/30 p-6 text-sm" role="alert">
+          <span>{{ $t('FormAnalytics.failed') }}</span><Button size="sm" variant="outline" @click="loadAnalytics">{{ $t('Commons.button.retry') }}</Button>
+        </div>
+        <div v-else-if="!analysisCharts.length" class="rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground">{{ $t('FormAnalytics.empty') }}</div>
+        <div v-else class="grid gap-4 md:grid-cols-2">
+          <article v-for="chart in analysisCharts" :key="chart.id" class="min-w-0 rounded-xl border border-border bg-card p-5 shadow-sm">
+            <h3 class="break-words font-semibold">{{ chart.title }}</h3>
+            <p class="mt-1 text-xs text-muted-foreground">{{ $t('FormAnalytics.answered', { count: chart.answered }) }}</p>
+            <ul class="mt-5 space-y-3" :aria-label="$t('FormAnalytics.chart_label', { question: chart.title })">
+              <li v-for="(bucket, index) in chart.buckets" :key="index" class="space-y-1">
+                <div class="flex items-baseline justify-between gap-3 text-sm"><span class="min-w-0 break-words">{{ bucket.label }}</span><span class="shrink-0 tabular-nums">{{ bucket.count }} <span class="text-muted-foreground">({{ bucket.percent }}%)</span></span></div>
+                <div class="h-2 overflow-hidden rounded-full bg-muted" aria-hidden="true"><div class="h-full rounded-full bg-primary" :style="{ width: `${bucket.percent}%` }" /></div>
+              </li>
+            </ul>
+            <p v-if="chart.other" class="mt-4 text-xs text-muted-foreground">{{ $t('FormAnalytics.additional', { count: chart.other }) }}</p>
+          </article>
+        </div>
+      </section>
+
       <Card class="flex-1 overflow-hidden border-none bg-card/95 shadow-lg shadow-primary/5 ring-1 ring-border/60">
         <CardHeader class="flex flex-col gap-6 border-b border-border/60 pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div class="space-y-1.5">
@@ -338,7 +363,7 @@ import {
 import { useFormStore } from '@/store/forms';
 import { useFileStore } from '@/store/files';
 import { useAuthStore } from '@/store/auth';
-import { fetchResponseDetail } from '@/services/forms';
+import { fetchResponseAnalytics, fetchResponseDetail, type FormResponseAnalytics } from '@/services/forms';
 import { getChoiceLabels } from '@/utils/formOptions.js';
 import type {
   AppFormResponseDetail,
@@ -455,6 +480,45 @@ const toggleTheme = () => {
 };
 
 const SHEET_MAP_PREFIX = 'VENX_FORM_RESP_SHEET_';
+
+const analytics = ref<FormResponseAnalytics | null>(null);
+const analyticsLoading = ref(false);
+const analyticsError = ref(false);
+let analyticsRequest = 0;
+const loadAnalytics = async () => {
+  if (!formId.value) return;
+  const request = ++analyticsRequest;
+  analyticsLoading.value = true;
+  analyticsError.value = false;
+  try {
+    const token = authStore.getToken();
+    const result = await fetchResponseAnalytics(formId.value, { auth: token ? { token } : undefined });
+    if (request === analyticsRequest) analytics.value = result;
+  } catch {
+    if (request === analyticsRequest) { analytics.value = null; analyticsError.value = true; }
+  } finally {
+    if (request === analyticsRequest) analyticsLoading.value = false;
+  }
+};
+const analysisCharts = computed(() => {
+  const questions = analytics.value?.questions ?? {};
+  return questionOrder.value.flatMap((id) => {
+    const data = questions[id];
+    const question = questionDefinitions.value[id];
+    if (!data?.answered || !question || !Array.isArray(data.buckets)) return [];
+    const buckets = data.buckets.map((bucket) => {
+      let label: string;
+      if (question.type === 'yesno') {
+        label = ['true', '1'].includes(bucket.value) ? t('Commons.button.yes') : ['false', '0'].includes(bucket.value) ? t('Commons.button.no') : bucket.value;
+      } else {
+        const result = getChoiceLabels(bucket.value, 'options' in question ? question.options : undefined, false);
+        label = typeof result === 'string' ? result : bucket.value;
+      }
+      return { label, count: bucket.count, percent: Math.min(100, Math.round(bucket.count / data.answered * 100)) };
+    }).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+    return [{ id, title: questionLookup.value[id], answered: data.answered, buckets, other: data.other }];
+  });
+});
 
 const responsesPage = ref<FormResponsesPage | null>(null);
 const summary = reactive<ResponsesMeta>({
@@ -755,8 +819,10 @@ const humanizeKey = (key: string) =>
     .replace(/_/g, ' ')
     .replace(/\b\w/g, (char) => char.toUpperCase());
 
+let responseRequest = 0;
 const loadResponses = async (): Promise<void> => {
   if (!formId.value) return;
+  const request = ++responseRequest;
   isLoading.value = true;
   loadError.value = null;
 
@@ -767,6 +833,7 @@ const loadResponses = async (): Promise<void> => {
       status: filters.status || undefined,
     });
 
+    if (request !== responseRequest) return;
     if (!page) {
       responsesPage.value = null;
       pagination.total = 0;
@@ -787,10 +854,12 @@ const loadResponses = async (): Promise<void> => {
       await loadResponses();
     }
   } catch (error: any) {
-    const message = error?.data?.message ?? error?.message ?? 'Failed to load responses.';
-    loadError.value = message;
+    if (request === responseRequest) {
+      const message = error?.data?.message ?? error?.message ?? 'Failed to load responses.';
+      loadError.value = message;
+    }
   } finally {
-    isLoading.value = false;
+    if (request === responseRequest) isLoading.value = false;
   }
 };
 
@@ -838,7 +907,7 @@ const changePage = (page: number) => {
 
 const refresh = () => {
   pagination.page = 1;
-  Promise.all([loadResponses(), loadSummary()]).then(() => {
+  Promise.all([loadResponses(), loadSummary(), loadAnalytics()]).then(() => {
     if (sheetSettings.autoSync && !isExporting.value) {
       exportToSheet();
     }
@@ -1187,7 +1256,7 @@ const retryDetail = () => {
 };
 
 onMounted(async () => {
-  await Promise.all([loadFormInfo(), loadResponses(), loadSummary()]);
+  await Promise.all([loadFormInfo(), loadResponses(), loadSummary(), loadAnalytics()]);
   if (sheetSettings.autoSync && !hasAutoSynced.value && !isExporting.value && responseRows.value.length) {
     hasAutoSynced.value = true;
     exportToSheet();

@@ -104,8 +104,8 @@
             <span v-if="file.is_folder" class="file-type-badge folder-badge">
               {{$t('Commons.text.folder')}}
             </span>
-            <span v-else-if="file.file_type" class="file-type-badge">
-              {{ file.file_type.toUpperCase() }}
+            <span v-else class="file-type-badge">
+              {{ fileType ? fileType.toUpperCase() : $t('Commons.text.file') }}
             </span>
           </div>
         </div>
@@ -173,6 +173,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import FileIcon from '@/components/FileIcon.vue'
+import { displayFileType } from '@/utils/fileTypeDisplay.mjs'
 import { FileData } from '@/types'
 import { useFileStore } from '@/store/files'
 
@@ -239,17 +240,17 @@ const progressPercentage = ref(0)
 
 // Computed properties
 const fileType = computed(() => 
-  props.file.is_folder ? 'folder' : props.file.file_type || ''
+  displayFileType(props.file)
 )
 
 const isImageFile = computed(() => {
   const imageTypes = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg', 'bmp', 'ico']
-  return imageTypes.includes(props.file.file_type?.toLowerCase() || '')
+  return imageTypes.includes(fileType.value)
 })
 
 const isVideoFile = computed(() => {
   const videoTypes = ['mp4', 'avi', 'mov', 'wmv', 'flv', 'webm', 'mkv']
-  return videoTypes.includes(props.file.file_type?.toLowerCase() || '')
+  return videoTypes.includes(fileType.value)
 })
 
 const mediaUrl = computed(() => (props.file as any).url || null)

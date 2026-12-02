@@ -269,6 +269,11 @@ export interface SigningRequestSummary {
   document_name: string;
   original_file_name: string | null;
   status: string;
+  signing_order?: string;
+  field_count?: number;
+  can_finalize?: boolean;
+  editor_url?: string | null;
+  download_url?: string | null;
   signers: Array<{ name: string; email: string; status?: string; signed_at?: string | null }>;
   message: string | null;
   invitation_subject?: string | null;
@@ -283,6 +288,7 @@ export interface SigningRequestSummary {
 export interface SigningRequestListResponse {
   data: SigningRequestSummary[];
   meta: { current_page: number; per_page: number; total: number; last_page: number };
+  stats: { total: number; draft: number; pending: number; completed: number };
 }
 
 export interface PrepareSigningRequestParams {
@@ -305,10 +311,10 @@ export interface PrepareSigningRequestResponse {
   created_at: string;
 }
 
-async function listSigningRequests(page = 1, perPage = 20): Promise<SigningRequestListResponse> {
+async function listSigningRequests(page = 1, perPage = 20, filter = 'all'): Promise<SigningRequestListResponse> {
   const response = await apiClient.get(
-    `${SIGNING_API_BASE}/api/v1/signing-requests`,
-    { params: { page, per_page: perPage } }
+    `${SIGNING_API_BASE}/api/v1/suite/signing-requests`,
+    { params: { page, per_page: perPage, filter } }
   );
   return response.data;
 }
@@ -325,11 +331,12 @@ async function prepareSigningRequest(params: PrepareSigningRequestParams): Promi
   }
   if (params.message) formData.append('message', params.message);
   if (params.mail_id) formData.append('mail_id', params.mail_id);
-  if (params.send_email !== undefined) formData.append('send_email', String(params.send_email));
+  // Laravel's boolean validation accepts multipart "0" and "1", not the strings "false"/"true".
+  if (params.send_email !== undefined) formData.append('send_email', params.send_email ? '1' : '0');
 
   // The shared JSON Content-Type would stringify FormData and discard the document.
   const response = await postFormData<{ data: PrepareSigningRequestResponse }>(
-    `${SIGNING_API_BASE}/api/v1/signing-requests/prepare`,
+    `${SIGNING_API_BASE}/api/v1/suite/signing-requests/prepare`,
     formData
   );
   return response.data;
@@ -353,7 +360,7 @@ async function sendSigningRequest(
     payload.message = invitation.message;
   }
   const response = await apiClient.post(
-    `${SIGNING_API_BASE}/api/v1/signing-requests/${id}/send`,
+    `${SIGNING_API_BASE}/api/v1/suite/signing-requests/${id}/send`,
     payload
   );
   return response.data.data;
@@ -361,20 +368,20 @@ async function sendSigningRequest(
 
 async function getSigningRequestStatus(id: string): Promise<SigningRequestSummary> {
   const response = await apiClient.get(
-    `${SIGNING_API_BASE}/api/v1/signing-requests/${id}/status`
+    `${SIGNING_API_BASE}/api/v1/suite/signing-requests/${id}/status`
   );
   return response.data.data;
 }
 
 async function deleteSigningRequest(id: string): Promise<void> {
-  await apiClient.delete(`${SIGNING_API_BASE}/api/v1/signing-requests/${id}`);
+  await apiClient.delete(`${SIGNING_API_BASE}/api/v1/suite/signing-requests/${id}`);
 }
 
 async function getSignerUrl(id: string, email?: string): Promise<{ signing_url: string; slug: string }> {
   const params: Record<string, string> = {};
   if (email) params.email = email;
   const response = await apiClient.get(
-    `${SIGNING_API_BASE}/api/v1/signing-requests/${id}/signer-url`,
+    `${SIGNING_API_BASE}/api/v1/suite/signing-requests/${id}/signer-url`,
     { params }
   );
   return response.data.data;

@@ -2,11 +2,7 @@
 import { ref, computed, onMounted } from 'vue';
 import { getLocale, t } from '@/i18n';
 import { signingApi, type SigningRequestSummary } from '@/services/signing';
-import {
-  filterSigningRequests,
-  signingCounts,
-  type SigningFilter,
-} from '@/lib/signingDashboard';
+import { type SigningFilter } from '@/lib/signingDashboard';
 import { toast } from '@/composables/useToast';
 import { useAuthStore } from '@/store/auth';
 import {
@@ -37,6 +33,10 @@ const requests = ref<SigningRequestSummary[]>([]);
 const isLoading = ref(false);
 const error = ref<string | null>(null);
 const activeFilter = ref<SigningFilter>('all');
+const currentPage = ref(1);
+const lastPage = ref(1);
+const stats = ref<{ total: number; draft: number; pending: number; completed: number } | null>(null);
+let requestSequence = 0;
 
 // Upload dialog state
 const showUploadDialog = ref(false);
@@ -76,29 +76,30 @@ function getStatusConfig(status: string) {
   return statusConfig[status] || statusConfig.draft;
 }
 
-const filteredRequests = computed(() => {
-  const newestFirst = [...requests.value].sort((a, b) => {
-    const aDate = a.created_at ? new Date(a.created_at).getTime() : 0;
-    const bDate = b.created_at ? new Date(b.created_at).getTime() : 0;
-    return bDate - aDate;
-  });
-
-  return filterSigningRequests(newestFirst, activeFilter.value);
-});
-
-const stats = computed(() => signingCounts(requests.value));
-
-async function fetchRequests() {
+async function fetchRequests(page = 1) {
+  const sequence = ++requestSequence;
   isLoading.value = true;
   error.value = null;
   try {
-    const response = await signingApi.listSigningRequests(1, 50);
+    const response = await signingApi.listSigningRequests(page, 20, activeFilter.value);
+    if (sequence !== requestSequence) return;
     requests.value = response.data;
+    currentPage.value = response.meta.current_page;
+    lastPage.value = response.meta.last_page;
+    stats.value = response.stats;
   } catch (e: any) {
+    if (sequence !== requestSequence) return;
     error.value = e?.data?.message || e?.message || t('SigningDashboard.loading_error');
+    stats.value = null;
   } finally {
-    isLoading.value = false;
+    if (sequence === requestSequence) isLoading.value = false;
   }
+}
+
+function selectFilter(filter: SigningFilter) {
+  if (filter === activeFilter.value) return;
+  activeFilter.value = filter;
+  void fetchRequests(1);
 }
 
 function openUploadDialog() {
@@ -164,7 +165,7 @@ async function handleUpload() {
     return;
   }
   for (const s of validSigners) {
-    if (!/^[^\s@]+@[^^\s@]+\.[^\s@]+$/.test(s.email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email)) {
       toast.error(t('SigningDashboard.invalid_email', { email: s.email }));
       return;
     }
@@ -299,13 +300,13 @@ async function handleDelete() {
 }
 
 async function openEditor(req: SigningRequestSummary) {
-  // For draft status, open the editor to place fields
-  // The editor URL format: /signing/editor/:id?token=...
-  // We need to get the editor URL from the backend — but we can construct it
-  // since the backend prepare endpoint returns it. For existing drafts,
-  // we'll open the route directly and the editor will fetch its own session.
-  const editorUrl = `${window.location.origin}/signing/editor/${req.id}`;
-  window.open(editorUrl, '_blank');
+  try {
+    const editorUrl = new URL(req.editor_url || '', window.location.origin);
+    if (!req.editor_url || editorUrl.origin !== window.location.origin || !editorUrl.pathname.startsWith('/signing/editor/')) throw new Error();
+    window.open(editorUrl.href, '_blank', 'noopener,noreferrer');
+  } catch {
+    toast.error(t('SigningDashboard.loading_error'));
+  }
 }
 
 async function openSignerUrl(req: SigningRequestSummary) {
@@ -371,19 +372,19 @@ onMounted(() => {
       <div class="grid grid-cols-4 gap-2 sm:gap-3">
         <div class="rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 dark:border-gray-700 dark:bg-gray-800">
           <p class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ t('FormWorkspace.all') }}</p>
-          <p class="text-lg font-bold text-gray-900 dark:text-white">{{ stats.all }}</p>
+          <p class="text-lg font-bold text-gray-900 dark:text-white">{{ stats?.total ?? '—' }}</p>
         </div>
         <div class="rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 dark:border-gray-700 dark:bg-gray-800">
           <p class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ t('SigningDashboard.drafts') }}</p>
-          <p class="text-lg font-bold text-gray-900 dark:text-white">{{ stats.drafts }}</p>
+          <p class="text-lg font-bold text-gray-900 dark:text-white">{{ stats?.draft ?? '—' }}</p>
         </div>
         <div class="rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 dark:border-gray-700 dark:bg-gray-800">
           <p class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ t('FormResponseExtra.pending') }}</p>
-          <p class="text-lg font-bold text-gray-900 dark:text-white">{{ stats.pending }}</p>
+          <p class="text-lg font-bold text-gray-900 dark:text-white">{{ stats?.pending ?? '—' }}</p>
         </div>
         <div class="rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 dark:border-gray-700 dark:bg-gray-800">
           <p class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ t('SigningDashboard.signed') }}</p>
-          <p class="text-lg font-bold text-gray-900 dark:text-white">{{ stats.signed }}</p>
+          <p class="text-lg font-bold text-gray-900 dark:text-white">{{ stats?.completed ?? '—' }}</p>
         </div>
       </div>
     </header>
@@ -398,7 +399,7 @@ onMounted(() => {
       <div v-else-if="error" class="flex flex-col items-center justify-center py-20">
         <AlertCircle class="w-12 h-12 text-red-400 mb-3" />
         <p class="text-red-600 font-medium">{{ error }}</p>
-        <button class="mt-4 px-4 py-2 text-sm bg-gray-100 hover:bg-gray-200 rounded-lg" @click="fetchRequests">
+        <button class="mt-4 px-4 py-2 text-sm bg-gray-100 hover:bg-gray-200 rounded-lg" @click="fetchRequests(currentPage)">
           {{ t('Avnac.retry') }}
         </button>
       </div>
@@ -439,14 +440,14 @@ onMounted(() => {
                 :key="filter.id"
                 class="rounded-md px-3 py-1.5 font-medium transition"
                 :class="activeFilter === filter.id ? 'bg-slate-950 text-white dark:bg-cyan-400 dark:text-slate-950' : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'"
-                @click="activeFilter = filter.id"
+                @click="selectFilter(filter.id)"
               >
                 {{ t(filter.label) }}
               </button>
             </div>
           </div>
 
-          <div v-if="requests.length === 0" class="flex flex-col items-center justify-center px-6 py-16 text-center">
+          <div v-if="requests.length === 0 && activeFilter === 'all'" class="flex flex-col items-center justify-center px-6 py-16 text-center">
             <span class="flex h-14 w-14 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800">
               <PenTool class="h-7 w-7 text-gray-400" />
             </span>
@@ -460,13 +461,13 @@ onMounted(() => {
             </button>
           </div>
 
-          <div v-else-if="filteredRequests.length === 0" class="px-5 py-12 text-center text-sm text-gray-500 dark:text-gray-400">
+          <div v-else-if="requests.length === 0" class="px-5 py-12 text-center text-sm text-gray-500 dark:text-gray-400">
             {{ activeFilter === 'signed' ? t('SigningDashboard.none_signed') : t('SigningDashboard.none_progress') }}
           </div>
 
           <div v-else class="divide-y divide-gray-100 dark:divide-gray-800">
         <div
-          v-for="req in filteredRequests"
+          v-for="req in requests"
           :key="req.id"
           class="group grid gap-3 px-4 py-4 transition hover:bg-gray-50 dark:hover:bg-gray-800/40 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:px-5"
         >
@@ -486,13 +487,14 @@ onMounted(() => {
               {{ t(getStatusConfig(req.status).label) }}
               </span>
               <span>{{ signerStatusSummary(req.signers) }}</span>
+              <span v-if="req.field_count != null">{{ t('SigningListInfo.fields', { count: req.field_count }) }}</span>
               <span>{{ formatDate(req.created_at) }}</span>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 sm:justify-end">
             <button
-              v-if="req.status === 'draft'"
+              v-if="req.status === 'draft' && req.editor_url"
               class="inline-flex items-center gap-1.5 rounded-lg bg-cyan-50 dark:bg-cyan-400/10 px-3 py-1.5 text-xs font-medium text-cyan-700 dark:text-cyan-300 hover:bg-cyan-100 dark:hover:bg-cyan-400/20 transition"
               @click="openEditor(req)"
             >
@@ -502,7 +504,7 @@ onMounted(() => {
             <button
               v-if="req.status === 'draft'"
               class="inline-flex items-center gap-1.5 rounded-lg bg-green-50 dark:bg-green-400/10 px-3 py-1.5 text-xs font-medium text-green-700 dark:text-green-300 hover:bg-green-100 dark:hover:bg-green-400/20 transition"
-              :disabled="isSigningSelf"
+              :disabled="isSigningSelf || !req.can_finalize"
               @click="signSelf(req)"
             >
               <Loader2 v-if="isSigningSelf" class="w-3.5 h-3.5 animate-spin" />
@@ -512,6 +514,7 @@ onMounted(() => {
             <button
               v-if="req.status === 'draft'"
               class="inline-flex items-center gap-1.5 rounded-lg bg-blue-50 dark:bg-blue-400/10 px-3 py-1.5 text-xs font-medium text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-400/20 transition"
+              :disabled="!req.can_finalize"
               @click="openSendDialog(req)"
             >
               <Send class="w-3.5 h-3.5" />
@@ -534,9 +537,10 @@ onMounted(() => {
               {{ t('SigningDashboard.sign') }}
             </button>
             <a
-              v-if="req.signed_document_url"
-              :href="req.signed_document_url"
+              v-if="req.download_url"
+              :href="req.download_url"
               target="_blank"
+              rel="noopener noreferrer"
               class="inline-flex items-center gap-1.5 rounded-lg bg-green-50 dark:bg-green-400/10 px-3 py-1.5 text-xs font-medium text-green-700 dark:text-green-300 hover:bg-green-100 dark:hover:bg-green-400/20 transition"
             >
               <Download class="w-3.5 h-3.5" />
@@ -551,6 +555,11 @@ onMounted(() => {
           </div>
         </div>
           </div>
+          <nav v-if="lastPage > 1" class="flex items-center justify-center gap-3 border-t border-gray-100 px-4 py-4" :aria-label="t('SigningListInfo.pagination')">
+            <button class="rounded-md border px-3 py-1.5 text-sm disabled:opacity-40" :disabled="currentPage <= 1 || isLoading" @click="fetchRequests(currentPage - 1)">{{ t('Commons.button.previous') }}</button>
+            <span class="text-sm text-gray-600">{{ currentPage }} / {{ lastPage }}</span>
+            <button class="rounded-md border px-3 py-1.5 text-sm disabled:opacity-40" :disabled="currentPage >= lastPage || isLoading" @click="fetchRequests(currentPage + 1)">{{ t('Commons.button.next') }}</button>
+          </nav>
         </section>
       </div>
     </div>

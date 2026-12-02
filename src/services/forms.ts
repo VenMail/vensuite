@@ -325,6 +325,22 @@ export const fetchResponses = async (
   return { data, meta };
 };
 
+export interface FormResponseAnalytics {
+  submitted_responses: number;
+  questions: Record<string, { answered: number; buckets: { value: string; count: number }[]; other: number }>;
+}
+
+/** Server aggregates every submitted response; it does not depend on the visible table page. */
+export const fetchResponseAnalytics = async (id: string, options?: RequestOptions): Promise<FormResponseAnalytics> => {
+  const response = await apiClient.get(`${BASE_PATH}/${id}/responses`, {
+    ...(withRequestOptions(options) ?? {}), params: { analytics: 1 },
+  });
+  if (!response.data?.data?.questions || typeof response.data.data.submitted_responses !== 'number') {
+    throw new Error('Invalid analytics response');
+  }
+  return response.data.data as FormResponseAnalytics;
+};
+
 export const fetchResponseDetail = async (
   formId: string,
   responseId: string,

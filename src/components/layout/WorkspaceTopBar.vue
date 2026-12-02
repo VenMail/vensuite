@@ -361,8 +361,8 @@
     </div>
 
     <!-- Desktop Layout -->
-    <div class="hidden lg:flex flex-row items-center gap-4 w-full">
-      <div class="flex flex-row items-center gap-4 flex-1 min-w-0">
+    <div class="hidden lg:flex flex-row flex-wrap items-center gap-4 w-full">
+      <div class="flex flex-row items-center gap-4 flex-1 min-w-[10rem]">
         <div v-if="showNavigation" class="flex items-center gap-2">
           <button
             class="inline-flex items-center justify-center h-8 w-8 rounded-md border transition-colors shrink-0"
@@ -436,7 +436,7 @@
         </Button>
       </div>
 
-      <div v-if="showDetails" class="flex flex-row items-center gap-4">
+      <div v-if="showDetails" class="flex flex-row flex-wrap items-center gap-4">
         <slot name="stats">
           <div v-if="stats?.length" class="flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-400">
             <template v-for="(stat, index) in stats" :key="stat.label">

@@ -625,7 +625,7 @@ test('prepares signing requests as real multipart form data', async ({ page }) =
   };
   const prepare = await captureMultipartRequest(
     page,
-    '**/api/v1/signing-requests/prepare',
+    '**/api/v1/suite/signing-requests/prepare',
     { data: preparedSigningRequest }
   );
 
@@ -649,12 +649,13 @@ test('prepares signing requests as real multipart form data', async ({ page }) =
     [0x25, 0x50, 0x44, 0x46],
     '"document":{}'
   );
+  expect(prepare.request!.postDataBuffer()!.toString('latin1')).toMatch(/name="send_email"\r\n\r\n0\r\n/);
   expect(result).toMatchObject({ id: REQUEST_ID, editor_token: EDITOR_TOKEN });
 });
 
 test('sends the customized invitation subject and message with the signing request', async ({ page }) => {
   let payload: Record<string, unknown> | null = null;
-  await page.route(`**/api/v1/signing-requests/${REQUEST_ID}/send`, async (route) => {
+  await page.route(`**/api/v1/suite/signing-requests/${REQUEST_ID}/send`, async (route) => {
     if (route.request().method() === 'OPTIONS') return fulfillPreflight(route);
     payload = route.request().postDataJSON();
     return fulfillJson(route, { data: { id: REQUEST_ID, status: 'pending' } });

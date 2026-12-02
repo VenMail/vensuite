@@ -62,18 +62,20 @@
     </button>
 
     <!-- Language menu -->
+    <Teleport to="body">
     <div
       v-if="open"
+      ref="menu"
       class="
-        absolute top-12 min-w-[220px]
+        fixed min-w-[220px]
         bg-white dark:bg-gray-800 rounded-lg
         border border-slate-200 dark:border-gray-600
         shadow-xl dark:shadow-gray-900/50
         overflow-hidden
-        z-50
+        z-[10000]
         animate-in fade-in slide-in-from-top-2 duration-200
-        right-0
       "
+      :style="menuStyle"
       @click.stop
     >
       <div class="px-4 py-2.5 bg-slate-50 dark:bg-gray-700 border-b border-slate-200 dark:border-gray-600">
@@ -105,11 +107,12 @@
         </button>
       </div>
     </div>
+    </Teleport>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, computed } from 'vue';
+import { ref, onMounted, onUnmounted, computed, nextTick } from 'vue';
 import { setLocale } from '@/i18n';
 import { languages } from '@/i18n/languages';
 import { useTranslation } from '@/composables/useTranslation';
@@ -122,12 +125,26 @@ const props = defineProps({
 });
 
 const root = ref(null);
+const menu = ref(null);
 const open = ref(false);
+const menuStyle = ref({});
 
 const { t, locale } = useTranslation();
 
-function toggle() {
+function positionMenu() {
+  if (!root.value || !open.value) return;
+  const rect = root.value.getBoundingClientRect();
+  const width = Math.min(220, window.innerWidth - 16);
+  const maxHeight = Math.min(window.innerHeight * 0.6, 448);
+  const top = rect.bottom + 8 + maxHeight <= window.innerHeight
+    ? rect.bottom + 8
+    : Math.max(8, rect.top - maxHeight - 8);
+  menuStyle.value = { top: `${top}px`, left: `${Math.max(8, Math.min(rect.right - width, window.innerWidth - width - 8))}px`, width: `${width}px`, minWidth: '0' };
+}
+
+async function toggle() {
   open.value = !open.value;
+  if (open.value) { positionMenu(); await nextTick(); positionMenu(); }
 }
 
 function set(lng) {
@@ -151,9 +168,23 @@ const currentLanguageShort = computed(() => {
 
 function onDocClick(e) {
   if (!root.value) return;
-  if (!root.value.contains(e.target)) open.value = false;
+  if (!root.value.contains(e.target) && !menu.value?.contains(e.target)) open.value = false;
 }
 
-onMounted(() => document.addEventListener('click', onDocClick));
-onUnmounted(() => document.removeEventListener('click', onDocClick));
+function onKeydown(e) {
+  if (e.key === 'Escape' && open.value) { open.value = false; root.value?.querySelector('button')?.focus(); }
+}
+
+onMounted(() => {
+  document.addEventListener('click', onDocClick);
+  document.addEventListener('keydown', onKeydown);
+  window.addEventListener('resize', positionMenu);
+  window.addEventListener('scroll', positionMenu, true);
+});
+onUnmounted(() => {
+  document.removeEventListener('click', onDocClick);
+  document.removeEventListener('keydown', onKeydown);
+  window.removeEventListener('resize', positionMenu);
+  window.removeEventListener('scroll', positionMenu, true);
+});
 </script>
