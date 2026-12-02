@@ -36,9 +36,9 @@
 
     <main v-if="accessDenied" class="slides-editor-body slides-editor-body--centered">
       <section class="slides-access-state" role="alert">
-        <h2>Presentation unavailable</h2>
-        <p>We could not open this presentation. It may have been moved, deleted, or your access may have changed.</p>
-        <button type="button" @click="goBack">Back to presentations</button>
+        <h2>{{ $t('SlidesExperience.unavailable') }}</h2>
+        <p>{{ $t('SlidesExperience.unavailable_detail') }}</p>
+        <button type="button" @click="goBack">{{ $t('SlidesExperience.back_to_presentations') }}</button>
       </section>
     </main>
 
@@ -64,11 +64,11 @@
     <!-- Chat Sidebar -->
     <div
       v-if="isChatOpen"
-      class="fixed right-0 top-0 h-full w-80 bg-white dark:bg-gray-800 border-l border-gray-200 dark:border-gray-700 shadow-lg z-50 flex flex-col"
+      class="slides-chat fixed top-0 h-full bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 shadow-lg z-50 flex flex-col"
     >
       <div class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
-        <h3 class="font-semibold text-gray-900 dark:text-gray-100">Chat</h3>
-        <Button @click="toggleChat" variant="ghost" size="sm">
+        <h3 class="font-semibold text-gray-900 dark:text-gray-100">{{ $t('SlidesExperience.chat') }}</h3>
+        <Button @click="toggleChat" variant="ghost" size="sm" :aria-label="$t('SlidesExperience.close_chat')">
           <XIcon class="h-4 w-4" />
         </Button>
       </div>
@@ -81,10 +81,10 @@
         >
           <div class="flex items-center gap-2">
             <div class="w-6 h-6 rounded-full bg-blue-500 text-white text-xs flex items-center justify-center">
-              {{ (message.user?.name || 'Unknown').charAt(0).toUpperCase() }}
+              {{ (message.user?.name || $t('SlidesExperience.unknown_user')).charAt(0).toUpperCase() }}
             </div>
             <span class="text-sm font-medium text-gray-900 dark:text-gray-100">
-              {{ message.user?.name || 'Unknown User' }}
+              {{ message.user?.name || $t('SlidesExperience.unknown_user') }}
             </span>
             <span class="text-xs text-gray-500 dark:text-gray-400">
               {{ formatDate(message.timestamp) }}
@@ -92,7 +92,7 @@
           </div>
 
           <div v-if="replyingTo?.id === message.replyTo" class="text-xs text-gray-500 dark:text-gray-400 mb-1">
-            Replying to {{ getReplyUserName(message.replyTo || '') }}: "{{ getReplyContent(message.replyTo || '') }}"
+            {{ $t('SlidesExperience.replying_to_message', { name: getReplyUserName(message.replyTo || ''), message: getReplyContent(message.replyTo || '') }) }}
           </div>
 
           <div class="text-sm text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 rounded-lg p-2">
@@ -100,7 +100,7 @@
           </div>
 
           <Button @click="replyToMessage(message)" variant="ghost" size="sm" class="text-xs">
-            Reply
+            {{ $t('SlidesExperience.reply') }}
           </Button>
         </div>
       </div>
@@ -108,8 +108,8 @@
       <div class="p-4 border-t border-gray-200 dark:border-gray-700">
         <div v-if="replyingTo" class="mb-2 p-2 bg-gray-100 dark:bg-gray-700 rounded text-xs">
           <div class="flex items-center justify-between">
-            <span>Replying to {{ replyingTo.user?.name }}</span>
-            <Button @click="cancelReply" variant="ghost" size="sm">
+            <span>{{ $t('SlidesExperience.replying_to', { name: replyingTo.user?.name || $t('SlidesExperience.unknown_user') }) }}</span>
+            <Button @click="cancelReply" variant="ghost" size="sm" :aria-label="$t('SlidesExperience.cancel_reply')">
               <XIcon class="h-3 w-3" />
             </Button>
           </div>
@@ -121,13 +121,14 @@
           @keydown="handleChatEnterKey"
           @input="adjustTextareaHeight"
           :style="{ height: textareaHeight }"
-          placeholder="Type a message..."
+          :placeholder="$t('SlidesExperience.message_placeholder')"
+          :aria-label="$t('SlidesExperience.message_placeholder')"
           class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           rows="1"
         />
 
         <Button @click="sendChatMessage" variant="default" size="sm" class="mt-2 w-full">
-          Send
+          {{ $t('SlidesExperience.send') }}
         </Button>
       </div>
     </div>
@@ -136,7 +137,7 @@
     <Dialog v-model:open="shareOpen">
       <DialogContent class="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Share Presentation</DialogTitle>
+          <DialogTitle>{{ $t('SlidesExperience.share_presentation') }}</DialogTitle>
         </DialogHeader>
 
         <ShareCard
@@ -156,15 +157,15 @@
       </DialogContent>
     </Dialog>
 
-    <div v-if="showTemplateDialog" class="template-dialog" role="dialog" aria-modal="true" aria-label="Choose deck template">
+    <div v-if="showTemplateDialog" class="template-dialog" role="dialog" aria-modal="true" :aria-label="$t('SlidesExperience.choose_template')">
       <div class="template-dialog__backdrop" @click="showTemplateDialog = false" />
       <section class="template-dialog__panel">
         <header class="template-dialog__header">
           <div>
-            <h2>Choose a deck template</h2>
-            <p>Start with a realistic slide structure, then edit every object on the canvas.</p>
+            <h2>{{ $t('SlidesExperience.choose_template') }}</h2>
+            <p>{{ $t('SlidesExperience.template_detail') }}</p>
           </div>
-          <button class="template-dialog__close" type="button" aria-label="Close" @click="showTemplateDialog = false">
+          <button class="template-dialog__close" type="button" :aria-label="$t('SlidesExperience.close')" @click="showTemplateDialog = false">
             <span aria-hidden="true">x</span>
           </button>
         </header>
@@ -190,9 +191,9 @@
               </span>
             </span>
             <span class="template-card__body">
-              <span class="template-card__title">{{ template.title }}</span>
-              <span class="template-card__description">{{ template.description }}</span>
-              <span class="template-card__meta">{{ template.slides }}</span>
+              <span class="template-card__title">{{ $t(`SlidesExperience.${template.theme}_title`) }}</span>
+              <span class="template-card__description">{{ $t(`SlidesExperience.${template.theme}_description`) }}</span>
+              <span class="template-card__meta">{{ $t(template.theme === 'blank' ? 'SlidesExperience.one_slide' : 'SlidesExperience.eight_slides') }}</span>
             </span>
           </button>
         </div>
@@ -203,6 +204,7 @@
 
 <script lang="ts" setup>
 import { ref, onMounted, onBeforeUnmount, computed } from 'vue'
+import { t } from '@/i18n'
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 import { useFileStore } from '@/store/files'
 import { toast } from '@/composables/useToast'
@@ -450,7 +452,7 @@ async function persistDeck(): Promise<boolean> {
     return !hasUnsaved.value
   } catch {
     hasUnsaved.value = true
-    toast.error('Could not sync presentation. Your changes are not yet saved to the server.')
+    toast.error(t('SlidesExperience.sync_failed'))
     return false
   } finally {
     isSaving.value = false
@@ -473,7 +475,7 @@ async function handleManualSave() {
     }
   }
   const ok = await persistDeck()
-  if (ok) toast.success('Saved')
+  if (ok) toast.success(t('SlidesExperience.saved'))
 }
 
 function onEditorReady() {
@@ -634,10 +636,10 @@ async function handleChangePrivacy(newPrivacy: number) {
   privacyType.value = newPrivacy
   try {
     await patchFile({ privacy_type: newPrivacy })
-    toast.success(`Privacy updated to ${newPrivacy === 7 ? 'Private' : 'Public'}`)
+    toast.success(t(newPrivacy === 7 ? 'SlidesExperience.privacy_private' : 'SlidesExperience.privacy_public'))
   } catch (e) {
     privacyType.value = prev
-    toast.error('Failed to update privacy')
+    toast.error(t('SlidesExperience.privacy_failed'))
   }
 }
 
@@ -651,10 +653,10 @@ async function handleUpdateMember(payload: {email: string, shareLevel: ShareLeve
   }
   try {
     await patchFile({ sharing_info: serializeSharingInfoString(membersToSharingMembers()) })
-    toast.success('Member permissions updated')
+    toast.success(t('SlidesExperience.member_updated'))
   } catch (e) {
     await loadSharingData()
-    toast.error('Failed to update member')
+    toast.error(t('SlidesExperience.member_update_failed'))
   }
 }
 
@@ -664,17 +666,17 @@ async function handleRemoveMember(payload: {email: string}) {
   shareMembers.value = shareMembers.value.filter(m => m.email !== payload.email)
   try {
     await patchFile({ sharing_info: serializeSharingInfoString(membersToSharingMembers()) })
-    toast.success('Member removed')
+    toast.success(t('SlidesExperience.member_removed'))
   } catch (e) {
     shareMembers.value = previous
-    toast.error('Failed to remove member')
+    toast.error(t('SlidesExperience.member_remove_failed'))
   }
 }
 
 async function handleInvite(payload: {email: string, shareLevel: ShareLevel, label: ShareLevelLabel, note?: string}) {
   if (!canEditDeck.value) return
   if (shareMembers.value.some(m => m.email === payload.email)) {
-    toast.error('This person already has access')
+    toast.error(t('SlidesExperience.already_has_access'))
     return
   }
   const newMember = {
@@ -686,16 +688,16 @@ async function handleInvite(payload: {email: string, shareLevel: ShareLevel, lab
   shareMembers.value.push(newMember)
   try {
     await patchFile({ sharing_info: serializeSharingInfoString(membersToSharingMembers()) })
-    toast.success(`Invitation sent to ${payload.email}`)
+    toast.success(t('SlidesExperience.invitation_sent', { email: payload.email }))
   } catch (e) {
     shareMembers.value = shareMembers.value.filter(m => m.email !== payload.email)
-    toast.error('Failed to invite member')
+    toast.error(t('SlidesExperience.invitation_failed'))
   }
 }
 
 function copyShareLink() {
   navigator.clipboard.writeText(shareLink.value)
-  toast.success('Link copied to clipboard')
+  toast.success(t('SlidesExperience.link_copied'))
 }
 
 async function goBack() {
@@ -729,7 +731,7 @@ async function startNewDeckFromTemplate(theme: AvnacDeckTheme) {
   await router.replace('/slides/new')
   avnacRef.value?.setSlides(slides)
   hasUnsaved.value = true
-  if (await persistDeck()) toast.success('Template deck created')
+  if (await persistDeck()) toast.success(t('SlidesExperience.template_created'))
 }
 
 function onPresent() {
@@ -754,7 +756,7 @@ onBeforeRouteLeave(async () => {
   if (!hasPendingEditableChanges()) return true
   const saved = await persistDeck()
   if (saved) return true
-  return window.confirm('Presentation changes could not be saved. Leave this page anyway?')
+  return window.confirm(t('SlidesExperience.unsaved_confirm'))
 })
 
 onMounted(async () => {
@@ -831,6 +833,7 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+.slides-chat { inset-inline-end: 0; width: min(20rem, 100vw); border-inline-start-width: 1px; }
 .slides-editor-shell {
   width: 100%;
   height: 100%;
@@ -987,7 +990,7 @@ onBeforeUnmount(() => {
   border-radius: 8px;
   background: #ffffff;
   color: #111827;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   color-scheme: light;
 }

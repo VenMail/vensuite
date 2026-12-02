@@ -1,0 +1,93 @@
+{
+  "Commons": {
+    "alt": {
+      "preview": "पूर्वावलोकन"
+    },
+    "aria_label": {
+      "share_form": "फ़ॉर्म साझा करें"
+    },
+    "button": {
+      "self_host": "स्वयं होस्ट करें",
+      "webhooks": "वेबहुक"
+    },
+    "text": {
+      "active": "सक्रिय",
+      "auto": "स्वचालित",
+      "completed": "पूरा हुआ",
+      "contacts": "संपर्क",
+      "date": "तारीख",
+      "delete": "हटाएँ",
+      "draft": "ड्राफ़्ट",
+      "edit": "संपादित करें",
+      "export": "निर्यात करें",
+      "inline": "साथ-साथ",
+      "just_now": "अभी",
+      "line_height": "पंक्ति की ऊँचाई",
+      "none_2": "कोई नहीं",
+      "order_form": "ऑर्डर फ़ॉर्म",
+      "other": "अन्य",
+      "saving": "सहेजा जा रहा है...",
+      "search": "खोजें",
+      "select_file": "फ़ाइल चुनें",
+      "title": "शीर्षक",
+      "untitled_form": "बिना शीर्षक का फ़ॉर्म"
+    }
+  },
+  "Components": {
+    "Forms": {
+      "text": {
+        "pick_a_template_or": "टेम्पलेट चुनें या खाली से शुरू करें"
+      }
+    },
+    "Loader": {
+      "text": {
+        "loading": "लोड हो रहा है..."
+      }
+    }
+  },
+  "Composables": {
+    "UseFileOperations": {
+      "toast": {
+        "link_copied_to_clipboard": "लिंक क्लिपबोर्ड पर कॉपी किया गया"
+      }
+    },
+    "UseMobileFileManager": {
+      "toast": {
+        "link_copied_to_clipboard": "लिंक क्लिपबोर्ड पर कॉपी किया गया"
+      }
+    }
+  },
+  "Store": {
+    "FormSettings": {
+      "heading": {
+        "thank_you": "धन्यवाद!"
+      }
+    }
+  },
+  "Views": {
+    "Bin": {
+      "button": {
+        "login_with_venmail": "Venmail से लॉग इन करें"
+      }
+    },
+    "FormBuilder": {
+      "heading": {
+        "start_building_your_form": "अपना फ़ॉर्म बनाना शुरू करें"
+      },
+      "text": {
+        "add_a_question": "प्रश्न जोड़ें"
+      }
+    },
+    "OauthCallback": {
+      "link": {
+        "cookie_ccpa_preferences": "कुकी और CCPA प्राथमिकताएँ",
+        "privacy_terms": "गोपनीयता और शर्तें"
+      }
+    }
+  },
+  "commons": {
+    "text": {
+      "loading_form": "फ़ॉर्म लोड हो रहा है…"
+    }
+  }
+}

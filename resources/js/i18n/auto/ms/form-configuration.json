@@ -1,0 +1,38 @@
+{
+  "Forms": {
+    "FormConfigWizardSimple": {
+      "text": {
+        "accept_payments_via_stripe": "Terima pembayaran melalui Stripe",
+        "aggregated_statistics_and_charts": "Statistik dan carta terkumpul",
+        "all_questions_on_one": "Semua soalan pada satu halaman boleh tatal",
+        "choose_how_labels_should": "Pilih cara label dijajarkan dengan input.",
+        "choose_the_best_experience": "Pilih pengalaman terbaik untuk responden anda",
+        "choose_your_preferred_response": "Pilih format paparan respons pilihan anda",
+        "clean_and_bright_interface": "Antara muka bersih dan cerah",
+        "control_how_much_breathing": "Kawal ruang yang digunakan oleh setiap medan.",
+        "display_your_brand_logo": "Paparkan logo jenama anda di bahagian atas borang",
+        "easy_on_the_eyes": "Selesa untuk mata",
+        "enable_payment_processing_for": "Aktifkan pemprosesan pembayaran untuk borang anda",
+        "friendly_and_approachable": "Mesra dan mudah didekati",
+        "how_should_your_form": "Bagaimanakah borang anda harus dipaparkan kepada responden?",
+        "integrate_with_other_tools": "Integrasikan dengan alat lain",
+        "just_store_responses": "Simpan respons sahaja",
+        "keep_it_simple": "Ringkaskan",
+        "labels_sit_above_each": "Label berada di atas setiap medan untuk kejelasan maksimum.",
+        "match_system_preference": "Ikuti pilihan sistem",
+        "modern_and_clean": "Moden dan bersih",
+        "one_question_at_a": "Satu soalan pada satu masa dengan butang seterusnya/sebelumnya",
+        "place_labels_beside_inputs": "Letakkan label di sebelah input untuk susun atur yang lebih padat.",
+        "professional_and_readable": "Profesional dan mudah dibaca",
+        "reduce_spacing_to_fit": "Kurangkan jarak untuk memuatkan lebih banyak medan pada skrin.",
+        "review_responses_one_at": "Semak respons satu demi satu",
+        "select_the_typography_for": "Pilih tipografi untuk borang anda",
+        "send_form_submissions_to": "Hantar penyerahan borang ke titik akhir webhook anda",
+        "show_logo_in_form": "Tunjukkan logo pada pengepala borang",
+        "spreadsheet_like_view_of": "Paparan semua respons seperti hamparan",
+        "standard_spacing_that_balances": "Jarak standard yang mengimbangi kebolehbacaan dan ruang.",
+        "this_is_a_free": "Ini ialah borang percuma"
+      }
+    }
+  }
+}

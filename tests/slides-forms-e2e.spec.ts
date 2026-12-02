@@ -318,3 +318,17 @@ test('a locally created deck moves to its server URL after recovery', async ({ p
   await expect(page.locator('.stb-status')).toHaveText('Saved')
   expect(creates).toBe(2)
 })
+
+test('slide toolbar translates menus for Arabic', async ({ page }) => {
+  await page.addInitScript(() => { localStorage.clear(); localStorage.setItem('venAuthToken', 'test-token'); localStorage.setItem('app-locale', 'ar') })
+  await page.routeWebSocket(/^wss:\/\/w\.venmail\.io:8443/, socket => socket.onMessage(() => undefined))
+  await page.route('**/api/**', async route => {
+    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors })
+    if (new URL(route.request().url()).pathname.endsWith('/app-files/123')) return json(route, { id: '123', title: 'Test deck', file_type: 'pptx', can_edit: true, content: JSON.stringify({ title: 'Test deck', slides: [slide('First slide')], notes: [''] }) })
+    return json(route, [])
+  })
+  await page.goto('/slides/123', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
+  await page.getByRole('button', { name: 'ملف', exact: true }).click({ timeout: 30000 })
+  await expect(page.getByRole('button', { name: 'عرض جديد', exact: true })).toBeVisible()
+})

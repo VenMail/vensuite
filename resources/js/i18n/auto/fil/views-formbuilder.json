@@ -1,0 +1,48 @@
+{
+  "Views": {
+    "FormBuilder": {
+      "button": {
+        "add_first_question": "Idagdag ang unang tanong",
+        "back_to_share_link": "Bumalik sa link para sa pagbabahagi",
+        "copy_editor_link": "Kopyahin ang link ng editor",
+        "generate_with_ai": "Gumawa gamit ang AI",
+        "set_up_webhooks": "I-set up ang mga webhook",
+        "skip_for_now": "Laktawan muna"
+      },
+      "heading": {
+        "choose_a_footer_image": "Pumili ng footer image",
+        "choose_a_logo": "Pumili ng logo",
+        "choose_who_in_your": "Piliin kung sino sa workspace ang maaaring magbukas o mag-edit ng form na ito.",
+        "configure_webhook_endpoints": "I-configure ang mga webhook endpoint",
+        "embed_your_form_or": "I-embed ang iyong form o magsumite ng mga entry gamit ang pampublikong insert API.",
+        "generate_with_ai": "Gumawa gamit ang AI",
+        "how_it_works": "Paano ito gumagana",
+        "send_the_live_form": "Ipadala ang link ng live na form at kontrolin kung sino ang maaaring tumugon.",
+        "start_building_your_form": "Simulan ang paggawa ng iyong form",
+        "when_do_webhooks_fire": "Kailan tumatakbo ang mga webhook?"
+      },
+      "label": {
+        "amount_to_charge": "Halagang sisingilin",
+        "stripe_account_id": "Stripe account ID",
+        "stripe_publishable_key": "Publishable key ng Stripe"
+      },
+      "text": {
+        "add_a_question": "Magdagdag ng tanong",
+        "add_questions_customize_fields": "Magdagdag ng mga tanong, i-customize ang mga field, at gumawa ng form na angkop sa iyong mga pangangailangan.",
+        "any_custom_events_you": "Anumang custom na event na itatakda mo",
+        "anyone_with_the_link": "Maaaring tumugon ang sinumang may link.",
+        "collaborators_workspace_access": "Mga katuwang at access sa workspace",
+        "failed_to_publish_form_2": "Hindi nai-publish ang form",
+        "manage_who_in_your": "Pamahalaan kung sino sa workspace ang maaaring magbukas at mag-edit ng form na ito.",
+        "payment_succeeded_or_failed": "Nagtagumpay o nabigo ang pagbabayad",
+        "payments_can_be_configured": "Maaaring i-configure ang mga pagbabayad mula $1 hanggang $100.",
+        "provide_a_secure_https": "Magbigay ng ligtas na HTTPS endpoint at magpapadala kami ng signed payload sa pamamagitan ng POST tuwing mangyayari ang mga napiling event. Maaari mong i-pause ang pagpapadala anumang oras.",
+        "publishing_form_to_generate": "Pini-publish ang form upang gumawa ng link na maibabahagi…",
+        "send_form_responses_and": "Ipadala ang mga tugon sa form at mga event ng pagbabayad sa iyong mga system nang real time.",
+        "use_my_own_stripe": "Gamitin ang sarili kong Stripe account",
+        "use_platform_account": "Gamitin ang account ng platform",
+        "why_webhooks": "Bakit mga webhook?"
+      }
+    }
+  }
+}

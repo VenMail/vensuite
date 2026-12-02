@@ -1,0 +1,155 @@
+{
+  "Views": {
+    "Bin": {
+      "heading": {
+        "delete_selected_items_permanently": "தேர்ந்தெடுத்த உருப்படிகளை நிரந்தரமாக நீக்கவா?",
+        "empty_bin": "குப்பைத்தொட்டியைக் காலிசெய்யவா?",
+        "no_items_found": "உருப்படிகள் எதுவும் இல்லை",
+        "no_matching_items_found": "பொருந்தும் உருப்படிகள் இல்லை",
+        "restore_selected_items": "தேர்ந்தெடுத்த உருப்படிகளை மீட்டெடுக்கவா?",
+        "trash_is_empty": "குப்பைத்தொட்டி காலியாக உள்ளது",
+        "welcome_to_venmail_file": "Venmail கோப்பு மேலாளருக்கு வரவேற்கிறோம்"
+      },
+      "text": {
+        "deleted_files_will_appear": "நீக்கப்பட்ட கோப்புகள் இங்கே தோன்றும்; அவற்றை மீட்டெடுக்கலாம் அல்லது நிரந்தரமாக நீக்கலாம்.",
+        "login_to_access_your": "குப்பைத்தொட்டியை அணுகவும் நீக்கிய கோப்புகளை நிர்வகிக்கவும் உள்நுழையவும்.",
+        "preparing_your_deleted_items": "நீக்கப்பட்ட உருப்படிகள் தயாராகின்றன…",
+        "sort_by_date_newest": "தேதியின்படி வரிசைப்படுத்து (புதியவை)",
+        "sort_by_date_oldest": "தேதியின்படி வரிசைப்படுத்து (பழையவை)",
+        "sort_by_name": "பெயரின்படி வரிசைப்படுத்து",
+        "sort_by_size": "அளவின்படி வரிசைப்படுத்து",
+        "sort_by_type": "வகையின்படி வரிசைப்படுத்து",
+        "try_adjusting_your_search": "குறிப்பிட்ட உருப்படிகளைக் கண்டறியத் தேடல் அல்லது வடிப்பான்களை மாற்றவும்."
+      }
+    },
+    "DocsEditor": {
+      "button": {
+        "keep_local_version": "உள்ளூர் பதிப்பை வைத்திரு",
+        "keep_online_version": "இணையப் பதிப்பை வைத்திரு"
+      },
+      "heading": {
+        "content_versions_differ": "உள்ளடக்கப் பதிப்புகள் வேறுபடுகின்றன"
+      },
+      "link": {
+        "open_direct_link": "நேரடி இணைப்பைத் திற"
+      },
+      "text": {
+        "add_headings_to_see": "அவுட்லைனைக் காணத் தலைப்புகளைச் சேர்க்கவும்",
+        "docx_exported_successfully": "DOCX வெற்றிகரமாக ஏற்றுமதி செய்யப்பட்டது.",
+        "failed_to_export_docx": "DOCX ஏற்றுமதி செய்ய முடியவில்லை.",
+        "no_headings_found": "தலைப்புகள் எதுவும் இல்லை",
+        "no_messages_yet": "இன்னும் செய்திகள் இல்லை.",
+        "preview_local_version": "உள்ளூர் பதிப்பு முன்னோட்டம்",
+        "preview_online_version": "இணையப் பதிப்பு முன்னோட்டம்",
+        "preview_unavailable": "முன்னோட்டம் கிடைக்கவில்லை.",
+        "start_a_conversation_with": "உங்கள் ஒத்துழைப்பாளர்களுடன் உரையாடலைத் தொடங்குங்கள்.",
+        "you_dont_have_access": "இந்த ஆவணத்தை அணுக உங்களுக்கு அனுமதி இல்லை. உரிமையாளரிடம் அணுகலைக் கோர உங்கள் மின்னஞ்சலை உள்ளிடவும்."
+      }
+    },
+    "Documents": {
+      "heading": {
+        "create_new_document": "புதிய ஆவணத்தை உருவாக்கு",
+        "no_documents_found": "ஆவணங்கள் எதுவும் இல்லை",
+        "start_a_new_document": "புதிய ஆவணத்தைத் தொடங்கு"
+      },
+      "text": {
+        "choose_a_template_or_start_blank": "வார்ப்புருவைத் தேர்ந்தெடுக்கவும் அல்லது வெற்றாகத் தொடங்கவும்",
+        "get_started_by_creating": "புதிய ஆவணத்தை உருவாக்கி அல்லது ஏற்கனவே உள்ளதைப் பதிவேற்றித் தொடங்குங்கள்."
+      }
+    },
+    "FilePicker": {
+      "heading": {
+        "no_files_found": "கோப்புகள் எதுவும் இல்லை"
+      },
+      "text": {
+        "try_adjusting_your_search": "உங்கள் தேடல் அல்லது வடிப்பான்களை மாற்றி முயற்சிக்கவும்."
+      }
+    },
+    "Home": {
+      "heading": {
+        "choose_a_template": "வார்ப்புருவைத் தேர்ந்தெடு",
+        "create_in_workspace": "பணியிடத்தில் உருவாக்கு",
+        "no_files_found": "கோப்புகள் எதுவும் இல்லை",
+        "no_matching_files_found": "பொருந்தும் கோப்புகள் இல்லை"
+      },
+      "link": {
+        "back_to_venmail": "Venmail க்குத் திரும்பு"
+      },
+      "text": {
+        "attachment_import_failed": "இணைப்பை இறக்குமதி செய்ய முடியவில்லை",
+        "attachment_import_importing": "இணைப்பு இறக்குமதி செய்யப்படுகிறது...",
+        "attachment_import_opening_document": "ஆவணம் திறக்கப்படுகிறது...",
+        "attachment_import_preparing_document": "ஆவணம் தயாராகிறது...",
+        "get_started_by_creating": "புதிய கோப்பை உருவாக்கி அல்லது ஏற்கனவே உள்ளதைப் பதிவேற்றித் தொடங்குங்கள்.",
+        "loading_your_files": "உங்கள் கோப்புகள் ஏற்றப்படுகின்றன...",
+        "no_items_available_in": "இந்த வகையில் உருப்படிகள் இல்லை.",
+        "try_adjusting_your_search": "உங்கள் தேடல் அல்லது வடிப்பான்களை மாற்றி முயற்சிக்கவும்."
+      }
+    },
+    "MediaViewer": {
+      "heading": {
+        "request_access_to_this": "இந்தக் கோப்பிற்கான அணுகலைக் கோரவும்"
+      },
+      "link": {
+        "download_open_original": "பதிவிறக்கு / அசலைத் திற"
+      },
+      "text": {
+        "cannot_preview_this_file": "இந்த வகைக் கோப்பை முன்னோட்டமிட முடியாது.",
+        "sending": "அனுப்பப்படுகிறது...",
+        "this_file_is_private": "இது தனிப்பட்ட கோப்பு. உரிமையாளரிடம் அணுகலைக் கோர உங்கள் மின்னஞ்சலை உள்ளிடவும்."
+      }
+    },
+    "OauthCallback": {
+      "button": {
+        "return_to_login": "உள்நுழைவுக்குத் திரும்பு"
+      },
+      "heading": {
+        "completing_authentication": "அங்கீகாரம் நிறைவு செய்யப்படுகிறது",
+        "oops_login_failed": "உள்நுழைவு தோல்வியடைந்தது"
+      },
+      "text": {
+        "securely_connecting_to_venmail": "Venmail சேவைகளுடன் பாதுகாப்பாக இணைக்கப்படுகிறது...",
+        "we_re_sorry_an": "எதிர்பாராத பிழையால் உள்நுழைய முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
+      }
+    },
+    "SheetEditor": {
+      "heading": {
+        "request_access_to_this": "இந்தத் தாளுக்கான அணுகலைக் கோரவும்",
+        "this_spreadsheet_is_large": "இந்த விரிதாள் பெரியது"
+      },
+      "text": {
+        "sending": "அனுப்பப்படுகிறது...",
+        "the_file_is_too": "இணையத்தில் முன்னோட்டமிட இந்தக் கோப்பு மிகப் பெரியது. உள்ளூரில் பார்க்க அதைப் பதிவிறக்கலாம்.",
+        "this_sheet_is_private": "இந்தத் தாள் தனிப்பட்டது. உரிமையாளரிடம் அணுகலைக் கோர உங்கள் மின்னஞ்சலை உள்ளிடவும்."
+      }
+    },
+    "Sheets": {
+      "heading": {
+        "create_new_spreadsheet": "புதிய விரிதாளை உருவாக்கு",
+        "no_spreadsheets_found": "விரிதாள்கள் எதுவும் இல்லை",
+        "start_a_new_spreadsheet": "புதிய விரிதாளைத் தொடங்கு"
+      },
+      "text": {
+        "get_started_by_creating": "உருவாக்கித் தொடங்குங்கள்",
+        "pick_a_template_or_start_blank": "வார்ப்புருவைத் தேர்ந்தெடுக்கவும் அல்லது வெற்றாகத் தொடங்கவும்"
+      }
+    },
+    "Sidebar": {
+      "heading": {
+        "choose_a_template": "வார்ப்புருவைத் தேர்ந்தெடு"
+      }
+    },
+    "button": {
+      "try_it_on_venmail": "Venmail இல் முயற்சிக்கவும்"
+    },
+    "heading": {
+      "choose_your_path": "உங்கள் பாதையைத் தேர்ந்தெடுங்கள்",
+      "create_new_presentation": "புதிய விளக்கக்காட்சியை உருவாக்கு",
+      "everything_you_need_to": "வேலையை முடிக்கத் தேவையான அனைத்தும்",
+      "no_presentations_found": "விளக்கக்காட்சிகள் எதுவும் இல்லை",
+      "ready_to_take_control": "உங்கள் உற்பத்தித்திறனைக் கட்டுப்படுத்தத் தயாரா?",
+      "try_it_on_venmail": "Venmail இல் முயற்சிக்கவும்",
+      "why_choose_venmail_drive": "ஏன் Venmail Drive ஐத் தேர்ந்தெடுக்க வேண்டும்?"
+    }
+  }
+}

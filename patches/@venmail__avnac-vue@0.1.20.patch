@@ -1,5 +1,5 @@
 diff --git a/src/components/canvas/CanvasEditor.vue b/src/components/canvas/CanvasEditor.vue
-index ee40358a46989d682401655e55f873cc6e9c2688..cb918c22ee745579061727b677e1c5bb46f27ee9 100644
+index ee40358a46989d682401655e55f873cc6e9c2688..2d708ed16006dd9226cbb9f3a79db76c1595898f 100644
 --- a/src/components/canvas/CanvasEditor.vue
 +++ b/src/components/canvas/CanvasEditor.vue
 @@ -320,8 +320,8 @@ watch(() => canvasStore.ready, async (ready) => {
@@ -13,11 +13,787 @@ index ee40358a46989d682401655e55f873cc6e9c2688..cb918c22ee745579061727b677e1c5bb
        fill:         (tb.fill         ?? '#262626') as string,
        scaleX:       (tb.scaleX       ?? 1)        as number,
        scaleY:       (tb.scaleY       ?? 1)        as number,
+diff --git a/src/components/charts/ChartColorScheme.vue b/src/components/charts/ChartColorScheme.vue
+index 646983cb2e119fefc9353b9b2ede02b41bedd30d..6befd2f1c40fe5a478d28e302f88cad7e83123d0 100644
+--- a/src/components/charts/ChartColorScheme.vue
++++ b/src/components/charts/ChartColorScheme.vue
+@@ -5,7 +5,7 @@
+         v-for="(scheme, i) in PRESETS"
+         :key="i"
+         class="preset-btn"
+-        :title="scheme.name"
++        :title="avnac(`scheme_${scheme.name.toLowerCase()}`, scheme.name)"
+         @click="$emit('change', scheme.colors)"
+       >
+         <span
+@@ -20,6 +20,8 @@
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ defineEmits<{ change: [colors: string[]] }>()
+ 
+ const PRESETS = [
+diff --git a/src/components/charts/ChartDataDialog.vue b/src/components/charts/ChartDataDialog.vue
+index 52025864fcef015b461eb9e7fdd7a5668b49d301..dc2f7ed78d7426778c89d0012a85da56b23abd71 100644
+--- a/src/components/charts/ChartDataDialog.vue
++++ b/src/components/charts/ChartDataDialog.vue
+@@ -2,10 +2,10 @@
+   <Teleport to="body">
+     <Transition name="cdd-fade">
+       <div v-if="store.editingChartId !== null" class="cdd-backdrop" @click.self="onCancel">
+-        <div class="cdd-card" role="dialog" aria-modal="true" aria-label="Edit chart data">
++        <div class="cdd-card" role="dialog" aria-modal="true" :aria-label="avnac('edit_chart_data', 'Edit chart data')">
+           <div class="cdd-header">
+-            <span class="cdd-title">Edit chart data</span>
+-            <button class="cdd-close" title="Close" @click="onCancel">
++            <span class="cdd-title">{{ avnac('edit_chart_data', 'Edit chart data') }}</span>
++            <button class="cdd-close" :title="avnac('close', 'Close')" @click="onCancel">
+               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                 <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+               </svg>
+@@ -21,8 +21,8 @@
+           </div>
+ 
+           <div class="cdd-footer">
+-            <button class="cdd-btn cdd-cancel" @click="onCancel">Cancel</button>
+-            <button class="cdd-btn cdd-save" @click="onSave">Save</button>
++            <button class="cdd-btn cdd-cancel" @click="onCancel">{{ avnac('cancel', 'Cancel') }}</button>
++            <button class="cdd-btn cdd-save" @click="onSave">{{ avnac('save', 'Save') }}</button>
+           </div>
+         </div>
+       </div>
+@@ -31,6 +31,8 @@
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import { ref, watch } from 'vue'
+ import { useChartsStore } from '#/stores/charts'
+ import ChartDataEditor from './ChartDataEditor.vue'
+diff --git a/src/components/charts/ChartDataEditor.vue b/src/components/charts/ChartDataEditor.vue
+index 18368a623ad7cc59b81e9a0869d840f9246a1eab..ab3b8a5ea6d87884401279389e76850c2d5ae99d 100644
+--- a/src/components/charts/ChartDataEditor.vue
++++ b/src/components/charts/ChartDataEditor.vue
+@@ -1,7 +1,7 @@
+ <template>
+   <div class="chart-data-editor">
+     <div class="editor-section">
+-      <div class="section-label">Chart type</div>
++      <div class="section-label">{{ avnac('chart_type', 'Chart type') }}</div>
+       <ChartTypeSelector
+         :model-value="value.type"
+         @update:model-value="patch({ type: $event })"
+@@ -9,7 +9,7 @@
+     </div>
+ 
+     <div class="editor-section">
+-      <div class="section-label">Data</div>
++      <div class="section-label">{{ avnac('data', 'Data') }}</div>
+       <ChartDataGrid
+         :labels="value.labels"
+         :series="value.series"
+@@ -19,7 +19,7 @@
+     </div>
+ 
+     <div class="editor-section">
+-      <div class="section-label">Color scheme</div>
++      <div class="section-label">{{ avnac('color_scheme', 'Color scheme') }}</div>
+       <ChartColorScheme @change="patch({ options: { ...value.options, colorScheme: $event } })" />
+     </div>
+ 
+@@ -30,7 +30,7 @@
+           :checked="value.options.showLegend"
+           @change="patch({ options: { ...value.options, showLegend: !value.options.showLegend } })"
+         />
+-        Show legend
++        {{ avnac('show_legend', 'Show legend') }}
+       </label>
+       <label class="option-toggle">
+         <input
+@@ -38,13 +38,15 @@
+           :checked="value.options.showDataLabels"
+           @change="patch({ options: { ...value.options, showDataLabels: !value.options.showDataLabels } })"
+         />
+-        Show values
++        {{ avnac('show_values', 'Show values') }}
+       </label>
+     </div>
+   </div>
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import type { AvnacChartData } from '#/lib/avnac-chart-data'
+ import ChartTypeSelector from './ChartTypeSelector.vue'
+ import ChartDataGrid from './ChartDataGrid.vue'
+diff --git a/src/components/charts/ChartDataGrid.vue b/src/components/charts/ChartDataGrid.vue
+index 97d3c444adf6853f8e837d8688a097a1648ca3b7..5f41c3a6068420a6a73edb5029837edcc2619190 100644
+--- a/src/components/charts/ChartDataGrid.vue
++++ b/src/components/charts/ChartDataGrid.vue
+@@ -13,7 +13,7 @@
+           :value="s.name"
+           @input="onSeriesName(si, ($event.target as HTMLInputElement).value)"
+         />
+-        <button class="del-btn" title="Remove series" @click="removeSeries(si)">×</button>
++        <button class="del-btn" :title="avnac('remove_series', 'Remove series')" @click="removeSeries(si)">×</button>
+       </div>
+       <button class="add-btn" @click="addSeries">+</button>
+     </div>
+@@ -31,7 +31,7 @@
+           @focus="focusCell = { row: ri, col: -1 }"
+           @input="onLabelChange(ri, ($event.target as HTMLInputElement).value)"
+         />
+-        <button class="del-btn" title="Remove row" @click="removeRow(ri)">×</button>
++        <button class="del-btn" :title="avnac('remove_row', 'Remove row')" @click="removeRow(ri)">×</button>
+       </div>
+       <div
+         v-for="(s, si) in series"
+@@ -48,11 +48,13 @@
+       </div>
+     </div>
+ 
+-    <button class="add-row-btn" @click="addRow">+ Add row</button>
++    <button class="add-row-btn" @click="addRow">+ {{ avnac('add_row', 'Add row') }}</button>
+   </div>
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import { ref } from 'vue'
+ import type { AvnacChartSeries } from '#/lib/avnac-chart-data'
+ 
+@@ -93,7 +95,7 @@ function onValueChange(ri: number, si: number, raw: string) {
+ 
+ function addSeries() {
+   const updated = [...props.series, {
+-    name: `Series ${props.series.length + 1}`,
++    name: avnac('series_number', 'Series {number}', { number: props.series.length + 1 }),
+     data: props.labels.map(() => Math.round(Math.random() * 80 + 10)),
+   }]
+   emit('update:series', updated)
+@@ -104,7 +106,7 @@ function removeSeries(si: number) {
+ }
+ 
+ function addRow() {
+-  emit('update:labels', [...props.labels, `Item ${props.labels.length + 1}`])
++  emit('update:labels', [...props.labels, avnac('item_number', 'Item {number}', { number: props.labels.length + 1 })])
+   emit('update:series', props.series.map(s => ({ ...s, data: [...s.data, 0] })))
+ }
+ 
+@@ -155,7 +157,7 @@ function onGridPaste(e: ClipboardEvent) {
+       // Expand series if needed
+       while (newSeries.length <= absCol) {
+         newSeries.push({
+-          name: `Series ${newSeries.length + 1}`,
++          name: avnac('series_number', 'Series {number}', { number: newSeries.length + 1 }),
+           data: newLabels.map(() => 0),
+         })
+       }
+diff --git a/src/components/charts/ChartDataPanel.vue b/src/components/charts/ChartDataPanel.vue
+index 0441c8f313db384ae8d9189adb01af6707f0edd0..4f11b3a26b5ad1b201e424917d59e24ed6031973 100644
+--- a/src/components/charts/ChartDataPanel.vue
++++ b/src/components/charts/ChartDataPanel.vue
+@@ -6,26 +6,29 @@
+         @update:value="store.updateChartData($event)"
+       />
+       <div class="panel-actions">
+-        <button class="apply-btn secondary" @click="finishEditing">Done</button>
++        <button class="apply-btn secondary" @click="finishEditing">{{ avnac('done', 'Done') }}</button>
+       </div>
+     </template>
+     <template v-else>
+       <div class="chart-insert-header">
+-        <strong>Insert chart</strong>
+-        <span>Choose a starter chart, then edit its data from the toolbar.</span>
++        <strong>{{ avnac('insert_chart', 'Insert chart') }}</strong>
++        <span>{{ avnac('chart_hint', 'Choose a starter chart, then edit its data from the toolbar.') }}</span>
+       </div>
+       <ChartTypeSelector :model-value="selectedType" @update:model-value="selectedType = $event" />
+-      <button class="apply-btn" @click="emit('insert', defaultChartData(selectedType))">Insert chart</button>
++      <button class="apply-btn" @click="insertDefaultChart">{{ avnac('insert_chart', 'Insert chart') }}</button>
+     </template>
+   </div>
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import { ref } from 'vue'
+ import { useChartsStore } from '#/stores/charts'
+ import ChartDataEditor from './ChartDataEditor.vue'
+ import ChartTypeSelector from './ChartTypeSelector.vue'
+ import { defaultChartData, type AvnacChartData, type ChartType } from '#/lib/avnac-chart-data'
++import { localizeChartDefaults } from '#/lib/avnac-localize-defaults'
+ 
+ const store = useChartsStore()
+ const emit = defineEmits<{
+@@ -34,6 +37,11 @@ const emit = defineEmits<{
+ }>()
+ const selectedType = ref<ChartType>('bar')
+ 
++function insertDefaultChart() {
++  const locale = typeof document === 'undefined' ? 'en' : document.documentElement.lang || 'en'
++  emit('insert', localizeChartDefaults(defaultChartData(selectedType.value), avnac, locale))
++}
++
+ function finishEditing() {
+   store.closeChartEditor()
+   emit('done')
+diff --git a/src/components/charts/ChartTypeSelector.vue b/src/components/charts/ChartTypeSelector.vue
+index e45c12ebc897f4d87f635a5daf7ddfa81057227d..34003069e1e0aacd3c32c8e1394647a80637e108 100644
+--- a/src/components/charts/ChartTypeSelector.vue
++++ b/src/components/charts/ChartTypeSelector.vue
+@@ -6,19 +6,21 @@
+         :key="ct.type"
+         class="chart-type-btn"
+         :class="{ active: modelValue === ct.type }"
+-        :title="ct.label"
++        :title="avnac(ct.type === 'bar-stacked' ? 'stacked_bar' : ct.type, ct.label)"
+         @click="$emit('update:modelValue', ct.type)"
+       >
+         <svg :viewBox="ct.viewBox" width="32" height="24" fill="none" stroke="currentColor" stroke-width="1.5">
+           <path :d="ct.path" />
+         </svg>
+-        <span>{{ ct.label }}</span>
++        <span>{{ avnac(ct.type === 'bar-stacked' ? 'stacked_bar' : ct.type, ct.label) }}</span>
+       </button>
+     </div>
+   </div>
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import type { ChartType } from '#/lib/avnac-chart-data'
+ 
+ defineProps<{ modelValue: ChartType }>()
+diff --git a/src/components/diagrams/DiagramPanel.vue b/src/components/diagrams/DiagramPanel.vue
+index 09b3f1640fd670ccb74b3d1d56206594a3fb3783..36bd050f0d4bced4b58de85015a428ced5aa3c4a 100644
+--- a/src/components/diagrams/DiagramPanel.vue
++++ b/src/components/diagrams/DiagramPanel.vue
+@@ -1,7 +1,7 @@
+ <template>
+   <div class="diagram-panel">
+     <template v-if="!store.editingId">
+-      <div class="section-label">Create diagram</div>
++      <div class="section-label">{{ avnac('create_diagram', 'Create diagram') }}</div>
+       <div class="type-row">
+         <button class="type-btn" @click="onInsert('flowchart')">
+           <svg viewBox="0 0 60 50" width="60" height="50" fill="none">
+@@ -11,7 +11,7 @@
+             <line x1="30" y1="16" x2="30" y2="22" stroke="#888" stroke-width="1.5"/>
+             <line x1="30" y1="36" x2="30" y2="42" stroke="#888" stroke-width="1.5"/>
+           </svg>
+-          <span>Flowchart</span>
++          <span>{{ avnac('flowchart', 'Flowchart') }}</span>
+         </button>
+         <button class="type-btn" @click="onInsert('organogram')">
+           <svg viewBox="0 0 60 50" width="60" height="50" fill="none">
+@@ -23,7 +23,7 @@
+             <line x1="30" y1="14" x2="46" y2="22" stroke="#888" stroke-width="1.5"/>
+             <line x1="14" y1="34" x2="14" y2="42" stroke="#888" stroke-width="1.5"/>
+           </svg>
+-          <span>Organogram</span>
++          <span>{{ avnac('organogram', 'Organogram') }}</span>
+         </button>
+       </div>
+     </template>
+@@ -31,10 +31,10 @@
+     <template v-else>
+       <div class="editor-header">
+         <span class="diagram-type">{{ store.editingData?.type }}</span>
+-        <button class="back-btn" @click="store.closeEditor()">← Back</button>
++        <button class="back-btn" @click="store.closeEditor()">← {{ avnac('back', 'Back') }}</button>
+       </div>
+ 
+-      <div class="section-label">Nodes</div>
++      <div class="section-label">{{ avnac('nodes', 'Nodes') }}</div>
+       <div class="nodes-list">
+         <div
+           v-for="node in store.editingData?.nodes ?? []"
+@@ -46,18 +46,18 @@
+             :value="node.type"
+             @change="updateNodeType(node.id, ($event.target as HTMLSelectElement).value)"
+           >
+-            <option value="process">Process</option>
+-            <option value="decision">Decision</option>
+-            <option value="terminal">Terminal</option>
++            <option value="process">{{ avnac('process', 'Process') }}</option>
++            <option value="decision">{{ avnac('decision', 'Decision') }}</option>
++            <option value="terminal">{{ avnac('terminal', 'Terminal') }}</option>
+             <option value="io">I/O</option>
+-            <option value="org-node">Org</option>
++            <option value="org-node">{{ avnac('org', 'Org') }}</option>
+           </select>
+           <input
+             class="node-label-input"
+             :value="node.label"
+             @change="updateNodeLabel(node.id, ($event.target as HTMLInputElement).value)"
+           />
+-          <button class="icon-btn danger" title="Remove node" @click="removeNode(node.id)">
++          <button class="icon-btn danger" :title="avnac('remove_node', 'Remove node')" @click="removeNode(node.id)">
+             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+               <path d="M18 6 6 18M6 6l12 12"/>
+             </svg>
+@@ -67,14 +67,14 @@
+ 
+       <div class="action-row">
+         <button class="layout-btn" @click="addNode">
+-          Add node
++          {{ avnac('add_node', 'Add node') }}
+         </button>
+         <button v-if="store.editingData?.type === 'organogram'" class="layout-btn" @click="autoLayout">
+-          Auto-layout
++          {{ avnac('auto_layout', 'Auto-layout') }}
+         </button>
+       </div>
+ 
+-      <div class="section-label">Connectors</div>
++      <div class="section-label">{{ avnac('connectors', 'Connectors') }}</div>
+       <div class="edges-list">
+         <div
+           v-for="edge in store.editingData?.edges ?? []"
+@@ -92,35 +92,35 @@
+               {{ shortLabel(node.label) }}
+             </option>
+           </select>
+-          <button class="icon-btn danger" title="Remove connector" @click="removeEdge(edge.id)">
++          <button class="icon-btn danger" :title="avnac('remove_connector', 'Remove connector')" @click="removeEdge(edge.id)">
+             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+               <path d="M18 6 6 18M6 6l12 12"/>
+             </svg>
+           </button>
+           <div class="edge-options">
+-            <select class="edge-port-select" :value="edge.fromPort" title="From port" @change="updateEdge(edge.id, { fromPort: ($event.target as HTMLSelectElement).value as DiagramPort })">
+-              <option value="top">Top</option>
+-              <option value="right">Right</option>
+-              <option value="bottom">Bottom</option>
+-              <option value="left">Left</option>
++            <select class="edge-port-select" :value="edge.fromPort" :title="avnac('from_port', 'From port')" @change="updateEdge(edge.id, { fromPort: ($event.target as HTMLSelectElement).value as DiagramPort })">
++              <option value="top">{{ avnac('top', 'Top') }}</option>
++              <option value="right">{{ avnac('right', 'Right') }}</option>
++              <option value="bottom">{{ avnac('bottom', 'Bottom') }}</option>
++              <option value="left">{{ avnac('left', 'Left') }}</option>
+             </select>
+-            <select class="edge-port-select" :value="edge.toPort" title="To port" @change="updateEdge(edge.id, { toPort: ($event.target as HTMLSelectElement).value as DiagramPort })">
+-              <option value="top">Top</option>
+-              <option value="right">Right</option>
+-              <option value="bottom">Bottom</option>
+-              <option value="left">Left</option>
++            <select class="edge-port-select" :value="edge.toPort" :title="avnac('to_port', 'To port')" @change="updateEdge(edge.id, { toPort: ($event.target as HTMLSelectElement).value as DiagramPort })">
++              <option value="top">{{ avnac('top', 'Top') }}</option>
++              <option value="right">{{ avnac('right', 'Right') }}</option>
++              <option value="bottom">{{ avnac('bottom', 'Bottom') }}</option>
++              <option value="left">{{ avnac('left', 'Left') }}</option>
+             </select>
+-            <select class="edge-port-select" :value="edge.style" title="Line style" @change="updateEdge(edge.id, { style: ($event.target as HTMLSelectElement).value as DiagramLineStyle })">
+-              <option value="solid">Solid</option>
+-              <option value="dashed">Dashed</option>
++            <select class="edge-port-select" :value="edge.style" :title="avnac('line_style', 'Line style')" @change="updateEdge(edge.id, { style: ($event.target as HTMLSelectElement).value as DiagramLineStyle })">
++              <option value="solid">{{ avnac('solid', 'Solid') }}</option>
++              <option value="dashed">{{ avnac('dashed', 'Dashed') }}</option>
+             </select>
+-            <select class="edge-port-select" :value="edge.routing ?? 'straight'" title="Routing" @change="updateEdge(edge.id, { routing: ($event.target as HTMLSelectElement).value as DiagramRouting })">
+-              <option value="straight">Straight</option>
+-              <option value="orthogonal">Elbow</option>
++            <select class="edge-port-select" :value="edge.routing ?? 'straight'" :title="avnac('routing', 'Routing')" @change="updateEdge(edge.id, { routing: ($event.target as HTMLSelectElement).value as DiagramRouting })">
++              <option value="straight">{{ avnac('straight', 'Straight') }}</option>
++              <option value="orthogonal">{{ avnac('elbow', 'Elbow') }}</option>
+             </select>
+             <label class="edge-toggle">
+               <input type="checkbox" :checked="edge.arrowEnd" @change="updateEdge(edge.id, { arrowEnd: ($event.target as HTMLInputElement).checked })" />
+-              Arrow
++              {{ avnac('arrow', 'Arrow') }}
+             </label>
+           </div>
+         </div>
+@@ -128,18 +128,18 @@
+ 
+       <div class="connector-builder">
+         <select class="edge-select" v-model="newEdgeFromId">
+-          <option disabled value="">From</option>
++          <option disabled value="">{{ avnac('from', 'From') }}</option>
+           <option v-for="node in store.editingData?.nodes ?? []" :key="node.id" :value="node.id">
+             {{ shortLabel(node.label) }}
+           </option>
+         </select>
+         <select class="edge-select" v-model="newEdgeToId">
+-          <option disabled value="">To</option>
++          <option disabled value="">{{ avnac('to', 'To') }}</option>
+           <option v-for="node in store.editingData?.nodes ?? []" :key="node.id" :value="node.id">
+             {{ shortLabel(node.label) }}
+           </option>
+         </select>
+-        <button class="layout-btn" :disabled="!canAddEdge" @click="addEdge">Add connector</button>
++        <button class="layout-btn" :disabled="!canAddEdge" @click="addEdge">{{ avnac('add_connector', 'Add connector') }}</button>
+       </div>
+ 
+     </template>
+@@ -147,9 +147,12 @@
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import { computed, ref, watch } from 'vue'
+ import { useDiagramsStore } from '#/stores/diagrams'
+ import { defaultFlowchart, defaultOrganogram } from '#/lib/avnac-diagram'
++import { localizeDiagramDefaults } from '#/lib/avnac-localize-defaults'
+ import { treeLayout } from '#/lib/avnac-diagram-layout'
+ import type { AvnacDiagramData, DiagramEdge, DiagramNode, DiagramNodeType } from '#/lib/avnac-diagram'
+ 
+@@ -177,7 +180,7 @@ watch(() => store.editingData?.nodes.map((node) => node.id).join('|'), () => {
+ 
+ function onInsert(type: 'flowchart' | 'organogram') {
+   const data = type === 'flowchart' ? defaultFlowchart() : defaultOrganogram()
+-  emit('insert', data)
++  emit('insert', localizeDiagramDefaults(data, avnac))
+ }
+ 
+ function uid(prefix: string): string {
+@@ -218,7 +221,7 @@ function addNode() {
+   const node: DiagramNode = {
+     id: uid('node'),
+     type: store.editingData.type === 'organogram' ? 'org-node' : 'process',
+-    label: store.editingData.type === 'organogram' ? 'New Role' : 'New Step',
++    label: store.editingData.type === 'organogram' ? avnac('new_role', 'New Role') : avnac('new_step', 'New Step'),
+     x: last ? last.x : 200,
+     y: last ? last.y + 100 : 120,
+     w: 160,
+diff --git a/src/components/infographics/InfographicDataEditor.vue b/src/components/infographics/InfographicDataEditor.vue
+index aee3cf0ac185659a24065b7c8e06d66389967d5a..996e16d886e47d1eab5b7e63609206b57ecf042d 100644
+--- a/src/components/infographics/InfographicDataEditor.vue
++++ b/src/components/infographics/InfographicDataEditor.vue
+@@ -14,13 +14,13 @@
+           <input
+             class="item-input"
+             :value="item.label"
+-            placeholder="Label"
++            :placeholder="avnac('label', 'Label')"
+             @change="updateItem(i, 'label', ($event.target as HTMLInputElement).value)"
+           />
+           <input
+             class="item-input sublabel"
+             :value="item.sublabel ?? ''"
+-            placeholder="Sublabel (optional)"
++            :placeholder="avnac('sublabel_optional', 'Sublabel (optional)')"
+             @change="updateItem(i, 'sublabel', ($event.target as HTMLInputElement).value)"
+           />
+         </div>
+@@ -28,28 +28,28 @@
+           v-if="modelValue.options.showValues"
+           class="item-input value-input"
+           :value="item.value ?? ''"
+-          placeholder="Value"
++          :placeholder="avnac('value', 'Value')"
+           @change="updateItem(i, 'value', ($event.target as HTMLInputElement).value)"
+         />
+-        <button class="del-btn" title="Remove item" @click="removeItem(i)">×</button>
++        <button class="del-btn" :title="avnac('remove_item', 'Remove item')" @click="removeItem(i)">×</button>
+       </div>
+     </div>
+ 
+-    <button class="add-btn" @click="addItem">+ Add item</button>
++    <button class="add-btn" @click="addItem">+ {{ avnac('add_item', 'Add item') }}</button>
+ 
+     <div class="options-row">
+       <label class="option-toggle">
+         <input type="checkbox" :checked="modelValue.options.showLabels" @change="toggleOption('showLabels')" />
+-        Labels
++        {{ avnac('labels', 'Labels') }}
+       </label>
+       <label class="option-toggle">
+         <input type="checkbox" :checked="modelValue.options.showValues" @change="toggleOption('showValues')" />
+-        Values
++        {{ avnac('values', 'Values') }}
+       </label>
+     </div>
+ 
+     <label v-if="isTimeline" class="range-option">
+-      <span>Marker</span>
++      <span>{{ avnac('marker', 'Marker') }}</span>
+       <input
+         type="range"
+         min="16"
+@@ -64,6 +64,8 @@
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import { computed } from 'vue'
+ import type { AvnacInfographicData, InfographicItem } from '#/lib/avnac-infographic'
+ 
+@@ -92,7 +94,7 @@ function removeItem(i: number) {
+ 
+ function addItem() {
+   patch({
+-    items: [...props.modelValue.items, { label: `Item ${props.modelValue.items.length + 1}` }],
++    items: [...props.modelValue.items, { label: avnac('item_number', 'Item {number}', { number: props.modelValue.items.length + 1 }) }],
+   })
+ }
+ 
+diff --git a/src/components/infographics/InfographicPanel.vue b/src/components/infographics/InfographicPanel.vue
+index cc5f9f9fd7d37ad233909f6baebecd4bcfb71ef2..0bad4bc03d0c252056a605158df767e7a650a23f 100644
+--- a/src/components/infographics/InfographicPanel.vue
++++ b/src/components/infographics/InfographicPanel.vue
+@@ -1,7 +1,7 @@
+ <template>
+   <div class="inf-panel">
+     <template v-if="!store.editingId">
+-      <div class="section-label">Choose template</div>
++      <div class="section-label">{{ avnac('choose_template', 'Choose template') }}</div>
+       <InfographicTemplateGrid
+         :model-value="selectedTemplate"
+         @update:model-value="onTemplateSelect"
+@@ -11,7 +11,7 @@
+     <template v-else>
+       <div class="editor-header">
+         <span class="template-name">{{ store.editingData?.template }}</span>
+-        <button class="back-btn" @click="store.closeEditor()">← Back</button>
++        <button class="back-btn" @click="store.closeEditor()">← {{ avnac('back', 'Back') }}</button>
+       </div>
+       <InfographicDataEditor
+         v-if="store.editingData"
+@@ -23,10 +23,13 @@
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import { ref } from 'vue'
+ import { useInfographicsStore } from '#/stores/infographics'
+ import type { InfographicTemplate } from '#/lib/avnac-infographic'
+ import { defaultInfographicData } from '#/lib/avnac-infographic'
++import { localizeInfographicDefaults } from '#/lib/avnac-localize-defaults'
+ import InfographicTemplateGrid from './InfographicTemplateGrid.vue'
+ import InfographicDataEditor from './InfographicDataEditor.vue'
+ 
+@@ -38,7 +41,7 @@ const emit = defineEmits<{ insert: [data: ReturnType<typeof defaultInfographicDa
+ function onTemplateSelect(template: InfographicTemplate) {
+   selectedTemplate.value = template
+   const data = defaultInfographicData(template)
+-  emit('insert', data)
++  emit('insert', localizeInfographicDefaults(data, avnac))
+ }
+ </script>
+ 
+diff --git a/src/components/infographics/InfographicTemplateGrid.vue b/src/components/infographics/InfographicTemplateGrid.vue
+index 92a3d21c82eff5ab622db7d4abb0ec7d2223eca5..2fedb649dda998929c974972d60f1894d083b958 100644
+--- a/src/components/infographics/InfographicTemplateGrid.vue
++++ b/src/components/infographics/InfographicTemplateGrid.vue
+@@ -5,19 +5,21 @@
+       :key="t.id"
+       class="template-btn"
+       :class="{ active: modelValue === t.id }"
+-      :title="t.label"
++      :title="avnac(t.id === 'timeline-h' ? 'timeline' : t.id === 'timeline-v' ? 'vertical_timeline' : t.id === 'matrix-2x2' ? 'matrix_2x2' : t.id, t.label)"
+       @click="$emit('update:modelValue', t.id)"
+     >
+       <!-- SVG thumbnail preview for each template -->
+       <svg :viewBox="'0 0 60 44'" width="60" height="44" class="thumb">
+         <component :is="'g'" v-html="t.svg" />
+       </svg>
+-      <span>{{ t.label }}</span>
++      <span>{{ avnac(t.id === 'timeline-h' ? 'timeline' : t.id === 'timeline-v' ? 'vertical_timeline' : t.id === 'matrix-2x2' ? 'matrix_2x2' : t.id, t.label) }}</span>
+     </button>
+   </div>
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import type { InfographicTemplate } from '#/lib/avnac-infographic'
+ 
+ defineProps<{ modelValue: InfographicTemplate | null }>()
+diff --git a/src/components/modals/ImageCropModal.vue b/src/components/modals/ImageCropModal.vue
+index 777e9b6b190a31150e9ba7dbc7c2178c3622c36b..7473b204c548083bd933a2a48ce4e5c415cf99da 100644
+--- a/src/components/modals/ImageCropModal.vue
++++ b/src/components/modals/ImageCropModal.vue
+@@ -5,17 +5,17 @@
+       class="fixed inset-0 z-[200] flex items-center justify-center bg-black/40 p-4 backdrop-blur-[2px]"
+       role="dialog"
+       aria-modal="true"
+-      aria-label="Crop image"
++      :aria-label="avnac('crop_image', 'Crop image')"
+       @mousedown.self="emit('cancel')"
+     >
+       <div class="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-black/10 bg-[var(--surface)] shadow-2xl">
+         <!-- Header -->
+         <div class="flex items-center justify-between border-b border-black/10 px-4 py-3">
+-          <h2 class="m-0 text-base font-semibold text-[var(--text)]">Crop image</h2>
++          <h2 class="m-0 text-base font-semibold text-[var(--text)]">{{ avnac('crop_image', 'Crop image') }}</h2>
+           <button
+             type="button"
+             class="rounded-lg p-1.5 text-neutral-500 hover:bg-black/5 hover:text-neutral-800"
+-            aria-label="Close"
++            :aria-label="avnac('close', 'Close')"
+             @click="emit('cancel')"
+           >
+             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+@@ -72,7 +72,7 @@
+             class="rounded-lg border border-black/10 bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--text)] hover:bg-black/[0.04]"
+             @click="emit('cancel')"
+           >
+-            Cancel
++            {{ avnac('cancel', 'Cancel') }}
+           </button>
+           <button
+             type="button"
+@@ -83,7 +83,7 @@
+             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+               <polyline points="20 6 9 17 4 12"/>
+             </svg>
+-            Apply crop
++            {{ avnac('apply_crop', 'Apply crop') }}
+           </button>
+         </div>
+       </div>
+@@ -92,6 +92,8 @@
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
+ 
+ const MIN_SIDE = 12
 diff --git a/src/components/panels/EditorAiPanel.vue b/src/components/panels/EditorAiPanel.vue
-index f633af8cc75c961d25800b1c80360dd504cb41c6..8f0da70b0c675ecc076f300556e14bdf3167dcbd 100644
+index f633af8cc75c961d25800b1c80360dd504cb41c6..182da17055e8aa20e9008444787597ca008a7616 100644
 --- a/src/components/panels/EditorAiPanel.vue
 +++ b/src/components/panels/EditorAiPanel.vue
-@@ -213,6 +213,32 @@ function resolveApiUrl(): string {
+@@ -5,7 +5,7 @@
+     class="avnac-panel avnac-ai-panel pointer-events-auto fixed z-40 flex w-[min(100vw-1.5rem,360px)] max-h-[min(92dvh,720px)] flex-col overflow-hidden rounded-3xl border border-black/[0.08] bg-white/95 backdrop-blur-md"
+     :style="panelStyle"
+     role="dialog"
+-    aria-label="AI Slide Generator"
++    :aria-label="avnac('ai_generator', 'AI Slide Generator')"
+   >
+     <!-- Header -->
+     <div class="avnac-panel__header flex shrink-0 items-center justify-between border-b border-black/[0.06] px-3 py-2">
+@@ -16,12 +16,12 @@
+             <path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
+           </svg>
+         </div>
+-        <div class="text-sm font-semibold text-neutral-800">AI Slide Generator</div>
++        <div class="text-sm font-semibold text-neutral-800">{{ avnac('ai_generator', 'AI Slide Generator') }}</div>
+       </div>
+       <button
+         type="button"
+         class="avnac-panel__close flex h-8 w-8 items-center justify-center rounded-lg text-neutral-600 hover:bg-black/[0.06]"
+-        aria-label="Close"
++        :aria-label="avnac('close', 'Close')"
+         @click="emit('close')"
+       >
+         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+@@ -34,10 +34,10 @@
+     <div class="avnac-panel__body flex flex-1 flex-col gap-4 overflow-y-auto p-4">
+       <!-- Prompt -->
+       <div class="flex flex-col gap-1.5">
+-        <label class="text-[12px] font-medium text-neutral-700">Describe your slide</label>
++        <label class="text-[12px] font-medium text-neutral-700">{{ avnac('describe_slide', 'Describe your slide') }}</label>
+         <textarea
+           v-model="prompt"
+-          placeholder="A professional product launch presentation with bold visuals..."
++          :placeholder="avnac('ai_example', 'A professional product launch presentation with bold visuals...')"
+           rows="4"
+           maxlength="2000"
+           class="avnac-panel__textarea resize-none rounded-xl border border-black/[0.12] bg-neutral-50 px-3 py-2.5 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-[var(--accent,#6366f1)] focus:outline-none"
+@@ -49,7 +49,7 @@
+       <div class="flex gap-3">
+         <!-- Scene count -->
+         <div class="flex flex-1 flex-col gap-1.5">
+-          <label class="text-[12px] font-medium text-neutral-700">Slides</label>
++          <label class="text-[12px] font-medium text-neutral-700">{{ avnac('slides', 'Slides') }}</label>
+           <div class="flex items-center gap-1">
+             <button
+               type="button"
+@@ -71,17 +71,17 @@
+ 
+         <!-- Style -->
+         <div class="flex flex-1 flex-col gap-1.5">
+-          <label class="text-[12px] font-medium text-neutral-700">Style</label>
++          <label class="text-[12px] font-medium text-neutral-700">{{ avnac('style', 'Style') }}</label>
+           <select
+             v-model="style"
+             class="avnac-panel__select h-8 rounded-lg border border-black/[0.1] bg-white px-2 text-[13px] text-neutral-900 focus:outline-none"
+           >
+-            <option value="modern">Modern</option>
+-            <option value="bold">Bold</option>
+-            <option value="minimal">Minimal</option>
+-            <option value="dark">Dark</option>
+-            <option value="playful">Playful</option>
+-            <option value="corporate">Corporate</option>
++            <option value="modern">{{ avnac('modern', 'Modern') }}</option>
++            <option value="bold">{{ avnac('bold', 'Bold') }}</option>
++            <option value="minimal">{{ avnac('minimal', 'Minimal') }}</option>
++            <option value="dark">{{ avnac('dark', 'Dark') }}</option>
++            <option value="playful">{{ avnac('playful', 'Playful') }}</option>
++            <option value="corporate">{{ avnac('corporate', 'Corporate') }}</option>
+           </select>
+         </div>
+       </div>
+@@ -94,7 +94,7 @@
+       <!-- Generated results -->
+       <div v-if="generatedDocs.length" class="flex flex-col gap-2">
+         <div class="text-[12px] font-medium text-neutral-700">
+-          Generated {{ generatedDocs.length }} slide{{ generatedDocs.length !== 1 ? 's' : '' }}
++          {{ avnac('generated_count', 'Generated {count} slides', { count: generatedDocs.length }) }}
+         </div>
+         <div class="flex flex-col gap-1.5">
+           <button
+@@ -110,8 +110,8 @@
+               {{ i + 1 }}
+             </div>
+             <div class="min-w-0 flex-1">
+-              <div class="truncate text-[12px] font-medium text-neutral-800">{{ getSlideTitle(doc) || `Slide ${i + 1}` }}</div>
+-              <div class="text-[11px] text-neutral-500">{{ getObjectCount(doc) }} object{{ getObjectCount(doc) !== 1 ? 's' : '' }}</div>
++              <div class="truncate text-[12px] font-medium text-neutral-800">{{ getSlideTitle(doc) || avnac('slide_number', 'Slide {number}', { number: i + 1 }) }}</div>
++              <div class="text-[11px] text-neutral-500">{{ avnac('objects_count', '{count} objects', { count: getObjectCount(doc) }) }}</div>
+             </div>
+             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="shrink-0 text-neutral-400">
+               <path d="M5 12h14M12 5l7 7-7 7"/>
+@@ -123,7 +123,7 @@
+           style="background:var(--accent,#6366f1)"
+           @click="applyAll"
+         >
+-          Apply all {{ generatedDocs.length }} slides
++          {{ avnac('apply_all_count', 'Apply all {count} slides', { count: generatedDocs.length }) }}
+         </button>
+       </div>
+     </div>
+@@ -141,14 +141,14 @@
+           <svg class="animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+             <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+           </svg>
+-          Generating…
++          {{ avnac('loading', 'Loading…') }}
+         </template>
+         <template v-else>
+           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+             <circle cx="12" cy="12" r="3"/>
+             <path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
+           </svg>
+-          Generate slides
++          {{ avnac('Commons.button.generate', 'Generate') }}
+         </template>
+       </button>
+     </div>
+@@ -156,6 +156,8 @@
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import { computed, onBeforeUnmount, ref, watch } from 'vue'
+ import type { AvnacDocumentV1 } from '#/lib/avnac-document'
+ 
+@@ -213,6 +215,32 @@ function resolveApiUrl(): string {
    return `${base}/ai/generate-slides`
  }
  
@@ -29,19 +805,19 @@ index f633af8cc75c961d25800b1c80360dd504cb41c6..8f0da70b0c675ecc076f300556e14bdf
 +    : null
 +
 +  if (status === 401 || status === 419) {
-+    return 'Your Venmail session could not be verified. Refresh the workspace and try again.'
++    return avnac('ai_session_error', 'Your Venmail session could not be verified. Refresh the workspace and try again.')
 +  }
 +
 +  if (status === 403) {
-+    return apiMessage ?? 'You do not have access to use AI slide generation from this workspace.'
++    return apiMessage ?? avnac('ai_access_error', 'You do not have access to use AI slide generation from this workspace.')
 +  }
 +
 +  if (status === 429) {
-+    return apiMessage ?? 'AI slide generation is busy. Please try again in a minute.'
++    return apiMessage ?? avnac('ai_busy_error', 'AI slide generation is busy. Please try again in a minute.')
 +  }
 +
 +  if (status >= 500) {
-+    return apiMessage ?? 'AI slide generation is temporarily unavailable. Please try again shortly.'
++    return apiMessage ?? avnac('ai_unavailable_error', 'AI slide generation is temporarily unavailable. Please try again shortly.')
 +  }
 +
 +  return apiMessage ?? `Request failed (${status})`
@@ -50,7 +826,7 @@ index f633af8cc75c961d25800b1c80360dd504cb41c6..8f0da70b0c675ecc076f300556e14bdf
  interface StoryBlock {
    type: string
    content: Record<string, unknown>
-@@ -409,8 +435,7 @@ async function generate() {
+@@ -409,19 +437,18 @@ async function generate() {
      }
  
      if (!resp.ok) {
@@ -60,58 +836,1295 @@ index f633af8cc75c961d25800b1c80360dd504cb41c6..8f0da70b0c675ecc076f300556e14bdf
        return
      }
  
+     if (!validateResponse(json)) {
+-      error.value = 'AI returned an unexpected response. Please try again.'
++      error.value = avnac('ai_response_error', 'AI returned an unexpected response. Please try again.')
+       return
+     }
+ 
+     generatedDocs.value = json.data.scenes.map(sceneToDoc)
+   } catch (e) {
+-    error.value = e instanceof Error ? e.message : 'Network error. Please try again.'
++    error.value = e instanceof Error ? e.message : avnac('network_error', 'Network error. Please try again.')
+   } finally {
+     loading.value = false
+   }
+diff --git a/src/components/panels/EditorAnimationPanel.vue b/src/components/panels/EditorAnimationPanel.vue
+index 6bfe927f77af05aa31bf35e0da594ee5afbc4d5b..e09c65c889f894b78de34e33d9c1bda0f08e80d3 100644
+--- a/src/components/panels/EditorAnimationPanel.vue
++++ b/src/components/panels/EditorAnimationPanel.vue
+@@ -1,8 +1,8 @@
+ <template>
+   <div class="anim-panel">
+     <div class="anim-panel__header">
+-      <span class="anim-panel__title">Animations</span>
+-      <button class="anim-panel__close" title="Close" @click="emit('close')">
++      <span class="anim-panel__title">{{ avnac('animations_title', 'Animations') }}</span>
++      <button class="anim-panel__close" :title="avnac('close', 'Close')" @click="emit('close')">
+         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+           <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+         </svg>
+@@ -10,24 +10,24 @@
+     </div>
+ 
+     <div class="anim-panel__preview-row">
+-      <button class="anim-panel__preview-btn" title="Preview all animations on this slide" @click="onPreviewSlide">
++      <button class="anim-panel__preview-btn" :title="avnac('preview_slide', 'Preview all animations on this slide')" @click="onPreviewSlide">
+         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+-        Slide
++        {{ avnac('slide', 'Slide') }}
+       </button>
+       <button
+         v-if="canvasStore.hasObjectSelected"
+         class="anim-panel__preview-btn"
+-        title="Preview selected object animations"
++        :title="avnac('preview_selected', 'Preview selected object animations')"
+         @click="onPreviewSelection"
+       >
+-        Selection
++        {{ avnac('selection', 'Selection') }}
+       </button>
+     </div>
+ 
+     <div class="anim-panel__timeline">
+-      <div class="anim-panel__section-title">Slide order</div>
++      <div class="anim-panel__section-title">{{ avnac('slide_order', 'Slide order') }}</div>
+       <div v-if="slideAnimationRows.length === 0" class="anim-panel__hint">
+-        No animations on this slide yet.
++        {{ avnac('no_animations', 'No animations on this slide yet.') }}
+       </div>
+       <button
+         v-for="row in slideAnimationRows"
+@@ -46,15 +46,15 @@
+ 
+     <!-- Empty state -->
+     <div v-if="!canvasStore.hasObjectSelected" class="anim-panel__empty">
+-      Select an object to add animations.
++      {{ avnac('select_animation_object', 'Select an object to add animations.') }}
+     </div>
+ 
+     <template v-else>
+       <!-- Grouped entry list -->
+       <div v-for="kind in KINDS" :key="kind" class="anim-panel__group">
+         <div class="anim-panel__group-header">
+-          <span>{{ KIND_LABELS[kind] }}</span>
+-          <button class="anim-panel__add-btn" :title="`Add ${KIND_LABELS[kind]} effect`" @click="addEntry(kind)">
++          <span>{{ avnac(`animation_${kind}`, KIND_LABELS[kind]) }}</span>
++          <button class="anim-panel__add-btn" :title="avnac('add_kind_effect', 'Add {kind} effect', { kind: avnac(`animation_${kind}`, KIND_LABELS[kind]) })" @click="addEntry(kind)">
+             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+               <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+             </svg>
+@@ -70,9 +70,9 @@
+         >
+           <div class="anim-panel__entry-row">
+             <span class="anim-panel__entry-label">{{ effectLabel(entry.effect) }}</span>
+-            <span class="anim-panel__trigger-badge">{{ TRIGGER_LABELS[entry.trigger] }}</span>
++            <span class="anim-panel__trigger-badge">{{ avnac(entry.trigger === 'on-click' ? 'trigger_click' : entry.trigger === 'with-prev' ? 'trigger_with' : 'trigger_after', TRIGGER_LABELS[entry.trigger]) }}</span>
+             <span class="anim-panel__duration">{{ entry.durationMs }}ms</span>
+-            <button class="anim-panel__delete-btn" title="Remove" @click.stop="removeEntry(entry.id)">
++            <button class="anim-panel__delete-btn" :title="avnac('remove', 'Remove')" @click.stop="removeEntry(entry.id)">
+               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                 <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+               </svg>
+@@ -82,25 +82,25 @@
+           <!-- Inline editor for selected entry -->
+           <div v-if="selectedEntryId === entry.id" class="anim-panel__inline-editor" @click.stop>
+             <label class="anim-panel__field">
+-              <span>Effect</span>
++              <span>{{ avnac('effect', 'Effect') }}</span>
+               <select :value="entry.effect" @change="updateEntry(entry.id, 'effect', ($event.target as HTMLSelectElement).value)">
+                 <option v-for="key in effectsForKind(kind)" :key="key" :value="key">
+-                  {{ effectCatalog[key]?.label ?? key }}
++                  {{ effectLabel(key) }}
+                 </option>
+               </select>
+             </label>
+ 
+             <label class="anim-panel__field">
+-              <span>Trigger</span>
++              <span>{{ avnac('trigger', 'Trigger') }}</span>
+               <select :value="entry.trigger" @change="updateEntry(entry.id, 'trigger', ($event.target as HTMLSelectElement).value)">
+-                <option value="on-click">On click</option>
+-                <option value="with-prev">With previous</option>
+-                <option value="after-prev">After previous</option>
++                <option value="on-click">{{ avnac('on_click', 'On click') }}</option>
++                <option value="with-prev">{{ avnac('with_previous', 'With previous') }}</option>
++                <option value="after-prev">{{ avnac('after_previous', 'After previous') }}</option>
+               </select>
+             </label>
+ 
+             <label class="anim-panel__field">
+-              <span>Duration (ms)</span>
++              <span>{{ avnac('duration_ms', 'Duration (ms)') }}</span>
+               <input
+                 type="range" min="100" max="5000" step="50"
+                 :value="entry.durationMs"
+@@ -110,7 +110,7 @@
+             </label>
+ 
+             <label class="anim-panel__field">
+-              <span>Delay (ms)</span>
++              <span>{{ avnac('delay_ms', 'Delay (ms)') }}</span>
+               <input
+                 type="range" min="0" max="10000" step="100"
+                 :value="entry.delayMs"
+@@ -120,12 +120,12 @@
+             </label>
+ 
+             <label class="anim-panel__field">
+-              <span>Easing</span>
++              <span>{{ avnac('easing', 'Easing') }}</span>
+               <select :value="entry.easing" @change="updateEntry(entry.id, 'easing', ($event.target as HTMLSelectElement).value)">
+-                <option value="linear">Linear</option>
+-                <option value="easeIn">Ease In</option>
+-                <option value="easeOut">Ease Out</option>
+-                <option value="easeInOut">Ease In Out</option>
++                <option value="linear">{{ avnac('linear', 'Linear') }}</option>
++                <option value="easeIn">{{ avnac('ease_in', 'Ease In') }}</option>
++                <option value="easeOut">{{ avnac('ease_out', 'Ease Out') }}</option>
++                <option value="easeInOut">{{ avnac('ease_in_out', 'Ease In Out') }}</option>
+               </select>
+             </label>
+           </div>
+@@ -136,6 +136,8 @@
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import { ref, computed, onBeforeUnmount } from 'vue'
+ import type { Canvas, FabricObject } from 'fabric'
+ import { useCanvasStore } from '#/stores/canvas'
+@@ -211,7 +213,7 @@ function effectsForKind(kind: AnimationKind) {
+ }
+ 
+ function effectLabel(key: string): string {
+-  return effectCatalog[key]?.label ?? key
++  return avnac(`effect_${key}`, effectCatalog[key]?.label ?? key)
+ }
+ 
+ function writeBack(updated: AvnacAnimationEntry[]) {
+diff --git a/src/components/panels/EditorAppsPanel.vue b/src/components/panels/EditorAppsPanel.vue
+index 3ad6d1d8eb7c98c8dbf2fdec0a3bd1eca215002a..8aad87b8d5e012abbdc5148eeede20db9968cbbe 100644
+--- a/src/components/panels/EditorAppsPanel.vue
++++ b/src/components/panels/EditorAppsPanel.vue
+@@ -5,14 +5,14 @@
+     class="pointer-events-auto fixed z-40 flex w-[min(100vw-1.5rem,340px)] max-h-[min(92dvh,720px)] flex-col overflow-hidden rounded-3xl border border-black/[0.08] bg-white/95 backdrop-blur-md"
+     :style="panelStyle"
+     role="dialog"
+-    aria-label="Templates"
++    :aria-label="avnac('templates', 'Templates')"
+   >
+     <div class="flex shrink-0 items-center justify-between border-b border-black/[0.06] px-3 py-2">
+-      <div class="text-sm font-semibold text-neutral-800">Slide Templates</div>
++      <div class="text-sm font-semibold text-neutral-800">{{ avnac('slide_templates', 'Slide Templates') }}</div>
+       <button
+         type="button"
+         class="flex h-8 w-8 items-center justify-center rounded-lg text-neutral-600 hover:bg-black/[0.06]"
+-        aria-label="Close"
++        :aria-label="avnac('close', 'Close')"
+         @click="emit('close')"
+       >
+         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+@@ -22,7 +22,7 @@
+     </div>
+ 
+     <div class="flex flex-1 flex-col gap-3 overflow-y-auto p-3">
+-      <p class="text-[11px] text-neutral-400">Click a template to apply it to the current slide.</p>
++      <p class="text-[11px] text-neutral-400">{{ avnac('apply_template_hint', 'Click a template to apply it to the current slide.') }}</p>
+ 
+       <div class="grid grid-cols-2 gap-2">
+         <button
+@@ -39,7 +39,7 @@
+           >
+             <component :is="tpl.icon" />
+           </div>
+-          <div class="text-[11px] font-medium text-neutral-700">{{ tpl.name }}</div>
++          <div class="text-[11px] font-medium text-neutral-700">{{ avnac(`app_${tpl.id.replaceAll('-', '_')}`, tpl.name) }}</div>
+         </button>
+       </div>
+     </div>
+@@ -47,6 +47,8 @@
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import { computed, h } from 'vue'
+ import type { AvnacDocumentV1 } from '#/lib/avnac-document'
+ 
+@@ -70,6 +72,22 @@ const panelStyle = computed(() => ({
+   top: props.panelTop ?? '4rem',
+ }))
+ 
++const templateTextKeys: Record<string, string> = {
++  'Presentation Title': 'default_presentation_title', 'Subtitle or author · Date': 'default_subtitle',
++  'Section Title': 'default_section_title', 'Column A': 'default_column_a', 'Column B': 'default_column_b',
++  'Add your content here. This column works well for comparing two topics side by side.': 'default_column_compare',
++  'Add your content here. Keep each column focused on a single idea.': 'default_column_focus',
++  'Key Points': 'default_key_points', '• First key point goes here': 'default_bullet_1',
++  '• Second key point to highlight': 'default_bullet_2', '• Third key point for your audience': 'default_bullet_3',
++  '• Fourth point to drive home': 'default_bullet_4',
++  'Your quote or key message goes here. Make it memorable and impactful.': 'default_quote',
++  '— Attribution Name': 'default_attribution', 'Slide Title': 'default_slide_title',
++  'Add your main content here. This layout works well for data-heavy slides with a bold visual anchor on the left side.': 'default_accent_content',
++}
++function localizeTemplateText(text: string): string {
++  return templateTextKeys[text] ? avnac(templateTextKeys[text], text) : text
++}
++
+ function textbox(opts: {
+   left: number; top: number; width: number; height: number
+   text: string; fontSize: number; fontWeight?: string
+@@ -82,7 +100,7 @@ function textbox(opts: {
+     top: opts.top,
+     width: opts.width,
+     height: opts.height,
+-    text: opts.text,
++    text: localizeTemplateText(opts.text),
+     fontSize: opts.fontSize,
+     fontWeight: opts.fontWeight ?? 'normal',
+     fontStyle: 'normal',
 diff --git a/src/components/panels/EditorFloatingSidebar.vue b/src/components/panels/EditorFloatingSidebar.vue
-index d58b198866d984ee4f1129f059a361abfbd1f492..8a9c77acca771e8e2ae06cd98b07e5449a9d7dad 100644
+index d58b198866d984ee4f1129f059a361abfbd1f492..678ebc8ef2aa5c0597c90b238d19a7e3a9d523e7 100644
 --- a/src/components/panels/EditorFloatingSidebar.vue
 +++ b/src/components/panels/EditorFloatingSidebar.vue
-@@ -6,8 +6,8 @@
+@@ -2,12 +2,12 @@
+   <nav
+     class="avnac-sidebar-nav"
+     :class="{ disabled }"
+-    aria-label="Editor panels"
++    :aria-label="avnac('editor_panels', 'Editor panels')"
    >
      <div class="avnac-sidebar-group">
        <ShapesPopover @pick="emit('insertShape', $event)" />
 -      <button class="avnac-sidebar-btn avnac-sidebar-btn--text" title="Text box" @click="emit('insertText')">T</button>
 -      <button class="avnac-sidebar-btn" title="Add image" @click="emit('insertImage')">
-+      <button class="avnac-sidebar-btn avnac-sidebar-btn--text" title="Text box" aria-label="Text box" @click="emit('insertText')">T</button>
-+      <button class="avnac-sidebar-btn" title="Add image" aria-label="Add image" @click="emit('insertImage')">
++      <button class="avnac-sidebar-btn avnac-sidebar-btn--text" :title="avnac('text_box', 'Text box')" :aria-label="avnac('text_box', 'Text box')" @click="emit('insertText')">T</button>
++      <button class="avnac-sidebar-btn" :title="avnac('add_image', 'Add image')" :aria-label="avnac('add_image', 'Add image')" @click="emit('insertImage')">
          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
            <rect x="3" y="3" width="18" height="18" rx="2"/>
            <circle cx="8.5" cy="8.5" r="1.5"/>
-@@ -18,6 +18,7 @@
+@@ -17,7 +17,8 @@
+       <div ref="lineRootRef" class="avnac-line-tool">
          <button
            class="avnac-sidebar-btn"
-           title="Line tool"
-+          aria-label="Line tool"
+-          title="Line tool"
++          :title="avnac('line_tool', 'Line tool')"
++          :aria-label="avnac('line_tool', 'Line tool')"
            :aria-expanded="lineOpen"
            @click="toggleLineMenu"
          >
-@@ -40,7 +41,7 @@
+@@ -28,19 +29,19 @@
+         <div v-if="lineOpen" ref="linePanelRef" class="avnac-line-menu">
+           <button @click="pickLine('line')">
+             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+-            Straight line
++            {{ avnac('straight_line', 'Straight line') }}
+           </button>
+           <button @click="pickLine('curved-line')">
+             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18 Q12 4 20 18"/></svg>
+-            Curved line
++            {{ avnac('curved_line', 'Curved line') }}
+           </button>
+           <button @click="pickLine('connector')">
+             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7h7v10h7"/><polyline points="15 13 19 17 15 21"/></svg>
+-            Connector
++            {{ avnac('connector', 'Connector') }}
            </button>
          </div>
        </div>
 -      <button class="avnac-sidebar-btn" title="Pen" @click="emit('startPen')">
-+      <button class="avnac-sidebar-btn" title="Pen" aria-label="Pen" @click="emit('startPen')">
++      <button class="avnac-sidebar-btn" :title="avnac('pen', 'Pen')" :aria-label="avnac('pen', 'Pen')" @click="emit('startPen')">
          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
          </svg>
-@@ -56,6 +57,8 @@
+@@ -55,7 +56,9 @@
+         :key="item.id"
          class="avnac-sidebar-btn"
          :class="[{ active: activePanel === item.id }, item.id === 'ai' ? 'avnac-ai-btn' : '']"
-         :title="item.label"
-+        :aria-label="item.label"
+-        :title="item.label"
++        :title="avnac(item.id, item.label)"
++        :aria-label="avnac(item.id, item.label)"
 +        :aria-pressed="activePanel === item.id"
          @click="emit('selectPanel', item.id as any)"
        >
          <span v-html="item.icon" />
-@@ -69,6 +72,8 @@
+@@ -68,7 +71,9 @@
+         :key="item.id"
          class="avnac-sidebar-btn"
          :class="{ active: activePanel === item.id }"
-         :title="item.label"
-+        :aria-label="item.label"
+-        :title="item.label"
++        :title="avnac(item.id, item.label)"
++        :aria-label="avnac(item.id, item.label)"
 +        :aria-pressed="activePanel === item.id"
          @click="emit('selectPanel', item.id as any)"
        >
          <span v-html="item.icon" />
+@@ -78,6 +83,8 @@
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import { ref } from 'vue'
+ import type { EditorSidebarPanelId } from '#/lib/editor-sidebar-panel-layout'
+ import ShapesPopover from '#/components/toolbar/ShapesPopover.vue'
+@@ -180,7 +187,8 @@ function pickLine(kind: 'line' | 'curved-line' | 'connector') {
+   border: 1px solid var(--border-default, #e0e0e0);
+   border-radius: 12px;
+   box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+-  max-height: calc(100vh - 96px);
++  box-sizing: border-box;
++  max-height: 100%;
+ }
+ .avnac-sidebar-nav.disabled {
+   opacity: 0.4;
+diff --git a/src/components/panels/EditorImagesPanel.vue b/src/components/panels/EditorImagesPanel.vue
+index df541afc79357f66403bd7c386e5c997c8234651..2ea8c00632f3e7024ec263a90d7aa529b2787b14 100644
+--- a/src/components/panels/EditorImagesPanel.vue
++++ b/src/components/panels/EditorImagesPanel.vue
+@@ -5,12 +5,12 @@
+     class="avnac-panel avnac-images-panel pointer-events-auto fixed z-40 flex w-[min(100vw-1.5rem,340px)] max-h-[min(92dvh,720px)] flex-col overflow-hidden rounded-3xl border border-black/[0.08] bg-white/95 backdrop-blur-md"
+     :style="panelStyle"
+     role="dialog"
+-    aria-label="Images"
++    :aria-label="avnac('images', 'Images')"
+   >
+     <!-- Header -->
+     <div class="avnac-panel__header flex shrink-0 items-start justify-between border-b border-black/[0.06] px-3 py-2">
+       <div class="min-w-0">
+-        <div class="text-sm font-semibold text-neutral-800">Images</div>
++        <div class="text-sm font-semibold text-neutral-800">{{ avnac('images', 'Images') }}</div>
+         <p class="mt-0.5 text-[11px] text-neutral-500">
+           <a
+             :href="unsplashReferralLink('https://unsplash.com/')"
+@@ -18,14 +18,14 @@
+             rel="noreferrer"
+             class="text-neutral-600 underline-offset-2 hover:underline"
+           >
+-            Powered by Unsplash
++            {{ avnac('powered_unsplash', 'Powered by Unsplash') }}
+           </a>
+         </p>
+       </div>
+       <button
+         type="button"
+         class="avnac-panel__close flex h-8 w-8 items-center justify-center rounded-lg text-neutral-600 hover:bg-black/[0.06]"
+-        aria-label="Close images"
++        :aria-label="avnac('close_images', 'Close images')"
+         @click="emit('close')"
+       >
+         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+@@ -38,14 +38,14 @@
+     <div class="flex min-h-0 flex-1 flex-col overflow-hidden">
+       <div class="avnac-panel__controls shrink-0 border-b border-black/[0.06] p-2">
+         <label class="relative block">
+-          <span class="sr-only">Search Unsplash</span>
++          <span class="sr-only">{{ avnac('search_unsplash', 'Search Unsplash') }}</span>
+           <svg class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-neutral-400" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+             <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+           </svg>
+           <input
+             v-model="input"
+             type="search"
+-            placeholder="Search Unsplash…"
++            :placeholder="avnac('search_unsplash_placeholder', 'Search Unsplash…')"
+             autocomplete="off"
+             class="avnac-panel__input h-10 w-full rounded-xl border border-black/[0.08] bg-white pl-9 pr-3 text-[13px] text-neutral-800 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/45"
+           />
+@@ -54,7 +54,7 @@
+           <input
+             v-model="manualUrl"
+             type="url"
+-            placeholder="Paste image URL"
++            :placeholder="avnac('paste_image_url', 'Paste image URL')"
+             class="avnac-panel__input h-9 rounded-xl border border-black/[0.08] bg-white px-3 text-[12px] text-neutral-800 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/45"
+             @keydown.enter.prevent="addManualUrl"
+           />
+@@ -63,7 +63,7 @@
+             class="avnac-panel__dark-button rounded-xl border border-black/[0.08] bg-neutral-900 px-3 text-[12px] font-semibold text-white disabled:opacity-40"
+             :disabled="addingManual"
+             @click="addManualUrl"
+-          >Add</button>
++          >{{ avnac('add', 'Add') }}</button>
+         </div>
+         <button
+           type="button"
+@@ -74,18 +74,18 @@
+             <polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/>
+             <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+           </svg>
+-          Upload from device
++          {{ avnac('upload_device', 'Upload from device') }}
+         </button>
+       </div>
+ 
+       <div class="min-h-0 flex-1 overflow-y-auto p-2">
+         <p v-if="error" class="px-1 py-2 text-[12px] text-red-600">{{ error }}</p>
+         <p v-if="error" class="px-1 pb-2 text-[12px] leading-snug text-neutral-500">
+-          You can still upload from your device or paste a direct image URL above.
++          {{ avnac('images_fallback', 'You can still upload from your device or paste a direct image URL above.') }}
+         </p>
+ 
+         <p v-if="photos.length === 0 && !loading && !error" class="px-1 py-6 text-center text-[12px] text-neutral-500">
+-          No photos found.
++          {{ avnac('no_photos', 'No photos found.') }}
+         </p>
+ 
+         <ul v-else class="grid grid-cols-2 gap-2">
+@@ -99,12 +99,12 @@
+               <span class="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100">
+                 <img
+                   :src="photo.urls.small"
+-                  :alt="photo.description ?? photo.alt_description ?? 'Unsplash photo'"
++                  :alt="photo.description ?? photo.alt_description ?? avnac('unsplash_photo', 'Unsplash photo')"
+                   loading="lazy"
+                   class="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+                 />
+                 <span v-if="addingId === photo.id" class="absolute inset-0 flex items-center justify-center bg-black/35 text-[11px] font-medium text-white">
+-                  Adding…
++                  {{ avnac('adding', 'Adding…') }}
+                 </span>
+               </span>
+               <span class="border-t border-black/[0.06] px-1.5 py-1.5">
+@@ -137,17 +137,19 @@
+             class="w-full rounded-xl border border-black/[0.08] bg-[var(--surface-subtle)] px-3 py-2 text-[12px] font-medium text-neutral-800 transition-colors hover:bg-black/[0.06] disabled:cursor-not-allowed disabled:opacity-50"
+             @click="loadMore"
+           >
+-            {{ loadingMore ? 'Loading…' : 'Load more' }}
++            {{ loadingMore ? avnac('loading', 'Loading…') : avnac('load_more', 'Load more') }}
+           </button>
+         </div>
+ 
+-        <p v-if="loading && photos.length === 0" class="py-8 text-center text-[12px] text-neutral-500">Loading…</p>
++        <p v-if="loading && photos.length === 0" class="py-8 text-center text-[12px] text-neutral-500">{{ avnac('loading', 'Loading…') }}</p>
+       </div>
+     </div>
+   </div>
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import { ref, watch, computed, onBeforeUnmount } from 'vue'
+ import type { UnsplashPhoto } from '#/lib/unsplash-api'
+ import {
+@@ -293,7 +295,7 @@ async function addPhoto(photo: UnsplashPhoto) {
+     if (props.onAddImageFromUrl) {
+       const ok = await props.onAddImageFromUrl({ url: photo.urls.regular, origin: 'center', width, height })
+       if (!ok) {
+-        error.value = 'Could not add this image to the canvas.'
++        error.value = avnac('image_add_error', 'Could not add this image to the canvas.')
+         return
+       }
+     }
+@@ -311,7 +313,7 @@ async function addManualUrl() {
+   try {
+     const ok = await props.onAddImageFromUrl({ url, origin: 'center', width: 900, height: 600 })
+     if (!ok) {
+-      error.value = 'Could not load that image. Download it and use upload if the host blocks cross-origin image access.'
++      error.value = avnac('image_load_error', 'Could not load that image. Download it and use upload if the host blocks cross-origin image access.')
+       return
+     }
+     manualUrl.value = ''
+diff --git a/src/components/panels/EditorLayersPanel.vue b/src/components/panels/EditorLayersPanel.vue
+index c76a052cc657ee6a73e0da61f7e12bed46a1f911..00c10f8f42714b2101d5ea4e0804073bae55fdb6 100644
+--- a/src/components/panels/EditorLayersPanel.vue
++++ b/src/components/panels/EditorLayersPanel.vue
+@@ -1,13 +1,13 @@
+ <template>
+   <div v-if="open" class="avnac-layers-panel">
+     <div class="avnac-layers-header">
+-      <span class="text-sm font-semibold">Layers</span>
+-      <button class="avnac-icon-btn" title="Close" @click="emit('close')">
++      <span class="text-sm font-semibold">{{ avnac('layers', 'Layers') }}</span>
++      <button class="avnac-icon-btn" :title="avnac('close', 'Close')" @click="emit('close')">
+         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+       </button>
+     </div>
+ 
+-    <div v-if="rows.length === 0" class="avnac-layers-empty">No layers</div>
++    <div v-if="rows.length === 0" class="avnac-layers-empty">{{ avnac('no_layers', 'No layers') }}</div>
+ 
+     <div class="avnac-layers-list">
+       <div
+@@ -19,7 +19,7 @@
+         @dblclick="startRename(row)"
+       >
+         <!-- Drag handle -->
+-        <span class="avnac-drag-handle" title="Drag to reorder"
++        <span class="avnac-drag-handle" :title="avnac('drag_reorder', 'Drag to reorder')"
+           draggable="true"
+           @dragstart="onDragStart($event, row.stackIndex)"
+           @dragover.prevent
+@@ -45,14 +45,14 @@
+ 
+         <!-- Controls -->
+         <div class="avnac-layer-controls" @click.stop>
+-          <button class="avnac-icon-btn" :title="row.visible ? 'Hide' : 'Show'" @click="emit('toggleVisible', row.stackIndex)">
++          <button class="avnac-icon-btn" :title="row.visible ? avnac('hide', 'Hide') : avnac('show', 'Show')" @click="emit('toggleVisible', row.stackIndex)">
+             <svg v-if="row.visible" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+             <svg v-else width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+           </button>
+-          <button class="avnac-icon-btn" title="Bring forward" @click="emit('bringForward', row.stackIndex)">
++          <button class="avnac-icon-btn" :title="avnac('bring_forward', 'Bring forward')" @click="emit('bringForward', row.stackIndex)">
+             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+           </button>
+-          <button class="avnac-icon-btn" title="Send backward" @click="emit('sendBackward', row.stackIndex)">
++          <button class="avnac-icon-btn" :title="avnac('send_backward', 'Send backward')" @click="emit('sendBackward', row.stackIndex)">
+             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+           </button>
+         </div>
+@@ -62,6 +62,8 @@
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import { ref, nextTick } from 'vue'
+ 
+ export interface EditorLayerRow {
+diff --git a/src/components/panels/EditorUploadsPanel.vue b/src/components/panels/EditorUploadsPanel.vue
+index 44410255678e67f7f2948d7cbf7ce22d13a5a326..7e432a465a30b233a9630ebe1d8157957c836fde 100644
+--- a/src/components/panels/EditorUploadsPanel.vue
++++ b/src/components/panels/EditorUploadsPanel.vue
+@@ -5,14 +5,14 @@
+     class="avnac-panel avnac-uploads-panel pointer-events-auto fixed z-40 flex w-[min(100vw-1.5rem,340px)] max-h-[min(92dvh,720px)] flex-col overflow-hidden rounded-3xl border border-black/[0.08] bg-white/95 backdrop-blur-md"
+     :style="panelStyle"
+     role="dialog"
+-    aria-label="Uploads"
++    :aria-label="avnac('uploads', 'Uploads')"
+   >
+     <div class="avnac-panel__header flex shrink-0 items-center justify-between border-b border-black/[0.06] px-3 py-2">
+-      <div class="text-sm font-semibold text-neutral-800">Uploads</div>
++      <div class="text-sm font-semibold text-neutral-800">{{ avnac('uploads', 'Uploads') }}</div>
+       <button
+         type="button"
+         class="avnac-panel__close flex h-8 w-8 items-center justify-center rounded-lg text-neutral-600 hover:bg-black/[0.06]"
+-        aria-label="Close"
++        :aria-label="avnac('close', 'Close')"
+         @click="emit('close')"
+       >
+         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+@@ -37,17 +37,19 @@
+           <polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/>
+           <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+         </svg>
+-        Upload or drop image
++        {{ avnac('upload_or_drop', 'Upload or drop image') }}
+       </button>
+ 
+       <p class="text-center text-[11px] text-neutral-400">
+-        Supports JPEG, PNG, WebP, SVG, GIF
++        {{ avnac('supported_images', 'Supports JPEG, PNG, WebP, SVG, GIF') }}
+       </p>
+     </div>
+   </div>
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import { computed, onBeforeUnmount, ref, watch } from 'vue'
+ 
+ const props = defineProps<{
+diff --git a/src/components/panels/VectorBoardWorkspace.vue b/src/components/panels/VectorBoardWorkspace.vue
+index 6d0af5fbcbcbdb0a1ea54933d752309fb4180dd9..c460a841b297cb4b3ae76e16aeaadb81bf66ef4a 100644
+--- a/src/components/panels/VectorBoardWorkspace.vue
++++ b/src/components/panels/VectorBoardWorkspace.vue
+@@ -15,7 +15,7 @@
+       <!-- Layers sidebar -->
+       <aside class="flex w-[13.5rem] shrink-0 flex-col border-r border-black/[0.06] bg-neutral-50/90">
+         <div class="border-b border-black/[0.06] px-3 py-2">
+-          <span class="text-[11px] font-semibold uppercase tracking-wide text-neutral-500">Layers</span>
++          <span class="text-[11px] font-semibold uppercase tracking-wide text-neutral-500">{{ avnac('layers', 'Layers') }}</span>
+         </div>
+         <div class="flex min-h-0 flex-1 flex-col gap-0.5 overflow-auto p-2">
+           <div
+@@ -30,8 +30,8 @@
+               <button
+                 type="button"
+                 class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-neutral-600 hover:bg-black/[0.06]"
+-                :title="L.visible ? 'Hide' : 'Show'"
+-                :aria-label="L.visible ? 'Hide layer' : 'Show layer'"
++                :title="L.visible ? avnac('hide', 'Hide') : avnac('show', 'Show')"
++                :aria-label="L.visible ? avnac('hide_layer', 'Hide layer') : avnac('show_layer', 'Show layer')"
+                 @click="setLayerVisible(L.id, !L.visible)"
+               >
+                 <svg v-if="L.visible" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+@@ -48,17 +48,17 @@
+               >{{ L.name }}</button>
+             </div>
+             <div class="mt-1 flex items-center justify-end gap-0.5">
+-              <button type="button" class="rounded p-1 text-neutral-500 hover:bg-black/[0.06]" title="Move down" @click="moveLayer(L.id, -1)">
++              <button type="button" class="rounded p-1 text-neutral-500 hover:bg-black/[0.06]" :title="avnac('move_down', 'Move down')" @click="moveLayer(L.id, -1)">
+                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="6 9 12 15 18 9"/></svg>
+               </button>
+-              <button type="button" class="rounded p-1 text-neutral-500 hover:bg-black/[0.06]" title="Move up" @click="moveLayer(L.id, 1)">
++              <button type="button" class="rounded p-1 text-neutral-500 hover:bg-black/[0.06]" :title="avnac('move_up', 'Move up')" @click="moveLayer(L.id, 1)">
+                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="18 15 12 9 6 15"/></svg>
+               </button>
+               <button
+                 type="button"
+                 :disabled="document.layers.length <= 1"
+                 class="rounded p-1 text-neutral-500 hover:bg-red-50 hover:text-red-700 disabled:opacity-30"
+-                title="Delete layer"
++                :title="avnac('delete_layer', 'Delete layer')"
+                 @click="deleteLayer(L.id)"
+               >
+                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+@@ -73,7 +73,7 @@
+             @click="addLayer"
+           >
+             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+-            Add layer
++            {{ avnac('add_layer', 'Add layer') }}
+           </button>
+         </div>
+       </aside>
+@@ -83,7 +83,7 @@
+         <!-- Title bar -->
+         <div class="flex shrink-0 items-center justify-between gap-3 border-b border-black/[0.06] px-4 py-3 sm:px-5">
+           <h2 class="m-0 min-w-0 truncate text-base font-semibold text-neutral-900 sm:text-lg">{{ boardName }}</h2>
+-          <button type="button" class="vb-icon-btn" @click="emit('close')" aria-label="Close vector workspace">
++          <button type="button" class="vb-icon-btn" @click="emit('close')" :aria-label="avnac('close_vector', 'Close vector workspace')">
+             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+           </button>
+         </div>
+@@ -93,18 +93,18 @@
+           <div class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
+             <div class="flex min-w-0 flex-wrap items-center gap-2">
+               <!-- Drawing tools -->
+-              <div class="vb-toolbar-shell" role="toolbar" aria-label="Drawing tools">
++              <div class="vb-toolbar-shell" role="toolbar" :aria-label="avnac('drawing_tools', 'Drawing tools')">
+                 <div class="flex flex-wrap items-center gap-0.5 py-1 pl-1 pr-2">
+-                  <button v-for="t in TOOL_BUTTONS" :key="t.id" type="button" class="vb-icon-btn" :class="{ active: tool === t.id }" :title="t.label" :aria-pressed="tool === t.id" @click="setTool(t.id)">
++                  <button v-for="t in TOOL_BUTTONS" :key="t.id" type="button" class="vb-icon-btn" :class="{ active: tool === t.id }" :title="avnac(`${t.id === 'rect' ? 'rectangle' : t.id}_tool`, t.label)" :aria-pressed="tool === t.id" @click="setTool(t.id)">
+                     <span v-html="t.icon" />
+                   </button>
+                 </div>
+               </div>
+               <!-- Stroke + fill -->
+-              <div class="vb-toolbar-shell" role="toolbar" aria-label="Stroke and fill">
++              <div class="vb-toolbar-shell" role="toolbar" :aria-label="avnac('stroke_fill', 'Stroke and fill')">
+                 <div class="flex flex-wrap items-center gap-0.5 py-1 pl-1 pr-2">
+                   <label class="flex items-center gap-1.5 px-1 text-[12px] text-neutral-700 cursor-pointer">
+-                    <span>Stroke</span>
++                    <span>{{ avnac('stroke', 'Stroke') }}</span>
+                     <input type="color" :value="strokeColor" @input="onStrokeColorInput" class="h-6 w-6 cursor-pointer rounded border border-black/[0.1] p-0" />
+                   </label>
+                   <label class="flex items-center gap-1 px-1 text-[12px] text-neutral-700 cursor-pointer">
+@@ -115,7 +115,7 @@
+                   <template v-if="showFill">
+                     <span class="mx-0.5 h-5 w-px bg-black/10" />
+                     <label class="flex items-center gap-1.5 px-1 text-[12px] text-neutral-700 cursor-pointer">
+-                      <span>Fill</span>
++                      <span>{{ avnac('fill', 'Fill') }}</span>
+                       <input type="color" :value="fillColorInput" @input="onFillColorInput" class="h-6 w-6 cursor-pointer rounded border border-black/[0.1] p-0" />
+                     </label>
+                   </template>
+@@ -125,16 +125,16 @@
+ 
+             <!-- Board actions -->
+             <div class="ml-auto flex shrink-0 items-center">
+-              <div class="vb-toolbar-shell" aria-label="Board actions">
++              <div class="vb-toolbar-shell" :aria-label="avnac('board_actions', 'Board actions')">
+                 <div class="flex flex-wrap items-center justify-end gap-0.5 py-1 pl-1 pr-2">
+-                  <button type="button" class="vb-icon-btn wide px-2.5 text-[13px] font-medium" @click="clearActiveLayer">Clear layer</button>
++                  <button type="button" class="vb-icon-btn wide px-2.5 text-[13px] font-medium" @click="clearActiveLayer">{{ avnac('clear_layer', 'Clear layer') }}</button>
+                   <span class="mx-0.5 h-5 w-px bg-black/10" />
+-                  <button type="button" class="vb-icon-btn wide px-2.5 text-[13px] font-medium" @click="clearAll">Clear all</button>
++                  <button type="button" class="vb-icon-btn wide px-2.5 text-[13px] font-medium" @click="clearAll">{{ avnac('clear_all', 'Clear all') }}</button>
+                   <span class="mx-0.5 h-5 w-px bg-black/10" />
+                   <div ref="saveSplitRef" class="relative shrink-0">
+                     <div class="flex h-8 overflow-hidden rounded-lg">
+-                      <button type="button" class="flex min-w-0 flex-1 items-center justify-center bg-neutral-900 px-3 text-[13px] font-semibold text-white transition-colors hover:bg-neutral-800" @click="onSaveClick">Save</button>
+-                      <button type="button" class="flex w-8 shrink-0 items-center justify-center border-l border-white/20 bg-neutral-900 text-white transition-colors hover:bg-neutral-800" :aria-expanded="saveSplitOpen" title="More save options" @click="saveSplitOpen = !saveSplitOpen">
++                      <button type="button" class="flex min-w-0 flex-1 items-center justify-center bg-neutral-900 px-3 text-[13px] font-semibold text-white transition-colors hover:bg-neutral-800" @click="onSaveClick">{{ avnac('save', 'Save') }}</button>
++                      <button type="button" class="flex w-8 shrink-0 items-center justify-center border-l border-white/20 bg-neutral-900 text-white transition-colors hover:bg-neutral-800" :aria-expanded="saveSplitOpen" :title="avnac('more_save_options', 'More save options')" @click="saveSplitOpen = !saveSplitOpen">
+                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="6 9 12 15 18 9"/></svg>
+                       </button>
+                     </div>
+@@ -147,7 +147,7 @@
+                         :class="canPlace ? 'text-neutral-800 hover:bg-black/[0.05]' : 'cursor-not-allowed text-neutral-400'"
+                         @click="onSaveAndPlaceClick"
+                       >
+-                        Save and place on canvas
++                        {{ avnac('save_place', 'Save and place on canvas') }}
+                       </button>
+                     </div>
+                   </div>
+@@ -162,7 +162,7 @@
+           <canvas
+             ref="canvasRef"
+             class="block h-full w-full max-w-none touch-none rounded-lg border border-black/[0.08] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.6)]"
+-            aria-label="Vector drawing canvas"
++            :aria-label="avnac('vector_canvas', 'Vector drawing canvas')"
+             style="touch-action: none"
+             @pointerdown="onPointerDown"
+             @pointermove="onPointerMove"
+@@ -177,10 +177,10 @@
+           </div>
+           <!-- Zoom controls -->
+           <div class="pointer-events-auto absolute bottom-3 left-3 flex items-center gap-1 rounded-md border border-black/[0.08] bg-white/90 px-1 py-1 text-[11px] text-neutral-600 shadow-sm backdrop-blur-sm">
+-            <button type="button" class="rounded px-1.5 py-0.5 hover:bg-black/[0.06]" title="Zoom out" @click="zoomAtCenter(1 / 1.2)">−</button>
+-            <button type="button" class="rounded px-1.5 py-0.5 hover:bg-black/[0.06]" title="Reset zoom" @click="resetView">1:1</button>
+-            <button type="button" class="rounded px-1.5 py-0.5 hover:bg-black/[0.06]" title="Fit to content" @click="fitView">Fit</button>
+-            <button type="button" class="rounded px-1.5 py-0.5 hover:bg-black/[0.06]" title="Zoom in" @click="zoomAtCenter(1.2)">+</button>
++            <button type="button" class="rounded px-1.5 py-0.5 hover:bg-black/[0.06]" :title="avnac('zoom_out', 'Zoom out')" @click="zoomAtCenter(1 / 1.2)">−</button>
++            <button type="button" class="rounded px-1.5 py-0.5 hover:bg-black/[0.06]" :title="avnac('reset_zoom', 'Reset zoom')" @click="resetView">1:1</button>
++            <button type="button" class="rounded px-1.5 py-0.5 hover:bg-black/[0.06]" :title="avnac('fit_content', 'Fit to content')" @click="fitView">{{ avnac('fit', 'Fit') }}</button>
++            <button type="button" class="rounded px-1.5 py-0.5 hover:bg-black/[0.06]" :title="avnac('zoom_in', 'Zoom in')" @click="zoomAtCenter(1.2)">+</button>
+           </div>
+         </div>
+       </div>
+@@ -189,6 +189,8 @@
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import {
+   ref, computed, watch, onMounted, onBeforeUnmount, nextTick,
+ } from 'vue'
+@@ -1218,7 +1220,7 @@ function clearActiveLayer() {
+ function clearAll() { docSelection.value = []; commitDoc(emptyVectorBoardDocument()) }
+ 
+ function addLayer() {
+-  const n = props.document.layers.length + 1; const L = createVectorBoardLayer(`Layer ${n}`)
++  const n = props.document.layers.length + 1; const L = createVectorBoardLayer(avnac('layer_number', 'Layer {number}', { number: n }))
+   commitDoc({ ...props.document, layers: [...props.document.layers, L], activeLayerId: L.id })
+ }
+ 
+diff --git a/src/components/present/PresentMode.vue b/src/components/present/PresentMode.vue
+index 03e5cbe2fa98d92a748411d2407630b5ea2a8ad1..6f908262dbe604af69ec6dd5401eb7e56912fb28 100644
+--- a/src/components/present/PresentMode.vue
++++ b/src/components/present/PresentMode.vue
+@@ -20,17 +20,17 @@
+         <div class="pm-nav" @click.stop>
+           <span class="pm-counter">{{ currentIndex + 1 }} / {{ slides.length }}</span>
+           <div class="pm-nav-btns">
+-            <button title="Previous slide (←)" @click="prevSlide">
++            <button :title="avnac('previous_slide', 'Previous slide (←)')" @click="prevSlide">
+               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                 <polyline points="15 18 9 12 15 6"/>
+               </svg>
+             </button>
+-            <button title="Next slide (→ or Space)" @click="nextSlide">
++            <button :title="avnac('next_slide', 'Next slide (→ or Space)')" @click="nextSlide">
+               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                 <polyline points="9 18 15 12 9 6"/>
+               </svg>
+             </button>
+-            <button title="Exit (Esc)" @click="emit('update:modelValue', false)">
++            <button :title="avnac('exit_present', 'Exit (Esc)')" @click="emit('update:modelValue', false)">
+               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                 <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+               </svg>
+@@ -43,6 +43,8 @@
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import { ref, computed, watch, onBeforeUnmount, nextTick } from 'vue'
+ import type { AvnacDocumentV1 } from '#/lib/avnac-document'
+ 
+diff --git a/src/components/shared/BackgroundPopover.vue b/src/components/shared/BackgroundPopover.vue
+index b627649262e490e3326aa7115f85405c5fb8d680..476f832927476301e294c758e60e8132cfe16412 100644
+--- a/src/components/shared/BackgroundPopover.vue
++++ b/src/components/shared/BackgroundPopover.vue
+@@ -8,7 +8,7 @@
+         class="flex-1 py-1.5 text-xs font-medium capitalize transition-colors"
+         :class="activeTab === tab ? 'border-b-2 border-[var(--fg-default,#262626)] -mb-px' : 'text-[var(--fg-subtle,#737373)]'"
+         @click="activeTab = tab as 'solid' | 'gradient'"
+-      >{{ tab }}</button>
++      >{{ avnac(tab, tab === 'solid' ? 'Solid' : 'Gradient') }}</button>
+     </div>
+ 
+     <!-- Solid tab -->
+@@ -54,17 +54,17 @@
+       </div>
+       <div class="flex flex-col gap-2">
+         <div class="flex gap-2 items-center">
+-          <label class="text-xs text-[var(--fg-subtle,#737373)] w-16">Start</label>
++          <label class="text-xs text-[var(--fg-subtle,#737373)] w-16">{{ avnac('start', 'Start') }}</label>
+           <input type="color" :value="gradStart" class="w-7 h-7 rounded cursor-pointer border border-[var(--border-default,#e0e0e0)]" @input="e => { gradStart = (e.target as HTMLInputElement).value; emitGradient() }" />
+           <input type="text" :value="gradStart" class="flex-1 text-xs border border-[var(--border-default,#e0e0e0)] rounded px-2 py-1 outline-none" @change="e => { const v = parseHex((e.target as HTMLInputElement).value); if (v) { gradStart = v; emitGradient() } }" />
+         </div>
+         <div class="flex gap-2 items-center">
+-          <label class="text-xs text-[var(--fg-subtle,#737373)] w-16">End</label>
++          <label class="text-xs text-[var(--fg-subtle,#737373)] w-16">{{ avnac('end', 'End') }}</label>
+           <input type="color" :value="gradEnd" class="w-7 h-7 rounded cursor-pointer border border-[var(--border-default,#e0e0e0)]" @input="e => { gradEnd = (e.target as HTMLInputElement).value; emitGradient() }" />
+           <input type="text" :value="gradEnd" class="flex-1 text-xs border border-[var(--border-default,#e0e0e0)] rounded px-2 py-1 outline-none" @change="e => { const v = parseHex((e.target as HTMLInputElement).value); if (v) { gradEnd = v; emitGradient() } }" />
+         </div>
+         <div class="flex gap-2 items-center">
+-          <label class="text-xs text-[var(--fg-subtle,#737373)] w-16">Angle</label>
++          <label class="text-xs text-[var(--fg-subtle,#737373)] w-16">{{ avnac('angle', 'Angle') }}</label>
+           <input type="range" min="0" max="360" :value="gradAngle" class="flex-1" @input="e => { gradAngle = Number((e.target as HTMLInputElement).value); emitGradient() }" />
+           <input type="text" :value="gradAngle" class="w-12 text-xs border border-[var(--border-default,#e0e0e0)] rounded px-2 py-1 outline-none" @change="e => { const n = parseInt((e.target as HTMLInputElement).value, 10); if (Number.isFinite(n)) { gradAngle = clampAngle(n); emitGradient() } }" />
+         </div>
+@@ -74,6 +74,8 @@
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import { ref, computed, watch } from 'vue'
+ import type { BgValue, GradientStop } from '#/lib/bg-value'
+ import { bgValueToCss, isTransparentCssColor } from '#/lib/bg-value'
+diff --git a/src/components/toolbar/BlurToolbarControl.vue b/src/components/toolbar/BlurToolbarControl.vue
+index 0f83b6d1e3daf0f20eab787078e369f9ff7658bf..32dfc13ee58f78702ed057f2e1a3e9dfa859dc02 100644
+--- a/src/components/toolbar/BlurToolbarControl.vue
++++ b/src/components/toolbar/BlurToolbarControl.vue
+@@ -1,6 +1,6 @@
+ <template>
+   <div ref="rootRef" class="relative">
+-    <button class="avnac-toolbar-btn" title="Blur" @click="toggle">
++    <button class="avnac-toolbar-btn" :title="avnac('blur', 'Blur')" @click="toggle">
+       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+         <circle cx="12" cy="12" r="9" stroke-dasharray="3 2"/>
+       </svg>
+@@ -14,7 +14,7 @@
+       :style="{ transform: `translateX(calc(-50% + ${shiftX}px))`, left: '50%' }"
+     >
+       <div class="flex items-center gap-2">
+-        <label class="text-xs text-[var(--fg-subtle,#737373)]">Blur</label>
++        <label class="text-xs text-[var(--fg-subtle,#737373)]">{{ avnac('blur', 'Blur') }}</label>
+         <EditorRangeSlider :value="blurPct" :min="0" :max="100" @change="emit('change', $event)" />
+         <span class="text-xs font-mono w-8 text-right">{{ Math.round(blurPct) }}%</span>
+       </div>
+@@ -23,6 +23,8 @@
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import { ref } from 'vue'
+ import { useViewportPopover, useClickOutside } from '#/composables/useViewportPopover'
+ import EditorRangeSlider from '#/components/shared/EditorRangeSlider.vue'
+diff --git a/src/components/toolbar/CanvasElementToolbar.vue b/src/components/toolbar/CanvasElementToolbar.vue
+index 436c8bd2e899294434abe35569a6c8747532f0b0..823ff3ae3000140b7a02e10d8c5e813bae52ef0a 100644
+--- a/src/components/toolbar/CanvasElementToolbar.vue
++++ b/src/components/toolbar/CanvasElementToolbar.vue
+@@ -1,11 +1,11 @@
+ <template>
+-  <FloatingToolbarShell aria-label="Element toolbar">
++  <FloatingToolbarShell :aria-label="avnac('element_toolbar', 'Element toolbar')">
+     <!-- Paint (fill) -->
+     <PaintPopoverControl
+       v-if="showPaint"
+       :value="canvasStore.selectedPaint"
+       compact
+-      title="Fill color"
++      :title="avnac('fill_color', 'Fill color')"
+       @change="emit('paintChange', $event)"
+     />
+ 
+@@ -25,7 +25,7 @@
+       <PaintPopoverControl
+         :value="canvasStore.shapeToolbarModel.paint"
+         compact
+-        title="Shape fill"
++        :title="avnac('shape_fill', 'Shape fill')"
+         @change="emit('shapePaintChange', $event)"
+       />
+       <CornerRadiusToolbarControl
+@@ -37,34 +37,34 @@
+       <template v-if="lineToolbarMeta">
+         <select
+           class="avnac-small-select"
+-          title="Line path"
++          :title="avnac('line_path', 'Line path')"
+           :value="lineToolbarMeta.arrowPathType ?? 'straight'"
+           @change="emit('linePathTypeChange', ($event.target as HTMLSelectElement).value as any)"
+         >
+-          <option value="straight">Straight</option>
+-          <option value="curved">Curved</option>
++          <option value="straight">{{ avnac('straight', 'Straight') }}</option>
++          <option value="curved">{{ avnac('curved', 'Curved') }}</option>
+         </select>
+         <select
+           class="avnac-small-select"
+-          title="Line ending"
++          :title="avnac('line_ending', 'Line ending')"
+           :value="lineArrowHeadType"
+           @change="emit('lineArrowHeadChange', ($event.target as HTMLSelectElement).value as any)"
+         >
+-          <option value="none">No arrow</option>
+-          <option value="triangle">Triangle</option>
+-          <option value="open">Open arrow</option>
+-          <option value="circle">Circle</option>
+-          <option value="diamond">Diamond</option>
++          <option value="none">{{ avnac('no_arrow', 'No arrow') }}</option>
++          <option value="triangle">{{ avnac('triangle', 'Triangle') }}</option>
++          <option value="open">{{ avnac('open_arrow', 'Open arrow') }}</option>
++          <option value="circle">{{ avnac('circle', 'Circle') }}</option>
++          <option value="diamond">{{ avnac('diamond', 'Diamond') }}</option>
+         </select>
+         <select
+           class="avnac-small-select"
+-          title="Line style"
++          :title="avnac('line_style', 'Line style')"
+           :value="lineToolbarMeta.arrowLineStyle ?? 'solid'"
+           @change="emit('lineStyleChange', ($event.target as HTMLSelectElement).value as any)"
+         >
+-          <option value="solid">Solid</option>
+-          <option value="dashed">Dashed</option>
+-          <option value="dotted">Dotted</option>
++          <option value="solid">{{ avnac('solid', 'Solid') }}</option>
++          <option value="dashed">{{ avnac('dashed', 'Dashed') }}</option>
++          <option value="dotted">{{ avnac('dotted', 'Dotted') }}</option>
+         </select>
+       </template>
+       </template>
+@@ -72,21 +72,21 @@
+       <!-- Image corner radius -->
+       <template v-if="canvasStore.imageCornerToolbar">
+       <div class="avnac-divider" />
+-      <button class="avnac-toolbar-btn" title="Crop image" @click="emit('cropImage')">
++      <button class="avnac-toolbar-btn" :title="avnac('crop_image', 'Crop image')" @click="emit('cropImage')">
+         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+           <path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M2 6h14a2 2 0 0 1 2 2v14"/>
+         </svg>
+       </button>
+       <select
+         class="avnac-mask-select"
+-        title="Image mask"
++        :title="avnac('image_mask', 'Image mask')"
+         @change="emit('imageMaskChange', ($event.target as HTMLSelectElement).value as any)"
+       >
+-        <option value="">Mask</option>
+-        <option value="none">No mask</option>
+-        <option value="rounded">Rounded</option>
+-        <option value="circle">Circle</option>
+-        <option value="ellipse">Ellipse</option>
++        <option value="">{{ avnac('mask', 'Mask') }}</option>
++        <option value="none">{{ avnac('no_mask', 'No mask') }}</option>
++        <option value="rounded">{{ avnac('rounded', 'Rounded') }}</option>
++        <option value="circle">{{ avnac('circle', 'Circle') }}</option>
++        <option value="ellipse">{{ avnac('ellipse', 'Ellipse') }}</option>
+       </select>
+       <CornerRadiusToolbarControl
+         :value="canvasStore.imageCornerToolbar.radius"
+@@ -130,7 +130,7 @@
+       <button
+       class="avnac-toolbar-btn"
+       :class="{ active: canvasStore.selectionShadowActive }"
+-      title="Toggle shadow"
++      :title="avnac('toggle_shadow', 'Toggle shadow')"
+       @click="emit('shadowToggle')"
+     >
+       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+@@ -142,19 +142,19 @@
+       <!-- Edit chart data (shown when chart group is selected) -->
+       <template v-if="canvasStore.shapeToolbarModel?.meta?.kind === ('chart' as any)">
+       <div class="avnac-divider" />
+-      <button class="avnac-toolbar-btn" title="Edit chart data" @click="emit('editChartData')">
++      <button class="avnac-toolbar-btn" :title="avnac('edit_chart_data', 'Edit chart data')" @click="emit('editChartData')">
+         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+           <rect x="3" y="3" width="8" height="6" rx="1"/><rect x="13" y="3" width="8" height="6" rx="1"/>
+           <rect x="3" y="13" width="8" height="6" rx="1"/><rect x="13" y="13" width="8" height="6" rx="1"/>
+         </svg>
+-        <span style="font-size:11px;margin-left:2px">Data</span>
++        <span style="font-size:11px;margin-left:2px">{{ avnac('data', 'Data') }}</span>
+       </button>
+       </template>
+ 
+       <!-- Convert smart object to ordinary shapes -->
+       <template v-if="smartObjectSelected">
+       <div class="avnac-divider" />
+-      <button class="avnac-toolbar-btn" title="Convert to shapes" @click="emit('convertSmartObject')">
++      <button class="avnac-toolbar-btn" :title="avnac('convert_shapes', 'Convert to shapes')" @click="emit('convertSmartObject')">
+         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+           <rect x="3" y="3" width="7" height="7" rx="1"/>
+           <rect x="14" y="3" width="7" height="7" rx="1"/>
+@@ -169,7 +169,7 @@
+     <button
+       v-if="!canvasStore.textToolbarValues"
+       class="avnac-toolbar-btn"
+-      title="Animations"
++      :title="avnac('animations_title', 'Animations')"
+       @click="emit('openAnimationPanel')"
+     >
+       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+@@ -180,7 +180,7 @@
+     <div class="avnac-divider" />
+ 
+     <!-- Delete -->
+-    <button class="avnac-toolbar-btn danger" title="Delete" @click="emit('delete')">
++    <button class="avnac-toolbar-btn danger" :title="avnac('delete', 'Delete')" @click="emit('delete')">
+       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+         <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+       </svg>
+@@ -189,6 +189,8 @@
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import { computed } from 'vue'
+ import { useCanvasStore } from '#/stores/canvas'
+ import type { TextFormatToolbarValues } from '#/stores/canvas'
+diff --git a/src/components/toolbar/CanvasZoomSlider.vue b/src/components/toolbar/CanvasZoomSlider.vue
+index df4acb0d205bb47b4a9bfb6a4076b49e98bf551f..249f55c523d23a20ea77987e2bc4bac5faed867c 100644
+--- a/src/components/toolbar/CanvasZoomSlider.vue
++++ b/src/components/toolbar/CanvasZoomSlider.vue
+@@ -5,14 +5,14 @@
+       :min="min"
+       :max="max"
+       :disabled="disabled"
+-      aria-label="Zoom"
++      :aria-label="avnac('zoom', 'Zoom')"
+       track-class-name="w-24"
+       @change="emit('change', $event)"
+     />
+     <button
+       v-if="onFitRequest"
+       class="avnac-zoom-pct-btn"
+-      title="Drag to zoom. Click the percentage to fit the page in view."
++      :title="avnac('zoom_help', 'Drag to zoom. Click the percentage to fit the page in view.')"
+       :disabled="disabled"
+       @click="emit('fitRequest')"
+     >{{ value }}%</button>
+@@ -21,6 +21,8 @@
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import EditorRangeSlider from '#/components/shared/EditorRangeSlider.vue'
+ 
+ withDefaults(defineProps<{
+diff --git a/src/components/toolbar/CornerRadiusToolbarControl.vue b/src/components/toolbar/CornerRadiusToolbarControl.vue
+index d63633b9c1328ea9b497c52ffc38541d6ec5ca6d..aac223c09bbc953194fbcbb3dde15a9e9e2851d5 100644
+--- a/src/components/toolbar/CornerRadiusToolbarControl.vue
++++ b/src/components/toolbar/CornerRadiusToolbarControl.vue
+@@ -3,7 +3,7 @@
+     <button
+       class="avnac-toolbar-btn"
+       :disabled="isDisabled"
+-      title="Corner radius"
++      :title="avnac('corner_radius', 'Corner radius')"
+       @click="toggle"
+     >
+       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+@@ -19,7 +19,7 @@
+       :style="{ transform: `translateX(calc(-50% + ${shiftX}px))`, left: '50%' }"
+     >
+       <div class="flex items-center gap-2">
+-        <label class="text-xs text-[var(--fg-subtle,#737373)]">Radius</label>
++        <label class="text-xs text-[var(--fg-subtle,#737373)]">{{ avnac('radius', 'Radius') }}</label>
+         <EditorRangeSlider :value="value" :min="0" :max="sliderMax" @change="emit('change', Math.min($event, safeMax))" />
+         <span class="text-xs font-mono w-8 text-right">{{ displayValue }}</span>
+       </div>
+@@ -28,6 +28,8 @@
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import { ref, computed } from 'vue'
+ import { useViewportPopover, useClickOutside } from '#/composables/useViewportPopover'
+ import EditorRangeSlider from '#/components/shared/EditorRangeSlider.vue'
+diff --git a/src/components/toolbar/ShadowToolbarPopover.vue b/src/components/toolbar/ShadowToolbarPopover.vue
+index e54a9aeddfda5ca6b962382e6b59a9da104f6355..f1dcd61891c450ec84506c34a18962b8e4fe53a2 100644
+--- a/src/components/toolbar/ShadowToolbarPopover.vue
++++ b/src/components/toolbar/ShadowToolbarPopover.vue
+@@ -1,6 +1,6 @@
+ <template>
+   <div ref="rootRef" class="relative">
+-    <button class="avnac-toolbar-btn" title="Shadow" @click="toggle">
++    <button class="avnac-toolbar-btn" :title="avnac('shadow', 'Shadow')" @click="toggle">
+       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+         <rect x="3" y="3" width="14" height="14" rx="2"/>
+         <rect x="7" y="7" width="14" height="14" rx="2" stroke-opacity="0.3"/>
+@@ -20,7 +20,7 @@
+         <span class="text-xs font-mono w-8 text-right">{{ localVal(row.key) }}</span>
+       </div>
+       <div class="flex items-center gap-2">
+-        <label class="text-xs text-[var(--fg-subtle,#737373)] w-16">Color</label>
++        <label class="text-xs text-[var(--fg-subtle,#737373)] w-16">{{ avnac('color', 'Color') }}</label>
+         <input
+           type="color"
+           :value="value.colorHex"
+@@ -33,6 +33,8 @@
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import { ref } from 'vue'
+ import type { FabricShadowUi } from '#/lib/avnac-fabric-shadow'
+ import { useViewportPopover, useClickOutside } from '#/composables/useViewportPopover'
+diff --git a/src/components/toolbar/ShapesPopover.vue b/src/components/toolbar/ShapesPopover.vue
+index 07d4634b3157f7d63645b9c777dc89f88a1b5edb..81501de804f762b492483519d18ff061bf329607 100644
+--- a/src/components/toolbar/ShapesPopover.vue
++++ b/src/components/toolbar/ShapesPopover.vue
+@@ -3,7 +3,7 @@
+     <button
+       class="avnac-toolbar-btn"
+       :aria-expanded="open"
+-      aria-label="Add shape"
++      :aria-label="avnac('add_shape', 'Add shape')"
+       @click="toggle"
+     >
+       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+@@ -26,14 +26,16 @@
+         @click="pick(shape.kind)"
+       >
+         <span class="avnac-shape-icon" v-html="shape.icon" />
+-        <span>{{ shape.label }}</span>
+-        <span v-if="shape.kind === 'rect'" class="avnac-shape-badge">default</span>
++        <span>{{ avnac(shape.kind === 'rect' ? 'rectangle' : shape.kind, shape.label) }}</span>
++        <span v-if="shape.kind === 'rect'" class="avnac-shape-badge">{{ avnac('default', 'Default') }}</span>
+       </button>
+     </div>
+   </div>
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import { ref } from 'vue'
+ import { useViewportPopover, useClickOutside } from '#/composables/useViewportPopover'
+ 
+diff --git a/src/components/toolbar/StrokeToolbarPopover.vue b/src/components/toolbar/StrokeToolbarPopover.vue
+index 721175577d22dea11683e941b65af5430298206d..3b35dc440f5b812eb23580edc70b69c8baa03a7d 100644
+--- a/src/components/toolbar/StrokeToolbarPopover.vue
++++ b/src/components/toolbar/StrokeToolbarPopover.vue
+@@ -1,6 +1,6 @@
+ <template>
+   <div ref="rootRef" class="relative">
+-    <button class="avnac-toolbar-btn" title="Stroke" @click="toggle">
++    <button class="avnac-toolbar-btn" :title="avnac('stroke', 'Stroke')" @click="toggle">
+       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+       <span class="text-xs ml-1">{{ displayWidth }}</span>
+     </button>
+@@ -12,12 +12,12 @@
+       style="left: 50%; margin-left: -110px;"
+     >
+       <div class="flex items-center gap-2 mb-3">
+-        <label class="text-xs text-[var(--fg-subtle,#737373)] w-20">Width</label>
++        <label class="text-xs text-[var(--fg-subtle,#737373)] w-20">{{ avnac('width', 'Width') }}</label>
+         <EditorRangeSlider :value="strokeWidthPx" :min="strokeWidthMin" :max="strokeWidthMax" @change="emit('strokeWidthChange', $event)" />
+         <span class="text-xs font-mono w-6 text-right">{{ displayWidth }}</span>
+       </div>
+       <div class="flex items-center gap-2">
+-        <label class="text-xs text-[var(--fg-subtle,#737373)] w-20">Color</label>
++        <label class="text-xs text-[var(--fg-subtle,#737373)] w-20">{{ avnac('color', 'Color') }}</label>
+         <PaintPopoverControl :value="strokePaint" compact @change="emit('strokePaintChange', $event)" />
+       </div>
+     </div>
+@@ -25,6 +25,8 @@
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import { ref, computed } from 'vue'
+ import type { BgValue } from '#/lib/bg-value'
+ import { useViewportPopover, useClickOutside } from '#/composables/useViewportPopover'
+diff --git a/src/components/toolbar/TextFormatToolbar.vue b/src/components/toolbar/TextFormatToolbar.vue
+index 46fc294e11c8f8caddfef1fa2ff03068f440645b..4313c2f6798fa0a211bddb3f583fa78d3906570b 100644
+--- a/src/components/toolbar/TextFormatToolbar.vue
++++ b/src/components/toolbar/TextFormatToolbar.vue
+@@ -18,7 +18,7 @@
+         <input
+           ref="fontSearchRef"
+           type="text"
+-          placeholder="Search fonts…"
++          :placeholder="avnac('search_fonts', 'Search fonts…')"
+           class="avnac-font-search"
+           :value="fontQuery"
+           @input="fontQuery = ($event.target as HTMLInputElement).value"
+@@ -44,7 +44,7 @@
+     <div class="avnac-divider" />
+ 
+     <!-- Fill color -->
+-    <PaintPopoverControl :value="values.fillStyle" compact @change="emit('change', { fillStyle: $event })" title="Text color" />
++    <PaintPopoverControl :value="values.fillStyle" compact @change="emit('change', { fillStyle: $event })" :title="avnac('text_color', 'Text color')" />
+ 
+     <div class="avnac-divider" />
+ 
+@@ -54,7 +54,7 @@
+       :key="align.value"
+       class="avnac-toolbar-btn"
+       :class="{ active: values.textAlign === align.value }"
+-      :title="align.label"
++      :title="avnac(`align_${align.value}`, align.label)"
+       @click="emit('change', { textAlign: align.value as any })"
+     >
+       <span v-html="align.icon" />
+@@ -63,21 +63,21 @@
+     <div class="avnac-divider" />
+ 
+     <!-- Bold / Italic / Underline -->
+-    <button class="avnac-toolbar-btn font-bold text-sm" :class="{ active: values.bold }" title="Bold" @click="emit('change', { bold: !values.bold })">B</button>
+-    <button class="avnac-toolbar-btn italic text-sm" :class="{ active: values.italic }" title="Italic" @click="emit('change', { italic: !values.italic })">I</button>
+-    <button class="avnac-toolbar-btn underline text-sm" :class="{ active: values.underline }" title="Underline" @click="emit('change', { underline: !values.underline })">U</button>
++    <button class="avnac-toolbar-btn font-bold text-sm" :class="{ active: values.bold }" :title="avnac('bold', 'Bold')" @click="emit('change', { bold: !values.bold })">B</button>
++    <button class="avnac-toolbar-btn italic text-sm" :class="{ active: values.italic }" :title="avnac('italic', 'Italic')" @click="emit('change', { italic: !values.italic })">I</button>
++    <button class="avnac-toolbar-btn underline text-sm" :class="{ active: values.underline }" :title="avnac('underline', 'Underline')" @click="emit('change', { underline: !values.underline })">U</button>
+ 
+     <div class="avnac-divider" />
+ 
+     <!-- Line height -->
+     <div ref="lhRootRef" class="relative">
+-      <button class="avnac-toolbar-btn" title="Line height" @click="toggleLineHeight">
++      <button class="avnac-toolbar-btn" :title="avnac('line_height', 'Line height')" @click="toggleLineHeight">
+         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+           <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+         </svg>
+       </button>
+       <div v-if="lhOpen" ref="lhPanelRef" class="absolute z-50 top-full mt-1 avnac-small-popover">
+-        <label class="text-xs text-[var(--fg-subtle,#737373)]">Line height</label>
++        <label class="text-xs text-[var(--fg-subtle,#737373)]">{{ avnac('line_height', 'Line height') }}</label>
+         <EditorRangeSlider :value="Math.round(values.lineHeight * 10)" :min="8" :max="30" @change="emit('change', { lineHeight: $event / 10 })" />
+         <span class="text-xs font-mono">{{ values.lineHeight.toFixed(1) }}</span>
+       </div>
+@@ -86,6 +86,8 @@
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import { ref, computed, nextTick } from 'vue'
+ import type { TextFormatToolbarValues } from '#/stores/canvas'
+ import { loadGoogleFontFamily } from '#/lib/load-google-font'
+diff --git a/src/components/toolbar/TransparencyToolbarPopover.vue b/src/components/toolbar/TransparencyToolbarPopover.vue
+index eb95be0c23e385c31e99e666ee841039b4f1f7df..c1ffefb713630e30f10624e719d348335a87053e 100644
+--- a/src/components/toolbar/TransparencyToolbarPopover.vue
++++ b/src/components/toolbar/TransparencyToolbarPopover.vue
+@@ -1,6 +1,6 @@
+ <template>
+   <div ref="rootRef" class="relative">
+-    <button class="avnac-toolbar-btn" title="Opacity" @click="toggle">
++    <button class="avnac-toolbar-btn" :title="avnac('opacity', 'Opacity')" @click="toggle">
+       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+         <path d="M12 3a9 9 0 1 0 0 18A9 9 0 0 0 12 3Z"/>
+         <path d="M12 3v18" stroke-opacity="0.4"/>
+@@ -15,7 +15,7 @@
+       :style="{ transform: `translateX(calc(-50% + ${shiftX}px))`, left: '50%' }"
+     >
+       <div class="flex items-center gap-2">
+-        <label class="text-xs text-[var(--fg-subtle,#737373)]">Opacity</label>
++        <label class="text-xs text-[var(--fg-subtle,#737373)]">{{ avnac('opacity', 'Opacity') }}</label>
+         <EditorRangeSlider :value="opacityPct" :min="0" :max="100" @change="emit('change', $event)" />
+         <span class="text-xs font-mono w-8 text-right">{{ Math.round(opacityPct) }}%</span>
+       </div>
+@@ -24,6 +24,8 @@
+ </template>
+ 
+ <script setup lang="ts">
++import { useAvnacI18n } from '#/lib/avnac-i18n'
++const avnac = useAvnacI18n()
+ import { ref } from 'vue'
+ import { useViewportPopover, useClickOutside } from '#/composables/useViewportPopover'
+ import EditorRangeSlider from '#/components/shared/EditorRangeSlider.vue'
 diff --git a/src/composables/useLayerPanel.ts b/src/composables/useLayerPanel.ts
-index 4ce634919e816bd2f58065beef9a9be3702448d8..78f97838de1154ff04d5c43a34c3c74ff834cc35 100644
+index 4ce634919e816bd2f58065beef9a9be3702448d8..547279db66f56859166ec27bb5d34f490e925585 100644
 --- a/src/composables/useLayerPanel.ts
 +++ b/src/composables/useLayerPanel.ts
 @@ -1,4 +1,4 @@
@@ -219,7 +2232,7 @@ index 4ce634919e816bd2f58065beef9a9be3702448d8..78f97838de1154ff04d5c43a34c3c74f
  
    return {
 diff --git a/src/lib/avnac-document-preview.ts b/src/lib/avnac-document-preview.ts
-index 5a0a8c3a7c203cf7a0aa05a41f481ad33934a82e..13789c66057da1042db8c5e70eeb983ac4c0fc1c 100644
+index 5a0a8c3a7c203cf7a0aa05a41f481ad33934a82e..57b441b7b4889bbdbe89d64221729eb58ec72969 100644
 --- a/src/lib/avnac-document-preview.ts
 +++ b/src/lib/avnac-document-preview.ts
 @@ -6,6 +6,7 @@ import { migrateLegacyImageBlurFilters, installAvnacObjectCanvasBlur } from './a
@@ -238,8 +2251,78 @@ index 5a0a8c3a7c203cf7a0aa05a41f481ad33934a82e..13789c66057da1042db8c5e70eeb983a
      installAvnacObjectCanvasBlur(mod)
  
      const aw = doc.artboard.width
+diff --git a/src/lib/avnac-i18n.ts b/src/lib/avnac-i18n.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..9553e4e6c952ab699e572dbaba881f37c530cda8
+--- /dev/null
++++ b/src/lib/avnac-i18n.ts
+@@ -0,0 +1,8 @@
++import { inject } from 'vue'
++
++type Params = Record<string, string | number>
++/** Optional host-provided translations; the editor remains usable standalone. */
++export function useAvnacI18n(): (key: string, fallback: string, params?: Params) => string {
++  return inject<(key: string, fallback: string, params?: Params) => string>('avnac.translate', (_key, fallback, params) =>
++    fallback.replace(/\{(\w+)\}/g, (match, name) => String(params?.[name] ?? match)))
++}
+diff --git a/src/lib/avnac-localize-defaults.ts b/src/lib/avnac-localize-defaults.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..8876df240833c8b3f63a711152ce31ee72efacb1
+--- /dev/null
++++ b/src/lib/avnac-localize-defaults.ts
+@@ -0,0 +1,50 @@
++import type { AvnacChartData } from './avnac-chart-data'
++import type { AvnacDiagramData } from './avnac-diagram'
++import type { AvnacInfographicData } from './avnac-infographic'
++
++type Translate = (key: string, fallback: string, params?: Record<string, string | number>) => string
++const radarKeys: Record<string, string> = { Speed: 'speed', Power: 'power', Range: 'range', Accuracy: 'accuracy', Durability: 'durability' }
++const diagramKeys: Record<string, string> = { Start: 'start', Process: 'process', End: 'end', CEO: 'ceo', 'VP Engineering': 'vp_engineering', 'VP Marketing': 'vp_marketing', Director: 'director' }
++const itemKeys: Record<string, string> = { 'Description here': 'description_here', Invest: 'invest', 'Quick Wins': 'quick_wins', 'Low Priority': 'low_priority', 'Fill-ins': 'fill_ins', 'High impact, High effort': 'high_impact_high_effort', 'High impact, Low effort': 'high_impact_low_effort', 'Low impact, High effort': 'low_impact_high_effort', 'Low impact, Low effort': 'low_impact_low_effort', Both: 'both', Shared: 'shared', Plan: 'plan', Do: 'do', Check: 'check', Act: 'act' }
++
++/** Apply translations only to newly created default objects, never saved data. */
++export function localizeChartDefaults(data: AvnacChartData, translate: Translate, locale: string): AvnacChartData {
++  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']
++  return {
++    ...data,
++    labels: data.labels.map(label => {
++      const month = months.indexOf(label)
++      if (month >= 0) {
++        try { return new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2024, month, 1))) } catch { return label }
++      }
++      const segment = label.match(/^Segment ([A-D])$/)
++      if (segment) return translate('segment_letter', 'Segment {letter}', { letter: segment[1] })
++      return radarKeys[label] ? translate(radarKeys[label], label) : label
++    }),
++    series: data.series.map(series => {
++      const number = series.name.match(/^Series (\d+)$/)
++      const product = series.name.match(/^Product ([A-B])$/)
++      const name = number ? translate('series_number', 'Series {number}', { number: Number(number[1]) })
++        : product ? translate('product_letter', 'Product {letter}', { letter: product[1] })
++        : series.name === 'Values' ? translate('values', 'Values') : series.name
++      return { ...series, name }
++    }),
++  }
++}
++
++export function localizeDiagramDefaults(data: AvnacDiagramData, translate: Translate): AvnacDiagramData {
++  return { ...data, nodes: data.nodes.map(node => ({ ...node, label: diagramKeys[node.label] ? translate(diagramKeys[node.label], node.label) : node.label })) }
++}
++
++export function localizeInfographicDefaults(data: AvnacInfographicData, translate: Translate): AvnacInfographicData {
++  const localize = (value: string): string => {
++    const step = value.match(/^Step (\d+)$/)
++    const group = value.match(/^Group ([A-B])$/)
++    const unique = value.match(/^Unique to ([A-B])$/)
++    if (step) return translate('step_number', 'Step {number}', { number: Number(step[1]) })
++    if (group) return translate('group_letter', 'Group {letter}', { letter: group[1] })
++    if (unique) return translate('unique_letter', 'Unique to {letter}', { letter: unique[1] })
++    return itemKeys[value] ? translate(itemKeys[value], value) : value
++  }
++  return { ...data, items: data.items.map(item => ({ ...item, label: localize(item.label), ...(item.sublabel === undefined ? {} : { sublabel: localize(item.sublabel) }) })) }
++}
 diff --git a/src/lib/avnac-stroke-arrow.ts b/src/lib/avnac-stroke-arrow.ts
-index 3dda35d4f77ef71b98dcedd3061e78c0131237b7..14ad3c44ea6d87b2baf25757563af4c5f1334567 100644
+index 3dda35d4f77ef71b98dcedd3061e78c0131237b7..e56315cd37f9492c7c119dd537d8fcddf5e31009 100644
 --- a/src/lib/avnac-stroke-arrow.ts
 +++ b/src/lib/avnac-stroke-arrow.ts
 @@ -6,6 +6,7 @@ import {

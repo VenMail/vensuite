@@ -1,0 +1,131 @@
+{
+  "Commons": {
+    "button": {
+      "all_sources": "सभी स्रोत",
+      "all_types": "सभी प्रकार",
+      "center": "⬜️ केंद्र",
+      "circle": "⭕ वृत्त",
+      "hex": "⬡ षट्कोण",
+      "infographics": "इन्फ़ोग्राफ़िक",
+      "insert_infographic": "इन्फ़ोग्राफ़िक जोड़ें",
+      "left": "⬅️ बायाँ",
+      "none": "◻️ कोई नहीं",
+      "org_only": "केवल संगठन",
+      "preview_animation": "एनीमेशन का पूर्वावलोकन",
+      "refresh_key": "कुंजी रीफ़्रेश करें",
+      "replace": "🔄 बदलें",
+      "right": "➡️ दायाँ",
+      "root": "मुख्य फ़ोल्डर",
+      "rounded": "▫️ गोलाकार",
+      "serif_theme": "सेरिफ़ थीम",
+      "skip_configuration": "कॉन्फ़िगरेशन छोड़ें",
+      "skip_setup": "सेटअप छोड़ें",
+      "transpose": "🔄 पंक्ति-स्तंभ बदलें",
+      "upload": "📁 अपलोड करें",
+      "url": "🔗 URL"
+    },
+    "placeholder": {
+      "all_responses": "सभी जवाब"
+    },
+    "text": {
+      "axios": "Axios",
+      "bounce_in": "उछलकर प्रवेश",
+      "bounce_out": "उछलकर बाहर",
+      "ease": "सहज गति",
+      "ease_in": "धीरे शुरू",
+      "ease_out": "धीरे समाप्त",
+      "elastic_in": "लोचदार प्रवेश",
+      "elastic_out": "लोचदार निकास",
+      "fade": "धुंधलाना",
+      "fade_in": "धीरे दिखाई दे",
+      "fade_out": "धीरे गायब हो",
+      "fetch_api": "Fetch API",
+      "flip_in": "पलटकर प्रवेश",
+      "flip_out": "पलटकर बाहर",
+      "heart_beat": "दिल की धड़कन",
+      "jello": "जेली",
+      "regex": "रेगुलर एक्सप्रेशन",
+      "rotate_in": "घूमकर प्रवेश",
+      "rotate_out": "घूमकर बाहर",
+      "shake": "हिलाएँ",
+      "slide_left": "बाएँ सरकें",
+      "slide_right": "दाएँ सरकें",
+      "slide_up": "ऊपर सरकें",
+      "slidev": "Slidev",
+      "swing": "झूलना",
+      "tada": "टाडा",
+      "venmail_drive": "Venmail Drive",
+      "wobble": "डगमगाना"
+    },
+    "toast": {
+      "visibility_updated": "दृश्यता अपडेट हुई",
+      "failed_to_update": "दृश्यता अपडेट नहीं हो सकी"
+    }
+  },
+  "Composables": {
+    "UseFileManager": {
+      "toast": {
+        "failed_to_create_folder": "फ़ोल्डर नहीं बन सका",
+        "failed_to_create_type": "{type} नहीं बनाया जा सका",
+        "failed_to_delete_file": "फ़ाइल नहीं हटाई जा सकी",
+        "failed_to_delete_some": "कुछ फ़ाइलें नहीं हटाई जा सकीं",
+        "failed_to_download_files": "फ़ाइलें डाउनलोड नहीं हो सकीं",
+        "failed_to_rename_file": "फ़ाइल का नाम नहीं बदला जा सका",
+        "file_moved_to_trash": "फ़ाइल कचरे में भेजी गई",
+        "file_renamed_successfully": "फ़ाइल का नाम बदल गया",
+        "folder_created_successfully": "फ़ोल्डर बन गया",
+        "type_created_successfully": "{type} सफलतापूर्वक बनाया गया"
+      }
+    },
+    "UseFileOperations": {
+      "toast": {
+        "cannot_open_this_file": "इस प्रकार की फ़ाइल नहीं खोली जा सकती",
+        "failed_to_open_file": "फ़ाइल नहीं खुल सकी",
+        "file_not_found": "फ़ाइल नहीं मिली",
+        "file_renamed_successfully": "फ़ाइल का नाम बदल गया",
+        "links_copied_to_clipboard": "लिंक क्लिपबोर्ड पर कॉपी किए गए",
+        "opening_file_in_appropriate": "फ़ाइल सही संपादक में खोली जा रही है...",
+        "select_a_file_to": "नाम बदलने के लिए फ़ाइल चुनें",
+        "select_a_file_to_2": "साझा करने के लिए फ़ाइल चुनें",
+        "select_files_to_share": "साझा करने के लिए फ़ाइलें चुनें",
+        "selected_files_do_not": "चयनित फ़ाइलों में साझा करने योग्य लिंक नहीं हैं",
+        "share_sheet_opened": "साझा करने की विंडो खोली गई",
+        "this_file_does_not": "इस फ़ाइल का साझा करने योग्य लिंक अभी नहीं है"
+      }
+    },
+    "UseFormAutosave": {
+      "toast": {
+        "autosave_failed_retry_or": "अपने आप सहेजना विफल रहा। फिर कोशिश करें या कनेक्शन जाँचें।",
+        "this_form_was_updated": "यह फ़ॉर्म कहीं और अपडेट हुआ है। संपादन जारी रखने के लिए फिर लोड करें।"
+      }
+    },
+    "UseMobileFileManager": {
+      "toast": {
+        "failed_to_load_more": "और फ़ाइलें लोड नहीं हो सकीं",
+        "failed_to_refresh_files": "फ़ाइलें रीफ़्रेश नहीं हो सकीं",
+        "failed_to_share_file": "फ़ाइल साझा नहीं हो सकी",
+        "file_not_found": "फ़ाइल नहीं मिली",
+        "file_shared_successfully": "फ़ाइल साझा की गई",
+        "this_file_does_not": "इस फ़ाइल का साझा करने योग्य लिंक अभी नहीं है"
+      }
+    },
+    "UseSlidePersistence": {
+      "toast": {
+        "exporting_pdf": "PDF निर्यात किया जा रहा है...",
+        "exporting_pptx": "PPTX निर्यात किया जा रहा है...",
+        "failed_to_import_html": "HTML आयात नहीं हो सका",
+        "failed_to_import_powerpoint": "PowerPoint फ़ाइल आयात नहीं हो सकी",
+        "failed_to_load_presentation": "प्रस्तुति लोड नहीं हो सकी",
+        "failed_to_save_presentation": "प्रस्तुति सहेजी नहीं जा सकी",
+        "failed_to_update_visibility": "दृश्यता अपडेट नहीं हो सकी",
+        "html_imported_successfully": "HTML सफलतापूर्वक आयात हुआ",
+        "importing_powerpoint": "PowerPoint आयात किया जा रहा है...",
+        "pdf_export_failed_please": "PDF निर्यात विफल रहा। कृपया फिर कोशिश करें।",
+        "pdf_exported_successfully": "PDF सफलतापूर्वक निर्यात हुआ",
+        "pptx_export_failed_please": "PPTX निर्यात विफल रहा। कृपया फिर कोशिश करें।",
+        "pptx_exported_successfully": "PPTX सफलतापूर्वक निर्यात हुआ",
+        "save_the_presentation_first": "पहले प्रस्तुति सहेजें"
+      }
+    }
+  }
+}

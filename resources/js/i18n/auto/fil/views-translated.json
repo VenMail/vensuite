@@ -1,0 +1,184 @@
+{
+  "Views": {
+    "Bin": {
+      "button": {
+        "login_with_venmail": "Mag-login gamit ang Venmail"
+      },
+      "heading": {
+        "delete_selected_items_permanently": "Permanenteng burahin ang mga napiling item?",
+        "empty_bin": "Alisin ang laman ng basurahan?",
+        "no_items_found": "Walang nahanap na item",
+        "no_matching_items_found": "Walang tumugmang item",
+        "restore_selected_items": "Ibalik ang mga napiling item?",
+        "trash_is_empty": "Walang laman ang basurahan",
+        "welcome_to_venmail_file": "Maligayang pagdating sa Venmail File Manager"
+      },
+      "text": {
+        "deleted_files_will_appear": "Lalabas dito ang mga binurang file at maaaring ibalik o permanenteng burahin.",
+        "login_to_access_your": "Mag-login upang buksan ang basurahan at pamahalaan ang mga binurang file.",
+        "preparing_your_deleted_items": "Inihahanda ang iyong mga binurang item…",
+        "sort_by_date_newest": "Ayusin ayon sa petsa (pinakabago)",
+        "sort_by_date_oldest": "Ayusin ayon sa petsa (pinakaluma)",
+        "sort_by_name": "Ayusin ayon sa pangalan",
+        "sort_by_size": "Ayusin ayon sa laki",
+        "sort_by_type": "Ayusin ayon sa uri",
+        "try_adjusting_your_search": "Baguhin ang iyong paghahanap o mga filter upang makahanap ng partikular na item."
+      }
+    },
+    "DocsEditor": {
+      "button": {
+        "keep_local_version": "Panatilihin ang lokal na bersyon",
+        "keep_online_version": "Panatilihin ang online na bersyon"
+      },
+      "heading": {
+        "content_versions_differ": "Magkaiba ang mga bersyon ng nilalaman"
+      },
+      "link": {
+        "open_direct_link": "Buksan ang direktang link"
+      },
+      "text": {
+        "add_headings_to_see": "Magdagdag ng mga heading upang makita ang outline",
+        "docx_exported_successfully": "Matagumpay na na-export ang DOCX.",
+        "failed_to_export_docx": "Hindi na-export ang DOCX.",
+        "no_headings_found": "Walang nahanap na heading",
+        "no_messages_yet": "Wala pang mensahe.",
+        "preview_local_version": "I-preview ang lokal na bersyon",
+        "preview_online_version": "I-preview ang online na bersyon",
+        "preview_unavailable": "Hindi available ang preview.",
+        "start_a_conversation_with": "Magsimula ng pag-uusap kasama ang iyong mga katuwang.",
+        "you_dont_have_access": "Wala kang access sa dokumentong ito. Ilagay ang email mo upang humiling ng access sa may-ari."
+      }
+    },
+    "Documents": {
+      "heading": {
+        "create_new_document": "Gumawa ng bagong dokumento",
+        "no_documents_found": "Walang nahanap na dokumento",
+        "start_a_new_document": "Magsimula ng bagong dokumento"
+      },
+      "text": {
+        "choose_a_template_or_start_blank": "Pumili ng template o magsimula sa blangko",
+        "get_started_by_creating": "Magsimula sa paggawa ng bagong dokumento o pag-upload ng mayroon na."
+      }
+    },
+    "FilePicker": {
+      "heading": {
+        "no_files_found": "Walang nahanap na file"
+      },
+      "text": {
+        "try_adjusting_your_search": "Subukang baguhin ang iyong paghahanap o pamantayan ng filter."
+      }
+    },
+    "FormPaymentSuccess": {
+      "button": {
+        "view_form_again": "Tingnan muli ang form"
+      }
+    },
+    "FormResponses": {
+      "button": {
+        "back_to_forms": "Bumalik sa mga form",
+        "export_to_sheet": "I-export sa sheet"
+      },
+      "heading": {
+        "review_submission_metadata_and": "Suriin ang metadata ng isinumite at mga sagot."
+      },
+      "text": {
+        "manage_submissions_monitor_payment": "Pamahalaan ang mga isinumite, subaybayan ang status ng pagbabayad, at tingnan ang bawat sagot.",
+        "monitor_how_respondents_engage": "Subaybayan kung paano ginagamit ng mga respondente ang form at tukuyin ang mga trend sa pagkumpleto.",
+        "no_answers_captured_for": "Walang naitalang sagot para sa tugon na ito.",
+        "no_responses_yet_share": "Wala pang tugon. Ibahagi ang iyong form upang magsimulang mangolekta ng mga sagot.",
+        "visualize_completion_ratio_at": "Mabilis na makita ang ratio ng pagkumpleto"
+      }
+    },
+    "FormTemplateHandler": {
+      "text": {
+        "collect_user_signups": "Mangolekta ng mga pagpaparehistro ng user",
+        "quick_feedback_survey": "Mabilis na survey ng feedback"
+      }
+    },
+    "Home": {
+      "heading": {
+        "choose_a_template": "Pumili ng template",
+        "create_in_workspace": "Gumawa sa workspace",
+        "no_files_found": "Walang nahanap na file",
+        "no_matching_files_found": "Walang tumugmang file"
+      },
+      "link": {
+        "back_to_venmail": "Bumalik sa Venmail"
+      },
+      "text": {
+        "attachment_import_failed": "Hindi na-import ang attachment",
+        "attachment_import_importing": "Ini-import ang attachment...",
+        "attachment_import_opening_document": "Binubuksan ang dokumento...",
+        "attachment_import_preparing_document": "Inihahanda ang dokumento...",
+        "get_started_by_creating": "Magsimula sa paggawa ng bagong file o pag-upload ng mayroon na.",
+        "loading_your_files": "Nilo-load ang iyong mga file...",
+        "no_items_available_in": "Walang available na item sa kategoryang ito.",
+        "try_adjusting_your_search": "Subukang baguhin ang iyong paghahanap o mga filter."
+      }
+    },
+    "MediaViewer": {
+      "heading": {
+        "request_access_to_this": "Humiling ng access sa file na ito"
+      },
+      "link": {
+        "download_open_original": "I-download / Buksan ang orihinal"
+      },
+      "text": {
+        "cannot_preview_this_file": "Hindi ma-preview ang uri ng file na ito.",
+        "sending": "Ipinapadala...",
+        "this_file_is_private": "Pribado ang file na ito. Ilagay ang iyong email upang humiling ng access sa may-ari."
+      }
+    },
+    "OauthCallback": {
+      "button": {
+        "return_to_login": "Bumalik sa login"
+      },
+      "heading": {
+        "completing_authentication": "Kinukumpleto ang authentication",
+        "oops_login_failed": "Nabigo ang login"
+      },
+      "link": {
+        "cookie_ccpa_preferences": "Mga kagustuhan sa cookie at CCPA",
+        "privacy_terms": "Privacy at mga tuntunin"
+      },
+      "text": {
+        "securely_connecting_to_venmail": "Ligtas na kumokonekta sa mga serbisyo ng Venmail...",
+        "we_re_sorry_an": "Paumanhin, nagkaroon ng error at hindi ka namin ma-log in. Pakisubukang muli."
+      }
+    },
+    "SheetEditor": {
+      "heading": {
+        "request_access_to_this": "Humiling ng access sa sheet na ito",
+        "this_spreadsheet_is_large": "Malaki ang spreadsheet na ito"
+      },
+      "text": {
+        "sending": "Ipinapadala...",
+        "the_file_is_too": "Masyadong malaki ang file upang i-preview online. Maaari mo itong i-download upang tingnan sa iyong device.",
+        "this_sheet_is_private": "Pribado ang sheet na ito. Ilagay ang iyong email upang humiling ng access sa may-ari."
+      }
+    },
+    "Sheets": {
+      "heading": {
+        "create_new_spreadsheet": "Gumawa ng bagong spreadsheet",
+        "no_spreadsheets_found": "Walang nahanap na spreadsheet",
+        "start_a_new_spreadsheet": "Magsimula ng bagong spreadsheet"
+      },
+      "text": {
+        "get_started_by_creating": "Magsimula sa paggawa",
+        "pick_a_template_or_start_blank": "Pumili ng template o magsimula sa blangko"
+      }
+    },
+    "Sidebar": {
+      "heading": {
+        "choose_a_template": "Pumili ng template"
+      }
+    }
+  },
+  "commons": {
+    "text": {
+      "loading_form": "Nilo-load ang form…",
+      "loading_response": "Nilo-load ang tugon…",
+      "loading_responses": "Nilo-load ang mga tugon…"
+    }
+  }
+}

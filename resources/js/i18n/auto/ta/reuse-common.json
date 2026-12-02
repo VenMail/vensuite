@@ -1,0 +1,98 @@
+{
+  "Commons": {
+    "alt": {
+      "preview": "முன்னோட்டம்"
+    },
+    "aria_label": {
+      "share_form": "படிவத்தைப் பகிரவும்"
+    },
+    "button": {
+      "self_host": "சுயமாக ஹோஸ்ட் செய்",
+      "webhooks": "வெப்ஹுக்குகள்"
+    },
+    "text": {
+      "active": "செயலில்",
+      "auto": "தானியங்கு",
+      "completed": "முடிந்தது",
+      "contacts": "தொடர்புகள்",
+      "date": "தேதி",
+      "delete": "நீக்கு",
+      "draft": "வரைவு",
+      "edit": "திருத்து",
+      "export": "ஏற்றுமதி செய்",
+      "inline": "அருகருகே",
+      "just_now": "சற்று முன்",
+      "line_height": "வரி உயரம்",
+      "none_2": "எதுவுமில்லை",
+      "order_form": "ஆர்டர் படிவம்",
+      "other": "மற்றவை",
+      "saving": "சேமிக்கப்படுகிறது...",
+      "search": "தேடு",
+      "select_file": "கோப்பைத் தேர்ந்தெடு",
+      "title": "தலைப்பு",
+      "untitled_form": "தலைப்பில்லாத படிவம்"
+    }
+  },
+  "Components": {
+    "Forms": {
+      "text": {
+        "pick_a_template_or": "வார்ப்புருவைத் தேர்ந்தெடுக்கவும் அல்லது வெற்றாகத் தொடங்கவும்"
+      }
+    },
+    "Loader": {
+      "text": {
+        "loading": "ஏற்றப்படுகிறது..."
+      }
+    }
+  },
+  "FileUploader": {
+    "text": {
+      "status_done": "முடிந்தது"
+    }
+  },
+  "Composables": {
+    "UseFileOperations": {
+      "toast": {
+        "link_copied_to_clipboard": "இணைப்பு கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது"
+      }
+    },
+    "UseMobileFileManager": {
+      "toast": {
+        "link_copied_to_clipboard": "இணைப்பு கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது"
+      }
+    }
+  },
+  "Store": {
+    "FormSettings": {
+      "heading": {
+        "thank_you": "நன்றி!"
+      }
+    }
+  },
+  "Views": {
+    "Bin": {
+      "button": {
+        "login_with_venmail": "Venmail மூலம் உள்நுழையவும்"
+      }
+    },
+    "FormBuilder": {
+      "heading": {
+        "start_building_your_form": "உங்கள் படிவத்தை உருவாக்கத் தொடங்குங்கள்"
+      },
+      "text": {
+        "add_a_question": "கேள்வியைச் சேர்"
+      }
+    },
+    "OauthCallback": {
+      "link": {
+        "cookie_ccpa_preferences": "குக்கீ மற்றும் CCPA விருப்பங்கள்",
+        "privacy_terms": "தனியுரிமை மற்றும் விதிமுறைகள்"
+      }
+    }
+  },
+  "commons": {
+    "text": {
+      "loading_form": "படிவம் ஏற்றப்படுகிறது…"
+    }
+  }
+}

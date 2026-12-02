@@ -1,0 +1,88 @@
+{
+  "Forms": {
+    "Blocks": {
+      "Types": {
+        "text": {
+          "email_address_input": "ईमेल पता दर्ज करने का फ़ील्ड",
+          "multi_line_text_area": "कई पंक्तियों वाला पाठ क्षेत्र",
+          "multiple_selections_allowed": "एक से अधिक विकल्प चुन सकते हैं",
+          "numeric_slider_input": "संख्यात्मक स्लाइडर इनपुट",
+          "phone_number_input": "फ़ोन नंबर दर्ज करने का फ़ील्ड",
+          "single_line_text_input": "एक पंक्ति वाला पाठ इनपुट",
+          "single_selection_from_options": "विकल्पों में से एक चुनें",
+          "star_or_number_rating": "स्टार या संख्या रेटिंग"
+        }
+      }
+    },
+    "DocsTitleBar": {
+      "text": {
+        "no_previous_versions": "कोई पिछला संस्करण नहीं"
+      }
+    },
+    "DocsToolbar": {
+      "heading": {
+        "create_new_document": "नया दस्तावेज़ बनाएँ"
+      },
+      "label": {
+        "include_header_row": "हेडर पंक्ति शामिल करें",
+        "open_in_new_tab": "नए टैब में खोलें",
+        "page_number_position": "पृष्ठ संख्या की स्थिति",
+        "show_page_border": "पृष्ठ सीमा दिखाएँ",
+        "show_page_numbers": "पृष्ठ संख्या दिखाएँ",
+        "show_page_numbers_when": "प्रिंट करते समय पृष्ठ संख्या दिखाएँ",
+        "show_page_shadow": "पृष्ठ की छाया दिखाएँ"
+      },
+      "text": {
+        "choose_a_template_to": "जल्दी शुरू करने के लिए टेम्पलेट चुनें",
+        "failed_to_convert_file": "फ़ाइल परिवर्तित नहीं हो सकी।",
+        "failed_to_import_file": "फ़ाइल आयात नहीं हो सकी।",
+        "failed_to_insert_content": "दस्तावेज़ में सामग्री नहीं जोड़ी जा सकी।",
+        "file_imported_successfully": "फ़ाइल सफलतापूर्वक आयात हुई।",
+        "pdf_docx_html_supported": "PDF, DOCX और HTML समर्थित हैं।",
+        "professional_correspondence": "व्यावसायिक पत्राचार",
+        "start_from_scratch": "शुरुआत से बनाएँ",
+        "unsupported_file_type": "फ़ाइल प्रकार समर्थित नहीं है। PDF, DOCX या HTML फ़ाइल अपलोड करें।"
+      }
+    },
+    "Editor": {
+      "text": {
+        "edit_your_form_fields": "नीचे अपने फ़ॉर्म के फ़ील्ड संपादित करें"
+      }
+    },
+    "Editors": {
+      "FileEditor": {
+        "heading": {
+          "file_upload_properties": "फ़ाइल अपलोड गुण"
+        },
+        "label": {
+          "allow_multiple_files": "कई फ़ाइलों की अनुमति दें:",
+          "allowed_file_types": "अनुमत फ़ाइल प्रकार:"
+        }
+      },
+      "LogicEditor": {
+        "label": {
+          "if_question_id": "यदि प्रश्न ID:",
+          "jump_to_question_id": "इस प्रश्न ID पर जाएँ:"
+        }
+      },
+      "RatingEditor": {
+        "label": {
+          "allow_half_ratings": "आधी रेटिंग की अनुमति दें:"
+        }
+      },
+      "TextEditor": {
+        "heading": {
+          "current_validation_rules": "मौजूदा सत्यापन नियम:",
+          "text_field_properties": "पाठ फ़ील्ड के गुण"
+        }
+      }
+    },
+    "WebhooksPanel": {
+      "text": {
+        "add_new_webhook": "नया वेबहुक जोड़ें",
+        "connect_form_events_to": "त्वरित सत्यापन के साथ फ़ॉर्म इवेंट बाहरी सेवाओं से जोड़ें।",
+        "no_webhooks_configured_yet": "अभी कोई वेबहुक कॉन्फ़िगर नहीं है।"
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "Composables": {
+    "UseFileManager": {
+      "toast": {
+        "failed_to_create_folder": "No se pudo crear la carpeta",
+        "failed_to_create_type": "No se pudo crear {type}",
+        "failed_to_delete_file": "No se pudo eliminar el archivo",
+        "failed_to_delete_some": "No se pudieron eliminar algunos archivos",
+        "failed_to_download_files": "No se pudieron descargar los archivos",
+        "failed_to_rename_file": "No se pudo cambiar el nombre del archivo",
+        "file_moved_to_trash": "Archivo movido a la papelera",
+        "file_renamed_successfully": "Nombre del archivo cambiado correctamente",
+        "folder_created_successfully": "Carpeta creada correctamente",
+        "type_created_successfully": "{type} creado correctamente"
+      }
+    },
+    "UseFileOperations": {
+      "toast": {
+        "cannot_open_this_file": "No se puede abrir este tipo de archivo",
+        "failed_to_open_file": "No se pudo abrir el archivo",
+        "file_not_found": "Archivo no encontrado",
+        "file_renamed_successfully": "Nombre del archivo cambiado correctamente",
+        "link_copied_to_clipboard": "Enlace copiado al portapapeles",
+        "links_copied_to_clipboard": "Enlaces copiados al portapapeles",
+        "opening_file_in_appropriate": "Abriendo archivo en el editor adecuado...",
+        "select_a_file_to": "Selecciona un archivo para cambiarle el nombre",
+        "select_a_file_to_2": "Selecciona un archivo para compartir",
+        "select_files_to_share": "Selecciona archivos para compartir",
+        "selected_files_do_not": "Los archivos seleccionados no tienen enlaces para compartir",
+        "share_sheet_opened": "Panel para compartir abierto",
+        "this_file_does_not": "Este archivo aún no tiene un enlace para compartir"
+      }
+    },
+    "UseFormAutosave": {
+      "toast": {
+        "autosave_failed_retry_or": "Falló el guardado automático. Inténtalo de nuevo o comprueba la conexión.",
+        "this_form_was_updated": "Este formulario se ha actualizado en otro lugar. Recarga para seguir editando."
+      }
+    },
+    "UseMobileFileManager": {
+      "toast": {
+        "failed_to_load_more": "No se pudieron cargar más archivos",
+        "failed_to_refresh_files": "No se pudieron actualizar los archivos",
+        "failed_to_share_file": "No se pudo compartir el archivo",
+        "file_not_found": "Archivo no encontrado",
+        "file_shared_successfully": "Archivo compartido correctamente",
+        "link_copied_to_clipboard": "Enlace copiado al portapapeles",
+        "this_file_does_not": "Este archivo aún no tiene un enlace para compartir"
+      }
+    },
+    "UseSlidePersistence": {
+      "toast": {
+        "exporting_pdf": "Exportando PDF...",
+        "exporting_pptx": "Exportando PPTX...",
+        "failed_to_import_html": "No se pudo importar el HTML",
+        "failed_to_import_powerpoint": "No se pudo importar el archivo de PowerPoint",
+        "failed_to_load_presentation": "No se pudo cargar la presentación",
+        "failed_to_save_presentation": "No se pudo guardar la presentación",
+        "failed_to_update_visibility": "No se pudo actualizar la visibilidad",
+        "html_imported_successfully": "HTML importado correctamente",
+        "importing_powerpoint": "Importando PowerPoint...",
+        "pdf_export_failed_please": "Falló la exportación de PDF. Inténtalo de nuevo.",
+        "pdf_exported_successfully": "PDF exportado correctamente",
+        "pptx_export_failed_please": "Falló la exportación de PPTX. Inténtalo de nuevo.",
+        "pptx_exported_successfully": "PPTX exportado correctamente",
+        "save_the_presentation_first": "Guarda primero la presentación"
+      }
+    }
+  }
+}

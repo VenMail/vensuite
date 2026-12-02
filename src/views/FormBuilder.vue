@@ -9,7 +9,7 @@
           <button
             v-show="!previewDefinition"
             class="p-2 min-h-11 min-w-11 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 shrink-0"
-            aria-label="Back to forms"
+            :aria-label="$t('Views.FormResponses.button.back_to_forms')"
             @click="handleBack"
           >
             <ArrowLeft class="w-5 h-5" />
@@ -19,17 +19,17 @@
               v-model="formTitle"
               :readonly="Boolean(previewDefinition) || previewOpening"
               type="text"
-              placeholder="Untitled Form"
+              :placeholder="$t('Commons.text.untitled_form')"
               class="text-base sm:text-lg font-semibold bg-transparent border-none outline-none text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 w-full"
               @input="handleTitleChange"
             />
             <div
               class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mt-1"
             >
-              <span v-if="isSaving">Saving…</span>
-              <span v-else-if="invalidLogicIds.length" class="builder-logic--invalid">Incomplete rules</span>
+              <span v-if="isSaving">{{ $t('Commons.text.saving') }}</span>
+              <span v-else-if="invalidLogicIds.length" class="builder-logic--invalid">{{ $t('FormBuilderControls.incomplete_rules') }}</span>
               <span v-else-if="draftVersion !== persistedVersion">{{ $t('Commons.text.unsaved_changes') }}</span>
-              <span v-else-if="!isLoading" :title="lastSaved || undefined">Saved</span>
+              <span v-else-if="!isLoading" :title="lastSaved || undefined">{{ $t('Commons.text.saved') }}</span>
             </div>
           </div>
         </div>
@@ -44,7 +44,7 @@
                 ? 'text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30'
                 : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800'
             "
-            title="Logo"
+            :title="$t('Commons.button.logo')"
             @click="ensureLogoVisible"
           >
             <ImageIcon class="w-5 h-5" />
@@ -56,7 +56,7 @@
             @click="showDesignPanel = true"
           >
             <Paintbrush class="w-4 h-4" />
-            Design
+            {{ $t('FormDesign.design') }}
           </button>
 
 
@@ -81,7 +81,7 @@
             v-if="isFormPublished && acceptingResponses"
             class="flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
             @click="handleToggleAccepting"
-            title="Stop accepting responses"
+            :title="$t('Commons.button.stop_responses')"
           >
             {{$t('Commons.button.stop_responses')}}
           </button>
@@ -93,7 +93,7 @@
             @click="handlePublish"
           >
             <Send class="w-4 h-4" />
-            {{ isPublishing ? "Publishing..." : $t('Commons.button.publish') }}
+            {{ isPublishing ? $t('FormBuilderControls.publishing') : $t('Commons.button.publish') }}
           </button>
 
            
@@ -101,7 +101,7 @@
             <button
               class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition-colors"
               @click="toggleDropdown('more')"
-              title="More options"
+              :title="$t('FormBuilderControls.more_options')"
             >
               <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                 <circle cx="12" cy="5" r="2"></circle>
@@ -132,9 +132,9 @@
                 "
               >
                 <DollarSign class="w-4 h-4" />
-                <span>Payment</span>
+                <span>{{ $t('FormBuilderControls.payment') }}</span>
                 <span class="ml-auto text-xs text-gray-500 dark:text-gray-400">{{
-                  settingsStore.state.payment.enabled ? `${paymentAmount}` : "Off"
+                  settingsStore.state.payment.enabled ? `${paymentAmount}` : $t('FormBuilderControls.off')
                 }}</span>
               </button>
               <button
@@ -181,7 +181,7 @@
             <button
               class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition-colors"
               @click="toggleDropdown('hamburger')"
-              title="Menu"
+              :title="$t('FormBuilderControls.menu')"
             >
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
@@ -223,7 +223,7 @@
                 "
               >
                 <Paintbrush class="w-4 h-4" />
-                Design
+                {{ $t('FormDesign.design') }}
               </button>
 
 
@@ -258,8 +258,8 @@
                 "
                 :title="
                   acceptingResponses
-                    ? 'Stop accepting responses'
-                    : 'Resume accepting responses'
+                    ? $t('Commons.button.stop_responses')
+                    : $t('Commons.button.resume_responses')
                 "
               >
                 <svg
@@ -296,7 +296,7 @@
                 "
               >
                 <Send class="w-4 h-4" />
-                {{ isPublishing ? "Publishing..." : $t('Commons.button.publish') }}
+                {{ isPublishing ? $t('FormBuilderControls.publishing') : $t('Commons.button.publish') }}
               </button>
             </div>
           </div>
@@ -306,7 +306,7 @@
             <button
               class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition-colors"
               @click="toggleDropdown('more')"
-              title="More options"
+              :title="$t('FormBuilderControls.more_options')"
             >
               <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                 <circle cx="12" cy="5" r="2"></circle>
@@ -337,9 +337,9 @@
                 "
               >
                 <DollarSign class="w-4 h-4" />
-                <span>Payment</span>
+                <span>{{ $t('FormBuilderControls.payment') }}</span>
                 <span class="ml-auto text-xs text-gray-500 dark:text-gray-400">{{
-                  settingsStore.state.payment.enabled ? `${paymentAmount}` : "Off"
+                  settingsStore.state.payment.enabled ? `${paymentAmount}` : $t('FormBuilderControls.off')
                 }}</span>
               </button>
               <button
@@ -380,16 +380,16 @@
         </div>
       </div>
       <div class="builder-modes">
-        <div class="builder-modes__tabs" role="group" aria-label="Form view">
-          <button ref="editModeButton" type="button" :aria-pressed="!previewDefinition" @click="exitPreview">Edit</button>
+        <div class="builder-modes__tabs" role="group" :aria-label="$t('FormBuilderControls.form_view')">
+          <button ref="editModeButton" type="button" :aria-pressed="!previewDefinition" @click="exitPreview">{{ $t('Commons.text.edit') }}</button>
           <button ref="previewModeButton" type="button" :aria-pressed="Boolean(previewDefinition)" :disabled="previewOpening || isLoading || !blocks.length" @click="handlePreview">
             <Eye :size="16" aria-hidden="true" />
-            {{ previewOpening ? 'Preparing…' : 'Preview' }}
+            {{ previewOpening ? $t('FormBuilderControls.preparing') : $t('Commons.button.preview') }}
           </button>
         </div>
-        <div v-if="previewDefinition" class="builder-modes__devices" role="group" aria-label="Preview width">
-          <button type="button" :aria-pressed="previewWidth === 'desktop'" @click="previewWidth = 'desktop'">Desktop</button>
-          <button type="button" :aria-pressed="previewWidth === 'phone'" @click="previewWidth = 'phone'">Phone width</button>
+        <div v-if="previewDefinition" class="builder-modes__devices" role="group" :aria-label="$t('FormBuilderControls.preview_width')">
+          <button type="button" :aria-pressed="previewWidth === 'desktop'" @click="previewWidth = 'desktop'">{{ $t('FormBuilderControls.desktop') }}</button>
+          <button type="button" :aria-pressed="previewWidth === 'phone'" @click="previewWidth = 'phone'">{{ $t('FormBuilderControls.phone_width') }}</button>
         </div>
       </div>
     </div>
@@ -430,7 +430,7 @@
                   >
                     <img
                       :src="settingsStore.state.header.logo_url"
-                      alt="Logo"
+                      :alt="$t('Commons.button.logo')"
                       class="rounded-lg object-contain"
                       :style="logoStyle"
                     />
@@ -467,7 +467,7 @@
                         : 'border-gray-300 dark:border-gray-600'
                     "
                     @click="setLogoAlignment('left')"
-                    title="Align left"
+                    :title="$t('Avnac.align_left')"
                   >
                     <AlignLeft class="w-4 h-4" />
                   </button>
@@ -479,7 +479,7 @@
                         : 'border-gray-300 dark:border-gray-600'
                     "
                     @click="setLogoAlignment('center')"
-                    title="Align center"
+                    :title="$t('Avnac.align_center')"
                   >
                     <AlignCenter class="w-4 h-4" />
                   </button>
@@ -491,7 +491,7 @@
                         : 'border-gray-300 dark:border-gray-600'
                     "
                     @click="setLogoAlignment('right')"
-                    title="Align right"
+                    :title="$t('Avnac.align_right')"
                   >
                     <AlignRight class="w-4 h-4" />
                   </button>
@@ -532,7 +532,7 @@
                 <div class="w-full flex" :class="logoAlignmentClass">
                   <img
                     :src="settingsStore.state.header.logo_url"
-                    alt="Logo preview"
+                    :alt="$t('Commons.button.logo')"
                     class="rounded-xl object-contain shadow-sm"
                     :style="logoStyle"
                   />
@@ -554,14 +554,14 @@
         <textarea
           v-model="formTitle"
           rows="1"
-          aria-label="Form title"
-          placeholder="Untitled Form"
+          :aria-label="$t('FormWizardPolish.form_title')"
+          :placeholder="$t('Commons.text.untitled_form')"
           class="builder-title text-5xl font-bold w-full bg-transparent border-none outline-none text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 mb-4"
           @input="handleTitleChange"
         />
         <textarea
           v-model="formDescription"
-          placeholder="Description (optional)"
+          :placeholder="$t('FormBuilderControls.description_optional')"
           rows="2"
           class="text-lg w-full bg-transparent border-none outline-none text-gray-600 dark:text-gray-400 placeholder-gray-400 dark:placeholder-gray-500 resize-none"
           @input="handleDescriptionChange"
@@ -608,15 +608,15 @@
               <button
                 type="button"
                 :class="{ 'builder-logic--invalid': invalidLogicIds.includes(block.id) }"
-                :aria-label="`${block.type === 'calculated' ? 'Calculation and logic' : 'Logic'} for ${block.question || 'question ' + (index + 1)}`"
+                :aria-label="$t(block.type === 'calculated' ? 'FormBuilderControls.calculation_logic_for' : 'FormBuilderControls.logic_for', { question: block.question || $t('FormBuilderControls.question_number', { number: index + 1 }) })"
                 aria-haspopup="dialog"
                 @click="openLogic(block.id)"
               >
                 <GitBranch :size="16" aria-hidden="true" />
-                {{ block.type === 'calculated' ? 'Calculation & logic' : 'Logic' }}
+                {{ block.type === 'calculated' ? $t('FormBuilderControls.calculation_logic') : $t('Commons.heading.logic') }}
                 <span v-if="ruleCount(block)">{{ ruleCount(block) }}</span>
               </button>
-              <span v-if="invalidLogicIds.includes(block.id)" class="builder-logic--invalid" role="status">Incomplete rule</span>
+              <span v-if="invalidLogicIds.includes(block.id)" class="builder-logic--invalid" role="status">{{ $t('FormBuilderControls.incomplete_rule') }}</span>
             </div>
           </div>
         </TransitionGroup>
@@ -638,7 +638,7 @@
       <div class="builder-add">
         <button ref="addQuestionButton" type="button" aria-haspopup="dialog" @click="openTypePicker()">
           <Plus :size="18" aria-hidden="true" />
-          Add question
+          {{ $t('FormQuestionPicker.add_question') }}
         </button>
         <button v-if="!blocks.length" type="button" class="builder-add__secondary" @click="handleUseAI">
           <Wand2 :size="16" aria-hidden="true" />
@@ -647,7 +647,7 @@
       </div>
     </div>
 
-    <section v-if="previewDefinition" class="builder-preview" aria-label="Form preview">
+    <section v-if="previewDefinition" class="builder-preview" :aria-label="$t('Commons.text.form_preview')">
       <div :class="['builder-preview__frame', { 'builder-preview__frame--phone': previewWidth === 'phone' }]">
         <FormPlayerHost :preview-definition="previewDefinition" />
       </div>
@@ -668,13 +668,13 @@
       >
         <template v-if="logicBlock">
           <div class="logic-panel__header">
-            <DialogTitle>Question logic</DialogTitle>
-            <DialogDescription>{{ logicBlock.question || 'Untitled question' }}</DialogDescription>
+            <DialogTitle>{{ $t('FormBuilderControls.question_logic') }}</DialogTitle>
+            <DialogDescription>{{ logicBlock.question || $t('FormLogic.untitled_question') }}</DialogDescription>
           </div>
           <div class="logic-panel__body">
-            <p v-if="invalidLogicIds.includes(logicBlock.id)" class="logic-panel__error" role="status">Complete the rule before saving or previewing.</p>
-            <section v-if="logicBlock.type === 'calculated'" aria-label="Calculation">
-              <h3>Calculation</h3>
+            <p v-if="invalidLogicIds.includes(logicBlock.id)" class="logic-panel__error" role="status">{{ $t('FormBuilderControls.complete_rule') }}</p>
+            <section v-if="logicBlock.type === 'calculated'" :aria-label="$t('FormQuestionPicker.calculated')">
+              <h3>{{ $t('FormQuestionPicker.calculated') }}</h3>
               <CalculationEditor :block="logicBlock" :previous="blocks.slice(0, logicIndex)" @update="handleBlockUpdate" />
             </section>
             <ConditionEditor :block="logicBlock" :previous="blocks.slice(0, logicIndex)" :following="blocks.slice(logicIndex + 1)" @update="handleBlockUpdate" />
@@ -1031,7 +1031,7 @@
           <textarea
             v-model="aiPrompt"
             rows="4"
-            placeholder="Describe what questions you want to add..."
+            :placeholder="$t('FormBuilderControls.ai_prompt')"
             class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent resize-none mb-4"
           />
           <div class="flex justify-end gap-3">
@@ -1046,7 +1046,7 @@
               :disabled="!aiPrompt.trim() || isGenerating"
               @click="handleGenerateAI"
             >
-              {{ isGenerating ? "Generating..." : $t('Commons.button.generate') }}
+              {{ isGenerating ? $t('FormBuilderControls.generating') : $t('Commons.button.generate') }}
             </button>
           </div>
         </div>
@@ -1062,7 +1062,7 @@
         <DialogHeader>
           <DialogTitle class="text-base sm:text-lg font-semibold text-gray-900 dark:text-gray-100">
             <span v-if="!showShareAccessView">
-              Share "{{ formTitle || $t('Commons.text.untitled_form') }}"
+              {{ $t('FormBuilderControls.share_title', { title: formTitle || $t('Commons.text.untitled_form') }) }}
             </span>
             <span v-else>
               {{$t('Commons.button.manage_access')}}
@@ -1236,9 +1236,9 @@
     <Dialog v-model:open="showDeleteConfirm">
       <DialogContent class="w-full max-w-md">
         <DialogHeader>
-          <DialogTitle>Delete form?</DialogTitle>
+          <DialogTitle>{{ $t('FormBuilderControls.delete_title') }}</DialogTitle>
           <DialogDescription>
-            This will permanently delete "{{ formTitle || $t('Commons.text.untitled_form') }}". This action cannot be undone.
+            {{ $t('FormWorkspace.delete_description', { title: formTitle || $t('Commons.text.untitled_form') }) }}
           </DialogDescription>
         </DialogHeader>
 
@@ -1247,7 +1247,7 @@
             {{ $t('Commons.button.cancel') }}
           </Button>
           <Button type="button" variant="destructive" :disabled="isDeletingForm" @click="confirmDeleteForm">
-            {{ isDeletingForm ? 'Deleting...' : $t('Commons.button.delete') }}
+            {{ isDeletingForm ? $t('FormWorkspace.deleting') : $t('Commons.button.delete') }}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -1505,23 +1505,23 @@ const shareHelperItems = computed(() => {
 const copyShareLink = async () => {
   const link = computedShareLink.value;
   if (!link) {
-    toast.error("Share link unavailable. Publish the form to get a shareable link.");
+    toast.error(t('FormBuilderControls.link_unavailable'));
     return;
   }
   try {
     await navigator.clipboard.writeText(link);
-    toast.success("Share link copied to clipboard");
+    toast.success(t('FormBuilderControls.share_copied'));
   } catch {
-    toast.error("Unable to copy link. Try copying manually.");
+    toast.error(t('FormBuilderControls.copy_failed'));
   }
 };
 const handleInternalCopyLink = async () => {
   const link = internalShareLink.value;
   try {
     await navigator.clipboard.writeText(link);
-    toast.success("Editor link copied to clipboard");
+    toast.success(t('FormBuilderControls.editor_copied'));
   } catch {
-    toast.error("Unable to copy link. Try copying manually.");
+    toast.error(t('FormBuilderControls.copy_failed'));
   }
 };
 const handleShareLinkFocus = (event: FocusEvent) => {
@@ -1553,9 +1553,9 @@ const openShareModal = async () => {
       await navigator.clipboard.writeText(
         `${SHARE_BASE_URL}/f/${updated.sharing.share_slug}`
       );
-      toast.success("Form published. Share link copied to clipboard.");
+      toast.success(t('FormBuilderControls.published_copied'));
     } else {
-      toast.error("Unable to generate share slug. Please publish manually.");
+      toast.error(t('FormBuilderControls.slug_failed'));
     }
   } finally {
     isPublishingShare.value = false;
@@ -1592,9 +1592,9 @@ const handleSetFormPublicApiEnabled = async (enabled: boolean) => {
     const payload = res.data?.data || res.data || {};
     formPublicApiEnabled.value = Boolean(payload.public_api_enabled ?? enabled);
     formPublicApiKey.value = (payload.public_api_key || formPublicApiKey.value || '') as string;
-    toast.success(formPublicApiEnabled.value ? 'Public API enabled' : 'Public API disabled');
+    toast.success(formPublicApiEnabled.value ? t('FormBuilderControls.api_enabled') : t('FormBuilderControls.api_disabled'));
   } catch (e: any) {
-    toast.error(e?.response?.data?.message || 'Failed to update Public API settings');
+    toast.error(e?.response?.data?.message || t('FormBuilderControls.api_update_failed'));
   } finally {
     isUpdatingPublicApi.value = false;
   }
@@ -1609,9 +1609,9 @@ const handleRotateFormPublicApiKey = async () => {
     const payload = res.data?.data || res.data || {};
     formPublicApiEnabled.value = Boolean(payload.public_api_enabled ?? formPublicApiEnabled.value);
     formPublicApiKey.value = (payload.public_api_key || payload.publicApiKey || '') as string;
-    toast.success('API key updated');
+    toast.success(t('FormBuilderControls.api_key_updated'));
   } catch (e: any) {
-    toast.error(e?.response?.data?.message || 'Failed to rotate API key');
+    toast.error(e?.response?.data?.message || t('FormBuilderControls.api_rotate_failed'));
   } finally {
     isUpdatingPublicApi.value = false;
   }
@@ -1628,7 +1628,7 @@ const handleChangeFormPrivacy = async (next: number) => {
     toast.success(t('Commons.toast.visibility_updated'));
   } catch (error) {
     console.error("Failed to update form privacy_type", error);
-    toast.error("Unable to update access level");
+    toast.error(t('FormBuilderControls.access_update_failed'));
   }
 };
 
@@ -1662,10 +1662,10 @@ const handleInviteCollaborator = async (payload: ShareCardPayload) => {
   try {
     await axios.patch(`${FORMS_ENDPOINT}/${formId.value}`, { sharing_info: sharingInfo });
     shareMembers.value = newMembers;
-    toast.success("Collaborator updated");
+    toast.success(t('FormBuilderControls.collaborator_updated'));
   } catch (error) {
     console.error("Failed to update collaborators", error);
-    toast.error("Unable to update collaborators");
+    toast.error(t('FormBuilderControls.collaborators_failed'));
   }
 };
 
@@ -1682,10 +1682,10 @@ const handleRemoveCollaborator = async (payload: { email: string }) => {
   try {
     await axios.patch(`${FORMS_ENDPOINT}/${formId.value}`, { sharing_info: sharingInfo });
     shareMembers.value = newMembers;
-    toast.success("Access removed");
+    toast.success(t('FormBuilderControls.access_removed'));
   } catch (error) {
     console.error("Failed to remove collaborator", error);
-    toast.error("Unable to remove collaborator");
+    toast.error(t('FormBuilderControls.remove_collaborator_failed'));
   }
 };
 
@@ -1776,12 +1776,12 @@ const handleToggleAccepting = async () => {
   if (updated) {
     acceptingResponses.value = next;
     if (next) {
-      toast.success("Form will accept new submissions.");
+      toast.success(t('FormBuilderControls.accepting'));
     } else {
-      toast.info("Form will not accept new submissions.");
+      toast.info(t('FormBuilderControls.not_accepting'));
     }
   } else {
-    toast.error("Unable to update response settings.");
+    toast.error(t('FormBuilderControls.response_settings_failed'));
   }
 };
 
@@ -1800,11 +1800,11 @@ const confirmDeleteForm = async () => {
       router.push({ name: "forms" });
     } else {
       isDeletingForm.value = false;
-      toast.error("Could not delete form.");
+      toast.error(t('FormBuilderControls.delete_failed'));
     }
   } catch {
     isDeletingForm.value = false;
-    toast.error("Could not delete form.");
+    toast.error(t('FormBuilderControls.delete_failed'));
   }
 };
 
@@ -2052,7 +2052,7 @@ watch(logoWidth, (value) => {
 const openPaymentDialog = () => {
   if (!canEditPayments.value) {
     toast.error(
-      "Only the form owner can update payment settings when using platform payments.",
+      t('FormBuilderControls.payment_owner_only'),
     );
     return;
   }
@@ -2081,7 +2081,7 @@ const closePaymentDialog = () => {
 const disablePayments = () => {
   if (!canEditPayments.value) {
     toast.error(
-      "Only the form owner can update payment settings when using platform payments.",
+      t('FormBuilderControls.payment_owner_only'),
     );
     return;
   }
@@ -2208,7 +2208,7 @@ const performSave = async () => {
     });
 
     if (!saved) {
-      toast.error(formStore.error || 'Could not save form.');
+      toast.error(formStore.error || t('FormBuilderControls.save_failed'));
       return false;
     }
     savedDefinition.value = saved;
@@ -2243,7 +2243,7 @@ const performSave = async () => {
     return true;
   } catch (error) {
     console.error("Failed to save form:", error);
-    toast.error('Could not save form.');
+    toast.error(t('FormBuilderControls.save_failed'));
     return false;
   } finally {
     isSaving.value = false;
@@ -2569,7 +2569,7 @@ const handleSettings = () => {
 const updatePaymentAmount = () => {
   if (!canEditPayments.value) {
     toast.error(
-      "Only the form owner can update payment settings when using platform payments.",
+      t('FormBuilderControls.payment_owner_only'),
     );
     return;
   }
@@ -2646,7 +2646,7 @@ const ensurePublishedShareSlug = async (): Promise<FormDefinition | null> => {
     return published;
   }
 
-  toast.error("Publish failed. Please try again.");
+  toast.error(t('FormBuilderControls.publish_failed'));
   return null;
 };
 
@@ -2696,8 +2696,8 @@ const handlePublish = async () => {
       const shareSlug = effectiveDefinition.sharing?.share_slug;
       toast.success(
         shareSlug
-          ? `Form published${autoMadePublic ? " and set to public" : ""}. Share link ready.`
-          : "Form published but share slug is unavailable"
+          ? t(autoMadePublic ? 'FormBuilderControls.published_public' : 'FormBuilderControls.published_ready')
+          : t('FormBuilderControls.published_no_slug')
       );
 
       // Show Share dialog so user can immediately see and, if desired, change visibility back

@@ -1,0 +1,71 @@
+{
+  "Commons": {
+    "heading": {
+      "blank_form": "Blangkong form",
+      "request_access": "Humiling ng access"
+    },
+    "text": {
+      "line_height": "Taas ng linya",
+      "order_form": "Form ng order"
+    },
+    "toast": {
+      "failed_to_update": "Hindi ma-update ang visibility"
+    }
+  },
+  "Components": {
+    "Loader": {
+      "text": {
+        "loading": "Nilo-load…"
+      }
+    }
+  },
+  "Forms": {
+    "DocsToolbar": {
+      "label": {
+        "open_in_new_tab": "Buksan sa bagong tab"
+      },
+      "text": {
+        "start_from_scratch": "Magsimula mula sa simula"
+      }
+    }
+  },
+  "Store": {
+    "FormSettings": {
+      "heading": {
+        "thank_you": "Salamat!"
+      }
+    }
+  },
+  "Views": {
+    "Bin": {
+      "button": {
+        "login_with_venmail": "Mag-login gamit ang Venmail"
+      }
+    },
+    "FormBuilder": {
+      "heading": {
+        "generate_with_ai": "Gumawa gamit ang AI",
+        "start_building_your_form": "Simulan ang paggawa ng iyong form"
+      },
+      "text": {
+        "add_a_question": "Magdagdag ng tanong"
+      }
+    },
+    "Forms": {
+      "text": {
+        "publishing_form_to_generate": "Pini-publish ang form upang gumawa ng link na maibabahagi…"
+      }
+    },
+    "OauthCallback": {
+      "link": {
+        "cookie_ccpa_preferences": "Mga kagustuhan sa cookie at CCPA",
+        "privacy_terms": "Privacy at mga tuntunin"
+      }
+    }
+  },
+  "commons": {
+    "text": {
+      "loading_form": "Nilo-load ang form…"
+    }
+  }
+}

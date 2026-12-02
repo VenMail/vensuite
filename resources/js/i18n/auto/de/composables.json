@@ -1,0 +1,70 @@
+{
+  "Composables": {
+    "UseFileManager": {
+      "toast": {
+        "failed_to_create_folder": "Ordner konnte nicht erstellt werden",
+        "failed_to_create_type": "{type} konnte nicht erstellt werden",
+        "failed_to_delete_file": "Datei konnte nicht gelöscht werden",
+        "failed_to_delete_some": "Einige Dateien konnten nicht gelöscht werden",
+        "failed_to_download_files": "Dateien konnten nicht heruntergeladen werden",
+        "failed_to_rename_file": "Datei konnte nicht umbenannt werden",
+        "file_moved_to_trash": "Datei in den Papierkorb verschoben",
+        "file_renamed_successfully": "Datei erfolgreich umbenannt",
+        "folder_created_successfully": "Ordner erfolgreich erstellt",
+        "type_created_successfully": "{type} erfolgreich erstellt"
+      }
+    },
+    "UseFileOperations": {
+      "toast": {
+        "cannot_open_this_file": "Dieser Dateityp kann nicht geöffnet werden",
+        "failed_to_open_file": "Datei konnte nicht geöffnet werden",
+        "file_not_found": "Datei nicht gefunden",
+        "file_renamed_successfully": "Datei erfolgreich umbenannt",
+        "link_copied_to_clipboard": "Link in die Zwischenablage kopiert",
+        "links_copied_to_clipboard": "Links in die Zwischenablage kopiert",
+        "opening_file_in_appropriate": "Datei wird im passenden Editor geöffnet...",
+        "select_a_file_to": "Wählen Sie eine Datei zum Umbenennen",
+        "select_a_file_to_2": "Wählen Sie eine Datei zum Teilen",
+        "select_files_to_share": "Wählen Sie Dateien zum Teilen",
+        "selected_files_do_not": "Die ausgewählten Dateien haben keine teilbaren Links",
+        "share_sheet_opened": "Teilen-Menü geöffnet",
+        "this_file_does_not": "Diese Datei hat noch keinen teilbaren Link"
+      }
+    },
+    "UseFormAutosave": {
+      "toast": {
+        "autosave_failed_retry_or": "Automatisches Speichern fehlgeschlagen. Versuchen Sie es erneut oder prüfen Sie die Verbindung.",
+        "this_form_was_updated": "Dieses Formular wurde an anderer Stelle aktualisiert. Laden Sie es neu, um weiterzubearbeiten."
+      }
+    },
+    "UseMobileFileManager": {
+      "toast": {
+        "failed_to_load_more": "Weitere Dateien konnten nicht geladen werden",
+        "failed_to_refresh_files": "Dateien konnten nicht aktualisiert werden",
+        "failed_to_share_file": "Datei konnte nicht geteilt werden",
+        "file_not_found": "Datei nicht gefunden",
+        "file_shared_successfully": "Datei erfolgreich geteilt",
+        "link_copied_to_clipboard": "Link in die Zwischenablage kopiert",
+        "this_file_does_not": "Diese Datei hat noch keinen teilbaren Link"
+      }
+    },
+    "UseSlidePersistence": {
+      "toast": {
+        "exporting_pdf": "PDF wird exportiert...",
+        "exporting_pptx": "PPTX wird exportiert...",
+        "failed_to_import_html": "HTML konnte nicht importiert werden",
+        "failed_to_import_powerpoint": "PowerPoint-Datei konnte nicht importiert werden",
+        "failed_to_load_presentation": "Präsentation konnte nicht geladen werden",
+        "failed_to_save_presentation": "Präsentation konnte nicht gespeichert werden",
+        "failed_to_update_visibility": "Sichtbarkeit konnte nicht aktualisiert werden",
+        "html_imported_successfully": "HTML erfolgreich importiert",
+        "importing_powerpoint": "PowerPoint wird importiert...",
+        "pdf_export_failed_please": "PDF-Export fehlgeschlagen. Bitte versuchen Sie es erneut.",
+        "pdf_exported_successfully": "PDF erfolgreich exportiert",
+        "pptx_export_failed_please": "PPTX-Export fehlgeschlagen. Bitte versuchen Sie es erneut.",
+        "pptx_exported_successfully": "PPTX erfolgreich exportiert",
+        "save_the_presentation_first": "Speichern Sie zuerst die Präsentation"
+      }
+    }
+  }
+}

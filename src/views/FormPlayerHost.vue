@@ -12,7 +12,7 @@
           <span class="sr-only">{{ t('FormPlayer.language') }}</span>
           <Globe2 :size="16" aria-hidden="true" />
           <select :value="currentLocale" @change="setLocale(($event.target as HTMLSelectElement).value)">
-            <option value="en">English</option><option value="fr">Français</option><option value="zh">中文</option>
+            <option v-for="language in languages" :key="language.code" :value="language.code">{{ language.nativeLabel }}</option>
           </select>
         </label>
       </header>
@@ -149,6 +149,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { ArrowRight, Check, Globe2 } from 'lucide-vue-next';
 import { currentLocale, setLocale, t } from '@/i18n';
+import { languages } from '@/i18n/languages';
 import { useRoute, useRouter } from 'vue-router';
 import { storeToRefs } from 'pinia';
 import FocusPlayer from '@/components/forms/player/FocusPlayer.vue';
@@ -928,7 +929,7 @@ watch(
   font-size: 0.8rem;
   font-weight: 600;
 }
-.player-host__language select { max-width: 6.8rem; background: transparent; cursor: pointer; }
+.player-host__language select { max-width: min(9.5rem, 40vw); background: transparent; cursor: pointer; }
 .player-host__language:focus-within { outline: 2px solid var(--player-accent); outline-offset: 3px; }
 
 .player-host__brand img {
@@ -938,6 +939,8 @@ watch(
 }
 .player-host__footer { width: min(100%, 46rem); margin: 0 auto; }
 .player-host__footer img { display: block; width: 100%; max-height: 14rem; object-fit: contain; border-radius: 1rem; }
+
+.player-host__brand { direction: ltr; }
 
 .player-host__brand--left {
   justify-content: flex-start;
@@ -1306,7 +1309,7 @@ watch(
   border: 1px solid var(--player-surface-border);
   border-radius: 0.55rem;
   font-weight: 650;
-  text-align: left;
+  text-align: start;
 }
 
 .completion-card__action:hover {

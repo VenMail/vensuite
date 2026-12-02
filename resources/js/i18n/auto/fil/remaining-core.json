@@ -1,0 +1,290 @@
+{
+  "Buttons": {
+    "AddFieldButton": {
+      "text": {
+        "no_field_types_found": "Walang nahanap na uri ng field."
+      }
+    }
+  },
+  "Components": {
+    "Editor": {
+      "ChartConfigurator": {
+        "text": {
+          "no_labels_yet_add": "Wala pang label. Magdagdag ng mga label para sa X-axis ng iyong chart."
+        }
+      }
+    },
+    "Forms": {
+      "DocsTitleBar": {
+        "text": {
+          "loading_versions": "Nilo-load ang mga bersyon..."
+        }
+      },
+      "DocsToolbar": {
+        "text": {
+          "resume_cv": "Resume/CV"
+        }
+      },
+      "Editors": {
+        "FileEditor": {
+          "label": {
+            "max_file_size_mb": "Pinakamalaking laki ng file (MB):"
+          }
+        }
+      },
+      "FormConfigWizardSimple": {
+        "text": {
+          "use_device_s_default": "Gamitin ang default na font ng device"
+        }
+      },
+      "FormWizard": {
+        "text": {
+          "you_can_edit_any": "Maaari mong i-edit ang anumang field sa form builder pagkatapos itong gawin. I-click ang “Gumawa ng form” upang magpatuloy."
+        }
+      },
+      "IntegrationDialog": {
+        "button": {
+          "copy_embed_code": "Kopyahin ang embed code",
+          "copy_public_url": "Kopyahin ang pampublikong URL"
+        },
+        "text": {
+          "enable_api_to_use": "I-enable ang API upang gamitin ang mga halimbawa ng integrasyon",
+          "response_submitted_successfully": "Matagumpay na naisumite ang tugon",
+          "submit_a_new_response": "Magsumite ng bagong tugon sa form"
+        }
+      },
+      "text": {
+        "pick_a_template_or": "Pumili ng template o magsimula sa blangko"
+      }
+    },
+    "Home": {
+      "text": {
+        "loading_more": "Naglo-load pa...",
+        "refreshing": "Nire-refresh..."
+      }
+    },
+    "ImagePicker": {
+      "text": {
+        "loading_images": "Nilo-load ang mga image..."
+      }
+    },
+    "Media": {
+      "MediaGrid": {
+        "text": {
+          "loading_media_files": "Nilo-load ang mga media file...",
+          "upload_your_first_media": "Mag-upload ng iyong mga unang media file upang makapagsimula. Kabilang sa mga sinusuportahang format ang image, video, at audio file."
+        }
+      },
+      "MediaViewer": {
+        "text": {
+          "loading_media": "Nilo-load ang media..."
+        }
+      }
+    },
+    "Menu": {
+      "SheetMenu": {
+        "text": {
+          "export_as": "I-export bilang..."
+        }
+      },
+      "SlideMenu": {
+        "text": {
+          "export_as": "I-export bilang..."
+        }
+      },
+      "UnifiedMenubar": {
+        "text": {
+          "export_as": "I-export bilang..."
+        }
+      }
+    },
+    "ShareCard": {
+      "heading": {
+        "add_a_note_optional": "Magdagdag ng tala (opsyonal)"
+      }
+    },
+    "Slides": {
+      "button": {
+        "add_footer": "📝 Magdagdag ng footer",
+        "add_header": "📋 Magdagdag ng header",
+        "remove_column": "➖ Alisin ang column",
+        "remove_row": "➖ Alisin ang row",
+        "row_above": "➕ Row sa itaas",
+        "row_below": "➕ Row sa ibaba",
+        "sort_column": "📊 Ayusin ang column"
+      },
+      "heading": {
+        "choose_from_professionally_designed": "Pumili mula sa mga propesyonal na template ng infographic. I-click upang i-preview, saka ipasok sa iyong slide.",
+        "replace_with_emoji": "Palitan ng emoji"
+      },
+      "label": {
+        "shape_style": "Hugis at estilo",
+        "smart_font_sizing": "Matalinong sukat ng font"
+      },
+      "text": {
+        "add_entrance_emphasis_or": "Magdagdag ng entrance, emphasis, o exit animation sa elementong ito",
+        "decision_based_process_flow": "Daloy ng prosesong nakabatay sa desisyon na may mga sangay",
+        "detailed_timeline_with_descriptions": "Detalyadong timeline na may mga paglalarawan sa magkabilang panig",
+        "ease_in_out": "Ease in at out",
+        "end_of_presentation": "Dulo ng presentasyon",
+        "export_as_pdf": "I-export bilang PDF",
+        "export_as_powerpoint": "I-export bilang PowerPoint",
+        "export_as_pptx": "I-export bilang PPTX",
+        "export_for_web": "I-export para sa web",
+        "help_documentation": "Tulong at dokumentasyon",
+        "no_emojis_found": "Walang nahanap na emoji",
+        "no_image_loaded": "Walang naka-load na image",
+        "select_an_element_in": "Pumili ng elemento sa slide upang i-configure ang mga animation",
+        "show_a_linear_process": "Magpakita ng linear na proseso na may mga numeradong hakbang",
+        "show_events_or_milestones": "Ipakita ang mga event o milestone ayon sa pagkakasunod-sunod ng oras",
+        "slide_in_down": "Slide in pababa",
+        "slide_in_left": "Slide in pakaliwa",
+        "slide_in_right": "Slide in pakanan",
+        "slide_in_up": "Slide in pataas",
+        "slide_out_down": "Slide out pababa",
+        "slide_out_left": "Slide out pakaliwa",
+        "slide_out_right": "Slide out pakanan",
+        "slide_out_up": "Slide out pataas",
+        "tip_after_inserting_you": "Tip: Pagkatapos ipasok, maaari mong i-edit ang teksto nang direkta sa markdown editor"
+      }
+    }
+  },
+  "Editor": {
+    "ChartConfigurator": {
+      "button": {
+        "add_first_dataset": "Idagdag ang unang dataset"
+      },
+      "text": {
+        "no_datasets_yet": "Wala pang dataset",
+        "polar_area_chart": "Polar area chart"
+      }
+    },
+    "ChartNode": {
+      "text": {
+        "no_data_to_display": "Walang data na maipapakita"
+      }
+    }
+  },
+  "Forms": {
+    "DocsToolbar": {
+      "heading": {
+        "create_new_document": "Gumawa ng bagong dokumento"
+      },
+      "label": {
+        "include_header_row": "Isama ang header row",
+        "page_number_position": "Posisyon ng numero ng pahina",
+        "show_page_border": "Ipakita ang border ng pahina",
+        "show_page_numbers": "Ipakita ang mga numero ng pahina",
+        "show_page_numbers_when": "Ipakita ang mga numero ng pahina kapag nagpi-print",
+        "show_page_shadow": "Ipakita ang anino ng pahina"
+      },
+      "text": {
+        "choose_a_template_to": "Pumili ng template upang mabilis na makapagsimula",
+        "failed_to_convert_file": "Hindi ma-convert ang file.",
+        "failed_to_import_file": "Hindi ma-import ang file.",
+        "failed_to_insert_content": "Hindi maipasok ang nilalaman sa dokumento.",
+        "file_imported_successfully": "Matagumpay na na-import ang file.",
+        "pdf_docx_html_supported": "Sinusuportahan ang PDF, DOCX at HTML.",
+        "professional_correspondence": "Propesyonal na sulat",
+        "unsupported_file_type": "Hindi sinusuportahan ang uri ng file. Mag-upload ng PDF, DOCX, o HTML na file."
+      }
+    },
+    "FormWizard": {
+      "text": {
+        "ai_generated_form_ready": "Handa na ang form na ginawa ng AI!"
+      }
+    },
+    "Player": {
+      "ClassicPlayer": {
+        "text": {
+          "complete_required_fields": "Kumpletuhin ang mga kinakailangang field",
+          "please_complete_required_fields": "Mangyaring kumpletuhin ang mga kinakailangang field",
+          "ready_to_submit": "Handa nang isumite",
+          "required_fields_are_marked": "May markang * ang mga kinakailangang field",
+          "review_your_responses_before": "Suriin ang iyong mga tugon bago isumite."
+        }
+      }
+    }
+  },
+  "Menu": {
+    "UnifiedMenubar": {
+      "text": {
+        "integrate_this_sheet": "Isama ang sheet na ito"
+      }
+    }
+  },
+  "components": {
+    "FileUploader": {
+      "components": {
+        "fileuploader": {
+          "text": {
+            "status_uploading": "Nag-a-upload..."
+          }
+        }
+      },
+      "text": {
+        "description_all": "I-drag at i-drop ang mga file o folder dito, o i-click upang mag-browse",
+        "description_documents": "Mga dokumento (PDF, Word, teksto, atbp.)",
+        "description_media": "Mga media file (image, video, audio)",
+        "description_spreadsheets": "Mga spreadsheet file (Excel, CSV, atbp.)",
+        "files_rejected": "tinanggihang file:",
+        "instructions_all": "I-drag at i-drop ang mga file o folder dito, o i-click upang mag-browse",
+        "instructions_media": "I-drag at i-drop ang mga media file dito, o i-click upang mag-browse"
+      }
+    },
+    "LanguageSwitcher": {
+      "aria_label": {
+        "change_language": "Baguhin ang wika"
+      },
+      "text": {
+        "francais": "Pranses"
+      }
+    },
+    "forms": {
+      "components": {
+        "forms": {
+          "components": {
+            "forms": {
+              "docstoolbar": {
+                "heading": {
+                  "import_file": "I-import ang file"
+                },
+                "text": {
+                  "import_file_description": "Mag-import ng PDF/DOCX/HTML na file upang magdagdag ng nilalaman sa iyong dokumento.",
+                  "select_file_to_import": "Pumili ng file na ii-import."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Services": {
+    "SlidevService": {
+      "text": {
+        "brick_wall_background_theme": "Tema na may brick wall na background",
+        "compact_presentation_theme": "Compact na tema ng presentasyon",
+        "dark_carbon_fiber_theme": "Madilim na tema ng carbon fiber",
+        "default_slidev_theme": "Default na tema ng Slidev",
+        "gradient_background_theme": "Tema na may gradient na background",
+        "linux_penguin_theme": "Tema ng Linux penguin",
+        "purple_gradient_theme": "Tema ng gradient na lila",
+        "scientific_presentation_theme": "Tema ng siyentipikong presentasyon",
+        "serif_typography_theme": "Tema ng serif na typography",
+        "tech_circuit_board_theme": "Tema ng tech circuit board",
+        "vibrant_colors_theme": "Tema na may matingkad na kulay"
+      },
+      "toast": {
+        "opening_print_dialog_for": "Binubuksan ang print dialog para sa pag-export ng PDF..."
+      }
+    }
+  },
+  "Utils": {
+    "Helpers": {
+      "text": {
+        "target_position_is_invalid": "Hindi wasto ang target na posisyon; hindi mo maililipat ang {type} {originIndex} sa {targetIndex}, dahil hindi maaaring hatiin ang target. Maaari mong gamitin ang opsyong tryToFit."
+      }
+    }
+  }
+}

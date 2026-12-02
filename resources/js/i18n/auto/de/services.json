@@ -1,0 +1,22 @@
+{
+  "Services": {
+    "SlidevService": {
+      "text": {
+        "brick_wall_background_theme": "Design mit Ziegelwandhintergrund",
+        "compact_presentation_theme": "Kompaktes Präsentationsdesign",
+        "dark_carbon_fiber_theme": "Dunkles Karbonfaserdesign",
+        "default_slidev_theme": "Standard-Slidev-Design",
+        "gradient_background_theme": "Design mit Farbverlaufshintergrund",
+        "linux_penguin_theme": "Linux-Pinguin-Design",
+        "purple_gradient_theme": "Design mit violettem Farbverlauf",
+        "scientific_presentation_theme": "Design für wissenschaftliche Präsentationen",
+        "serif_typography_theme": "Design mit Serifentypografie",
+        "tech_circuit_board_theme": "Design mit technischer Leiterplatte",
+        "vibrant_colors_theme": "Design mit lebendigen Farben"
+      },
+      "toast": {
+        "opening_print_dialog_for": "Druckdialog für PDF-Export wird geöffnet..."
+      }
+    }
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "Views": {
+    "Bin": {
+      "button": {
+        "login_with_venmail": "تسجيل الدخول باستخدام Venmail"
+      },
+      "heading": {
+        "delete_selected_items_permanently": "حذف العناصر المحددة نهائيًا؟",
+        "empty_bin": "إفراغ سلة المهملات؟",
+        "no_items_found": "لم يتم العثور على عناصر",
+        "no_matching_items_found": "لا توجد عناصر مطابقة",
+        "restore_selected_items": "استعادة العناصر المحددة؟",
+        "trash_is_empty": "سلة المهملات فارغة",
+        "welcome_to_venmail_file": "مرحبًا بك في مدير ملفات Venmail"
+      },
+      "text": {
+        "deleted_files_will_appear": "ستظهر الملفات المحذوفة هنا، ويمكن استعادتها أو حذفها نهائيًا.",
+        "login_to_access_your": "سجّل الدخول للوصول إلى سلة المهملات وإدارة الملفات المحذوفة.",
+        "preparing_your_deleted_items": "جارٍ تجهيز العناصر المحذوفة…",
+        "sort_by_date_newest": "الترتيب حسب التاريخ (الأحدث)",
+        "sort_by_date_oldest": "الترتيب حسب التاريخ (الأقدم)",
+        "sort_by_name": "الترتيب حسب الاسم",
+        "sort_by_size": "الترتيب حسب الحجم",
+        "sort_by_type": "الترتيب حسب النوع",
+        "try_adjusting_your_search": "جرّب تعديل البحث أو عوامل التصفية للعثور على عناصر محددة."
+      }
+    },
+    "DocsEditor": {
+      "button": {
+        "keep_local_version": "الاحتفاظ بالنسخة المحلية",
+        "keep_online_version": "الاحتفاظ بالنسخة المتاحة عبر الإنترنت"
+      },
+      "heading": {
+        "content_versions_differ": "تختلف نسختا المحتوى"
+      },
+      "link": {
+        "open_direct_link": "فتح الرابط المباشر"
+      },
+      "text": {
+        "add_headings_to_see": "أضف عناوين لعرض المخطط",
+        "docx_exported_successfully": "تم تصدير ملف DOCX بنجاح.",
+        "failed_to_export_docx": "تعذر تصدير ملف DOCX.",
+        "no_headings_found": "لم يتم العثور على عناوين",
+        "no_messages_yet": "لا توجد رسائل بعد.",
+        "preview_local_version": "معاينة النسخة المحلية",
+        "preview_online_version": "معاينة النسخة المتاحة عبر الإنترنت",
+        "preview_unavailable": "المعاينة غير متاحة.",
+        "start_a_conversation_with": "ابدأ محادثة مع المتعاونين معك.",
+        "you_dont_have_access": "لا يمكنك الوصول إلى هذا المستند. أدخل بريدك الإلكتروني لطلب الوصول من المالك."
+      }
+    },
+    "Documents": {
+      "heading": {
+        "create_new_document": "إنشاء مستند جديد",
+        "no_documents_found": "لم يتم العثور على مستندات",
+        "start_a_new_document": "ابدأ مستندًا جديدًا"
+      },
+      "text": {
+        "choose_a_template_or_start_blank": "اختر قالبًا أو ابدأ بمستند فارغ",
+        "get_started_by_creating": "ابدأ بإنشاء مستند جديد أو رفع مستند موجود."
+      }
+    },
+    "FilePicker": {
+      "heading": {
+        "no_files_found": "لم يتم العثور على ملفات"
+      },
+      "text": {
+        "try_adjusting_your_search": "جرّب تعديل البحث أو معايير التصفية."
+      }
+    },
+    "FormBuilder": {
+      "button": {
+        "add_first_question": "إضافة السؤال الأول",
+        "back_to_share_link": "العودة إلى رابط المشاركة",
+        "copy_editor_link": "نسخ رابط المحرر",
+        "generate_with_ai": "الإنشاء بالذكاء الاصطناعي",
+        "set_up_webhooks": "إعداد إشعارات الويب",
+        "skip_for_now": "التخطي الآن"
+      },
+      "heading": {
+        "choose_a_footer_image": "اختر صورة للتذييل",
+        "choose_a_logo": "اختر شعارًا",
+        "choose_who_in_your": "اختر من يمكنه فتح هذا النموذج أو تعديله في مساحة العمل.",
+        "configure_webhook_endpoints": "تهيئة نقاط استقبال إشعارات الويب",
+        "embed_your_form_or": "أدرج النموذج في موقعك أو أرسل الإدخالات عبر واجهة الإدراج العامة.",
+        "generate_with_ai": "الإنشاء بالذكاء الاصطناعي",
+        "how_it_works": "كيف يعمل",
+        "send_the_live_form": "أرسل رابط النموذج المنشور وتحكم في من يمكنه الإجابة.",
+        "start_building_your_form": "ابدأ بإنشاء نموذجك",
+        "when_do_webhooks_fire": "متى تُرسل إشعارات الويب؟"
+      },
+      "label": {
+        "amount_to_charge": "المبلغ المطلوب",
+        "stripe_account_id": "معرّف حساب Stripe",
+        "stripe_publishable_key": "مفتاح Stripe القابل للنشر"
+      },
+      "text": {
+        "add_a_question": "إضافة سؤال",
+        "add_questions_customize_fields": "أضف أسئلة وخصص الحقول وأنشئ نموذجًا يناسب احتياجاتك.",
+        "any_custom_events_you": "أي أحداث مخصصة تحددها",
+        "anyone_with_the_link": "يمكن لأي شخص لديه الرابط الإجابة.",
+        "collaborators_workspace_access": "المتعاونون والوصول إلى مساحة العمل",
+        "failed_to_publish_form_2": "تعذر نشر النموذج",
+        "manage_who_in_your": "أدر من يمكنه فتح النموذج وتعديله في مساحة عملك.",
+        "payment_succeeded_or_failed": "نجاح الدفع أو فشله",
+        "payments_can_be_configured": "يمكن تحديد مبلغ الدفع بين دولار واحد و100 دولار.",
+        "provide_a_secure_https": "أدخل نقطة استقبال HTTPS آمنة وسنرسل طلب POST موقّعًا عند وقوع الأحداث المحددة. يمكنك إيقاف الإرسال مؤقتًا في أي وقت.",
+        "publishing_form_to_generate": "جارٍ نشر النموذج لإنشاء رابط المشاركة…",
+        "send_form_responses_and": "أرسل إجابات النموذج وأحداث الدفع إلى أنظمتك الأخرى في الوقت الفعلي.",
+        "use_my_own_stripe": "استخدام حساب Stripe الخاص بي",
+        "use_platform_account": "استخدام حساب المنصة",
+        "why_webhooks": "لماذا إشعارات الويب؟"
+      }
+    },
+    "FormPaymentSuccess": {
+      "button": {
+        "view_form_again": "عرض النموذج مجددًا"
+      }
+    },
+    "FormPlayerHost": {
+      "text": {
+        "we_will_ask_for": "سنطلب عنوان بريدك الإلكتروني لإرسال التأكيدات والإيصالات.",
+        "you_have_unsaved_progress": "لديك تقدم غير محفوظ في هذا النموذج. هل تريد المتابعة من حيث توقفت؟"
+      }
+    },
+    "FormResponses": {
+      "button": {
+        "back_to_forms": "العودة إلى النماذج",
+        "export_to_sheet": "تصدير إلى جدول"
+      },
+      "heading": {
+        "review_submission_metadata_and": "راجع بيانات الإرسال والإجابات."
+      },
+      "text": {
+        "manage_submissions_monitor_payment": "أدر الإجابات وراقب حالة الدفع واطّلع على الإجابات الفردية.",
+        "monitor_how_respondents_engage": "راقب تفاعل المشاركين مع نموذجك وتعرّف على اتجاهات الإكمال.",
+        "no_answers_captured_for": "لم تُسجّل إجابات لهذه المشاركة.",
+        "no_responses_yet_share": "لا توجد إجابات بعد. شارك نموذجك لبدء جمع المشاركات.",
+        "visualize_completion_ratio_at": "اطّلع على نسبة الإكمال بنظرة واحدة"
+      }
+    },
+    "FormTemplateHandler": {
+      "text": {
+        "collect_user_signups": "جمع تسجيلات المستخدمين",
+        "quick_feedback_survey": "استبيان سريع للملاحظات"
+      }
+    },
+    "Forms": {
+      "heading": {
+        "share_this_form_with": "شارك هذا النموذج مع المشاركين أو المتعاونين باستخدام الرابط أدناه."
+      },
+      "text": {
+        "anyone_with_this_link": "يمكن لأي شخص لديه هذا الرابط الوصول إلى النموذج وفق إعدادات النشر.",
+        "loading": "جارٍ التحميل...",
+        "loading_more_forms": "جارٍ تحميل المزيد من النماذج...",
+        "publishing_form_to_generate": "جارٍ نشر النموذج لإنشاء رابط المشاركة…"
+      }
+    },
+    "Home": {
+      "heading": {
+        "choose_a_template": "اختر قالبًا",
+        "create_in_workspace": "إنشاء في مساحة العمل",
+        "no_files_found": "لم يتم العثور على ملفات",
+        "no_matching_files_found": "لا توجد ملفات مطابقة"
+      },
+      "link": {
+        "back_to_venmail": "العودة إلى Venmail"
+      },
+      "text": {
+        "attachment_import_failed": "تعذر استيراد المرفق",
+        "attachment_import_importing": "جارٍ استيراد المرفق...",
+        "attachment_import_opening_document": "جارٍ فتح المستند...",
+        "attachment_import_preparing_document": "جارٍ تجهيز المستند...",
+        "get_started_by_creating": "ابدأ بإنشاء ملف جديد أو رفع ملف موجود.",
+        "loading_your_files": "جارٍ تحميل ملفاتك...",
+        "no_items_available_in": "لا توجد عناصر متاحة في هذه الفئة.",
+        "try_adjusting_your_search": "جرّب تعديل البحث أو عوامل التصفية."
+      }
+    },
+    "Login": {
+      "button": {
+        "login_with_venmail": "تسجيل الدخول باستخدام Venmail"
+      },
+      "heading": {
+        "welcome_to_venmail_files": "Venmail Drive"
+      },
+      "link": {
+        "cookie_ccpa_preferences": "تفضيلات ملفات تعريف الارتباط وCCPA",
+        "privacy_terms": "الخصوصية والشروط"
+      },
+      "text": {
+        "login_to_manage_your": "سجّل الدخول لإدارة ملفاتك ومجلداتك على Venmail."
+      }
+    },
+    "MediaViewer": {
+      "heading": {
+        "request_access_to_this": "طلب الوصول إلى هذا الملف"
+      },
+      "link": {
+        "download_open_original": "تنزيل / فتح النسخة الأصلية"
+      },
+      "text": {
+        "cannot_preview_this_file": "لا يمكن معاينة هذا النوع من الملفات.",
+        "sending": "جارٍ الإرسال...",
+        "this_file_is_private": "هذا الملف خاص. أدخل بريدك الإلكتروني لطلب الوصول من المالك."
+      }
+    },
+    "OauthCallback": {
+      "button": {
+        "return_to_login": "العودة إلى تسجيل الدخول"
+      },
+      "heading": {
+        "completing_authentication": "جارٍ إكمال المصادقة",
+        "oops_login_failed": "تعذر تسجيل الدخول"
+      },
+      "link": {
+        "cookie_ccpa_preferences": "تفضيلات ملفات تعريف الارتباط وCCPA",
+        "privacy_terms": "الخصوصية والشروط"
+      },
+      "text": {
+        "securely_connecting_to_venmail": "جارٍ الاتصال بخدمات Venmail بأمان...",
+        "we_re_sorry_an": "نأسف، حدث خطأ وتعذر تسجيل دخولك. يرجى المحاولة مرة أخرى."
+      }
+    },
+    "SheetEditor": {
+      "heading": {
+        "request_access_to_this": "طلب الوصول إلى جدول البيانات",
+        "this_spreadsheet_is_large": "جدول البيانات هذا كبير"
+      },
+      "text": {
+        "sending": "جارٍ الإرسال...",
+        "the_file_is_too": "الملف كبير جدًا للمعاينة عبر الإنترنت. يمكنك تنزيله لعرضه محليًا.",
+        "this_sheet_is_private": "جدول البيانات خاص. أدخل بريدك الإلكتروني لطلب الوصول من المالك."
+      }
+    },
+    "Sheets": {
+      "heading": {
+        "create_new_spreadsheet": "إنشاء جدول بيانات جديد",
+        "no_spreadsheets_found": "لم يتم العثور على جداول بيانات",
+        "start_a_new_spreadsheet": "ابدأ جدول بيانات جديدًا"
+      },
+      "text": {
+        "get_started_by_creating": "ابدأ بالإنشاء",
+        "pick_a_template_or_start_blank": "اختر قالبًا أو ابدأ بجدول فارغ"
+      }
+    },
+    "Sidebar": {
+      "heading": {
+        "choose_a_template": "اختر قالبًا"
+      }
+    },
+    "button": {
+      "try_it_on_venmail": "جرّبه على Venmail"
+    },
+    "heading": {
+      "choose_your_path": "اختر مسارك",
+      "create_new_presentation": "إنشاء عرض تقديمي جديد",
+      "everything_you_need_to": "كل ما تحتاجه لإنجاز العمل",
+      "no_presentations_found": "لم يتم العثور على عروض تقديمية",
+      "ready_to_take_control": "هل أنت مستعد للتحكم في إنتاجيتك؟",
+      "try_it_on_venmail": "جرّبه على Venmail",
+      "why_choose_venmail_drive": "لماذا تختار Venmail Drive؟"
+    },
+    "text": {
+      "100_open_source": "مفتوح المصدر بالكامل",
+      "a_blank_canvas_to": "مساحة فارغة لإنشاء عرضك التقديمي من البداية",
+      "a_modern_theme_inspired": "سمة عصرية مستوحاة من مبادئ تصميم Vue.js",
+      "a_modern_theme_with": "سمة عصرية بتدرجات بنفسجية وتصميم بسيط",
+      "a_personal_theme_for": "سمة شخصية لـ Slidev بتصميم مميز",
+      "an_education_academia_oriented": "سمة Slidev للتعليم والأوساط الأكاديمية بعناصر مرحة",
+      "an_official_theme_using": "سمة رسمية بخطوط ذات نهايات للعروض الاحترافية",
+      "build_surveys_and_collect": "أنشئ استبيانات واجمع البيانات مع تكامل الدفع",
+      "create_presentations_with_templates": "أنشئ عروضًا تقديمية باستخدام القوالب والتعاون الفوري",
+      "deploy_on_your_own": "انشر على بنيتك التحتية لتحقيق أقصى قدر من التحكم والخصوصية",
+      "get_started_by_creating": "ابدأ بإنشاء عرضك التقديمي الأول",
+      "inspired_by_the_basic": "مستوحاة من سمة الأبيض والأسود الأساسية في Apple Keynote",
+      "join_thousands_of_users": "انضم إلى آلاف المستخدمين الذين اختاروا أدوات إنتاجية تضع الخصوصية أولًا.",
+      "modern_slide_decks": "عروض شرائح عصرية",
+      "modern_theme_for_digital": "سمة عصرية للوكالات الرقمية والعروض التقنية",
+      "modern_theme_with_brick": "سمة عصرية بعناصر تصميم شبيهة بالطوب",
+      "open_source_productivity_suite": "مجموعة أدوات إنتاجية مفتوحة المصدر للفرق العصرية.",
+      "playful_theme_inspired_by": "سمة مرحة مستوحاة من فصيلة كلاب شيبا إينو",
+      "privacy_first_productivity_suite": "مجموعة أدوات إنتاجية تضع الخصوصية أولًا",
+      "professional_theme_for_nearform": "سمة احترافية لعروض Nearform وورش العمل",
+      "rich_text_editor_with": "محرر نصوص غني يدعم التعاون الفوري ومساعدة الذكاء الاصطناعي",
+      "simplifies_creating_academic_presentations": "تسهّل إنشاء عروض أكاديمية بالمكونات والتخطيطات اللازمة",
+      "start_a_new_presentation": "ابدأ عرضًا تقديميًا جديدًا",
+      "take_control_of_your": "تحكم في بياناتك وسير عملك باستخدام بديل مفتوح المصدر يحترم خصوصيتك.",
+      "theme_designed_for_e": "سمة مصممة لعروض التجارة الإلكترونية والأعمال",
+      "theme_designed_for_scientific": "سمة مصممة للعروض العلمية والبحثية"
+    }
+  },
+  "commons": {
+    "text": {
+      "loading_form": "جارٍ تحميل النموذج…",
+      "loading_response": "جارٍ تحميل الإجابة…",
+      "loading_responses": "جارٍ تحميل الإجابات…"
+    }
+  }
+}

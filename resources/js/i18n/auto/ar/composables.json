@@ -1,0 +1,70 @@
+{
+  "Composables": {
+    "UseFileManager": {
+      "toast": {
+        "failed_to_create_folder": "تعذر إنشاء المجلد",
+        "failed_to_create_type": "تعذر إنشاء {type}",
+        "failed_to_delete_file": "تعذر حذف الملف",
+        "failed_to_delete_some": "تعذر حذف بعض الملفات",
+        "failed_to_download_files": "تعذر تنزيل الملفات",
+        "failed_to_rename_file": "تعذر إعادة تسمية الملف",
+        "file_moved_to_trash": "تم نقل الملف إلى سلة المهملات",
+        "file_renamed_successfully": "تمت إعادة تسمية الملف بنجاح",
+        "folder_created_successfully": "تم إنشاء المجلد بنجاح",
+        "type_created_successfully": "تم إنشاء {type} بنجاح"
+      }
+    },
+    "UseFileOperations": {
+      "toast": {
+        "cannot_open_this_file": "لا يمكن فتح هذا النوع من الملفات",
+        "failed_to_open_file": "تعذر فتح الملف",
+        "file_not_found": "لم يتم العثور على الملف",
+        "file_renamed_successfully": "تمت إعادة تسمية الملف بنجاح",
+        "link_copied_to_clipboard": "تم نسخ الرابط إلى الحافظة",
+        "links_copied_to_clipboard": "تم نسخ الروابط إلى الحافظة",
+        "opening_file_in_appropriate": "جارٍ فتح الملف في المحرر المناسب...",
+        "select_a_file_to": "حدد ملفًا لإعادة تسميته",
+        "select_a_file_to_2": "حدد ملفًا لمشاركته",
+        "select_files_to_share": "حدد الملفات لمشاركتها",
+        "selected_files_do_not": "لا تحتوي الملفات المحددة على روابط قابلة للمشاركة",
+        "share_sheet_opened": "تم فتح لوحة المشاركة",
+        "this_file_does_not": "لا يحتوي هذا الملف على رابط قابل للمشاركة بعد"
+      }
+    },
+    "UseFormAutosave": {
+      "toast": {
+        "autosave_failed_retry_or": "فشل الحفظ التلقائي. أعد المحاولة أو تحقق من الاتصال.",
+        "this_form_was_updated": "تم تحديث النموذج في مكان آخر. أعد التحميل لمتابعة التعديل."
+      }
+    },
+    "UseMobileFileManager": {
+      "toast": {
+        "failed_to_load_more": "تعذر تحميل المزيد من الملفات",
+        "failed_to_refresh_files": "تعذر تحديث الملفات",
+        "failed_to_share_file": "تعذرت مشاركة الملف",
+        "file_not_found": "لم يتم العثور على الملف",
+        "file_shared_successfully": "تمت مشاركة الملف بنجاح",
+        "link_copied_to_clipboard": "تم نسخ الرابط إلى الحافظة",
+        "this_file_does_not": "لا يحتوي هذا الملف على رابط قابل للمشاركة بعد"
+      }
+    },
+    "UseSlidePersistence": {
+      "toast": {
+        "exporting_pdf": "جارٍ تصدير PDF...",
+        "exporting_pptx": "جارٍ تصدير PPTX...",
+        "failed_to_import_html": "تعذر استيراد HTML",
+        "failed_to_import_powerpoint": "تعذر استيراد ملف PowerPoint",
+        "failed_to_load_presentation": "تعذر تحميل العرض التقديمي",
+        "failed_to_save_presentation": "تعذر حفظ العرض التقديمي",
+        "failed_to_update_visibility": "تعذر تحديث إعدادات الرؤية",
+        "html_imported_successfully": "تم استيراد HTML بنجاح",
+        "importing_powerpoint": "جارٍ استيراد PowerPoint...",
+        "pdf_export_failed_please": "تعذر تصدير PDF. يرجى المحاولة مرة أخرى.",
+        "pdf_exported_successfully": "تم تصدير PDF بنجاح",
+        "pptx_export_failed_please": "تعذر تصدير PPTX. يرجى المحاولة مرة أخرى.",
+        "pptx_exported_successfully": "تم تصدير PPTX بنجاح",
+        "save_the_presentation_first": "احفظ العرض التقديمي أولًا"
+      }
+    }
+  }
+}

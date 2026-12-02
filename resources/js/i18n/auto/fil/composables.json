@@ -1,0 +1,70 @@
+{
+  "Composables": {
+    "UseFileManager": {
+      "toast": {
+        "failed_to_create_folder": "Hindi makagawa ng folder",
+        "failed_to_create_type": "Hindi magawa ang {type}",
+        "failed_to_delete_file": "Hindi mabura ang file",
+        "failed_to_delete_some": "Hindi mabura ang ilang file",
+        "failed_to_download_files": "Hindi ma-download ang mga file",
+        "failed_to_rename_file": "Hindi mapalitan ang pangalan ng file",
+        "file_moved_to_trash": "Inilipat ang file sa basurahan",
+        "file_renamed_successfully": "Matagumpay na napalitan ang pangalan ng file",
+        "folder_created_successfully": "Matagumpay na nagawa ang folder",
+        "type_created_successfully": "Matagumpay na nagawa ang {type}"
+      }
+    },
+    "UseFileOperations": {
+      "toast": {
+        "cannot_open_this_file": "Hindi mabuksan ang uri ng file na ito",
+        "failed_to_open_file": "Hindi mabuksan ang file",
+        "file_not_found": "Hindi mahanap ang file",
+        "file_renamed_successfully": "Matagumpay na napalitan ang pangalan ng file",
+        "link_copied_to_clipboard": "Nakopya ang link sa clipboard",
+        "links_copied_to_clipboard": "Nakopya ang mga link sa clipboard",
+        "opening_file_in_appropriate": "Binubuksan ang file sa angkop na editor...",
+        "select_a_file_to": "Pumili ng file na papalitan ng pangalan",
+        "select_a_file_to_2": "Pumili ng file na ibabahagi",
+        "select_files_to_share": "Pumili ng mga file na ibabahagi",
+        "selected_files_do_not": "Walang maibabahaging link ang mga napiling file",
+        "share_sheet_opened": "Nabuksan ang share sheet",
+        "this_file_does_not": "Wala pang maibabahaging link ang file na ito"
+      }
+    },
+    "UseFormAutosave": {
+      "toast": {
+        "autosave_failed_retry_or": "Nabigo ang autosave. Subukan muli o suriin ang koneksyon.",
+        "this_form_was_updated": "Na-update ang form na ito sa ibang lugar. I-reload upang magpatuloy sa pag-edit."
+      }
+    },
+    "UseMobileFileManager": {
+      "toast": {
+        "failed_to_load_more": "Hindi ma-load ang iba pang file",
+        "failed_to_refresh_files": "Hindi ma-refresh ang mga file",
+        "failed_to_share_file": "Hindi maibahagi ang file",
+        "file_not_found": "Hindi mahanap ang file",
+        "file_shared_successfully": "Matagumpay na naibahagi ang file",
+        "link_copied_to_clipboard": "Nakopya ang link sa clipboard",
+        "this_file_does_not": "Wala pang maibabahaging link ang file na ito"
+      }
+    },
+    "UseSlidePersistence": {
+      "toast": {
+        "exporting_pdf": "Ini-export ang PDF...",
+        "exporting_pptx": "Ini-export ang PPTX...",
+        "failed_to_import_html": "Hindi ma-import ang HTML",
+        "failed_to_import_powerpoint": "Hindi ma-import ang PowerPoint file",
+        "failed_to_load_presentation": "Hindi ma-load ang presentasyon",
+        "failed_to_save_presentation": "Hindi ma-save ang presentasyon",
+        "failed_to_update_visibility": "Hindi ma-update ang visibility",
+        "html_imported_successfully": "Matagumpay na na-import ang HTML",
+        "importing_powerpoint": "Ini-import ang PowerPoint...",
+        "pdf_export_failed_please": "Nabigo ang pag-export ng PDF. Pakisubukang muli.",
+        "pdf_exported_successfully": "Matagumpay na na-export ang PDF",
+        "pptx_export_failed_please": "Nabigo ang pag-export ng PPTX. Pakisubukang muli.",
+        "pptx_exported_successfully": "Matagumpay na na-export ang PPTX",
+        "save_the_presentation_first": "I-save muna ang presentasyon"
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "Utils": {
+    "SlidevMarkdown": {
+      "text": {
+        "bold_and_structured": "Tegas dan berstruktur",
+        "bold_statement_or_quote": "Pernyataan atau petikan yang tegas",
+        "centered_content_for_emphasis": "Kandungan di tengah untuk penekanan",
+        "clean_and_minimal": "Bersih dan minimum",
+        "closing_with_next_steps": "Penutup dengan langkah seterusnya",
+        "dark_blue_developer_theme": "Tema pembangun biru gelap",
+        "dark_purple_theme": "Tema ungu gelap",
+        "elegant_serif_typography": "Tipografi serif yang elegan",
+        "embedded_video_content": "Kandungan video terbenam",
+        "four_equal_sections": "Empat bahagian sama besar",
+        "header_spanning_both_columns": "Pengepala merentangi kedua-dua lajur",
+        "highlight_a_key_number": "Serlahkan nombor atau fakta penting",
+        "image_as_main_content": "Imej sebagai kandungan utama",
+        "introduction_slide_with_speaker": "Slaid pengenalan dengan maklumat penyampai",
+        "mermaid_flowchart_diagram": "Rajah carta alir Mermaid",
+        "mermaid_pie_chart": "Carta pai Mermaid",
+        "mermaid_sequence_diagram": "Rajah jujukan Mermaid",
+        "mermaid_timeline_diagram": "Rajah garis masa Mermaid",
+        "opening_slide_with_title": "Slaid pembukaan dengan tajuk dan subtajuk",
+        "quotation_with_attribution": "Petikan dengan atribusi",
+        "section_break_with_large": "Pemisah bahagian dengan tajuk besar",
+        "soft_and_elegant_dark": "Tema gelap yang lembut dan elegan",
+        "standard_content_slide_with": "Slaid kandungan standard dengan senarai berbutir",
+        "syntax_highlighted_code": "Kod dengan penyerlahan sintaks",
+        "warm_and_friendly": "Mesra dan hangat"
+      }
+    }
+  },
+  "Views": {
+    "button": {
+      "try_it_on_venmail": "Cubanya di Venmail"
+    },
+    "heading": {
+      "choose_your_path": "Pilih laluan anda",
+      "create_new_presentation": "Cipta pembentangan baharu",
+      "everything_you_need_to": "Semua yang anda perlukan untuk menyiapkan kerja",
+      "no_presentations_found": "Tiada pembentangan ditemui",
+      "ready_to_take_control": "Bersedia mengawal produktiviti anda?",
+      "try_it_on_venmail": "Cubanya di Venmail",
+      "why_choose_venmail_drive": "Mengapa memilih Venmail Drive?"
+    },
+    "text": {
+      "100_open_source": "100% sumber terbuka",
+      "a_blank_canvas_to": "Kanvas kosong untuk mencipta pembentangan anda dari awal",
+      "a_modern_theme_inspired": "Tema moden yang diinspirasikan oleh prinsip reka bentuk Vue.js",
+      "a_modern_theme_with": "Tema moden dengan kecerunan ungu dan reka bentuk bersih",
+      "a_personal_theme_for": "Tema peribadi untuk Slidev dengan gaya unik",
+      "an_education_academia_oriented": "Tema Slidev berorientasikan pendidikan dan akademik dengan unsur kreatif",
+      "an_official_theme_using": "Tema rasmi yang menggunakan fon serif untuk pembentangan profesional",
+      "build_surveys_and_collect": "Bina tinjauan dan kumpulkan data dengan integrasi pembayaran",
+      "create_presentations_with_templates": "Cipta pembentangan dengan templat dan kerjasama masa nyata",
+      "deploy_on_your_own": "Gunakan infrastruktur anda sendiri untuk kawalan dan privasi maksimum",
+      "get_started_by_creating": "Mulakan dengan mencipta pembentangan pertama anda",
+      "inspired_by_the_basic": "Diinspirasikan oleh tema Hitam/Putih Asas pada Apple Keynote",
+      "join_thousands_of_users": "Sertai ribuan pengguna yang telah beralih kepada alat produktiviti yang mengutamakan privasi.",
+      "modern_slide_decks": "Dek slaid moden",
+      "modern_theme_for_digital": "Tema moden untuk agensi digital dan pembentangan teknologi",
+      "modern_theme_with_brick": "Tema moden dengan elemen reka bentuk berasaskan bata",
+      "open_source_productivity_suite": "Suite produktiviti sumber terbuka untuk pasukan moden.",
+      "playful_theme_inspired_by": "Tema ceria yang diinspirasikan oleh baka anjing Shiba Inu",
+      "privacy_first_productivity_suite": "Suite produktiviti yang mengutamakan privasi",
+      "professional_theme_for_nearform": "Tema profesional untuk pembentangan dan bengkel Nearform",
+      "rich_text_editor_with": "Editor teks kaya dengan kerjasama masa nyata dan bantuan AI",
+      "simplifies_creating_academic_presentations": "Memudahkan penciptaan pembentangan akademik dengan komponen dan susun atur yang diperlukan",
+      "start_a_new_presentation": "Mulakan pembentangan baharu",
+      "take_control_of_your": "Kawal data dan aliran kerja anda dengan alternatif sumber terbuka yang menghormati privasi anda.",
+      "theme_designed_for_e": "Tema untuk pembentangan e-dagang dan perniagaan",
+      "theme_designed_for_scientific": "Tema untuk pembentangan sains dan penyelidikan"
+    }
+  }
+}

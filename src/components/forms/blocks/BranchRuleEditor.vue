@@ -21,21 +21,21 @@ const changeDestination = (event: Event) => {
   <div class="branch-rule">
     <div class="branch-rule__heading">
       <p>{{ label }}</p>
-      <button type="button" class="logic-icon" aria-label="Remove branch" @click="emit('remove')">
+      <button type="button" class="logic-icon" :aria-label="$t('FormLogic.remove_branch')" @click="emit('remove')">
         <Trash2 :size="15" aria-hidden="true" />
       </button>
     </div>
     <ConditionGroupEditor :group="rule" :questions="questions" @update="updateConditions" />
     <label class="branch-rule__destination">
-      Then go to
+      {{ $t('FormLogic.then_go') }}
       <select
-        aria-label="Branch destination"
+        :aria-label="$t('FormLogic.branch_destination')"
         :value="rule.actions[0]?.type === 'end_form' ? '__end__' : rule.actions[0]?.target_id"
         @change="changeDestination"
       >
-        <option value="" disabled>Choose a destination</option>
-        <option v-for="question in following" :key="question.id" :value="question.id">{{ question.question || 'Untitled question' }}</option>
-        <option value="__end__">End form</option>
+        <option value="" disabled>{{ $t('FormLogic.choose_destination') }}</option>
+        <option v-for="question in following" :key="question.id" :value="question.id">{{ question.question || $t('FormLogic.untitled_question') }}</option>
+        <option value="__end__">{{ $t('FormLogic.end_form') }}</option>
       </select>
     </label>
   </div>

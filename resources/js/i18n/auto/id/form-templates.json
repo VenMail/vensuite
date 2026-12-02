@@ -1,0 +1,91 @@
+{
+  "FormTemplates": {
+    "project_inquiry": {
+      "name": "Pertanyaan proyek",
+      "subtitle": "Nilai proyek baru",
+      "title": "Ceritakan tentang proyek Anda",
+      "questions": {
+        "0": "Nama Anda",
+        "1": "Alamat email",
+        "2": "Apa yang Anda butuhkan?",
+        "3": "Ceritakan tentang proyek Anda",
+        "4": "Perkiraan anggaran"
+      },
+      "options": {
+        "2": {
+          "0": "Strategi",
+          "1": "Desain",
+          "2": "Pengembangan",
+          "3": "Lainnya"
+        },
+        "4": {
+          "0": "Di bawah $5.000",
+          "1": "$5.000–$15.000",
+          "2": "$15.000–$50.000",
+          "3": "$50.000+"
+        }
+      }
+    },
+    "event_rsvp": {
+      "name": "Konfirmasi kehadiran",
+      "subtitle": "Rencanakan daftar tamu",
+      "title": "Bergabunglah bersama kami",
+      "questions": {
+        "0": "Nama Anda",
+        "1": "Alamat email",
+        "2": "Apakah Anda akan hadir?",
+        "3": "Kebutuhan diet"
+      },
+      "options": {
+        "2": {
+          "0": "Ya",
+          "1": "Tidak"
+        }
+      }
+    },
+    "customer_feedback": {
+      "name": "Umpan balik pelanggan",
+      "subtitle": "Pahami pengalaman pelanggan",
+      "title": "Bagikan umpan balik Anda",
+      "questions": {
+        "0": "Bagaimana pengalaman Anda?",
+        "1": "Apa yang berjalan dengan baik?",
+        "2": "Apa yang dapat ditingkatkan?",
+        "3": "Alamat email"
+      },
+      "options": {}
+    },
+    "contact": {
+      "name": "Formulir kontak",
+      "subtitle": "Kumpulkan informasi kontak"
+    },
+    "feedback": {
+      "name": "Formulir umpan balik",
+      "subtitle": "Kumpulkan umpan balik pengguna"
+    },
+    "registration": {
+      "name": "Formulir pendaftaran",
+      "subtitle": "Pendaftaran acara atau layanan"
+    },
+    "order": {
+      "name": "Formulir pesanan",
+      "subtitle": "Pesanan produk atau layanan"
+    },
+    "survey": {
+      "name": "Formulir survei",
+      "subtitle": "Riset dan opini"
+    },
+    "event": {
+      "name": "Pendaftaran acara",
+      "subtitle": "Pendaftaran konferensi atau pertemuan"
+    },
+    "application": {
+      "name": "Formulir lamaran",
+      "subtitle": "Lamaran pekerjaan atau program"
+    },
+    "blank": {
+      "name": "Formulir kosong",
+      "subtitle": "Mulai dari awal"
+    }
+  }
+}

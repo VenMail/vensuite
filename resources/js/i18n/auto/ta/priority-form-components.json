@@ -1,0 +1,87 @@
+{
+  "Forms": {
+    "Blocks": {
+      "BlockEditor": {
+        "heading": {
+          "start_building_your_form": "உங்கள் படிவத்தை உருவாக்கத் தொடங்குங்கள்"
+        },
+        "text": {
+          "add_a_question": "கேள்வியைச் சேர்",
+          "for_commands_or_click": "கட்டளைகளுக்கு அல்லது மேலே உள்ள பொத்தானைக் கிளிக் செய்யவும்"
+        }
+      },
+      "BlockItem": {
+        "text": {
+          "click_or_drag_files": "கிளிக் செய்யவும் அல்லது கோப்புகளை இங்கே இழுக்கவும்"
+        }
+      },
+      "BlockItemNew": {
+        "text": {
+          "click_or_drag_files": "கிளிக் செய்யவும் அல்லது கோப்புகளை இங்கே இழுக்கவும்"
+        }
+      },
+      "SlashMenu": {
+        "text": {
+          "no_blocks_found": "தொகுதிகள் எதுவும் இல்லை"
+        }
+      }
+    },
+    "FormWizard": {
+      "button": {
+        "generate_form": "படிவத்தை உருவாக்கு →",
+        "skip_create_blank": "தவிர்த்து வெற்றுப் படிவம் உருவாக்கு"
+      },
+      "heading": {
+        "create_your_form": "உங்கள் படிவத்தை உருவாக்குங்கள்",
+        "review_your_form": "உங்கள் படிவத்தை மதிப்பாய்வு செய்யுங்கள்"
+      },
+      "label": {
+        "what_kind_of_form": "எப்படிப்பட்ட படிவத்தை உருவாக்க விரும்புகிறீர்கள்?"
+      },
+      "text": {
+        "ai_generated_form_ready": "AI உருவாக்கிய படிவம் தயாராக உள்ளது!",
+        "ai_is_analyzing_your": "AI உங்கள் விளக்கத்தை ஆராய்ந்து படிவ அமைப்பை உருவாக்குகிறது",
+        "ai_is_building_your": "AI உங்கள் படிவ அமைப்பை உருவாக்குகிறது",
+        "create_your_account": "உங்கள் கணக்கை உருவாக்குங்கள்",
+        "describe_what_you_want": "நீங்கள் உருவாக்க விரும்புவதை எளிய சொற்களில் விவரிக்கவும்",
+        "get_in_touch_with": "எங்களைத் தொடர்புகொள்ளுங்கள்",
+        "help_us_improve_by": "உங்கள் கருத்தைப் பகிர்ந்து நாங்கள் மேம்பட உதவுங்கள்",
+        "or_choose_a_template": "அல்லது ஒரு வார்ப்புருவைத் தேர்ந்தெடுக்கவும்:",
+        "product_and_shipping_info": "தயாரிப்பு மற்றும் விநியோகத் தகவல்",
+        "rating_and_comments": "மதிப்பீடு மற்றும் கருத்துகள்",
+        "review_and_customize_your": "உங்கள் படிவத்தை மதிப்பாய்வு செய்து தனிப்பயனாக்குங்கள்",
+        "user_signup_details": "பயனர் பதிவுத் தகவல்கள்"
+      }
+    },
+    "Player": {
+      "ClassicPlayer": {
+        "text": {
+          "complete_required_fields": "கட்டாயப் புலங்களை நிரப்பவும்",
+          "no_questions_available_in": "இந்தப் படிவத்தில் கேள்விகள் இல்லை.",
+          "please_complete_required_fields": "கட்டாயப் புலங்களை நிரப்பவும்",
+          "ready_to_submit": "சமர்ப்பிக்கத் தயாராக உள்ளது",
+          "required_fields_are_marked": "கட்டாயப் புலங்கள் * எனக் குறிக்கப்பட்டுள்ளன",
+          "review_your_responses_before": "சமர்ப்பிக்கும் முன் உங்கள் பதில்களை மதிப்பாய்வு செய்யவும்."
+        }
+      },
+      "FocusPlayer": {
+        "text": {
+          "no_questions_available": "கேள்விகள் எதுவும் இல்லை."
+        }
+      },
+      "PaymentStep": {
+        "button": {
+          "pay_submit": "செலுத்தி சமர்ப்பிக்கவும்"
+        },
+        "text": {
+          "please_complete_the_payment": "உங்கள் பதிலைச் சமர்ப்பிக்க கட்டணத்தை முடிக்கவும்."
+        }
+      },
+      "QuestionRenderer": {
+        "text": {
+          "select_an_option": "ஒரு விருப்பத்தைத் தேர்ந்தெடுக்கவும்"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "Commons": {
+    "aria_label": {
+      "share_form": "Ibahagi ang form"
+    },
+    "button": {
+      "contact_form": "Contact form",
+      "disable_payments": "I-disable ang mga pagbabayad",
+      "integrations": "Mga integrasyon",
+      "manage_access": "Pamahalaan ang access",
+      "org_only": "Organisasyon lang",
+      "resume_responses": "Ipagpatuloy ang mga tugon",
+      "stop_responses": "Itigil ang mga tugon",
+      "type": "Uri",
+      "webhooks": "Mga webhook"
+    },
+    "heading": {
+      "api_configuration": "Konpigurasyon ng API",
+      "api_integration": "Integrasyon ng API",
+      "api_key": "API key",
+      "connect_webhooks": "Ikonekta ang mga webhook",
+      "customize_labels": "I-customize ang mga label",
+      "form_appearance": "Hitsura ng form",
+      "form_configuration": "Konpigurasyon ng form",
+      "logic_rule": "Panuntunan ng lohika",
+      "payment_settings": "Mga setting ng pagbabayad",
+      "response_format": "Format ng tugon",
+      "response_logic": "Lohika ng tugon",
+      "version_history": "Kasaysayan ng bersyon"
+    },
+    "label": {
+      "email_notifications": "Mga abiso sa email",
+      "enable_logic": "I-enable ang lohika",
+      "event": "Kaganapan",
+      "field_type": "Uri ng field:",
+      "font": "Uri ng titik",
+      "header_style": "Estilo ng header",
+      "logo_width": "Lapad ng logo",
+      "payment_mode": "Mode ng pagbabayad",
+      "share_link": "Link para sa pagbabahagi",
+      "show_labels": "Ipakita ang mga label:",
+      "theme": "Tema"
+    },
+    "text": {
+      "actions": "Mga aksyon",
+      "amount": "Halaga",
+      "form_completed": "Nakumpleto ang form",
+      "last_response": "Huling tugon",
+      "loading": "Nilo-load…",
+      "more": "+ pa",
+      "overview": "Pangkalahatang-ideya",
+      "responses": "Mga tugon",
+      "start": "Magsimula",
+      "status": "Katayuan",
+      "untitled_form": "Form na walang pamagat",
+      "view_only": "Tingnan lamang",
+      "visibility": "Kakayahang makita"
+    }
+  },
+  "Components": {
+    "Forms": {
+      "heading": {
+        "create_new_form": "Gumawa ng bagong form",
+        "no_forms_found": "Walang nahanap na form"
+      },
+      "text": {
+        "get_started_by_creating": "Magsimula sa paggawa ng iyong unang form",
+        "start_a_new_form": "Magsimula ng bagong form"
+      }
+    }
+  },
+  "Forms": {
+    "Blocks": {
+      "BlockEditor": {
+        "heading": {
+          "start_building_your_form": "Simulan ang paggawa ng iyong form"
+        },
+        "text": {
+          "add_a_question": "Magdagdag ng tanong"
+        }
+      },
+      "BlockItem": {
+        "text": {
+          "click_or_drag_files": "I-click o i-drag ang mga file dito"
+        }
+      },
+      "BlockItemNew": {
+        "text": {
+          "click_or_drag_files": "I-click o i-drag ang mga file dito"
+        }
+      }
+    },
+    "FormWizard": {
+      "button": {
+        "generate_form": "Gumawa ng form →",
+        "skip_create_blank": "Laktawan at gumawa ng blangkong form"
+      },
+      "heading": {
+        "create_your_form": "Gawin ang iyong form",
+        "review_your_form": "Suriin ang iyong form"
+      },
+      "label": {
+        "what_kind_of_form": "Anong uri ng form ang gusto mong gawin?"
+      },
+      "text": {
+        "ai_is_analyzing_your": "Sinusuri ng AI ang iyong paglalarawan at binubuo ang istruktura ng form",
+        "ai_is_building_your": "Binubuo ng AI ang istruktura ng iyong form",
+        "create_your_account": "Gawin ang iyong account",
+        "describe_what_you_want": "Ilarawan ang gusto mong gawin",
+        "get_in_touch_with": "Makipag-ugnayan sa amin",
+        "help_us_improve_by": "Tulungan kaming magpabuti sa pamamagitan ng pagbabahagi ng iyong feedback",
+        "or_choose_a_template": "O pumili ng template:",
+        "product_and_shipping_info": "Impormasyon ng produkto at pagpapadala",
+        "rating_and_comments": "Rating at mga komento",
+        "review_and_customize_your": "Suriin at i-customize ang iyong form",
+        "user_signup_details": "Mga detalye ng pagpaparehistro ng user"
+      }
+    },
+    "Player": {
+      "ClassicPlayer": {
+        "text": {
+          "no_questions_available_in": "Walang tanong sa form na ito."
+        }
+      },
+      "FocusPlayer": {
+        "text": {
+          "no_questions_available": "Walang available na tanong."
+        }
+      },
+      "PaymentStep": {
+        "button": {
+          "pay_submit": "Magbayad at isumite"
+        },
+        "text": {
+          "please_complete_the_payment": "Kumpletuhin ang pagbabayad upang isumite ang iyong tugon."
+        }
+      },
+      "QuestionRenderer": {
+        "text": {
+          "select_an_option": "Pumili ng opsyon"
+        }
+      }
+    }
+  },
+  "Views": {
+    "FormBuilder": {
+      "button": {
+        "copy_editor_link": "Kopyahin ang link ng editor",
+        "generate_with_ai": "Gumawa gamit ang AI",
+        "skip_for_now": "Laktawan muna"
+      },
+      "label": {
+        "amount_to_charge": "Halagang sisingilin"
+      },
+      "text": {
+        "anyone_with_the_link": "Maaaring tumugon ang sinumang may link.",
+        "failed_to_publish_form_2": "Hindi nai-publish ang form",
+        "publishing_form_to_generate": "Pini-publish ang form upang gumawa ng link na maibabahagi…"
+      }
+    },
+    "Forms": {
+      "heading": {
+        "share_this_form_with": "Ibahagi ang form na ito sa mga kalahok o katuwang gamit ang link sa ibaba."
+      },
+      "text": {
+        "anyone_with_this_link": "Maaaring ma-access ng sinumang may link na ito ang form batay sa mga setting ng pag-publish nito.",
+        "loading": "Nilo-load…",
+        "loading_more_forms": "Naglo-load ng iba pang form…"
+      }
+    }
+  },
+  "components": {
+    "forms": {
+      "commons": {
+        "button": {
+          "open_new_tab": "Buksan sa bagong tab"
+        },
+        "error": {
+          "failed_to_copy": "Hindi nakopya ang link."
+        }
+      },
+      "views": {
+        "forms": {
+          "text": {
+            "link_copied": "Nakopya ang link!",
+            "link_copied_description": "Matagumpay na nakopya ang link sa iyong clipboard.",
+            "manual_copy_required": "Mangyaring kopyahin nang manu-mano ang link."
+          }
+        }
+      }
+    }
+  }
+}

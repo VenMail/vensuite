@@ -1,0 +1,323 @@
+{
+  "Buttons": {
+    "AddFieldButton": {
+      "text": {
+        "no_field_types_found": "कोई फ़ील्ड प्रकार नहीं मिला।"
+      }
+    }
+  },
+  "Components": {
+    "Editor": {
+      "ChartConfigurator": {
+        "text": {
+          "no_labels_yet_add": "अभी कोई लेबल नहीं है। चार्ट के X-अक्ष के लिए लेबल जोड़ें।"
+        }
+      }
+    },
+    "Forms": {
+      "DocsTitleBar": {
+        "text": {
+          "loading_versions": "संस्करण लोड हो रहे हैं..."
+        }
+      },
+      "DocsToolbar": {
+        "text": {
+          "resume_cv": "बायोडाटा/CV"
+        }
+      },
+      "Editors": {
+        "FileEditor": {
+          "label": {
+            "max_file_size_mb": "अधिकतम फ़ाइल आकार (MB):"
+          }
+        }
+      },
+      "FormConfigWizardSimple": {
+        "text": {
+          "use_device_s_default": "डिवाइस का डिफ़ॉल्ट फ़ॉन्ट इस्तेमाल करें"
+        }
+      },
+      "FormWizard": {
+        "text": {
+          "you_can_edit_any": "फ़ॉर्म बनाने के बाद आप किसी भी फ़ील्ड को संपादित कर सकते हैं। आगे बढ़ने के लिए “फ़ॉर्म बनाएँ” पर क्लिक करें।"
+        }
+      },
+      "IntegrationDialog": {
+        "button": {
+          "copy_embed_code": "एम्बेड कोड कॉपी करें",
+          "copy_public_url": "सार्वजनिक URL कॉपी करें"
+        },
+        "text": {
+          "enable_api_to_use": "एकीकरण के उदाहरण इस्तेमाल करने के लिए API चालू करें",
+          "response_submitted_successfully": "जवाब सफलतापूर्वक भेजा गया",
+          "submit_a_new_response": "फ़ॉर्म में नया जवाब भेजें"
+        }
+      },
+      "heading": {
+        "create_new_form": "नया फ़ॉर्म बनाएँ",
+        "no_forms_found": "कोई फ़ॉर्म नहीं मिला"
+      },
+      "text": {
+        "get_started_by_creating": "अपना पहला फ़ॉर्म बनाकर शुरुआत करें",
+        "start_a_new_form": "नया फ़ॉर्म शुरू करें"
+      }
+    },
+    "Home": {
+      "text": {
+        "loading_more": "और लोड हो रहा है...",
+        "refreshing": "रीफ़्रेश हो रहा है..."
+      }
+    },
+    "ImagePicker": {
+      "text": {
+        "loading_images": "चित्र लोड हो रहे हैं..."
+      }
+    },
+    "Media": {
+      "MediaGrid": {
+        "text": {
+          "loading_media_files": "मीडिया फ़ाइलें लोड हो रही हैं...",
+          "upload_your_first_media": "शुरू करने के लिए अपनी पहली मीडिया फ़ाइलें अपलोड करें। चित्र, वीडियो और ऑडियो समर्थित हैं।"
+        }
+      },
+      "MediaViewer": {
+        "text": {
+          "loading_media": "मीडिया लोड हो रहा है..."
+        }
+      }
+    },
+    "Menu": {
+      "SheetMenu": {
+        "text": {
+          "export_as": "इस रूप में निर्यात करें..."
+        }
+      },
+      "SlideMenu": {
+        "text": {
+          "export_as": "इस रूप में निर्यात करें..."
+        }
+      },
+      "UnifiedMenubar": {
+        "text": {
+          "export_as": "इस रूप में निर्यात करें..."
+        }
+      }
+    },
+    "ShareCard": {
+      "heading": {
+        "add_a_note_optional": "नोट जोड़ें (वैकल्पिक)"
+      }
+    },
+    "Slides": {
+      "button": {
+        "add_footer": "📝 फ़ुटर जोड़ें",
+        "add_header": "📋 हेडर जोड़ें",
+        "remove_column": "➖ स्तंभ हटाएँ",
+        "remove_row": "➖ पंक्ति हटाएँ",
+        "row_above": "➕ ऊपर पंक्ति",
+        "row_below": "➕ नीचे पंक्ति",
+        "sort_column": "📊 स्तंभ क्रमबद्ध करें"
+      },
+      "heading": {
+        "choose_from_professionally_designed": "पेशेवर रूप से डिज़ाइन किए गए इन्फ़ोग्राफ़िक टेम्पलेट चुनें। पूर्वावलोकन के लिए क्लिक करें, फिर स्लाइड में जोड़ें।",
+        "replace_with_emoji": "इमोजी से बदलें"
+      },
+      "label": {
+        "shape_style": "आकार और शैली",
+        "smart_font_sizing": "स्मार्ट फ़ॉन्ट आकार"
+      },
+      "text": {
+        "add_entrance_emphasis_or": "इस तत्व में प्रवेश, ज़ोर या निकास एनीमेशन जोड़ें",
+        "decision_based_process_flow": "शाखाओं वाला निर्णय-आधारित प्रक्रिया प्रवाह",
+        "detailed_timeline_with_descriptions": "बदलती दिशाओं में विवरण के साथ विस्तृत समयरेखा",
+        "ease_in_out": "धीरे शुरू और समाप्त",
+        "end_of_presentation": "प्रस्तुति समाप्त",
+        "export_as_pdf": "PDF के रूप में निर्यात करें",
+        "export_as_powerpoint": "PowerPoint के रूप में निर्यात करें",
+        "export_as_pptx": "PPTX के रूप में निर्यात करें",
+        "export_for_web": "वेब के लिए निर्यात करें",
+        "help_documentation": "सहायता और दस्तावेज़",
+        "no_emojis_found": "कोई इमोजी नहीं मिला",
+        "no_image_loaded": "कोई चित्र लोड नहीं हुआ",
+        "select_an_element_in": "एनीमेशन सेट करने के लिए स्लाइड में कोई तत्व चुनें",
+        "show_a_linear_process": "क्रमांकित चरणों वाली सीधी प्रक्रिया दिखाएँ",
+        "show_events_or_milestones": "इवेंट या मील के पत्थर समय के क्रम में दिखाएँ",
+        "slide_in_down": "ऊपर से नीचे प्रवेश",
+        "slide_in_left": "दाएँ से बाएँ प्रवेश",
+        "slide_in_right": "बाएँ से दाएँ प्रवेश",
+        "slide_in_up": "नीचे से ऊपर प्रवेश",
+        "slide_out_down": "नीचे निकलें",
+        "slide_out_left": "बाएँ निकलें",
+        "slide_out_right": "दाएँ निकलें",
+        "slide_out_up": "ऊपर निकलें",
+        "tip_after_inserting_you": "सुझाव: जोड़ने के बाद आप मार्कडाउन संपादक में सीधे पाठ बदल सकते हैं"
+      }
+    }
+  },
+  "Editor": {
+    "ChartConfigurator": {
+      "button": {
+        "add_first_dataset": "पहला डेटासेट जोड़ें"
+      },
+      "text": {
+        "no_datasets_yet": "अभी कोई डेटासेट नहीं है",
+        "polar_area_chart": "ध्रुवीय क्षेत्र चार्ट"
+      }
+    },
+    "ChartNode": {
+      "text": {
+        "no_data_to_display": "दिखाने के लिए डेटा नहीं है"
+      }
+    }
+  },
+  "FileUploader": {
+    "text": {
+      "allowed_file_types": "अनुमत फ़ाइल प्रकार:",
+      "file_already_selected": "फ़ाइल पहले से चुनी गई है",
+      "file_type_not_allowed": "इस फ़ाइल प्रकार की अनुमति नहीं है",
+      "mime_type_not_allowed": "इस MIME प्रकार की अनुमति नहीं है",
+      "status_failed": "विफल"
+    }
+  },
+  "ImagePicker": {
+    "label": {
+      "select_from_library": "लाइब्रेरी से चुनें"
+    },
+    "text": {
+      "click_to_upload_or": "अपलोड करने के लिए क्लिक करें या खींचकर छोड़ें",
+      "no_images_found": "कोई चित्र नहीं मिला"
+    }
+  },
+  "LanguageSwitcher": {
+    "text": {
+      "chinese": "चीनी",
+      "english": "अंग्रेज़ी",
+      "select_language": "भाषा चुनें"
+    }
+  },
+  "Layout": {
+    "SearchBar": {
+      "text": {
+        "filter_by_type": "प्रकार से फ़िल्टर करें"
+      }
+    }
+  },
+  "Media": {
+    "MediaGrid": {
+      "heading": {
+        "no_media_files": "कोई मीडिया फ़ाइल नहीं है"
+      }
+    },
+    "MediaPreview": {
+      "text": {
+        "failed_to_load": "लोड नहीं हो सका"
+      }
+    },
+    "MediaViewer": {
+      "heading": {
+        "failed_to_load_media": "मीडिया लोड नहीं हो सका"
+      },
+      "text": {
+        "preview_not_available_for": "इस फ़ाइल प्रकार का पूर्वावलोकन उपलब्ध नहीं है",
+        "there_was_an_error": "इस फ़ाइल को लोड करते समय त्रुटि हुई",
+        "your_browser_does_not": "आपका ब्राउज़र वीडियो टैग का समर्थन नहीं करता।",
+        "your_browser_does_not_2": "आपका ब्राउज़र ऑडियो टैग का समर्थन नहीं करता।"
+      }
+    }
+  },
+  "Menu": {
+    "UnifiedMenubar": {
+      "text": {
+        "integrate_this_sheet": "इस शीट को एकीकृत करें"
+      }
+    }
+  },
+  "ShareCard": {
+    "button": {
+      "add_people_by_email": "ईमेल से लोग जोड़ें"
+    },
+    "heading": {
+      "people_with_access": "पहुँच रखने वाले लोग",
+      "share_with_others": "दूसरों के साथ साझा करें"
+    },
+    "text": {
+      "allow_editors_to_change": "संपादकों को अनुमतियाँ बदलने और साझा करने दें",
+      "anyone_in_your_org": "आपके संगठन का कोई भी व्यक्ति देख सकता है",
+      "anyone_in_your_org_2": "आपके संगठन का कोई भी व्यक्ति संपादित कर सकता है",
+      "anyone_on_the_internet": "इंटरनेट पर कोई भी देख सकता है",
+      "anyone_on_the_internet_2": "इंटरनेट पर कोई भी संपादित कर सकता है",
+      "anyone_with_link_can": "लिंक वाला कोई भी व्यक्ति देख सकता है",
+      "anyone_with_link_can_2": "लिंक वाला कोई भी व्यक्ति संपादित कर सकता है",
+      "anyone_with_the_link": "लिंक वाला कोई भी व्यक्ति देख सकता है",
+      "anyone_with_the_link_2": "लिंक वाला कोई भी व्यक्ति संपादित कर सकता है",
+      "commenters_and_viewers": "टिप्पणी करने वाले और दर्शक",
+      "only_people_with_access": "केवल पहुँच रखने वाले लोग",
+      "public_and_editable": "सार्वजनिक और संपादन योग्य",
+      "public_on_the_web": "वेब पर सार्वजनिक"
+    }
+  },
+  "components": {
+    "FileUploader": {
+      "components": {
+        "fileuploader": {
+          "text": {
+            "status_uploading": "अपलोड हो रहा है..."
+          }
+        }
+      },
+      "text": {
+        "description_all": "फ़ाइलें या फ़ोल्डर यहाँ खींचकर छोड़ें या चुनने के लिए क्लिक करें",
+        "description_documents": "दस्तावेज़ फ़ाइलें (PDF, Word, टेक्स्ट आदि)",
+        "description_media": "मीडिया फ़ाइलें (चित्र, वीडियो, ऑडियो)",
+        "description_spreadsheets": "स्प्रेडशीट फ़ाइलें (Excel, CSV आदि)",
+        "files_rejected": "अस्वीकृत फ़ाइलें:",
+        "instructions_all": "फ़ाइलें या फ़ोल्डर यहाँ खींचकर छोड़ें या चुनने के लिए क्लिक करें",
+        "instructions_media": "मीडिया फ़ाइलें यहाँ खींचकर छोड़ें या चुनने के लिए क्लिक करें"
+      }
+    },
+    "LanguageSwitcher": {
+      "aria_label": {
+        "change_language": "भाषा बदलें"
+      },
+      "text": {
+        "francais": "फ़्रेंच"
+      }
+    },
+    "forms": {
+      "commons": {
+        "button": {
+          "open_new_tab": "नए टैब में खोलें"
+        },
+        "error": {
+          "failed_to_copy": "लिंक कॉपी नहीं हो सका।"
+        }
+      },
+      "components": {
+        "forms": {
+          "components": {
+            "forms": {
+              "docstoolbar": {
+                "heading": {
+                  "import_file": "फ़ाइल आयात करें"
+                },
+                "text": {
+                  "import_file_description": "दस्तावेज़ में सामग्री जोड़ने के लिए PDF/DOCX/HTML फ़ाइल आयात करें।",
+                  "select_file_to_import": "आयात करने के लिए फ़ाइल चुनें।"
+                }
+              }
+            }
+          }
+        }
+      },
+      "views": {
+        "forms": {
+          "text": {
+            "link_copied": "लिंक कॉपी हुआ!",
+            "link_copied_description": "लिंक क्लिपबोर्ड पर कॉपी कर दिया गया है।",
+            "manual_copy_required": "कृपया लिंक स्वयं कॉपी करें।"
+          }
+        }
+      }
+    }
+  }
+}

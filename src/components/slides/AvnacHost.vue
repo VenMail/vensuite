@@ -21,14 +21,14 @@
         />
       </div>
       <div class="avnac-slide-strip__actions">
-        <button class="avnac-slide-action-btn" title="Add slide" :disabled="props.readOnly || !ready || pendingLoads > 0" @click="addSlide">
+        <button class="avnac-slide-action-btn" :title="$t('Avnac.add_slide')" :disabled="props.readOnly || !ready || pendingLoads > 0" @click="addSlide">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
           </svg>
         </button>
         <button
           class="avnac-slide-action-btn"
-          title="Delete slide"
+          :title="$t('Avnac.delete_slide')"
           :disabled="props.readOnly || !ready || pendingLoads > 0 || slides.length <= 1"
           @click="deleteSlide"
         >
@@ -142,22 +142,22 @@
         <!-- #bottom-bar — shape tools + zoom + bg + export/import -->
         <template #bottom-bar>
           <div class="avnac-bottom-bar-content">
-            <PaintPopoverControl :value="canvasStore.bgValue" title="Background" @change="onBgChange" />
+            <PaintPopoverControl :value="canvasStore.bgValue" :title="$t('Avnac.background')" @change="onBgChange" />
             <CanvasZoomSlider
               :value="canvasStore.zoomPercent ?? 100"
               :on-fit-request="() => editorRef?.fitToViewport()"
               @change="(v: number) => editorRef?.setZoom(v)"
               @fit-request="() => editorRef?.fitToViewport()"
             />
-            <button class="avnac-icon-btn" title="Present (F5)" @click="presentModeOpen = true">
+            <button class="avnac-icon-btn" :title="$t('Avnac.present')" @click="presentModeOpen = true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
             </button>
-            <button class="avnac-icon-btn" title="Export PPTX" @click="onExportPptx">
+            <button class="avnac-icon-btn" :title="$t('Avnac.export_pptx')" @click="onExportPptx">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
               </svg>
             </button>
-            <button class="avnac-icon-btn" title="Import PPTX" :disabled="props.readOnly" @click="onImportPptx">
+            <button class="avnac-icon-btn" :title="$t('Avnac.import_pptx')" :disabled="props.readOnly" @click="onImportPptx">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
               </svg>
@@ -185,9 +185,9 @@
 
     <div v-if="!ready || pendingLoads || documentLoadError" class="avnac-host__loading" role="status">
         <div v-if="!documentLoadError" class="avnac-host__spinner" />
-        <span v-if="documentLoadError">This slide could not be loaded.</span>
-        <span v-else>{{ ready ? 'Loading slide...' : 'Loading editor...' }}</span>
-        <button v-if="documentLoadError && !pendingLoads" type="button" class="avnac-retry" @click="retrySlideLoad">Try again</button>
+        <span v-if="documentLoadError">{{ $t('Avnac.load_error') }}</span>
+        <span v-else>{{ $t(ready ? 'Avnac.loading_slide' : 'Avnac.loading_editor') }}</span>
+        <button v-if="documentLoadError && !pendingLoads" type="button" class="avnac-retry" @click="retrySlideLoad">{{ $t('Avnac.retry') }}</button>
       </div>
     </div>
 
@@ -203,7 +203,8 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount, watch, provide } from 'vue'
+import { t } from '@/i18n'
 import SlideThumbnail from '@/components/slides/SlideThumbnail.vue'
 import SpeakerNotesPanel from '@/components/slides/SpeakerNotesPanel.vue'
 import CanvasEditor from '@avnac/components/canvas/CanvasEditor.vue'
@@ -244,6 +245,13 @@ import { applyFabricImageSourceCrop, getFabricImageSourceCrop } from '@avnac/lib
 import { layoutArrowGroup, arrowDisplayColor } from '@avnac/lib/avnac-stroke-arrow'
 import { getAvnacShapeMeta, setAvnacShapeMeta, type ArrowLineStyle, type ArrowPathType } from '@avnac/lib/avnac-shape-meta'
 import { getAvnacStroke } from '@avnac/lib/avnac-fill-paint'
+
+// AVNAC also works independently: its optional injected callback falls back to English.
+provide('avnac.translate', (key: string, fallback: string, params?: Record<string, string | number>) => {
+  const messageKey = key.includes('.') ? key : `Avnac.${key}`
+  const translated = t(messageKey, params)
+  return translated === messageKey ? fallback : translated
+})
 
 interface Props {
   initialSlides?: AvnacDocumentV1[]
@@ -1650,6 +1658,9 @@ defineExpose({
 }
 
 .avnac-sidebar-stack {
+  box-sizing: border-box;
+  height: calc(100% - 64px);
+  max-height: calc(100% - 64px);
   display: flex;
   gap: 8px;
   padding: 12px;

@@ -1,0 +1,88 @@
+{
+  "Forms": {
+    "Blocks": {
+      "Types": {
+        "text": {
+          "email_address_input": "மின்னஞ்சல் முகவரி உள்ளீடு",
+          "multi_line_text_area": "பல வரி உரைப் பகுதி",
+          "multiple_selections_allowed": "பல தேர்வுகள் அனுமதிக்கப்படுகின்றன",
+          "numeric_slider_input": "எண் சறுக்கி உள்ளீடு",
+          "phone_number_input": "தொலைபேசி எண் உள்ளீடு",
+          "single_line_text_input": "ஒற்றை வரி உரை உள்ளீடு",
+          "single_selection_from_options": "விருப்பங்களில் ஒன்றைத் தேர்ந்தெடுக்கவும்",
+          "star_or_number_rating": "நட்சத்திர அல்லது எண் மதிப்பீடு"
+        }
+      }
+    },
+    "DocsTitleBar": {
+      "text": {
+        "no_previous_versions": "முந்தைய பதிப்புகள் இல்லை"
+      }
+    },
+    "DocsToolbar": {
+      "heading": {
+        "create_new_document": "புதிய ஆவணத்தை உருவாக்கு"
+      },
+      "label": {
+        "include_header_row": "தலைப்பு வரிசையைச் சேர்",
+        "open_in_new_tab": "புதிய தாவலில் திற",
+        "page_number_position": "பக்க எண் இடம்",
+        "show_page_border": "பக்க எல்லையைக் காட்டு",
+        "show_page_numbers": "பக்க எண்களைக் காட்டு",
+        "show_page_numbers_when": "அச்சிடும்போது பக்க எண்களைக் காட்டு",
+        "show_page_shadow": "பக்க நிழலைக் காட்டு"
+      },
+      "text": {
+        "choose_a_template_to": "விரைவாகத் தொடங்க வார்ப்புருவைத் தேர்ந்தெடுக்கவும்",
+        "failed_to_convert_file": "கோப்பை மாற்ற முடியவில்லை.",
+        "failed_to_import_file": "கோப்பை இறக்குமதி செய்ய முடியவில்லை.",
+        "failed_to_insert_content": "ஆவணத்தில் உள்ளடக்கத்தைச் செருக முடியவில்லை.",
+        "file_imported_successfully": "கோப்பு வெற்றிகரமாக இறக்குமதி செய்யப்பட்டது.",
+        "pdf_docx_html_supported": "PDF, DOCX மற்றும் HTML ஆதரிக்கப்படுகின்றன.",
+        "professional_correspondence": "தொழில்முறை கடிதத் தொடர்பு",
+        "start_from_scratch": "புதிதாகத் தொடங்கவும்",
+        "unsupported_file_type": "கோப்பு வகை ஆதரிக்கப்படவில்லை. PDF, DOCX அல்லது HTML கோப்பைப் பதிவேற்றவும்."
+      }
+    },
+    "Editor": {
+      "text": {
+        "edit_your_form_fields": "கீழே உங்கள் படிவப் புலங்களைத் திருத்தவும்"
+      }
+    },
+    "Editors": {
+      "FileEditor": {
+        "heading": {
+          "file_upload_properties": "கோப்பேற்றப் பண்புகள்"
+        },
+        "label": {
+          "allow_multiple_files": "பல கோப்புகளை அனுமதி:",
+          "allowed_file_types": "அனுமதிக்கப்பட்ட கோப்பு வகைகள்:"
+        }
+      },
+      "LogicEditor": {
+        "label": {
+          "if_question_id": "கேள்வி ID எனில்:",
+          "jump_to_question_id": "இந்தக் கேள்வி ID க்குச் செல்:"
+        }
+      },
+      "RatingEditor": {
+        "label": {
+          "allow_half_ratings": "அரை மதிப்பீட்டை அனுமதி:"
+        }
+      },
+      "TextEditor": {
+        "heading": {
+          "current_validation_rules": "தற்போதைய சரிபார்ப்பு விதிகள்:",
+          "text_field_properties": "உரைப் புலப் பண்புகள்"
+        }
+      }
+    },
+    "WebhooksPanel": {
+      "text": {
+        "add_new_webhook": "புதிய வெப்ஹுக்கைச் சேர்",
+        "connect_form_events_to": "விரைவுச் சரிபார்ப்புடன் படிவ நிகழ்வுகளை வெளிப்புற சேவைகளுடன் இணைக்கவும்.",
+        "no_webhooks_configured_yet": "இன்னும் வெப்ஹுக்குகள் அமைக்கப்படவில்லை."
+      }
+    }
+  }
+}

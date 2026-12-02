@@ -11,6 +11,7 @@
     "i18n:extract": "node ./scripts/extract-i18n.js",
     "i18n:rewrite": "node ./scripts/replace-i18n.js",
     "i18n:sync": "node ./scripts/sync-i18n.js",
+    "i18n:check-coverage": "node ./scripts/check-i18n-coverage.mjs --strict",
     "i18n:fix-untranslated": "node ./scripts/fix-untranslated.js",
     "i18n:rewrite-blade": "node ./scripts/rewrite-i18n-blade.js",
     "postbuild": "pnpm run i18n:sync",

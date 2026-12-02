@@ -1,0 +1,91 @@
+{
+  "FormTemplates": {
+    "project_inquiry": {
+      "name": "Pertanyaan projek",
+      "subtitle": "Nilai projek baharu",
+      "title": "Beritahu kami tentang projek anda",
+      "questions": {
+        "0": "Nama anda",
+        "1": "Alamat e-mel",
+        "2": "Apakah yang anda perlukan?",
+        "3": "Beritahu kami tentang projek anda",
+        "4": "Anggaran bajet"
+      },
+      "options": {
+        "2": {
+          "0": "Strategi",
+          "1": "Reka bentuk",
+          "2": "Pembangunan",
+          "3": "Lain-lain"
+        },
+        "4": {
+          "0": "Bawah $5,000",
+          "1": "$5,000–$15,000",
+          "2": "$15,000–$50,000",
+          "3": "$50,000+"
+        }
+      }
+    },
+    "event_rsvp": {
+      "name": "RSVP acara",
+      "subtitle": "Rancang senarai tetamu anda",
+      "title": "Sertai kami",
+      "questions": {
+        "0": "Nama anda",
+        "1": "Alamat e-mel",
+        "2": "Adakah anda akan hadir?",
+        "3": "Keperluan diet"
+      },
+      "options": {
+        "2": {
+          "0": "Ya",
+          "1": "Tidak"
+        }
+      }
+    },
+    "customer_feedback": {
+      "name": "Maklum balas pelanggan",
+      "subtitle": "Fahami pengalaman pelanggan",
+      "title": "Kongsi maklum balas anda",
+      "questions": {
+        "0": "Bagaimanakah pengalaman anda?",
+        "1": "Apakah yang berjalan dengan baik?",
+        "2": "Apakah yang boleh diperbaiki?",
+        "3": "Alamat e-mel"
+      },
+      "options": {}
+    },
+    "contact": {
+      "name": "Borang hubungan",
+      "subtitle": "Kumpulkan maklumat hubungan"
+    },
+    "feedback": {
+      "name": "Borang maklum balas",
+      "subtitle": "Kumpulkan maklum balas pengguna"
+    },
+    "registration": {
+      "name": "Borang pendaftaran",
+      "subtitle": "Pendaftaran acara atau perkhidmatan"
+    },
+    "order": {
+      "name": "Borang pesanan",
+      "subtitle": "Pesanan produk atau perkhidmatan"
+    },
+    "survey": {
+      "name": "Borang tinjauan",
+      "subtitle": "Penyelidikan dan pendapat"
+    },
+    "event": {
+      "name": "Pendaftaran acara",
+      "subtitle": "Pendaftaran persidangan atau pertemuan"
+    },
+    "application": {
+      "name": "Borang permohonan",
+      "subtitle": "Permohonan kerja atau program"
+    },
+    "blank": {
+      "name": "Borang kosong",
+      "subtitle": "Mulakan dari awal"
+    }
+  }
+}

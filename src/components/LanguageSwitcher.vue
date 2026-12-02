@@ -44,12 +44,13 @@
       </span>
     </button>
 
-    <!-- Mobile version - compact cycling -->
+    <!-- Mobile version -->
     <button
       v-else
       type="button"
       :aria-label="t('components.LanguageSwitcher.aria_label.change_language')"
-      @click="cycleLanguage"
+      :aria-expanded="open"
+      @click.stop="toggle"
       class="
         relative inline-flex items-center justify-center
         h-8 w-8 rounded-md
@@ -60,9 +61,9 @@
       <span class="text-xs font-medium text-gray-700 dark:text-gray-300">{{ currentLanguageShort }}</span>
     </button>
 
-    <!-- Desktop dropdown -->
+    <!-- Language menu -->
     <div
-      v-if="!props.isMobile && open"
+      v-if="open"
       class="
         absolute top-12 min-w-[220px]
         bg-white dark:bg-gray-800 rounded-lg
@@ -81,7 +82,7 @@
         </p>
       </div>
 
-      <div class="py-1">
+      <div class="max-h-[min(60vh,28rem)] overflow-y-auto py-1">
         <button
           v-for="lang in languages"
           :key="lang.code"
@@ -93,10 +94,10 @@
           "
           :class="locale === lang.code ? 'bg-slate-50 dark:bg-gray-700 text-slate-900 dark:text-gray-100' : 'text-slate-700 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-700'"
         >
-          <span class="text-lg leading-none">{{ lang.flag }}</span>
+
           <div class="flex-1 text-left">
             <div class="font-medium">{{ lang.nativeLabel }}</div>
-            <div class="text-xs text-slate-500 dark:text-gray-400">{{ lang.label }}</div>
+
           </div>
           <svg v-if="locale === lang.code" class="w-4 h-4 text-slate-600 dark:text-gray-300" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
             <path d="M5 13.5l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
@@ -110,6 +111,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted, computed } from 'vue';
 import { setLocale } from '@/i18n';
+import { languages } from '@/i18n/languages';
 import { useTranslation } from '@/composables/useTranslation';
 
 const props = defineProps({
@@ -133,11 +135,7 @@ function set(lng) {
   setLocale(lng);
 }
 
-function cycleLanguage() {
-  const currentIndex = languages.findIndex(lang => lang.code === locale.value);
-  const nextIndex = (currentIndex + 1) % languages.length;
-  setLocale(languages[nextIndex].code);
-}
+
 
 const badgeText = computed(() => {
   const key = `LanguageSwitcher.text.${locale.value}`;
@@ -149,11 +147,7 @@ const currentLanguageShort = computed(() => {
   return String(locale.value || '').toUpperCase();
 });
 
-const languages = [
-  { code: 'en', flag: '\ud83c\uddfa\ud83c\uddf8', label: t('LanguageSwitcher.text.english'), nativeLabel: 'English' },
-  { code: 'fr', flag: '\ud83c\uddeb\ud83c\uddf7', label: t('components.LanguageSwitcher.text.francais'), nativeLabel: 'Français' },
-  { code: 'zh', flag: '\ud83c\udde8\ud83c\uddf3', label: t('LanguageSwitcher.text.chinese'), nativeLabel: '中文' },
-];
+
 
 function onDocClick(e) {
   if (!root.value) return;

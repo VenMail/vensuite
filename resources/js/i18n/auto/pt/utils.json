@@ -1,0 +1,38 @@
+{
+  "Utils": {
+    "Helpers": {
+      "text": {
+        "target_position_is_invalid": "A posição de destino é inválida; não é possível mover {type} de {originIndex} para {targetIndex}, pois o destino não pode ser dividido. Você pode usar a opção tryToFit."
+      }
+    },
+    "SlidevMarkdown": {
+      "text": {
+        "bold_and_structured": "Forte e estruturado",
+        "bold_statement_or_quote": "Afirmação ou citação em destaque",
+        "centered_content_for_emphasis": "Conteúdo centralizado para dar ênfase",
+        "clean_and_minimal": "Limpo e minimalista",
+        "closing_with_next_steps": "Encerramento com próximos passos",
+        "dark_blue_developer_theme": "Tema azul-escuro para desenvolvedores",
+        "dark_purple_theme": "Tema roxo-escuro",
+        "elegant_serif_typography": "Tipografia serifada elegante",
+        "embedded_video_content": "Conteúdo de vídeo incorporado",
+        "four_equal_sections": "Quatro seções iguais",
+        "header_spanning_both_columns": "Cabeçalho abrangendo ambas as colunas",
+        "highlight_a_key_number": "Destaque um número ou fato importante",
+        "image_as_main_content": "Imagem como conteúdo principal",
+        "introduction_slide_with_speaker": "Slide de introdução com informações do apresentador",
+        "mermaid_flowchart_diagram": "Fluxograma Mermaid",
+        "mermaid_pie_chart": "Gráfico de pizza Mermaid",
+        "mermaid_sequence_diagram": "Diagrama de sequência Mermaid",
+        "mermaid_timeline_diagram": "Linha do tempo Mermaid",
+        "opening_slide_with_title": "Slide de abertura com título e subtítulo",
+        "quotation_with_attribution": "Citação com atribuição",
+        "section_break_with_large": "Separação de seção com título grande",
+        "soft_and_elegant_dark": "Tema escuro suave e elegante",
+        "standard_content_slide_with": "Slide de conteúdo padrão com marcadores",
+        "syntax_highlighted_code": "Código com destaque de sintaxe",
+        "warm_and_friendly": "Acolhedor e amigável"
+      }
+    }
+  }
+}

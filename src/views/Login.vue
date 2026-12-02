@@ -3,6 +3,7 @@ import { ref, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from '@/auth/index'
 import { useTranslation } from '@/composables/useTranslation'
+import { languages } from '@/i18n/languages'
 import { Button } from '@/components/ui/button'
 import { LoaderCircle } from 'lucide-vue-next'
 import { toast } from '@/composables/useToast'
@@ -95,35 +96,12 @@ onMounted(async () => {
         <img src="/logo-black.png" alt="VenMail Logo" class="h-6 object-contain" />
       </div>
       <div class="w-[150px] flex justify-end">
-        <div class="inline-flex items-center rounded-full border border-gray-200 text-xs overflow-hidden">
-          <button
-            class="px-2 py-1 transition-colors"
-            :class="locale === 'en'
-              ? 'bg-gray-900 text-white'
-              : 'bg-transparent text-gray-600'"
-            @click="setLocale('en')"
-          >
-            EN
-          </button>
-          <button
-            class="px-2 py-1 transition-colors"
-            :class="locale === 'fr'
-              ? 'bg-gray-900 text-white'
-              : 'bg-transparent text-gray-600'"
-            @click="setLocale('fr')"
-          >
-            FR
-          </button>
-          <button
-            class="px-2 py-1 transition-colors"
-            :class="locale === 'zh'
-              ? 'bg-gray-900 text-white'
-              : 'bg-transparent text-gray-600'"
-            @click="setLocale('zh')"
-          >
-            中
-          </button>
-        </div>
+        <label>
+          <span class="sr-only">{{ $t('components.LanguageSwitcher.aria_label.change_language') }}</span>
+          <select :value="locale" class="max-w-40 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm" @change="setLocale(($event.target as HTMLSelectElement).value)">
+            <option v-for="language in languages" :key="language.code" :value="language.code">{{ language.nativeLabel }}</option>
+          </select>
+        </label>
       </div>
     </div>
     

@@ -1,0 +1,22 @@
+{
+  "Services": {
+    "SlidevService": {
+      "text": {
+        "brick_wall_background_theme": "Tema dengan latar dinding bata",
+        "compact_presentation_theme": "Tema presentasi ringkas",
+        "dark_carbon_fiber_theme": "Tema serat karbon gelap",
+        "default_slidev_theme": "Tema Slidev bawaan",
+        "gradient_background_theme": "Tema dengan latar gradasi",
+        "linux_penguin_theme": "Tema penguin Linux",
+        "purple_gradient_theme": "Tema gradasi ungu",
+        "scientific_presentation_theme": "Tema presentasi ilmiah",
+        "serif_typography_theme": "Tema tipografi serif",
+        "tech_circuit_board_theme": "Tema papan sirkuit teknologi",
+        "vibrant_colors_theme": "Tema warna cerah"
+      },
+      "toast": {
+        "opening_print_dialog_for": "Membuka dialog cetak untuk ekspor PDF..."
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "Utils": {
+    "SlidevMarkdown": {
+      "text": {
+        "bold_and_structured": "Bold at organisado",
+        "bold_statement_or_quote": "Matapang na pahayag o sipi",
+        "centered_content_for_emphasis": "Nakasentrong nilalaman para sa diin",
+        "clean_and_minimal": "Malinis at minimal",
+        "closing_with_next_steps": "Pagtatapos na may mga susunod na hakbang",
+        "dark_blue_developer_theme": "Madilim na asul na tema para sa developer",
+        "dark_purple_theme": "Madilim na lilang tema",
+        "elegant_serif_typography": "Eleganteng serif na typography",
+        "embedded_video_content": "Naka-embed na nilalaman ng video",
+        "four_equal_sections": "Apat na magkakapantay na seksyon",
+        "header_spanning_both_columns": "Header na sumasaklaw sa parehong column",
+        "highlight_a_key_number": "Bigyang-diin ang mahalagang numero o katotohanan",
+        "image_as_main_content": "Image bilang pangunahing nilalaman",
+        "introduction_slide_with_speaker": "Introduction slide na may impormasyon ng tagapagsalita",
+        "mermaid_flowchart_diagram": "Flowchart diagram ng Mermaid",
+        "mermaid_pie_chart": "Pie chart ng Mermaid",
+        "mermaid_sequence_diagram": "Sequence diagram ng Mermaid",
+        "mermaid_timeline_diagram": "Timeline diagram ng Mermaid",
+        "opening_slide_with_title": "Panimulang slide na may pamagat at subheading",
+        "quotation_with_attribution": "Sipi na may pagkilala sa pinagmulan",
+        "section_break_with_large": "Paghihiwalay ng seksyon na may malaking pamagat",
+        "soft_and_elegant_dark": "Malumanay at eleganteng madilim na tema",
+        "standard_content_slide_with": "Karaniwang content slide na may mga bullet",
+        "syntax_highlighted_code": "Code na may syntax highlighting",
+        "warm_and_friendly": "Mainit at palakaibigan"
+      }
+    }
+  },
+  "Views": {
+    "button": {
+      "try_it_on_venmail": "Subukan ito sa Venmail"
+    },
+    "heading": {
+      "choose_your_path": "Piliin ang iyong landas",
+      "create_new_presentation": "Gumawa ng bagong presentasyon",
+      "everything_you_need_to": "Lahat ng kailangan mo upang matapos ang trabaho",
+      "no_presentations_found": "Walang nahanap na presentasyon",
+      "ready_to_take_control": "Handa ka na bang kontrolin ang iyong produktibidad?",
+      "try_it_on_venmail": "Subukan ito sa Venmail",
+      "why_choose_venmail_drive": "Bakit pipiliin ang Venmail Drive?"
+    },
+    "text": {
+      "100_open_source": "100% open source",
+      "a_blank_canvas_to": "Blangkong canvas upang gawin ang iyong presentasyon mula sa simula",
+      "a_modern_theme_inspired": "Modernong tema na hango sa mga prinsipyo ng disenyo ng Vue.js",
+      "a_modern_theme_with": "Modernong tema na may gradient na lila at malinis na disenyo",
+      "a_personal_theme_for": "Personal na tema para sa Slidev na may natatanging estilo",
+      "an_education_academia_oriented": "Tema ng Slidev para sa edukasyon at akademya na may malikhaing elemento",
+      "an_official_theme_using": "Opisyal na tema na gumagamit ng serif na font para sa mga propesyonal na presentasyon",
+      "build_surveys_and_collect": "Gumawa ng mga survey at mangolekta ng data na may integrasyon sa pagbabayad",
+      "create_presentations_with_templates": "Gumawa ng mga presentasyon gamit ang mga template at real-time na pakikipagtulungan",
+      "deploy_on_your_own": "I-deploy sa sarili mong imprastraktura para sa pinakamataas na kontrol at privacy",
+      "get_started_by_creating": "Magsimula sa paggawa ng iyong unang presentasyon",
+      "inspired_by_the_basic": "Hango sa temang Basic Black/White sa Apple Keynote",
+      "join_thousands_of_users": "Sumali sa libu-libong user na lumipat na sa mga tool sa produktibidad na inuuna ang privacy.",
+      "modern_slide_decks": "Mga modernong slide deck",
+      "modern_theme_for_digital": "Modernong tema para sa mga digital agency at presentasyon sa teknolohiya",
+      "modern_theme_with_brick": "Modernong tema na may mga elemento ng disenyong brick",
+      "open_source_productivity_suite": "Open-source na productivity suite para sa mga modernong team.",
+      "playful_theme_inspired_by": "Mapaglarong tema na hango sa lahi ng asong Shiba Inu",
+      "privacy_first_productivity_suite": "Productivity suite na inuuna ang privacy",
+      "professional_theme_for_nearform": "Propesyonal na tema para sa mga presentasyon at workshop ng Nearform",
+      "rich_text_editor_with": "Rich text editor na may real-time na pakikipagtulungan at tulong ng AI",
+      "simplifies_creating_academic_presentations": "Pinapadali ang paggawa ng mga akademikong presentasyon gamit ang mga kinakailangang component at layout",
+      "start_a_new_presentation": "Magsimula ng bagong presentasyon",
+      "take_control_of_your": "Kontrolin ang iyong data at workflow gamit ang open-source na alternatibong gumagalang sa iyong privacy.",
+      "theme_designed_for_e": "Temang ginawa para sa mga presentasyon sa e-commerce at negosyo",
+      "theme_designed_for_scientific": "Temang ginawa para sa mga presentasyong pang-agham at pananaliksik"
+    }
+  }
+}
