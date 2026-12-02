@@ -1,0 +1,11 @@
+{
+  "LandingDevices": {
+    "signing": "Signature",
+    "signing_title": "Faites avancer vos accords.",
+    "signing_description": "Préparez vos documents, placez les champs de signature et vérifiez chaque demande avant l’envoi.",
+    "slides_title": "Présentez vos idées avec élégance.",
+    "sample_note": "Vues du produit en anglais avec des données fictives.",
+    "screenshot": "Exemple d’espace {product}",
+    "copyright": "Droits d’auteur {year} Venmail Office Suite."
+  }
+}

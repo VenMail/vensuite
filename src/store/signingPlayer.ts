@@ -89,11 +89,16 @@ export const useSigningPlayerStore = defineStore('signing-player', () => {
     session.value?.fields.filter(f => hasCompletedValue(answers.value[f.id])) || []
   );
 
+  // The progress numerator and denominator must refer to the same set of
+  // fields. Optional answers may be filled, but do not satisfy requirements.
+  const completedRequiredFields = computed(() =>
+    requiredFields.value.filter(f => hasCompletedValue(answers.value[f.id]))
+  );
+
   const progress = computed(() => {
     const required = requiredFields.value.length;
     if (required === 0) return 1;
-    const filled = requiredFields.value.filter(f => hasCompletedValue(answers.value[f.id])).length;
-    return filled / required;
+    return completedRequiredFields.value.length / required;
   });
 
   const canSubmit = computed(() =>
@@ -258,6 +263,7 @@ export const useSigningPlayerStore = defineStore('signing-player', () => {
     signedDocumentStatusUrl,
     requiredFields,
     completedFields,
+    completedRequiredFields,
     progress,
     canSubmit,
     emptySignatureFields,

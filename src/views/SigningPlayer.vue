@@ -250,7 +250,7 @@ function handleFieldUpdate(fieldId: string, value: string | boolean) {
             />
           </div>
           <span class="text-xs text-gray-500">
-            {{ store.completedFields.length }}/{{ store.requiredFields.length }}
+            {{ store.completedRequiredFields.length }}/{{ store.requiredFields.length }}
           </span>
         </div>
 

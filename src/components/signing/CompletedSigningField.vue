@@ -36,7 +36,7 @@ const displayValue = computed(() => {
 
 <template>
   <div
-    class="absolute pointer-events-none z-[1] flex items-center overflow-hidden bg-white text-slate-950"
+    class="absolute pointer-events-none z-[1] flex items-center overflow-hidden bg-transparent text-slate-950"
     :style="style"
     :aria-label="t('SigningGuest.completed_by', { field: field.label || t(fieldLabels[field.type] || 'SigningEditorControls.image'), email: field.signerEmail || '' })"
   >

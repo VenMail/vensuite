@@ -1,0 +1,11 @@
+{
+  "LandingDevices": {
+    "signing": "签署",
+    "signing_title": "让协议更快推进。",
+    "signing_description": "准备文档、放置签署字段，并在发送前检查每项请求。",
+    "slides_title": "精彩呈现每个想法。",
+    "sample_note": "产品示例界面以英语显示，使用示例数据。",
+    "screenshot": "{product}工作区示例",
+    "copyright": "版权所有 {year} Venmail Office Suite。"
+  }
+}

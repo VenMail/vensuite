@@ -222,6 +222,48 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+test('progress counts required answers only when optional fields are filled', async ({ page }) => {
+  await mockDocument(page);
+  await mockSignerSession(page, [
+    { id: 'required-text', type: 'text', pageIndex: 0, x: 10, y: 10, width: 35, height: 6, signerEmail: 'alice@example.com', label: 'Required name', required: true },
+    { id: 'optional-text', type: 'text', pageIndex: 0, x: 10, y: 25, width: 35, height: 6, signerEmail: 'alice@example.com', label: 'Optional title', required: false },
+    { id: 'optional-date', type: 'date', pageIndex: 0, x: 10, y: 40, width: 35, height: 6, signerEmail: 'alice@example.com', label: 'Optional date', required: false },
+    { id: 'optional-check', type: 'checkbox', pageIndex: 0, x: 10, y: 55, width: 5, height: 5, signerEmail: 'alice@example.com', required: false },
+  ]);
+  await page.goto(`${APP}/signing/sign/${SIGNER_TOKEN}`);
+  const progress = page.locator('header').getByText('0/1', { exact: true });
+  await expect(progress).toBeVisible();
+  await page.locator('[data-signing-field-id="optional-text"] input').fill('Director');
+  await page.locator('[data-signing-field-id="optional-check"] input').check();
+  await expect(progress).toBeVisible();
+  await page.locator('[data-signing-field-id="required-text"] input').fill('Alice');
+  await expect(page.locator('header').getByText('1/1', { exact: true })).toBeVisible();
+  await expect(page.locator('header').getByRole('button', { name: 'Complete Signing' })).toBeEnabled();
+});
+
+test('prefilled signers with duplicate or missing colors receive distinct colors', async ({ page }) => {
+  await mockDocument(page);
+  await mockEditorSession(page, [], [
+    { name: 'Alice', email: 'alice@example.com', color: '#3B82F6' },
+    { name: 'Bob', email: 'bob@example.com', color: '#3B82F6' },
+    { name: 'Carol', email: 'carol@example.com' },
+    { name: 'Dara', email: 'dara@example.com', color: '#10B981' },
+  ]);
+  await page.goto(`${APP}/signing/editor/${REQUEST_ID}?token=${EDITOR_TOKEN}`);
+  const signers = page.locator('.signer-list > div.cursor-pointer');
+  await expect(signers).toHaveCount(4);
+  const colors = await signers.locator('div.rounded-xl').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).backgroundColor));
+  expect(new Set(colors).size).toBe(4);
+  await signers.first().getByTitle('Remove signer').click();
+  await page.locator('.signer-list > button').click();
+  await page.locator('.signer-list input[type="text"]').fill('Erin');
+  await page.locator('.signer-list input[type="email"]').fill('erin@example.com');
+  await page.locator('.signer-list').getByRole('button', { name: 'Add', exact: true }).click();
+  await expect(signers).toHaveCount(4);
+  const updated = await signers.locator('div.rounded-xl').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).backgroundColor));
+  expect(new Set(updated).size).toBe(4);
+});
+
 test('renders the guest signing flow in Arabic with right-to-left direction', async ({ page }) => {
   await mockDocument(page);
   await mockSignerSession(page, [signatureField('sig-1')]);
