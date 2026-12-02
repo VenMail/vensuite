@@ -780,18 +780,18 @@ function createNewSpreadsheet(template: string) {
 async function createNewFolder() {
   try {
     const result = await fileStore.makeFolder({
-      title: "New Folder",
+      title: t("Commons.text.new_folder"),
       is_folder: true,
       folder_id: currentFolderId.value,
       file_type: "folder",
     } as FileData);
     if (result?.id) {
-      toast.success("Folder created");
+      toast.success(t("WorkspaceExtra.folder_created"));
       await refresh();
     }
   } catch (error) {
     console.error("Error creating spreadsheet folder:", error);
-    toast.error("Failed to create folder");
+    toast.error(t("Composables.UseFileManager.toast.failed_to_create_folder"));
   }
 }
 
@@ -800,9 +800,7 @@ function openUploadDialog() {
 }
 
 async function handleUploadComplete(files: any[]) {
-  toast.success(
-    `Successfully uploaded ${files.length} file${files.length !== 1 ? "s" : ""}`
-  );
+  toast.success(t("FileActionFeedback.uploaded", { count: files.length }));
   await refresh();
 }
 
@@ -824,14 +822,10 @@ async function handleBulkDelete() {
     if (results.some((success) => !success)) throw new Error("Failed to move one or more spreadsheets to trash");
     clearSelection();
     await refresh();
-    toast.success(
-      `Successfully deleted ${promises.length} spreadsheet${
-        promises.length > 1 ? "s" : ""
-      }`
-    );
+    toast.success(t("WorkspaceExtra.moved_to_trash"));
   } catch (error) {
     console.error("Error deleting spreadsheets:", error);
-    toast.error("Failed to delete some spreadsheets");
+    toast.error(t("WorkspaceExtra.delete_failed"));
   }
 }
 
@@ -865,7 +859,7 @@ function handleBulkDownload() {
           URL.revokeObjectURL(blobUrl)
         })
         .catch(() => {
-          toast.error(`Failed to download ${file.title}`)
+          toast.error(t("WorkspaceExtra.download_failed", { name: file.title }))
         })
       return
     }
@@ -879,7 +873,7 @@ function handleBulkDownload() {
   })
   
   if (files.length > 0) {
-    toast.success(`Downloading ${files.length} file(s)`)
+    toast.success(t("WorkspaceExtra.downloading", { count: files.length }))
   }
 }
 

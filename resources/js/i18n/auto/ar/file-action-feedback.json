@@ -1,0 +1,25 @@
+{
+  "FileActionFeedback": {
+    "uploaded": "الملفات المرفوعة: {count}",
+    "load_failed": "تعذّر تحميل ملفات الوسائط",
+    "trash_load_failed": "تعذّر تحميل سلة المهملات",
+    "restored": "تمت استعادة العنصر",
+    "restore_failed": "تعذّرت استعادة العناصر",
+    "permanently_deleted": "حُذف العنصر نهائيًا",
+    "permanent_delete_failed": "تعذّر حذف العناصر نهائيًا",
+    "cannot_download": "لا يمكن تنزيل هذا العنصر",
+    "trash_emptied": "العناصر المحذوفة من السلة: {count}",
+    "partial_delete": "المحذوف: {count}؛ الفشل: {failed}",
+    "empty_failed": "تعذّر إفراغ السلة",
+    "none_selected": "اختر عنصرًا واحدًا على الأقل",
+    "restored_count": "العناصر المستعادة: {count}",
+    "partial_restore": "المستعاد: {count}؛ الفشل: {failed}",
+    "deleted_count": "العناصر المحذوفة نهائيًا: {count}",
+    "downloading_one": "جارٍ تنزيل {name}",
+    "unknown": "غير معروف",
+    "details": "التفاصيل: {name}",
+    "empty_confirm": "سيُحذف كل ما في سلة المهملات نهائيًا: {count}. لا يمكن التراجع عن هذا الإجراء.",
+    "restore_confirm": "ستُستعاد العناصر المحددة إلى مواقعها الأصلية: {count}.",
+    "delete_confirm": "ستُحذف العناصر المحددة نهائيًا: {count}. لا يمكن التراجع عن هذا الإجراء."
+  }
+}

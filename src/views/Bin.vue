@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { currentLocale, t } from "@/i18n";
+import { retainUndeletedTrash } from "@/utils/trashResults.js";
 import { ref, computed, onMounted, onUnmounted, inject } from "vue";
 import { useRoute } from "vue-router";
 import {
@@ -221,7 +223,7 @@ const viewableFiles = computed(() => {
 
 // Utility functions
 function getFileType(item: FileData): string {
-  if (item.is_folder) return "Folder";
+  if (item.is_folder) return t("Commons.text.folder");
 
   if (item.file_name) {
     const ext = item.file_name.split(".").pop()?.toLowerCase();
@@ -241,20 +243,21 @@ function getFileType(item: FileData): string {
       "image/png": "PNG",
       "image/gif": "GIF",
       "application/zip": "ZIP",
-      "application/vnd.folder": "Folder",
+      "application/vnd.folder": t("Commons.text.folder"),
     };
-    return mimeMap[item.mime_type] || "Unknown";
+    return mimeMap[item.mime_type] || t("FileActionFeedback.unknown");
   }
 
-  return "Unknown";
+  return t("FileActionFeedback.unknown");
 }
 
 function formatDate(dateString?: string | Date): string {
-  if (!dateString) return "Unknown";
+  if (!dateString) return t("FileActionFeedback.unknown");
 
   try {
     const date = dateString instanceof Date ? dateString : new Date(dateString);
-    return date.toLocaleDateString("en-US", {
+    if (Number.isNaN(date.getTime())) return t("FileActionFeedback.unknown");
+    return date.toLocaleDateString(currentLocale.value, {
       year: "numeric",
       month: "short",
       day: "numeric",
@@ -262,7 +265,7 @@ function formatDate(dateString?: string | Date): string {
       minute: "2-digit",
     });
   } catch {
-    return "Unknown";
+    return t("FileActionFeedback.unknown");
   }
 }
 
@@ -289,7 +292,7 @@ async function fetchTrashedItems() {
     trashItems.value = trashedFiles;
   } catch (error) {
     console.error("Error loading trash items:", error);
-    toast.error("Failed to load trash items");
+    toast.error(t("FileActionFeedback.trash_load_failed"));
   } finally {
     isLoading.value = false;
   }
@@ -300,20 +303,18 @@ async function restoreItem(id: string) {
 
   try {
     isLoading.value = true;
-    const item = trashItems.value.find((i) => i.id === id);
-
     const success = await fileStore.restoreFromTrash(id);
 
     if (success) {
-      toast.success(`Restored "${item?.title || "item"}"`);
+      toast.success(t("FileActionFeedback.restored"));
       trashItems.value = trashItems.value.filter((i) => i.id !== id);
       selectedFiles.value.delete(id);
     } else {
-      toast.error("Failed to restore item");
+      toast.error(t("FileActionFeedback.restore_failed"));
     }
   } catch (error) {
     console.error("Error restoring file:", error);
-    toast.error("Failed to restore item");
+    toast.error(t("FileActionFeedback.restore_failed"));
   } finally {
     isLoading.value = false;
   }
@@ -324,20 +325,18 @@ async function deletePermanently(id: string) {
 
   try {
     isLoading.value = true;
-    const item = trashItems.value.find((i) => i.id === id);
-
     const success = await fileStore.deleteFromTrash(id);
 
     if (success) {
-      toast.success(`Permanently deleted "${item?.title || "item"}"`);
+      toast.success(t("FileActionFeedback.permanently_deleted"));
       trashItems.value = trashItems.value.filter((i) => i.id !== id);
       selectedFiles.value.delete(id);
     } else {
-      toast.error("Failed to delete item permanently");
+      toast.error(t("FileActionFeedback.permanent_delete_failed"));
     }
   } catch (error) {
     console.error("Error permanently deleting file:", error);
-    toast.error("Failed to delete item permanently");
+    toast.error(t("FileActionFeedback.permanent_delete_failed"));
   } finally {
     isLoading.value = false;
   }
@@ -429,7 +428,7 @@ function handleViewerDownload(file: FileData) {
 
 function downloadItem(item: FileData) {
   if (!item.file_url || item.is_folder) {
-    toast.error("Cannot download this item");
+    toast.error(t("FileActionFeedback.cannot_download"));
     return;
   }
 
@@ -441,15 +440,15 @@ function downloadItem(item: FileData) {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    toast.success(`Downloading "${item.title}"`);
+    toast.success(t("FileActionFeedback.downloading_one", { name: item.title }));
   } catch (err) {
-    toast.error("Failed to download file");
+    toast.error(t("Composables.UseFileManager.toast.failed_to_download_files"));
   }
 }
 
 function previewItem(item: FileData) {
   if (!item.file_url || item.is_folder) {
-    toast.info("Preview not available for this item");
+    toast.info(t("Views.DocsEditor.text.preview_unavailable"));
     return;
   }
 
@@ -459,7 +458,7 @@ function previewItem(item: FileData) {
     try {
       window.open(item.file_url, "_blank");
     } catch (err) {
-      toast.error("Failed to preview file");
+      toast.error(t("Views.DocsEditor.text.preview_unavailable"));
     }
   }
 }
@@ -467,7 +466,7 @@ function previewItem(item: FileData) {
 // Bulk actions
 function emptyBin() {
   if (trashItems.value.length === 0) {
-    toast.info("Trash is already empty");
+    toast.info(t("Views.Bin.heading.trash_is_empty"));
     return;
   }
   showEmptyConfirm.value = true;
@@ -479,19 +478,19 @@ async function confirmEmptyBin() {
 
     const result = await fileStore.emptyTrash();
 
-    trashItems.value = [];
+    trashItems.value = retainUndeletedTrash(trashItems.value, result.deleted);
     selectedFiles.value.clear();
     showEmptyConfirm.value = false;
 
     if (result.failed.length === 0) {
-      toast.success(`Bin emptied successfully - ${result.deleted.length} items deleted`);
+      toast.success(t("FileActionFeedback.trash_emptied", { count: result.deleted.length }));
     } else {
       toast.warning(
-        `Bin partially emptied - ${result.deleted.length} deleted, ${result.failed.length} failed`
+        t("FileActionFeedback.partial_delete", { count: result.deleted.length, failed: result.failed.length })
       );
     }
   } catch (err: any) {
-    toast.error(err.message || "Failed to empty bin");
+    toast.error(err.message || t("FileActionFeedback.empty_failed"));
   } finally {
     isLoading.value = false;
   }
@@ -499,7 +498,7 @@ async function confirmEmptyBin() {
 
 function handleBulkAction(action: "restore" | "delete") {
   if (selectedFiles.value.size === 0) {
-    toast.info("No items selected");
+    toast.info(t("FileActionFeedback.none_selected"));
     return;
   }
 
@@ -526,10 +525,10 @@ async function performBulkAction() {
       });
 
       if (result.failed.length === 0) {
-        toast.success(`Successfully restored ${result.restored.length} item(s)`);
+        toast.success(t("FileActionFeedback.restored_count", { count: result.restored.length }));
       } else {
         toast.warning(
-          `Restored ${result.restored.length} item(s), ${result.failed.length} failed`
+          t("FileActionFeedback.partial_restore", { count: result.restored.length, failed: result.failed.length })
         );
 
         result.failed.forEach((failure) => {
@@ -546,11 +545,11 @@ async function performBulkAction() {
 
       if (result.failed.length === 0) {
         toast.success(
-          `Successfully deleted ${result.deleted.length} item(s) permanently`
+          t("FileActionFeedback.deleted_count", { count: result.deleted.length })
         );
       } else {
         toast.warning(
-          `Deleted ${result.deleted.length} item(s), ${result.failed.length} failed`
+          t("FileActionFeedback.partial_delete", { count: result.deleted.length, failed: result.failed.length })
         );
       }
     }
@@ -558,8 +557,7 @@ async function performBulkAction() {
     selectedFiles.value.clear();
     showBulkConfirm.value = false;
   } catch (err: any) {
-    const action = bulkAction.value === "restore" ? "restore" : "delete";
-    toast.error(err.message || `Failed to ${action} items`);
+    toast.error(err.message || t(bulkAction.value === "restore" ? "FileActionFeedback.restore_failed" : "FileActionFeedback.permanent_delete_failed"));
   } finally {
     isLoading.value = false;
   }
@@ -1446,7 +1444,7 @@ onUnmounted(() => {
   <Dialog v-model:open="showDetailsDialog">
     <DialogContent>
       <DialogHeader>
-        <DialogTitle>Details: {{ selectedItemForDetails?.title }}</DialogTitle>
+        <DialogTitle>{{ $t('FileActionFeedback.details', { name: selectedItemForDetails?.title || '' }) }}</DialogTitle>
       </DialogHeader>
       <div v-if="selectedItemForDetails" class="space-y-4">
         <div>
@@ -1509,8 +1507,7 @@ onUnmounted(() => {
         <DialogTitle>{{$t('Views.Bin.heading.empty_bin')}}</DialogTitle>
       </DialogHeader>
       <p class="text-gray-600 dark:text-gray-400">
-        This will permanently delete all {{ trashItems.length }} items in the trash. This
-        action cannot be undone.
+        {{ $t('FileActionFeedback.empty_confirm', { count: trashItems.length }) }}
       </p>
       <DialogFooter>
         <Button variant="outline" @click="showEmptyConfirm = false" :disabled="isLoading"
@@ -1535,11 +1532,10 @@ onUnmounted(() => {
         }}</DialogTitle>
       </DialogHeader>
       <p class="text-gray-600 dark:text-gray-400" v-if="bulkAction === 'restore'">
-        This will restore {{ selectedFiles.size }} item(s) to their original location.
+        {{ $t('FileActionFeedback.restore_confirm', { count: selectedFiles.size }) }}
       </p>
       <p class="text-gray-600 dark:text-gray-400" v-else>
-        This will permanently delete {{ selectedFiles.size }} item(s). This action cannot
-        be undone.
+        {{ $t('FileActionFeedback.delete_confirm', { count: selectedFiles.size }) }}
       </p>
       <DialogFooter>
         <Button variant="outline" @click="showBulkConfirm = false" :disabled="isLoading"
