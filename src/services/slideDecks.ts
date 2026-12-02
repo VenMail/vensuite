@@ -5,6 +5,7 @@
  */
 
 import { ref, computed } from 'vue'
+import { t } from '@/i18n'
 import { apiClient } from './apiClient'
 import { migrateDeckPayload } from '@/utils/slideDeckPayload'
 import type { SlideDeckSummary, AvnacDocumentV1 } from '@/types/slides'
@@ -27,7 +28,7 @@ function parseSummaryFromApiItem(item: any): SlideDeckSummary {
 
   return {
     id: item.id,
-    title: item.name || item.title || 'Untitled Presentation',
+    title: item.name || item.title || t('SlidesToolbar.untitled'),
     slideCount,
     lastModified: item.updated_at || item.created_at || '',
     privacyType: item.privacy_type ?? 7,
@@ -82,7 +83,7 @@ export async function fetchSlideDeck(deckId: string): Promise<SlideDeckSummary |
 
 /** Create a new empty deck via the API and return its summary */
 export async function createSlideDeck(
-  title: string = 'New Presentation',
+  title: string = t('SlidesToolbar.untitled'),
   slides: AvnacDocumentV1[] = [],
   theme?: string,
 ): Promise<SlideDeckSummary | null> {

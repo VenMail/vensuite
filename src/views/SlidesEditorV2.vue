@@ -255,7 +255,8 @@ const authStore = useAuthStore()
 
 const avnacRef = ref<InstanceType<typeof AvnacHost> | null>(null)
 
-const title = ref('Untitled Presentation')
+const initialUntitledTitle = t('SlidesToolbar.untitled')
+const title = ref(initialUntitledTitle)
 const isSaving = ref(false)
 const hasUnsaved = ref(false)
 const lastSavedAt = ref<Date | null>(null)
@@ -587,7 +588,7 @@ function onTitleChange(newTitle: string) {
 function onGeneratedTitle(generatedTitle: string) {
   if (!canEditDeck.value) return
   const currentTitle = title.value.trim().toLowerCase()
-  const isGenericTitle = !currentTitle || ['untitled', 'untitled presentation', 'new presentation'].includes(currentTitle)
+  const isGenericTitle = !currentTitle || ['untitled', 'untitled presentation', 'new presentation', initialUntitledTitle.toLowerCase(), t('SlidesToolbar.untitled').toLowerCase()].includes(currentTitle)
   if (!isGenericTitle) return
   onTitleChange(generatedTitle)
 }

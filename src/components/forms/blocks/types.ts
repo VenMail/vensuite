@@ -34,6 +34,10 @@ export interface FormBlock {
     min?: number;
     max?: number;
     pattern?: string;
+    regex?: string;
+    inputType?: string;
+    minLength?: number;
+    maxLength?: number;
   };
   // Rating specific
   iconType?: "star" | "heart" | "number";

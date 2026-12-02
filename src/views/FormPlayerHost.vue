@@ -625,6 +625,16 @@ const uploadAnswerFiles = async (slug: string, questionId: string, files: File[]
   return attachments;
 };
 
+const submissionErrorMessage = (error: any): string => {
+  const errors = error?.data?.errors;
+  if (errors && typeof errors === 'object') {
+    if ('form_pattern_invalid' in errors) return t('FormPattern.invalid');
+    if ('form_pattern_too_long' in errors) return t('FormPattern.too_long');
+    if ('form_pattern_mismatch' in errors) return t('FormPlayer.format_error');
+  }
+  return error?.data?.message ?? t('FormPlayer.submit_error');
+};
+
 const submitAnswers = async () => {
   if (!formDefinition.value || isSubmitting.value) return;
   isSubmitting.value = true;
@@ -700,7 +710,7 @@ const submitAnswers = async () => {
         captcha_token: playerState.value.captchaToken ?? undefined,
       });
     } catch (error: any) {
-      const message = error?.data?.message ?? t('FormPlayer.submit_error');
+      const message = submissionErrorMessage(error);
       loadError.value = message;
       stage.value = 'playing';
       return;
@@ -743,7 +753,7 @@ const submitAnswers = async () => {
     progressCache.stopWatching();
     stage.value = 'completed';
   } catch (error: any) {
-    const message = error?.data?.message ?? t('FormPlayer.submit_error');
+    const message = submissionErrorMessage(error);
     loadError.value = message;
     stage.value = 'playing';
   } finally {

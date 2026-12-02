@@ -127,6 +127,16 @@ test('a new blank deck opens with an editable slide', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Add slide' })).toBeEnabled({ timeout: 30000 })
 })
 
+test('a new deck uses the selected language for its default title', async ({ page }) => {
+  await auth(page)
+  await page.addInitScript(() => localStorage.setItem('app-locale', 'es'))
+  await page.route('**/api/**', route => route.request().method() === 'OPTIONS'
+    ? route.fulfill({ status: 204, headers: cors }) : json(route, []))
+  await page.goto('/slides/new', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('.avthumb')).toHaveCount(1, { timeout: 30000 })
+  await expect(page.locator('.stb-title')).toHaveText('Presentación sin título')
+})
+
 test('forms retry errors and show responsive cards and templates', async ({ page }) => {
   await auth(page)
   let calls = 0

@@ -1,0 +1,6 @@
+{
+  "FormPattern": {
+    "invalid": "Diese Frage enthält ein ungültiges oder nicht unterstütztes Prüfmuster.",
+    "too_long": "Die Antwort ist für die Prüfung zu lang."
+  }
+}

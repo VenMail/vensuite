@@ -131,12 +131,12 @@ const amountLabel = computed(() => {
   if (!Number.isFinite(cents)) return null;
   const currency = typeof route.query.currency === 'string' ? route.query.currency : 'usd';
   try {
-    return new Intl.NumberFormat(undefined, {
+    return new Intl.NumberFormat(currentLocale.value, {
       style: 'currency',
       currency: currency.toUpperCase(),
     }).format(cents / 100);
   } catch {
-    return `$${(cents / 100).toFixed(2)}`;
+    return `${new Intl.NumberFormat(currentLocale.value, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(cents / 100)} ${currency.toUpperCase()}`;
   }
 });
 

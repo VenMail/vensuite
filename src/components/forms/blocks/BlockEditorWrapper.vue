@@ -126,8 +126,7 @@ const convertQuestionToBlock = (question: FormQuestion): FormBlock => {
   }
 
   if ("validation" in question && (question as any).validation) {
-    const { min, max, pattern } = (question as any).validation as Record<string, number | string | undefined>;
-    block.validation = { min: min as number | undefined, max: max as number | undefined, pattern: pattern as string | undefined };
+    block.validation = { ...(question as any).validation };
   }
 
   if (question.type === "rating") {
@@ -176,12 +175,7 @@ const convertBlockToQuestion = (block: FormBlock): FormQuestion => {
   }
 
   if (block.validation) {
-    (question as any).validation = {
-      min: block.validation.min,
-      max: block.validation.max,
-      pattern: block.validation.pattern,
-      inputType: "text",
-    };
+    (question as any).validation = { ...block.validation, inputType: block.validation.inputType ?? 'text' };
   }
 
   if (block.type === "rating") {

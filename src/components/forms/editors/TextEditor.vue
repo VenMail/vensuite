@@ -25,7 +25,8 @@
      
     <label v-if="validation.inputType === 'text'">
       {{$t('FormEditorLegacy.regex')}}
-      <input v-model="validationRegex" type="text" :placeholder="$t('FormEditorLegacy.regex_placeholder')" />
+      <input v-model="validationRegex" type="text" :placeholder="$t('FormEditorLegacy.regex_placeholder')" :aria-invalid="!patternValid" />
+      <span v-if="!patternValid" role="alert">{{ $t('FormPattern.invalid') }}</span>
     </label>
 
      
@@ -51,6 +52,7 @@
 <script lang="ts">
 import { defineComponent, PropType, computed, watch } from 'vue';
 import { t } from '@/i18n';
+import { isValidFormPattern } from '@/utils/safeFormPattern';
 
 type FieldType = 'email' | 'phone' | 'date' | 'numeric' | 'fname' | 'lname' | 'fullName' | 'short' | 'long' | 'address' | 'website';
 type ValidationInputType = 'email' | 'phone' | 'date' | 'numeric' | 'text';
@@ -124,6 +126,7 @@ export default defineComponent({
       },
     });
     const validationRegex = validationField('regex');
+    const patternValid = computed(() => isValidFormPattern(validationRegex.value || ''));
     const validationMinLength = validationField('minLength');
     const validationMaxLength = validationField('maxLength');
 
@@ -149,6 +152,7 @@ export default defineComponent({
       validation,
       validationInputType,
       validationRegex,
+      patternValid,
       validationMinLength,
       validationMaxLength,
       fieldTypes,

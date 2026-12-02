@@ -1,5 +1,6 @@
 import { t } from '@/i18n';
 import { defaultValidations, type FormQuestion, type TextValidation } from '@/types';
+import { matchFormPattern } from '@/utils/safeFormPattern';
 
 export function isEmptyAnswer(value: unknown): boolean {
   return value == null
@@ -23,15 +24,24 @@ export function getAnswerRules(question: FormQuestion): Partial<TextValidation> 
   return {
     ...defaults,
     ...validation,
-    regex: validation?.regex instanceof RegExp ? validation.regex : defaults?.regex,
+    regex: typeof validation?.regex === 'string' && validation.regex.length
+      ? validation.regex : typeof validation?.pattern === 'string' && validation.pattern.length
+        ? validation.pattern : validation?.regex instanceof RegExp ? validation.regex : defaults?.regex,
   };
 }
 
 export function getAnswerError(question: FormQuestion, value: unknown): string {
   if (question.type === 'calculated' || question.type === 'statement') return '';
   if (isEmptyAnswer(value)) return question.required ? t('FormPlayer.required_error') : '';
+  if (typeof value === 'number' && Number.isFinite(value)) value = String(value);
   if (typeof value !== 'string') return '';
   const rules = getAnswerRules(question);
+  if (typeof rules.regex === 'string') {
+    const result = matchFormPattern(rules.regex, value);
+    if (result === 'invalid') return t('FormPattern.invalid');
+    if (result === 'too_long') return t('FormPattern.too_long');
+    if (result === 'mismatch') return t('FormPlayer.format_error');
+  }
   if (rules.regex instanceof RegExp && !rules.regex.test(value)) {
     if (question.type === 'email') return t('FormPlayer.email_error');
     if (question.type === 'phone') return t('FormPlayer.phone_error');

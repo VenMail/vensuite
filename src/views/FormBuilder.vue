@@ -1320,6 +1320,7 @@ import ConditionEditor from "@/components/forms/blocks/ConditionEditor.vue";
 import CalculationEditor from "@/components/forms/blocks/CalculationEditor.vue";
 import { mapSavedFormIds } from '@/utils/formIdMapping.js';
 import { validateFormLogic, remapConditions, remapCalculation } from '@/utils/formFlow.js';
+import { isValidFormPattern } from '@/utils/safeFormPattern';
 import { createSaveQueue } from '@/utils/formSaveQueue.js';
 import QuestionPicker from "@/components/forms/blocks/QuestionPicker.vue";
 import FormConfigWizard from "@/components/forms/FormConfigWizardSimple.vue";
@@ -2632,6 +2633,13 @@ const closeWebhooksModal = () => {
 
 const ensurePublishedShareSlug = async (): Promise<FormDefinition | null> => {
   if (!formId.value) return null;
+  if (blocks.value.some((block) => {
+    const pattern = block.validation?.regex || block.validation?.pattern;
+    return typeof pattern === 'string' && !isValidFormPattern(pattern);
+  })) {
+    toast.error(t('FormPattern.invalid'));
+    return null;
+  }
   const latest = await formStore.fetchForm(formId.value);
 
   const alreadyPublished = latest?.status === "published";

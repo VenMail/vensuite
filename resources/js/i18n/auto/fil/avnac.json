@@ -258,7 +258,7 @@
     "show_layer": "Ipakita ang layer",
     "delete_layer": "Tanggalin ang layer",
     "add_layer": "Magdagdag ng layer",
-    "layer_number": "Layer {number}",
+    "layer_number": "Patong {number}",
     "close_vector": "Isara ang vector workspace",
     "drawing_tools": "Mga tool sa pagguhit",
     "stroke_fill": "Stroke at fill",
