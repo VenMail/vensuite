@@ -10,6 +10,7 @@ import PdfPageCanvas from '@/components/signing/PdfPageCanvas.vue';
 import SigningFieldInput from '@/components/signing/SigningFieldInput.vue';
 import CompletedSigningField from '@/components/signing/CompletedSigningField.vue';
 import SignatureCapture from '@/components/signing/SignatureCapture.vue';
+import SigningEvidenceDialog from '@/components/signing/SigningEvidenceDialog.vue';
 import type { SigningField } from '@/types/signing';
 
 const route = useRoute();
@@ -18,6 +19,7 @@ const pdf = usePdfRenderer();
 const libpdf = useLibPdf();
 
 const token = computed(() => route.params.token as string);
+const showEvidence = ref(false);
 const containerWidth = ref(700);
 const containerRef = ref<HTMLElement | null>(null);
 let resizeObserver: ResizeObserver | null = null;
@@ -303,6 +305,9 @@ function handleFieldUpdate(fieldId: string, value: string | boolean) {
           >
             {{ t('SigningGuest.download_signed') }}
           </a>
+          <button v-if="store.downloadUrl" type="button" class="mt-3 inline-flex items-center justify-center rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50" @click="showEvidence = true">
+            {{ t('SigningEvidenceUI.title') }}
+          </button>
           <p v-else-if="store.signedDocumentStatusUrl" class="text-xs text-gray-500">
             {{ t('SigningGuest.preparing_final') }}
           </p>
@@ -310,6 +315,7 @@ function handleFieldUpdate(fieldId: string, value: string | boolean) {
             {{ t('SigningGuest.final_emailed') }}
           </p>
         </div>
+        <SigningEvidenceDialog :request="showEvidence ? { id: 'signer', document_name: store.session?.documentName || '', signers: [] } : null" :signer-token="token" @close="showEvidence = false" />
       </div>
     </div>
 

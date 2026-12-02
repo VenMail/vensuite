@@ -5,6 +5,7 @@ import { signingApi, type SigningRequestSummary } from '@/services/signing';
 import { type SigningFilter } from '@/lib/signingDashboard';
 import { toast } from '@/composables/useToast';
 import { useAuthStore } from '@/store/auth';
+import SigningEvidenceDialog from '@/components/signing/SigningEvidenceDialog.vue';
 import {
   FileText,
   Upload,
@@ -35,6 +36,7 @@ const error = ref<string | null>(null);
 const activeFilter = ref<SigningFilter>('all');
 const currentPage = ref(1);
 const lastPage = ref(1);
+const evidenceRequest = ref<SigningRequestSummary | null>(null);
 const stats = ref<{ total: number; draft: number; pending: number; completed: number } | null>(null);
 let requestSequence = 0;
 
@@ -547,6 +549,14 @@ onMounted(() => {
               {{ t('Commons.button.download') }}
             </a>
             <button
+              v-if="req.status === 'completed'"
+              type="button"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+              @click="evidenceRequest = req"
+            >
+              <FileText class="w-3.5 h-3.5" /> {{ t('SigningEvidenceUI.title') }}
+            </button>
+            <button
               class="inline-flex items-center gap-1.5 rounded-lg bg-red-50 dark:bg-red-400/10 px-3 py-1.5 text-xs font-medium text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-400/20 transition ml-auto"
               @click="deleteTarget = req"
             >
@@ -563,6 +573,8 @@ onMounted(() => {
         </section>
       </div>
     </div>
+
+    <SigningEvidenceDialog :request="evidenceRequest" @close="evidenceRequest = null" />
 
     <!-- Upload Dialog -->
     <Teleport to="body">

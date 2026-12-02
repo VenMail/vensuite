@@ -1,0 +1,31 @@
+{
+  "SigningEvidenceUI": {
+    "title": "Signing evidence",
+    "intro": "Review the recorded events and document integrity information.",
+    "identity": "Authentication: email link",
+    "loading": "Loading evidence…",
+    "load_failed": "Unable to load evidence.",
+    "retry": "Try again",
+    "no_events": "No events have been recorded yet.",
+    "invitation_accepted": "Invitation accepted for delivery",
+    "link_opened": "Signing link opened",
+    "signer_completed": "Signing completed",
+    "matches": "Recorded PDF hash matches the stored file.",
+    "mismatch": "The stored PDF does not match the recorded hash.",
+    "unchecked": "The stored PDF could not be checked.",
+    "proof_available": "Signed proof available · Verify with a trusted public key",
+    "proof_unavailable": "Cryptographic proof unavailable",
+    "download_report": "Download evidence report",
+    "download_package": "Download verification package",
+    "close": "Close",
+    "unknown_signer": "Unknown signer",
+    "events": "Recorded events",
+    "name": "Name",
+    "email": "Email",
+    "time": "Time",
+    "not_available": "Evidence is not available yet.",
+    "hash": "Completed PDF SHA-256",
+    "report_note": "Report: readable copy",
+    "print_report": "Open printable report"
+  }
+}

@@ -291,6 +291,36 @@ export interface SigningRequestListResponse {
   stats: { total: number; draft: number; pending: number; completed: number };
 }
 
+export interface SigningEvidence {
+  events: Array<{ event_type: string; actor_email: string; occurred_at: string }>;
+  artifact: null | { source_sha256: string; final_sha256: string; manifest_json: string; proof_json: string | null };
+  stored_file_matches_record: boolean | null;
+}
+
+async function getSigningEvidence(id: string, signal?: AbortSignal, signerToken?: string): Promise<SigningEvidence> {
+  const endpoint = signerToken
+    ? `${SIGNING_API_BASE}/api/signing/session/${encodeURIComponent(signerToken)}/evidence`
+    : `${SIGNING_API_BASE}/api/v1/suite/signing-requests/${encodeURIComponent(id)}/evidence`;
+  const response = await apiClient.get(endpoint, { signal });
+  return response.data;
+}
+
+async function getSigningEvidenceReport(id: string, signerToken?: string): Promise<Blob> {
+  const endpoint = signerToken
+    ? `${SIGNING_API_BASE}/api/signing/session/${encodeURIComponent(signerToken)}/evidence/report`
+    : `${SIGNING_API_BASE}/api/v1/suite/signing-requests/${encodeURIComponent(id)}/evidence/report`;
+  const response = await apiClient.get(endpoint, { responseType: 'blob' });
+  return response.data;
+}
+
+async function getSigningEvidencePrintable(id: string, signerToken?: string): Promise<Blob> {
+  const endpoint = signerToken
+    ? `${SIGNING_API_BASE}/api/signing/session/${encodeURIComponent(signerToken)}/evidence/print`
+    : `${SIGNING_API_BASE}/api/v1/suite/signing-requests/${encodeURIComponent(id)}/evidence/print`;
+  const response = await apiClient.get(endpoint, { responseType: 'blob' });
+  return response.data;
+}
+
 export interface PrepareSigningRequestParams {
   document: File;
   document_name: string;
@@ -397,6 +427,9 @@ export const signingApi = {
   submitCompletion,
   fetchSignedDocumentStatus,
   listSigningRequests,
+  getSigningEvidence,
+  getSigningEvidenceReport,
+  getSigningEvidencePrintable,
   prepareSigningRequest,
   sendSigningRequest,
   getSigningRequestStatus,

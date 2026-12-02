@@ -1,0 +1,31 @@
+{
+  "SigningEvidenceUI": {
+    "title": "Evidencia de firma",
+    "intro": "Revisa los eventos registrados y la integridad del documento.",
+    "identity": "Autenticación: enlace por correo",
+    "loading": "Cargando evidencia…",
+    "load_failed": "No se pudo cargar la evidencia.",
+    "retry": "Reintentar",
+    "no_events": "Todavía no se han registrado eventos.",
+    "invitation_accepted": "Invitación aceptada para su entrega",
+    "link_opened": "Enlace de firma abierto",
+    "signer_completed": "Firma completada",
+    "matches": "El hash registrado del PDF coincide con el archivo guardado.",
+    "mismatch": "El PDF guardado no coincide con el hash registrado.",
+    "unchecked": "No se pudo comprobar el PDF guardado.",
+    "proof_available": "Prueba firmada disponible · Verifique con una clave pública de confianza",
+    "proof_unavailable": "Prueba criptográfica no disponible",
+    "download_report": "Descargar informe de evidencia",
+    "download_package": "Descargar paquete de verificación",
+    "close": "Cerrar",
+    "unknown_signer": "Firmante desconocido",
+    "events": "Eventos registrados",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "time": "Fecha y hora",
+    "not_available": "La evidencia aún no está disponible.",
+    "hash": "SHA-256 del PDF final",
+    "report_note": "Informe: copia legible",
+    "print_report": "Abrir informe imprimible"
+  }
+}

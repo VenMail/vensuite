@@ -1,0 +1,31 @@
+{
+  "SigningEvidenceUI": {
+    "title": "Bukti penandatanganan",
+    "intro": "Tinjau peristiwa yang dicatat dan informasi integritas dokumen.",
+    "identity": "Autentikasi: tautan email",
+    "loading": "Memuat bukti…",
+    "load_failed": "Bukti tidak dapat dimuat.",
+    "retry": "Coba lagi",
+    "no_events": "Belum ada peristiwa yang dicatat.",
+    "invitation_accepted": "Undangan diterima untuk dikirim",
+    "link_opened": "Tautan tanda tangan dibuka",
+    "signer_completed": "Penandatanganan selesai",
+    "matches": "Hash PDF yang dicatat cocok dengan berkas tersimpan.",
+    "mismatch": "PDF tersimpan tidak cocok dengan hash yang dicatat.",
+    "unchecked": "PDF tersimpan tidak dapat diperiksa.",
+    "proof_available": "Bukti bertanda tangan tersedia · Verifikasi dengan kunci publik tepercaya",
+    "proof_unavailable": "Bukti kriptografi tidak tersedia",
+    "download_report": "Unduh laporan bukti",
+    "download_package": "Unduh paket verifikasi",
+    "close": "Tutup",
+    "unknown_signer": "Penanda tangan tidak diketahui",
+    "events": "Peristiwa tercatat",
+    "name": "Nama",
+    "email": "Email",
+    "time": "Waktu",
+    "not_available": "Bukti belum tersedia.",
+    "hash": "SHA-256 PDF akhir",
+    "report_note": "Laporan: salinan yang dapat dibaca",
+    "print_report": "Buka laporan siap cetak"
+  }
+}

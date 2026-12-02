@@ -44,6 +44,8 @@ export interface SigningSession {
   completedFields?: SigningField[]; // completed fields from other signers, read-only
   // Optional completion metadata returned by newer signing backends.
   signerStatus?: string;
+  signedDocumentReady?: boolean;
+  downloadUrl?: string | null;
   signer_status?: string;
   status?: string;
   completed?: boolean;

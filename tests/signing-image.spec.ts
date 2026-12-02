@@ -1665,3 +1665,21 @@ test('never replaces existing signing fields when Meza suggestions are requested
   const ids = await page.evaluate(async () => (await import('/src/store/signingEditor.ts')).useSigningEditorStore().fields.map(field => field.id));
   expect(ids).toEqual(['existing']);
 });
+
+test('allows a completed signer to revisit the finished document and evidence', async ({ page }) => {
+  await page.route(`**/api/signing/session/${SIGNER_TOKEN}`, route => fulfillJson(route, {
+    token: SIGNER_TOKEN, signerEmail: 'alice@example.com', signerName: 'Alice Example', signingRequestId: REQUEST_ID,
+    documentUrl: DOCUMENT_URL, documentName: 'Agreement.pdf', pageCount: 1, fields: [],
+    signerStatus: 'completed', signedDocumentReady: true, downloadUrl: 'https://example.test/signed.pdf',
+  }));
+  await page.route(`**/api/signing/session/${SIGNER_TOKEN}/evidence`, route => fulfillJson(route, {
+    events: [{event_type: 'signer_completed', actor_email: 'alice@example.com', occurred_at: '2026-11-01T12:00:00Z'}],
+    artifact: {source_sha256: 'a'.repeat(64), final_sha256: 'b'.repeat(64), manifest_json: JSON.stringify({signers: [{declared_name: 'Alice Example', email: 'alice@example.com'}]}), proof_json: null},
+    stored_file_matches_record: true,
+  }));
+  await page.goto(`${APP}/signing/sign/${SIGNER_TOKEN}`);
+  await expect(page.getByText('Already Signed')).toBeVisible();
+  await expect(page.getByRole('link', {name: 'Download Signed Document'})).toHaveAttribute('href', 'https://example.test/signed.pdf');
+  await page.getByRole('button', {name: 'Signing evidence'}).click();
+  await expect(page.getByRole('dialog').getByText('Alice Example · alice@example.com')).toBeVisible();
+});

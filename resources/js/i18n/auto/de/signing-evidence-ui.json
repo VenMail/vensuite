@@ -1,0 +1,31 @@
+{
+  "SigningEvidenceUI": {
+    "title": "Signaturnachweise",
+    "intro": "Prüfen Sie die aufgezeichneten Ereignisse und die Integrität des Dokuments.",
+    "identity": "Authentifizierung: E-Mail-Link",
+    "loading": "Nachweise werden geladen…",
+    "load_failed": "Nachweise konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "no_events": "Es wurden noch keine Ereignisse aufgezeichnet.",
+    "invitation_accepted": "Einladung zum Versand angenommen",
+    "link_opened": "Signaturlink geöffnet",
+    "signer_completed": "Signatur abgeschlossen",
+    "matches": "Der aufgezeichnete PDF-Hash stimmt mit der gespeicherten Datei überein.",
+    "mismatch": "Das gespeicherte PDF stimmt nicht mit dem aufgezeichneten Hash überein.",
+    "unchecked": "Das gespeicherte PDF konnte nicht geprüft werden.",
+    "proof_available": "Signierter Nachweis verfügbar · Mit vertrauenswürdigem öffentlichem Schlüssel prüfen",
+    "proof_unavailable": "Kryptografischer Nachweis nicht verfügbar",
+    "download_report": "Nachweisbericht herunterladen",
+    "download_package": "Prüfpaket herunterladen",
+    "close": "Schließen",
+    "unknown_signer": "Unbekannte unterzeichnende Person",
+    "events": "Aufgezeichnete Ereignisse",
+    "name": "Name",
+    "email": "E-Mail",
+    "time": "Zeitpunkt",
+    "not_available": "Nachweise sind noch nicht verfügbar.",
+    "hash": "SHA-256 des abgeschlossenen PDFs",
+    "report_note": "Bericht: lesbare Kopie",
+    "print_report": "Druckbaren Bericht öffnen"
+  }
+}

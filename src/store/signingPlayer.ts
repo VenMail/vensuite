@@ -142,8 +142,8 @@ export const useSigningPlayerStore = defineStore('signing-player', () => {
       currentPage.value = 0;
       isCompleted.value = alreadyCompleted;
       isAlreadyCompleted.value = alreadyCompleted;
-      signedDocumentReady.value = false;
-      downloadUrl.value = null;
+      signedDocumentReady.value = alreadyCompleted && Boolean(data.signedDocumentReady);
+      downloadUrl.value = alreadyCompleted ? data.downloadUrl || null : null;
       signedDocumentStatusUrl.value = null;
       statusPollRun += 1;
     } catch (e: unknown) {
