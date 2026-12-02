@@ -1,0 +1,13 @@
+{
+  "FormSetupWizard": {
+    "light": "ஒளி முறை",
+    "dark": "இருள் முறை",
+    "navigation": "வழிசெலுத்தல்",
+    "scroll": "உருட்டு",
+    "paginated": "பக்கங்களாக",
+    "table": "அட்டவணைக் காட்சி",
+    "individual": "தனிப்பட்ட காட்சி",
+    "summary": "சுருக்கக் காட்சி",
+    "step": "படி {current} / {total}"
+  }
+}

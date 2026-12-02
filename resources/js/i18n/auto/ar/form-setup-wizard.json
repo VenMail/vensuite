@@ -1,0 +1,13 @@
+{
+  "FormSetupWizard": {
+    "light": "الوضع الفاتح",
+    "dark": "الوضع الداكن",
+    "navigation": "التنقل",
+    "scroll": "التمرير",
+    "paginated": "صفحات",
+    "table": "عرض الجدول",
+    "individual": "العرض الفردي",
+    "summary": "عرض الملخص",
+    "step": "الخطوة {current} من {total}"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "FormTemplateCreation": {
+    "preparing": "Preparing your form…",
+    "signup": "Signup form",
+    "survey": "Survey form",
+    "satisfied": "How satisfied are you?",
+    "improve": "What can we improve?"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "FormSetupWizard": {
+    "light": "Mod cerah",
+    "dark": "Mod gelap",
+    "navigation": "Navigasi",
+    "scroll": "Tatal",
+    "paginated": "Berhalaman",
+    "table": "Paparan jadual",
+    "individual": "Paparan individu",
+    "summary": "Paparan ringkasan",
+    "step": "Langkah {current} daripada {total}"
+  }
+}

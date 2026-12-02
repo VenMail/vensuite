@@ -1,0 +1,13 @@
+{
+  "FormSetupWizard": {
+    "light": "浅色模式",
+    "dark": "深色模式",
+    "navigation": "导航",
+    "scroll": "滚动",
+    "paginated": "分页",
+    "table": "表格视图",
+    "individual": "单条视图",
+    "summary": "汇总视图",
+    "step": "第 {current} 步，共 {total} 步"
+  }
+}

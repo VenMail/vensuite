@@ -1,6 +1,6 @@
 <template>
   <div class="p-6 text-center">
-    <p class="text-sm text-gray-600">Preparing your form...</p>
+    <p class="text-sm text-gray-600" role="status">{{ t('FormTemplateCreation.preparing') }}</p>
   </div>
 </template>
 
@@ -22,30 +22,30 @@ async function createFromTemplate() {
   const raw = String(route.params.template || '')
   const key = normalize(raw)
 
-  let payload: Record<string, unknown> = { title: 'New Form' }
+  let payload: Record<string, unknown> = { title: t('Commons.button.new_form') }
 
   if (key.includes('blank')) {
     payload = { title: t('Commons.heading.blank_form') }
   } else if (key.includes('signup')) {
     payload = {
-      title: 'Signup Form',
+      title: t('FormTemplateCreation.signup'),
       description: t('Views.FormTemplateHandler.text.collect_user_signups'),
       definition: {
         questions: [
-          { id: 'q1', type: 'short_text', label: 'Full name', required: true },
-          { id: 'q2', type: 'email', label: 'Email address', required: true },
-          { id: 'q3', type: 'short_text', label: 'Company', required: false },
+          { id: 'q1', type: 'short_text', label: t('FormWizardPolish.full_name'), required: true },
+          { id: 'q2', type: 'email', label: t('FormWizardPolish.email'), required: true },
+          { id: 'q3', type: 'short_text', label: t('FormWizardPolish.company'), required: false },
         ]
       }
     }
   } else if (key.includes('survey')) {
     payload = {
-      title: 'Survey Form',
+      title: t('FormTemplateCreation.survey'),
       description: t('Views.FormTemplateHandler.text.quick_feedback_survey'),
       definition: {
         questions: [
-          { id: 'q1', type: 'rating', label: 'How satisfied are you?', required: true, scale: 5 },
-          { id: 'q2', type: 'long_text', label: 'What can we improve?', required: false },
+          { id: 'q1', type: 'rating', label: t('FormTemplateCreation.satisfied'), required: true, scale: 5 },
+          { id: 'q2', type: 'long_text', label: t('FormTemplateCreation.improve'), required: false },
         ]
       }
     }

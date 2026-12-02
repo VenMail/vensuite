@@ -1,0 +1,13 @@
+{
+  "FormSetupWizard": {
+    "light": "Modo claro",
+    "dark": "Modo oscuro",
+    "navigation": "Navegación",
+    "scroll": "Desplazamiento",
+    "paginated": "Paginado",
+    "table": "Vista de tabla",
+    "individual": "Vista individual",
+    "summary": "Vista de resumen",
+    "step": "Paso {current} de {total}"
+  }
+}

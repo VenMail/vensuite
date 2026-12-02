@@ -1,0 +1,13 @@
+{
+  "FormSetupWizard": {
+    "light": "Maliwanag na mode",
+    "dark": "Madilim na mode",
+    "navigation": "Pag-navigate",
+    "scroll": "Mag-scroll",
+    "paginated": "Naka-pahina",
+    "table": "Talahanayan",
+    "individual": "Indibidwal na view",
+    "summary": "Buod",
+    "step": "Hakbang {current} sa {total}"
+  }
+}
