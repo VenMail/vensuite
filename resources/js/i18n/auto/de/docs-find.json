@@ -1,0 +1,16 @@
+{
+  "DocsFind": {
+    "find": "Suchen…",
+    "find_document": "Im Dokument suchen…",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "replace_with": "Ersetzen durch…",
+    "replace": "Ersetzen",
+    "replace_all": "Alle ersetzen",
+    "close_escape": "Schließen (Esc)",
+    "previous_shift_enter": "Zurück (Umschalt+Enter)",
+    "next_enter": "Weiter (Enter)",
+    "match_case": "Groß-/Kleinschreibung beachten",
+    "toggle_replace": "Ersetzen ein- oder ausblenden"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "DocsFind": {
+    "find": "Find…",
+    "find_document": "Find in document…",
+    "previous": "Previous",
+    "next": "Next",
+    "replace_with": "Replace with…",
+    "replace": "Replace",
+    "replace_all": "Replace all",
+    "close_escape": "Close (Esc)",
+    "previous_shift_enter": "Previous (Shift+Enter)",
+    "next_enter": "Next (Enter)",
+    "match_case": "Match case",
+    "toggle_replace": "Toggle replace"
+  }
+}

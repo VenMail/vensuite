@@ -1,0 +1,16 @@
+{
+  "DocsFind": {
+    "find": "查找…",
+    "find_document": "在文档中查找…",
+    "previous": "上一个",
+    "next": "下一个",
+    "replace_with": "替换为…",
+    "replace": "替换",
+    "replace_all": "全部替换",
+    "close_escape": "关闭（Esc）",
+    "previous_shift_enter": "上一个（Shift+Enter）",
+    "next_enter": "下一个（Enter）",
+    "match_case": "区分大小写",
+    "toggle_replace": "显示或隐藏替换"
+  }
+}

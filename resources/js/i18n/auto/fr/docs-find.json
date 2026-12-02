@@ -1,0 +1,16 @@
+{
+  "DocsFind": {
+    "find": "Rechercher…",
+    "find_document": "Rechercher dans le document…",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "replace_with": "Remplacer par…",
+    "replace": "Remplacer",
+    "replace_all": "Tout remplacer",
+    "close_escape": "Fermer (Échap)",
+    "previous_shift_enter": "Précédent (Maj+Entrée)",
+    "next_enter": "Suivant (Entrée)",
+    "match_case": "Respecter la casse",
+    "toggle_replace": "Afficher ou masquer le remplacement"
+  }
+}

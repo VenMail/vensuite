@@ -1,0 +1,16 @@
+{
+  "DocsFind": {
+    "find": "खोजें…",
+    "find_document": "दस्तावेज़ में खोजें…",
+    "previous": "पिछला",
+    "next": "अगला",
+    "replace_with": "इससे बदलें…",
+    "replace": "बदलें",
+    "replace_all": "सभी बदलें",
+    "close_escape": "बंद करें (Esc)",
+    "previous_shift_enter": "पिछला (Shift+Enter)",
+    "next_enter": "अगला (Enter)",
+    "match_case": "बड़े और छोटे अक्षरों में अंतर करें",
+    "toggle_replace": "बदलने का विकल्प दिखाएँ या छिपाएँ"
+  }
+}

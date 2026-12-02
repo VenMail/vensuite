@@ -11,7 +11,7 @@
           ref="findInputRef"
           v-model="searchTerm"
           type="text"
-          placeholder="Find in document..."
+          :placeholder="$t('DocsFind.find_document')"
           class="flex-1 h-7 bg-transparent text-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 outline-none"
           @keydown.enter.prevent="findNext"
           @keydown.escape.prevent="close"
@@ -23,7 +23,7 @@
         <button
           class="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400 disabled:opacity-30"
           :disabled="totalMatches === 0"
-          title="Previous (Shift+Enter)"
+          :title="$t('DocsFind.previous_shift_enter')" :aria-label="$t('DocsFind.previous_shift_enter')"
           @click="findPrev"
         >
           <ChevronUp class="h-3.5 w-3.5" />
@@ -31,7 +31,7 @@
         <button
           class="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400 disabled:opacity-30"
           :disabled="totalMatches === 0"
-          title="Next (Enter)"
+          :title="$t('DocsFind.next_enter')" :aria-label="$t('DocsFind.next_enter')"
           @click="findNext"
         >
           <ChevronDown class="h-3.5 w-3.5" />
@@ -39,21 +39,21 @@
         <button
           class="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400"
           :class="{ '!text-blue-600 dark:!text-blue-400 bg-blue-50 dark:bg-blue-900/30': caseSensitive }"
-          title="Match case"
+          :title="$t('DocsFind.match_case')" :aria-label="$t('DocsFind.match_case')"
           @click="caseSensitive = !caseSensitive; performSearch()"
         >
           <span class="text-xs font-bold">Aa</span>
         </button>
         <button
           class="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400"
-          title="Toggle replace"
+          :title="$t('DocsFind.toggle_replace')" :aria-label="$t('DocsFind.toggle_replace')"
           @click="showReplace = !showReplace"
         >
           <ArrowDownUp class="h-3.5 w-3.5" :class="{ 'text-blue-600 dark:text-blue-400': showReplace }" />
         </button>
         <button
           class="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400"
-          title="Close (Esc)"
+          :title="$t('DocsFind.close_escape')" :aria-label="$t('DocsFind.close_escape')"
           @click="close"
         >
           <X class="h-3.5 w-3.5" />
@@ -67,7 +67,7 @@
           <input
             v-model="replaceTerm"
             type="text"
-            placeholder="Replace with..."
+            :placeholder="$t('DocsFind.replace_with')"
             class="flex-1 h-7 bg-transparent text-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 outline-none"
             @keydown.enter.prevent="replaceNext"
             @keydown.escape.prevent="close"
@@ -77,14 +77,14 @@
             :disabled="totalMatches === 0"
             @click="replaceNext"
           >
-            Replace
+            {{ $t('DocsFind.replace') }}
           </button>
           <button
             class="px-2 py-1 text-[11px] font-medium rounded border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-300 disabled:opacity-30"
             :disabled="totalMatches === 0"
             @click="replaceAll"
           >
-            All
+            {{ $t('DocsFind.replace_all') }}
           </button>
         </div>
       </Transition>
@@ -96,6 +96,9 @@
 import { ref, watch, nextTick } from 'vue';
 import { Search, ChevronUp, ChevronDown, X, ArrowDownUp, Replace } from 'lucide-vue-next';
 import type { Editor } from '@tiptap/vue-3';
+import { useTranslation } from '@/composables/useTranslation';
+
+const { t: $t } = useTranslation();
 
 const props = defineProps<{
   editor: Editor | null | undefined;

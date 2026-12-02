@@ -1,0 +1,16 @@
+{
+  "DocsFind": {
+    "find": "Hanapin…",
+    "find_document": "Hanapin sa dokumento…",
+    "previous": "Nakaraan",
+    "next": "Susunod",
+    "replace_with": "Palitan ng…",
+    "replace": "Palitan",
+    "replace_all": "Palitan lahat",
+    "close_escape": "Isara (Esc)",
+    "previous_shift_enter": "Nakaraan (Shift+Enter)",
+    "next_enter": "Susunod (Enter)",
+    "match_case": "Itugma ang malalaki at maliliit na titik",
+    "toggle_replace": "Ipakita o itago ang pagpapalit"
+  }
+}

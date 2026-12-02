@@ -1,0 +1,16 @@
+{
+  "DocsFind": {
+    "find": "தேடு…",
+    "find_document": "ஆவணத்தில் தேடு…",
+    "previous": "முந்தையது",
+    "next": "அடுத்தது",
+    "replace_with": "இதனால் மாற்று…",
+    "replace": "மாற்று",
+    "replace_all": "அனைத்தையும் மாற்று",
+    "close_escape": "மூடு (Esc)",
+    "previous_shift_enter": "முந்தையது (Shift+Enter)",
+    "next_enter": "அடுத்தது (Enter)",
+    "match_case": "எழுத்தின் பெரிய மற்றும் சிறிய வடிவங்களைப் பொருத்து",
+    "toggle_replace": "மாற்றும் விருப்பத்தைக் காட்டு அல்லது மறை"
+  }
+}

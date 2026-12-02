@@ -7,18 +7,18 @@
 
       <!-- History -->
       <div class="flex items-center gap-0.5">
-        <button type="button" title="Undo (Ctrl+Z)" class="toolbar-btn" @click="cmd('executeUndo')"><Undo2 class="h-4 w-4" /></button>
-        <button type="button" title="Redo (Ctrl+Y)" class="toolbar-btn" @click="cmd('executeRedo')"><Redo2 class="h-4 w-4" /></button>
+        <button type="button" :title="$t('SlidesToolbar.undo') + ' (Ctrl+Z)'" :aria-label="$t('SlidesToolbar.undo') + ' (Ctrl+Z)'" class="toolbar-btn" @click="cmd('executeUndo')"><Undo2 class="h-4 w-4" /></button>
+        <button type="button" :title="$t('SlidesToolbar.redo') + ' (Ctrl+Y)'" :aria-label="$t('SlidesToolbar.redo') + ' (Ctrl+Y)'" class="toolbar-btn" @click="cmd('executeRedo')"><Redo2 class="h-4 w-4" /></button>
       </div>
 
       <span class="toolbar-divider" />
 
       <!-- Text style -->
       <div class="flex items-center gap-0.5">
-        <button type="button" title="Bold (Ctrl+B)" :class="['toolbar-btn', rangeStyle.bold && 'toolbar-btn--active']" @click="cmd('executeBold')"><Bold class="h-4 w-4" /></button>
-        <button type="button" title="Italic (Ctrl+I)" :class="['toolbar-btn', rangeStyle.italic && 'toolbar-btn--active']" @click="cmd('executeItalic')"><Italic class="h-4 w-4" /></button>
-        <button type="button" title="Underline (Ctrl+U)" :class="['toolbar-btn', rangeStyle.underline && 'toolbar-btn--active']" @click="cmd('executeUnderline')"><UnderlineIcon class="h-4 w-4" /></button>
-        <button type="button" title="Strikethrough" :class="['toolbar-btn', rangeStyle.strikeout && 'toolbar-btn--active']" @click="cmd('executeStrikeout')"><Strikethrough class="h-4 w-4" /></button>
+        <button type="button" :title="$t('Commons.text.bold') + ' (Ctrl+B)'" :aria-label="$t('Commons.text.bold') + ' (Ctrl+B)'" :class="['toolbar-btn', rangeStyle.bold && 'toolbar-btn--active']" @click="cmd('executeBold')"><Bold class="h-4 w-4" /></button>
+        <button type="button" :title="$t('Commons.text.italic') + ' (Ctrl+I)'" :aria-label="$t('Commons.text.italic') + ' (Ctrl+I)'" :class="['toolbar-btn', rangeStyle.italic && 'toolbar-btn--active']" @click="cmd('executeItalic')"><Italic class="h-4 w-4" /></button>
+        <button type="button" :title="$t('Commons.text.underline') + ' (Ctrl+U)'" :aria-label="$t('Commons.text.underline') + ' (Ctrl+U)'" :class="['toolbar-btn', rangeStyle.underline && 'toolbar-btn--active']" @click="cmd('executeUnderline')"><UnderlineIcon class="h-4 w-4" /></button>
+        <button type="button" :title="$t('Commons.text.strikethrough')" :aria-label="$t('Commons.text.strikethrough')" :class="['toolbar-btn', rangeStyle.strikeout && 'toolbar-btn--active']" @click="cmd('executeStrikeout')"><Strikethrough class="h-4 w-4" /></button>
         <button type="button" title="Superscript" :class="['toolbar-btn', rangeStyle.superscript && 'toolbar-btn--active']" @click="cmd('executeSuperscript')"><Superscript class="h-4 w-4" /></button>
         <button type="button" title="Subscript" :class="['toolbar-btn', rangeStyle.subscript && 'toolbar-btn--active']" @click="cmd('executeSubscript')"><SubscriptIcon class="h-4 w-4" /></button>
       </div>
@@ -30,7 +30,7 @@
         <select class="toolbar-select" :value="rangeStyle.font || 'Arial'" @change="(e) => cmd('executeFont', (e.target as HTMLSelectElement).value)" title="Font family">
           <option v-for="f in FONTS" :key="f" :value="f">{{ f }}</option>
         </select>
-        <select class="toolbar-select w-16" :value="rangeStyle.size ?? 16" @change="(e) => cmd('executeSize', Number((e.target as HTMLSelectElement).value))" title="Font size">
+        <select class="toolbar-select w-16" :value="rangeStyle.size ?? 16" @change="(e) => cmd('executeSize', Number((e.target as HTMLSelectElement).value))" :title="$t('Commons.label.font_size')" :aria-label="$t('Commons.label.font_size')">
           <option v-for="s in FONT_SIZES" :key="s" :value="s">{{ s }}</option>
         </select>
         <button type="button" title="Increase font size" class="toolbar-btn" @click="cmd('executeSizeAdd')"><span class="text-xs font-bold">A+</span></button>
@@ -41,7 +41,7 @@
 
       <!-- Color -->
       <div class="flex items-center gap-0.5">
-        <label class="toolbar-color-btn" title="Text color">
+        <label class="toolbar-color-btn" :title="$t('Avnac.text_color')" :aria-label="$t('Avnac.text_color')">
           <span class="color-bar" :style="{ background: textColor }" />
           <Type class="h-3.5 w-3.5" />
           <input type="color" class="sr-only" :value="textColor" @input="(e) => applyTextColor((e.target as HTMLInputElement).value)" />
@@ -57,17 +57,17 @@
 
       <!-- Alignment -->
       <div class="flex items-center gap-0.5">
-        <button type="button" title="Align left" :class="['toolbar-btn', (rangeStyle.rowFlex === 'left' || !rangeStyle.rowFlex) && 'toolbar-btn--active']" @click="cmd('executeRowFlex', 'left')"><AlignLeft class="h-4 w-4" /></button>
-        <button type="button" title="Align center" :class="['toolbar-btn', rangeStyle.rowFlex === 'center' && 'toolbar-btn--active']" @click="cmd('executeRowFlex', 'center')"><AlignCenter class="h-4 w-4" /></button>
-        <button type="button" title="Align right" :class="['toolbar-btn', rangeStyle.rowFlex === 'right' && 'toolbar-btn--active']" @click="cmd('executeRowFlex', 'right')"><AlignRight class="h-4 w-4" /></button>
-        <button type="button" title="Justify" :class="['toolbar-btn', rangeStyle.rowFlex === 'between' && 'toolbar-btn--active']" @click="cmd('executeRowFlex', 'between')"><AlignJustify class="h-4 w-4" /></button>
+        <button type="button" :title="$t('Avnac.align_left')" :aria-label="$t('Avnac.align_left')" :class="['toolbar-btn', (rangeStyle.rowFlex === 'left' || !rangeStyle.rowFlex) && 'toolbar-btn--active']" @click="cmd('executeRowFlex', 'left')"><AlignLeft class="h-4 w-4" /></button>
+        <button type="button" :title="$t('Avnac.align_center')" :aria-label="$t('Avnac.align_center')" :class="['toolbar-btn', rangeStyle.rowFlex === 'center' && 'toolbar-btn--active']" @click="cmd('executeRowFlex', 'center')"><AlignCenter class="h-4 w-4" /></button>
+        <button type="button" :title="$t('Avnac.align_right')" :aria-label="$t('Avnac.align_right')" :class="['toolbar-btn', rangeStyle.rowFlex === 'right' && 'toolbar-btn--active']" @click="cmd('executeRowFlex', 'right')"><AlignRight class="h-4 w-4" /></button>
+        <button type="button" :title="$t('Avnac.align_justify')" :aria-label="$t('Avnac.align_justify')" :class="['toolbar-btn', rangeStyle.rowFlex === 'between' && 'toolbar-btn--active']" @click="cmd('executeRowFlex', 'between')"><AlignJustify class="h-4 w-4" /></button>
       </div>
 
       <span class="toolbar-divider" />
 
       <!-- Title levels -->
       <div class="flex items-center gap-0.5">
-        <select class="toolbar-select w-28" :value="titleLevel" @change="(e) => applyTitle((e.target as HTMLSelectElement).value)" title="Heading level">
+        <select class="toolbar-select w-28" :value="titleLevel" @change="(e) => applyTitle((e.target as HTMLSelectElement).value)" :title="$t('Commons.label.heading_level')" :aria-label="$t('Commons.label.heading_level')">
           <option value="">Paragraph</option>
           <option value="first">Heading 1</option>
           <option value="second">Heading 2</option>
@@ -80,7 +80,7 @@
 
       <!-- Lists -->
       <div class="flex items-center gap-0.5">
-        <button type="button" title="Bullet list" class="toolbar-btn" @click="cmd('executeList', 'ul')"><List class="h-4 w-4" /></button>
+        <button type="button" :title="$t('Avnac.app_bullets')" :aria-label="$t('Avnac.app_bullets')" class="toolbar-btn" @click="cmd('executeList', 'ul')"><List class="h-4 w-4" /></button>
         <button type="button" title="Ordered list" class="toolbar-btn" @click="cmd('executeList', 'ol')"><ListOrdered class="h-4 w-4" /></button>
       </div>
 
@@ -88,8 +88,8 @@
 
       <!-- Insert -->
       <div class="flex items-center gap-0.5">
-        <button type="button" title="Insert table" class="toolbar-btn" @click="insertTable"><TableIcon class="h-4 w-4" /></button>
-        <button type="button" title="Insert image" class="toolbar-btn" @click="insertImage"><ImageIcon class="h-4 w-4" /></button>
+        <button type="button" :title="$t('Commons.heading.insert_table')" :aria-label="$t('Commons.heading.insert_table')" class="toolbar-btn" @click="insertTable"><TableIcon class="h-4 w-4" /></button>
+        <button type="button" :title="$t('Commons.heading.insert_image')" :aria-label="$t('Commons.heading.insert_image')" class="toolbar-btn" @click="insertImage"><ImageIcon class="h-4 w-4" /></button>
         <button type="button" title="Insert hyperlink" class="toolbar-btn" @click="insertLink"><Link2 class="h-4 w-4" /></button>
         <button type="button" title="Insert page break" class="toolbar-btn" @click="cmd('executePageBreak')"><Scissors class="h-4 w-4" /></button>
         <button type="button" title="Insert separator" class="toolbar-btn" @click="cmd('executeSeparator')"><Minus class="h-4 w-4" /></button>
@@ -108,7 +108,7 @@
       <div class="flex items-center gap-0.5">
         <button type="button" title="Open print dialog to save as PDF" class="toolbar-btn" @click="emit('export', 'pdf')"><FileDown class="h-4 w-4" /></button>
         <button type="button" title="Export Word" class="toolbar-btn" @click="emit('export', 'docx')"><FileText class="h-4 w-4" /></button>
-        <button type="button" title="Print" class="toolbar-btn" @click="emit('print')"><Printer class="h-4 w-4" /></button>
+        <button type="button" :title="$t('Commons.text.print')" :aria-label="$t('Commons.text.print')" class="toolbar-btn" @click="emit('print')"><Printer class="h-4 w-4" /></button>
       </div>
 
       <span class="toolbar-divider" />
@@ -164,8 +164,8 @@
           @keydown.enter="applyLink"
         />
         <div class="flex gap-2 justify-end">
-          <button class="px-3 py-1.5 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg" @click="showLinkDialog = false">Cancel</button>
-          <button class="px-4 py-1.5 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700" @click="applyLink">Insert</button>
+          <button class="px-3 py-1.5 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg" @click="showLinkDialog = false">{{ $t('Commons.button.cancel') }}</button>
+          <button class="px-4 py-1.5 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700" @click="applyLink">{{ $t('Commons.button.insert') }}</button>
         </div>
       </div>
     </div>
@@ -182,6 +182,7 @@ import {
   MessageSquare, Type, Highlighter, Ruler,
 } from 'lucide-vue-next';
 import type { CanvasRangeStyle } from '@/composables/useCanvasDocsEditor';
+import { useTranslation } from '@/composables/useTranslation';
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -189,6 +190,8 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
+
+const { t: $t } = useTranslation();
 
 const props = defineProps<{
   editorInstance: any;

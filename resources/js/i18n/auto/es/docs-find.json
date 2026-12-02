@@ -1,0 +1,16 @@
+{
+  "DocsFind": {
+    "find": "Buscar…",
+    "find_document": "Buscar en el documento…",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "replace_with": "Reemplazar por…",
+    "replace": "Reemplazar",
+    "replace_all": "Reemplazar todo",
+    "close_escape": "Cerrar (Esc)",
+    "previous_shift_enter": "Anterior (Mayús+Intro)",
+    "next_enter": "Siguiente (Intro)",
+    "match_case": "Distinguir mayúsculas y minúsculas",
+    "toggle_replace": "Mostrar u ocultar reemplazo"
+  }
+}
