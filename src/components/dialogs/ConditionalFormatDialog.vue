@@ -2,13 +2,13 @@
   <Dialog v-model:open="isOpenModel">
     <DialogContent class="max-w-lg">
       <DialogHeader>
-        <DialogTitle>Conditional Formatting</DialogTitle>
+        <DialogTitle>{{ $t('SheetControlsExtra.conditional_formatting') }}</DialogTitle>
       </DialogHeader>
 
       <div class="space-y-4 py-4">
         <!-- Format Type -->
         <div class="space-y-2">
-          <Label>Format Type</Label>
+          <Label>{{ $t('SheetControlsExtra.format_type') }}</Label>
           <div class="grid grid-cols-4 gap-2">
             <button
               v-for="type in formatTypes"
@@ -31,7 +31,7 @@
         <div v-if="conditionalFormatType === 'colorScale'" class="space-y-4">
           <div class="grid grid-cols-3 gap-4">
             <div class="space-y-2">
-              <Label>Minimum Color</Label>
+              <Label>{{ $t('SheetControlsExtra.min_color') }}</Label>
               <div class="flex items-center gap-2">
                 <input
                   type="color"
@@ -45,7 +45,7 @@
               </div>
             </div>
             <div class="space-y-2">
-              <Label>Midpoint Color</Label>
+              <Label>{{ $t('SheetControlsExtra.mid_color') }}</Label>
               <div class="flex items-center gap-2">
                 <input
                   type="color"
@@ -59,7 +59,7 @@
               </div>
             </div>
             <div class="space-y-2">
-              <Label>Maximum Color</Label>
+              <Label>{{ $t('SheetControlsExtra.max_color') }}</Label>
               <div class="flex items-center gap-2">
                 <input
                   type="color"
@@ -94,7 +94,7 @@
         <!-- Data Bar Options -->
         <div v-if="conditionalFormatType === 'dataBar'" class="space-y-4">
           <div class="space-y-2">
-            <Label>Bar Color</Label>
+            <Label>{{ $t('SheetControlsExtra.bar_color') }}</Label>
             <div class="flex items-center gap-2">
               <input
                 type="color"
@@ -119,7 +119,7 @@
         <!-- Icon Set Options -->
         <div v-if="conditionalFormatType === 'iconSet'" class="space-y-4">
           <div class="space-y-2">
-            <Label>Icon Style</Label>
+            <Label>{{ $t('SheetControlsExtra.icon_style') }}</Label>
             <Select v-model="conditionalFormatRule.iconSet.style">
               <SelectTrigger>
                 <SelectValue placeholder="Select icon style" />
@@ -140,7 +140,7 @@
               v-model:checked="conditionalFormatRule.iconSet.reverse"
               id="reverse-icons"
             />
-            <Label for="reverse-icons" class="text-sm">Reverse icon order</Label>
+            <Label for="reverse-icons" class="text-sm">{{ $t('SheetControlsExtra.reverse_icons') }}</Label>
           </label>
           <label class="flex items-center gap-2">
             <Checkbox
@@ -154,7 +154,7 @@
         <!-- Formula Options -->
         <div v-if="conditionalFormatType === 'formula'" class="space-y-4">
           <div class="space-y-2">
-            <Label for="formula-input">Formula</Label>
+            <Label for="formula-input">{{ $t('SheetControlsExtra.formula') }}</Label>
             <Input
               id="formula-input"
               v-model="conditionalFormatRule.formula.formula"
@@ -182,7 +182,7 @@
 
         <!-- Preview -->
         <div class="space-y-2">
-          <Label>Preview</Label>
+          <Label>{{ $t('Commons.button.preview') }}</Label>
           <div class="flex gap-2">
             <div
               v-if="conditionalFormatType === 'colorScale'"
@@ -222,7 +222,7 @@
 
       <DialogFooter>
         <Button variant="outline" @click="closeDialog">
-          Cancel
+          {{ $t('Commons.button.cancel') }}
         </Button>
         <Button @click="applyConditionalFormat">
           Apply Format

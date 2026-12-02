@@ -1,0 +1,14 @@
+{
+  "ChartDialogExtra": {
+    "create": "Diagramm erstellen",
+    "update": "Diagramm aktualisieren",
+    "range": "Datenbereich",
+    "range_hint": "Bereich auswählen oder eingeben, zum Beispiel A1:C10.",
+    "title": "Diagrammtitel",
+    "title_placeholder": "Diagrammtitel eingeben",
+    "x_axis": "Beschriftung der X-Achse",
+    "y_axis": "Beschriftung der Y-Achse",
+    "options": "Diagrammoptionen",
+    "show_grid": "Raster anzeigen"
+  }
+}

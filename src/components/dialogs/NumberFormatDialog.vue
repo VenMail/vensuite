@@ -14,22 +14,22 @@
               <SelectValue placeholder="Select format category" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="general">General</SelectItem>
-              <SelectItem value="number">Number</SelectItem>
-              <SelectItem value="currency">Currency</SelectItem>
-              <SelectItem value="accounting">Accounting</SelectItem>
-              <SelectItem value="percentage">Percentage</SelectItem>
-              <SelectItem value="fraction">Fraction</SelectItem>
-              <SelectItem value="scientific">Scientific</SelectItem>
-              <SelectItem value="text">Text</SelectItem>
-              <SelectItem value="custom">Custom</SelectItem>
+              <SelectItem value="general">{{ $t('SheetControlsExtra.general') }}</SelectItem>
+              <SelectItem value="number">{{ $t('FormQuestionPicker.number') }}</SelectItem>
+              <SelectItem value="currency">{{ $t('SheetControlsExtra.currency') }}</SelectItem>
+              <SelectItem value="accounting">{{ $t('SheetControlsExtra.accounting') }}</SelectItem>
+              <SelectItem value="percentage">{{ $t('SheetControlsExtra.percentage') }}</SelectItem>
+              <SelectItem value="fraction">{{ $t('SheetControlsExtra.fraction') }}</SelectItem>
+              <SelectItem value="scientific">{{ $t('SheetControlsExtra.scientific') }}</SelectItem>
+              <SelectItem value="text">{{ $t('Commons.text.text') }}</SelectItem>
+              <SelectItem value="custom">{{ $t('FormWebhookExtra.custom') }}</SelectItem>
             </SelectContent>
           </Select>
         </div>
 
         <!-- Decimal Places (for numeric formats) -->
         <div v-if="showDecimalPlaces" class="space-y-2">
-          <Label for="decimal-places">Decimal places</Label>
+          <Label for="decimal-places">{{ $t('SheetControlsExtra.decimal_places') }}</Label>
           <Input
             id="decimal-places"
             v-model.number="numberFormatDecimals"
@@ -42,7 +42,7 @@
 
         <!-- Symbol (for currency/accounting) -->
         <div v-if="showSymbol" class="space-y-2">
-          <Label for="currency-symbol">Symbol</Label>
+          <Label for="currency-symbol">{{ $t('SheetControlsExtra.currency_symbol') }}</Label>
           <Select v-model="numberFormatSymbol">
             <SelectTrigger id="currency-symbol">
               <SelectValue placeholder="Select symbol" />
@@ -60,7 +60,7 @@
 
         <!-- Custom Format Code -->
         <div v-if="numberFormatType === 'custom'" class="space-y-2">
-          <Label for="custom-format">Custom format code</Label>
+          <Label for="custom-format">{{ $t('SheetControlsExtra.custom_format') }}</Label>
           <Input
             id="custom-format"
             v-model="numberFormatCustomCode"
@@ -73,7 +73,7 @@
 
         <!-- Format Examples -->
         <div class="space-y-2">
-          <Label>Preview</Label>
+          <Label>{{ $t('Commons.button.preview') }}</Label>
           <div class="border border-gray-300 dark:border-gray-600 rounded p-3 bg-gray-50 dark:bg-gray-800">
             <div class="space-y-1">
               <div class="flex justify-between">
@@ -100,7 +100,7 @@
 
       <DialogFooter>
         <Button variant="outline" @click="closeDialog">
-          Cancel
+          {{ $t('Commons.button.cancel') }}
         </Button>
         <Button @click="applyNumberFormat">
           Apply Format

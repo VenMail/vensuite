@@ -1,0 +1,14 @@
+{
+  "ChartDialogExtra": {
+    "create": "Créer un graphique",
+    "update": "Mettre à jour le graphique",
+    "range": "Plage de données",
+    "range_hint": "Sélectionnez ou saisissez une plage, par exemple A1:C10.",
+    "title": "Titre du graphique",
+    "title_placeholder": "Saisir le titre du graphique",
+    "x_axis": "Libellé de l’axe X",
+    "y_axis": "Libellé de l’axe Y",
+    "options": "Options du graphique",
+    "show_grid": "Afficher la grille"
+  }
+}

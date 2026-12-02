@@ -1,0 +1,14 @@
+{
+  "ChartDialogExtra": {
+    "create": "Criar gráfico",
+    "update": "Atualizar gráfico",
+    "range": "Intervalo de dados",
+    "range_hint": "Selecione ou informe um intervalo, por exemplo A1:C10.",
+    "title": "Título do gráfico",
+    "title_placeholder": "Digite o título do gráfico",
+    "x_axis": "Rótulo do eixo X",
+    "y_axis": "Rótulo do eixo Y",
+    "options": "Opções do gráfico",
+    "show_grid": "Mostrar grade"
+  }
+}

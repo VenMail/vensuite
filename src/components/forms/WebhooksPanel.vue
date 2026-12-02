@@ -17,7 +17,7 @@
     </header>
 
     <div class="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm">
-      <table class="w-full text-sm" aria-label="Configured webhooks">
+      <table class="w-full text-sm" :aria-label="$t('FormWebhookExtra.configured')">
         <thead class="text-left text-gray-500 dark:text-gray-400 uppercase text-xs">
           <tr>
             <th class="px-4 py-3 w-36">{{$t('Commons.button.type')}}</th>
@@ -31,7 +31,7 @@
             <td class="px-4 py-3">
               <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-200 text-xs font-medium">
                 <Zap class="w-3 h-3" />
-                {{ hook.events?.[0] || 'custom' }}
+                {{ hook.events?.[0] || $t('FormWebhookExtra.custom') }}
               </span>
             </td>
             <td class="px-4 py-3">
@@ -48,7 +48,7 @@
                   : 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300'"
               >
                 <Signal class="w-3 h-3" />
-                {{ hook.status || 'active' }}
+                {{ hook.status === 'disabled' ? $t('FormWebhookExtra.disabled') : (!hook.status || hook.status === 'active' ? $t('FormWebhookExtra.active') : hook.status) }}
               </span>
             </td>
             <td class="px-4 py-3">
@@ -58,7 +58,7 @@
                   class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800"
                   :disabled="testState.loadingId === hook.id"
                   @click="sendSample(hook.url, hook.events?.[0] || 'form.completed', hook.id)"
-                  title="Send sample"
+                  :title="$t('FormWebhookExtra.send')" :aria-label="$t('FormWebhookExtra.send')"
                 >
                   <Send class="w-4 h-4" />
                 </button>
@@ -67,7 +67,7 @@
                   class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-red-500 text-red-600 hover:bg-red-50 disabled:opacity-50 disabled:cursor-not-allowed dark:border-red-500 dark:text-red-300 dark:hover:bg-red-900/20"
                   :disabled="deletingId === hook.id"
                   @click="remove(hook.id)"
-                  title="Remove"
+                  :title="$t('FormWebhookExtra.remove')" :aria-label="$t('FormWebhookExtra.remove')"
                 >
                   <Trash2 class="w-4 h-4" />
                 </button>
@@ -97,7 +97,7 @@
             type="button"
             class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-blue-500 text-blue-600 hover:bg-blue-50 dark:border-blue-400 dark:text-blue-300 dark:hover:bg-blue-900/20"
             @click="toggleComposer"
-            title="Add webhook"
+            :title="$t('FormWebhookExtra.add')" :aria-label="$t('FormWebhookExtra.add')"
           >
             <Plus class="w-4 h-4" />
           </button>
@@ -134,7 +134,7 @@
                 class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800"
                 :disabled="!composer.url"
                 @click="sendSample(composer.url, composer.event)"
-                title="Send sample"
+                :title="$t('FormWebhookExtra.send')" :aria-label="$t('FormWebhookExtra.send')"
               >
                 <Send class="w-4 h-4" />
               </button>
@@ -142,7 +142,7 @@
                 type="submit"
                 class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary-600 text-white hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
                 :disabled="isCreating || !composer.url"
-                title="Create webhook"
+                :title="$t('FormWebhookExtra.create')" :aria-label="$t('FormWebhookExtra.create')"
               >
                 <Check class="w-4 h-4" />
               </button>
@@ -150,7 +150,7 @@
                 type="button"
                 class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
                 @click="resetComposer"
-                title="Cancel"
+                :title="$t('FormWebhookExtra.cancel')" :aria-label="$t('FormWebhookExtra.cancel')"
               >
                 <X class="w-4 h-4" />
               </button>
@@ -167,7 +167,8 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue';
+import { computed, onMounted, reactive, ref } from 'vue';
+import { t } from '@/i18n';
 import { useAuthStore } from '@/store/auth';
 import { createWebhook, deleteWebhook, listWebhooks, sendWebhookSample } from '@/services/forms';
 import type { FormWebhook } from '@/types';
@@ -183,16 +184,16 @@ const loadError = ref<string | null>(null);
 const items = ref<FormWebhook[]>([]);
 const deletingId = ref<number | null>(null);
 
-const eventOptions = [
-  { value: 'form.completed', label: 'Form completed' },
-  { value: 'payment.succeeded', label: 'Payment succeeded' },
-  { value: 'payment.failed', label: 'Payment failed' },
-  { value: 'charge.refunded', label: 'Charge refunded' },
-];
+const eventOptions = computed(() => [
+  { value: 'form.completed', label: t('FormWebhookExtra.completed') },
+  { value: 'payment.succeeded', label: t('FormWebhookExtra.success') },
+  { value: 'payment.failed', label: t('FormWebhookExtra.failed') },
+  { value: 'charge.refunded', label: t('FormWebhookExtra.refunded') },
+]);
 
 const composer = reactive({
   open: false,
-  event: eventOptions[0]?.value ?? 'form.completed',
+  event: eventOptions.value[0]?.value ?? 'form.completed',
   url: '',
 });
 
@@ -218,7 +219,7 @@ const toggleComposer = () => {
 
 const resetComposer = () => {
   composer.url = '';
-  composer.event = eventOptions[0]?.value ?? 'form.completed';
+  composer.event = eventOptions.value[0]?.value ?? 'form.completed';
   composer.open = false;
 };
 
@@ -232,7 +233,7 @@ const load = async () => {
       auth: token ? { token } : undefined,
     });
   } catch (e: any) {
-    loadError.value = e?.data?.message ?? e?.message ?? 'Failed to load webhooks';
+    loadError.value = e?.data?.message ?? e?.message ?? t('FormWebhookExtra.load_failed');
   } finally {
     isLoading.value = false;
   }
@@ -289,10 +290,10 @@ const sendSample = async (url: string, event: string, id: number | null = null) 
     await sendWebhookSample(props.formId, { url, event }, {
       auth: token ? { token } : undefined,
     });
-    testState.message = 'Sample event sent successfully.';
+    testState.message = t('FormWebhookExtra.sample_sent');
   } catch (error: any) {
     testState.error = true;
-    testState.message = error?.data?.message ?? 'Failed to send sample.';
+    testState.message = error?.data?.message ?? t('FormWebhookExtra.sample_failed');
   } finally {
     testState.loadingId = null;
     if (!id) {

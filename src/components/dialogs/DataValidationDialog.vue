@@ -2,42 +2,42 @@
   <Dialog v-model:open="isOpenModel">
     <DialogContent class="max-w-md">
       <DialogHeader>
-        <DialogTitle>Data Validation</DialogTitle>
+        <DialogTitle>{{ $t('SheetControlsExtra.data_validation') }}</DialogTitle>
       </DialogHeader>
 
       <div class="space-y-4 py-4">
         <!-- Validation Type -->
         <div class="space-y-2">
-          <Label for="validation-type">Validation Type</Label>
+          <Label for="validation-type">{{ $t('SheetControlsExtra.validation_type') }}</Label>
           <Select v-model="validationType" @update:model-value="resetValidationValues">
             <SelectTrigger id="validation-type">
               <SelectValue placeholder="Select validation type" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="list">List of values</SelectItem>
-              <SelectItem value="whole">Whole number</SelectItem>
-              <SelectItem value="decimal">Decimal</SelectItem>
-              <SelectItem value="date">Date</SelectItem>
-              <SelectItem value="textLength">Text length</SelectItem>
-              <SelectItem value="custom">Custom formula</SelectItem>
+              <SelectItem value="whole">{{ $t('SheetControlsExtra.whole_number') }}</SelectItem>
+              <SelectItem value="decimal">{{ $t('SheetControlsExtra.decimal') }}</SelectItem>
+              <SelectItem value="date">{{ $t('Commons.button.date') }}</SelectItem>
+              <SelectItem value="textLength">{{ $t('SheetControlsExtra.text_length') }}</SelectItem>
+              <SelectItem value="custom">{{ $t('SheetControlsExtra.custom_formula') }}</SelectItem>
             </SelectContent>
           </Select>
         </div>
 
         <!-- Operator (for numeric/date validations) -->
         <div v-if="showOperator" class="space-y-2">
-          <Label for="validation-operator">Operator</Label>
+          <Label for="validation-operator">{{ $t('SheetControlsExtra.operator') }}</Label>
           <Select v-model="validationOperator">
             <SelectTrigger id="validation-operator">
               <SelectValue placeholder="Select operator" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="between">Between</SelectItem>
-              <SelectItem value="notBetween">Not between</SelectItem>
-              <SelectItem value="equal">Equal to</SelectItem>
-              <SelectItem value="notEqual">Not equal to</SelectItem>
-              <SelectItem value="greaterThan">Greater than</SelectItem>
-              <SelectItem value="lessThan">Less than</SelectItem>
+              <SelectItem value="between">{{ $t('SheetControlsExtra.between') }}</SelectItem>
+              <SelectItem value="notBetween">{{ $t('SheetControlsExtra.not_between') }}</SelectItem>
+              <SelectItem value="equal">{{ $t('SheetControlsExtra.equal') }}</SelectItem>
+              <SelectItem value="notEqual">{{ $t('SheetControlsExtra.not_equal') }}</SelectItem>
+              <SelectItem value="greaterThan">{{ $t('SheetControlsExtra.greater_than') }}</SelectItem>
+              <SelectItem value="lessThan">{{ $t('SheetControlsExtra.less_than') }}</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -48,13 +48,13 @@
             List of values (comma-separated)
           </Label>
           <Label v-else-if="validationType === 'custom'" for="validation-formula">
-            Custom formula
+            {{ $t('SheetControlsExtra.custom_formula') }}
           </Label>
           <Label v-else-if="showOperator && validationOperator === 'between'" for="validation-value1">
             Minimum value
           </Label>
           <Label v-else-if="showOperator" for="validation-value1">
-            Value
+            {{ $t('Avnac.value') }}
           </Label>
 
           <Input
@@ -132,7 +132,7 @@
 
       <DialogFooter>
         <Button variant="outline" @click="closeDialog">
-          Cancel
+          {{ $t('Commons.button.cancel') }}
         </Button>
         <Button @click="applyValidation" :disabled="!isValidConfig">
           Apply Validation

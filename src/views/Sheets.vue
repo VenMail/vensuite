@@ -28,8 +28,8 @@
           <div
             class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-200"
           >
-            <span>{{ sortedSpreadsheets.length }} items</span>
-            <span v-if="selectedFiles.size > 0">&middot; {{ selectedFiles.size }} selected</span>
+            <span>{{ $t('WorkspaceExtra.item_count', { count: sortedSpreadsheets.length }) }}</span>
+            <span v-if="selectedFiles.size > 0">&middot; {{ $t('WorkspaceExtra.selected_count', { count: selectedFiles.size }) }}</span>
           </div>
         </template>
 
@@ -42,7 +42,7 @@
                   class="border-gray-300 dark:border-gray-600 dark:text-gray-100"
                 >
                   <ArrowUpDown class="h-4 w-4 mr-2" />
-                  Sort: {{ sortLabel }}
+                  {{ $t('FormWebhookExtra.sort') }}: {{ sortLabel }}
                   <ChevronDown class="h-4 w-4 ml-2" />
                 </Button>
               </DropdownMenuTrigger>
@@ -88,6 +88,7 @@
                 variant="ghost"
                 size="sm"
                 :class="option.active ? 'bg-white dark:bg-gray-700 shadow-sm' : ''"
+                :aria-label="option.label" :title="option.label"
                 @click="handleViewChange(option.value)"
               >
                 <component v-if="option.icon" :is="option.icon" class="h-4 w-4" />
@@ -104,8 +105,8 @@
                 variant="ghost"
                 size="icon"
                 :class="actionIconClass"
-                title="Create spreadsheet"
-                aria-label="Create spreadsheet"
+                :title="$t('Views.Sheets.heading.create_new_spreadsheet')"
+                :aria-label="$t('Views.Sheets.heading.create_new_spreadsheet')"
               >
                 <Plus class="h-5 w-5 text-primary-600" />
               </Button>
@@ -331,6 +332,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, watch } from "vue";
+import { t } from "@/i18n";
 import { useRouter } from "vue-router";
 import { useExplorerNavigation } from "@/composables/useExplorerNavigation";
 import axios from "axios";
@@ -623,28 +625,28 @@ const sortedSpreadsheetFiles = computed(() => {
 
 const sortedSpreadsheets = computed(() => [...folderItems.value, ...sortedSpreadsheetFiles.value]);
 
-const sortOptions: SortOption[] = [
-  { value: "name", label: "Name" },
-  { value: "date", label: "Date" },
-];
+const sortOptions = computed<SortOption[]>(() => [
+  { value: "name", label: t("Commons.button.name") },
+  { value: "date", label: t("Commons.button.date") },
+]);
 
-const sortLabel = computed(() => (sortBy.value === "date" ? "Date" : "Name"));
+const sortLabel = computed(() => (sortBy.value === "date" ? t("Commons.button.date") : t("Commons.button.name")));
 
 const filterOptions = computed<FilterOption[]>(() => [
-  { key: "all", label: "All", value: "all", icon: TableIcon, active: currentFilter.value === "all" },
-  { key: "financial", label: "Financial", value: "financial", icon: FileSpreadsheet, active: currentFilter.value === "financial" },
-  { key: "project", label: "Project", value: "project", icon: FileSpreadsheet, active: currentFilter.value === "project" },
-  { key: "other", label: "Other", value: "other", icon: TableIcon, active: currentFilter.value === "other" },
+  { key: "all", label: t("Commons.heading.all"), value: "all", icon: TableIcon, active: currentFilter.value === "all" },
+  { key: "financial", label: t("FormWebhookExtra.financial"), value: "financial", icon: FileSpreadsheet, active: currentFilter.value === "financial" },
+  { key: "project", label: t("FormWebhookExtra.project"), value: "project", icon: FileSpreadsheet, active: currentFilter.value === "project" },
+  { key: "other", label: t("Commons.text.other"), value: "other", icon: TableIcon, active: currentFilter.value === "other" },
 ]);
 
 const activeFilterLabel = computed(() => {
-  return filterOptions.value.find((option) => option.value === currentFilter.value)?.label || "All";
+  return filterOptions.value.find((option) => option.value === currentFilter.value)?.label || t("Commons.heading.all");
 });
 
 const viewControls = computed<ViewModeOption[]>(() => [
-  { value: "grid", icon: Grid, label: "Grid", active: viewMode.value === "grid" },
-  { value: "list", icon: List, label: "List", active: viewMode.value === "list" },
-  { value: "thumbnail", icon: LayoutGrid, label: "Thumbnail", active: viewMode.value === "thumbnail" },
+  { value: "grid", icon: Grid, label: t("FormWebhookExtra.grid"), active: viewMode.value === "grid" },
+  { value: "list", icon: List, label: t("FormWebhookExtra.list"), active: viewMode.value === "list" },
+  { value: "thumbnail", icon: LayoutGrid, label: t("WorkspaceExtra.thumbnail"), active: viewMode.value === "thumbnail" },
 ]);
 
 const actionIconClass = computed(

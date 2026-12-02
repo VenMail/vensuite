@@ -1,0 +1,26 @@
+{
+  "FormWebhookExtra": {
+    "configured": "Mga naka-configure na webhook",
+    "send": "Magpadala ng halimbawa",
+    "remove": "Alisin",
+    "add": "Magdagdag ng webhook",
+    "create": "Gumawa ng webhook",
+    "cancel": "Kanselahin",
+    "completed": "Nakumpleto ang form",
+    "success": "Nagtagumpay ang bayad",
+    "failed": "Nabigo ang bayad",
+    "refunded": "Na-refund ang singil",
+    "custom": "Pasadya",
+    "active": "Aktibo",
+    "disabled": "Naka-disable",
+    "load_failed": "Hindi ma-load ang mga webhook",
+    "sample_sent": "Naipadala ang halimbawang event.",
+    "sample_failed": "Hindi maipadala ang halimbawa.",
+    "search": "Maghanap ng mga block…",
+    "sort": "Ayusin",
+    "financial": "Pinansyal",
+    "project": "Proyekto",
+    "grid": "Grid",
+    "list": "Listahan"
+  }
+}

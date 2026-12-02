@@ -1,0 +1,26 @@
+{
+  "FormWebhookExtra": {
+    "configured": "Webhook yang dikonfigurasi",
+    "send": "Hantar contoh",
+    "remove": "Buang",
+    "add": "Tambah webhook",
+    "create": "Cipta webhook",
+    "cancel": "Batal",
+    "completed": "Borang selesai",
+    "success": "Pembayaran berjaya",
+    "failed": "Pembayaran gagal",
+    "refunded": "Caj dipulangkan",
+    "custom": "Tersuai",
+    "active": "Aktif",
+    "disabled": "Dilumpuhkan",
+    "load_failed": "Gagal memuatkan webhook",
+    "sample_sent": "Acara contoh berjaya dihantar.",
+    "sample_failed": "Gagal menghantar contoh.",
+    "search": "Cari blok…",
+    "sort": "Susun",
+    "financial": "Kewangan",
+    "project": "Projek",
+    "grid": "Grid",
+    "list": "Senarai"
+  }
+}

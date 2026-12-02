@@ -839,7 +839,7 @@ onUnmounted(() => {
                         : '',
                     ]"
                     @click="viewMode = 'grid'"
-                    title="Grid View"
+                    :title="$t('FormWebhookExtra.grid')" :aria-label="$t('FormWebhookExtra.grid')"
                   >
                     <Grid class="h-4 w-4" />
                   </Button>
@@ -855,7 +855,7 @@ onUnmounted(() => {
                         : '',
                     ]"
                     @click="viewMode = 'list'"
-                    title="List View"
+                    :title="$t('FormWebhookExtra.list')" :aria-label="$t('FormWebhookExtra.list')"
                   >
                     <List class="h-4 w-4" />
                   </Button>
@@ -871,7 +871,7 @@ onUnmounted(() => {
                         : '',
                     ]"
                     @click="viewMode = 'thumbnail'"
-                    title="Thumbnail View"
+                    :title="$t('WorkspaceExtra.thumbnail')" :aria-label="$t('WorkspaceExtra.thumbnail')"
                   >
                     <svg
                       class="h-4 w-4"
@@ -1127,7 +1127,7 @@ onUnmounted(() => {
                 <!-- File Info -->
                 <div class="space-y-2 text-xs text-gray-500 dark:text-gray-400">
                   <div class="flex justify-between items-center">
-                    <span>Size:</span>
+                    <span>{{ $t('Commons.button.size') }}:</span>
                     <span class="font-medium">{{ formatFileSize(item.file_size) }}</span>
                   </div>
                   <div class="flex justify-between items-center">
@@ -1226,11 +1226,11 @@ onUnmounted(() => {
 
                 <div class="space-y-1 text-xs text-gray-500 dark:text-gray-400">
                   <div class="flex justify-between">
-                    <span>Source:</span>
+                    <span>{{ $t('Commons.heading.source') }}:</span>
                     <span>{{ item.source || $t('Commons.text.files') }}</span>
                   </div>
                   <div class="flex justify-between">
-                    <span>Size:</span>
+                    <span>{{ $t('Commons.button.size') }}:</span>
                     <span>{{ formatFileSize(item.file_size) }}</span>
                   </div>
                   <div class="flex justify-between">

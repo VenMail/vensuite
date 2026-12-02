@@ -1,0 +1,26 @@
+{
+  "FormWebhookExtra": {
+    "configured": "已配置的 Webhook",
+    "send": "发送示例",
+    "remove": "移除",
+    "add": "添加 Webhook",
+    "create": "创建 Webhook",
+    "cancel": "取消",
+    "completed": "表单已完成",
+    "success": "付款成功",
+    "failed": "付款失败",
+    "refunded": "款项已退款",
+    "custom": "自定义",
+    "active": "启用",
+    "disabled": "已停用",
+    "load_failed": "无法加载 Webhook",
+    "sample_sent": "示例事件已发送。",
+    "sample_failed": "无法发送示例。",
+    "search": "搜索区块…",
+    "sort": "排序",
+    "financial": "财务",
+    "project": "项目",
+    "grid": "网格",
+    "list": "列表"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "ChartDialogExtra": {
+    "create": "创建图表",
+    "update": "更新图表",
+    "range": "数据范围",
+    "range_hint": "选择或输入范围，例如 A1:C10。",
+    "title": "图表标题",
+    "title_placeholder": "输入图表标题",
+    "x_axis": "X 轴标签",
+    "y_axis": "Y 轴标签",
+    "options": "图表选项",
+    "show_grid": "显示网格"
+  }
+}
