@@ -30,7 +30,7 @@
     "none_signed": "No hay documentos firmados.",
     "none_progress": "No hay solicitudes en curso.",
     "sign": "Firmar",
-    "choose_document": "Haz clic para elegir un PDF o DOCX",
+    "choose_document": "Haz clic para elegir un PDF o DOCX, ODT",
     "only_signer": "Serás el único firmante: {email}",
     "self_help": "Después de subirlo, coloca tus campos en el editor y firma directamente.",
     "sending_doc": "Enviando {name}. Los firmantes recibirán una invitación por correo.",
@@ -54,7 +54,7 @@
     "all_signed": "Todos firmaron",
     "declined_count": "Rechazados: {count}",
     "signed_count": "Firmados: {completed}/{total}",
-    "doc_format": "PDF o DOCX",
+    "doc_format": "PDF o DOCX, ODT",
     "name_example": "p. ej., acuerdo de confidencialidad con Acme",
     "note_placeholder": "Añade una nota para los firmantes…",
     "loading_error": "No se pudieron cargar las solicitudes"

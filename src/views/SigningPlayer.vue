@@ -232,9 +232,9 @@ function handleFieldUpdate(fieldId: string, value: string | boolean) {
 <template>
   <div class="signing-player min-h-screen bg-gray-100">
     <!-- Top bar -->
-    <header v-if="!store.isCompleted" class="sticky top-0 z-10 flex items-center justify-between px-4 py-3 bg-white border-b shadow-sm">
-      <div>
-        <h1 class="text-sm font-semibold text-gray-800">
+    <header v-if="!store.isCompleted" class="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3 shadow-sm">
+      <div class="min-w-0 flex-1">
+        <h1 class="truncate text-sm font-semibold text-gray-800">
           {{ store.session?.documentName || t('SigningGuest.sign_document') }}
         </h1>
         <p class="text-xs text-gray-500">
@@ -242,12 +242,12 @@ function handleFieldUpdate(fieldId: string, value: string | boolean) {
         </p>
       </div>
 
-      <div class="flex items-center gap-3">
+      <div class="flex shrink-0 items-center gap-3">
         <!-- Progress -->
         <div class="flex items-center gap-2">
-          <div class="w-24 h-1.5 bg-gray-200 rounded-full overflow-hidden">
+          <div class="hidden h-1.5 w-24 overflow-hidden rounded-full bg-gray-200 sm:block">
             <div
-              class="h-full bg-blue-600 rounded-full transition-all"
+              class="h-full bg-[#cc432a] rounded-full transition-all"
               :style="{ width: `${store.progress * 100}%` }"
             />
           </div>
@@ -257,7 +257,7 @@ function handleFieldUpdate(fieldId: string, value: string | boolean) {
         </div>
 
         <button
-          class="px-4 py-1.5 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+          class="px-4 py-1.5 text-sm bg-[#cc432a] text-white rounded-lg hover:bg-[#b73b25] disabled:opacity-50 disabled:cursor-not-allowed"
           :disabled="!store.canSubmit || store.isSubmitting || isProcessing"
           @click="handleSubmit"
         >
@@ -301,7 +301,7 @@ function handleFieldUpdate(fieldId: string, value: string | boolean) {
           <a
             v-if="store.downloadUrl"
             :href="store.downloadUrl"
-            class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700"
+            class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-[#cc432a] rounded-lg hover:bg-[#b73b25]"
           >
             {{ t('SigningGuest.download_signed') }}
           </a>
@@ -320,7 +320,7 @@ function handleFieldUpdate(fieldId: string, value: string | boolean) {
     </div>
 
     <!-- Document -->
-    <main v-else ref="containerRef" class="max-w-4xl mx-auto p-6 space-y-6">
+    <main v-else ref="containerRef" class="max-w-4xl mx-auto p-3 sm:p-6 space-y-6">
       <div
         v-if="store.submitError"
         role="alert"
@@ -339,19 +339,19 @@ function handleFieldUpdate(fieldId: string, value: string | boolean) {
 
       <div
         v-if="showSavedSignatureBanner && suggestedSignature"
-        class="mx-auto flex max-w-3xl flex-wrap items-center gap-3 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3"
+        class="mx-auto flex max-w-3xl flex-wrap items-center gap-3 rounded-lg border border-[#f1c6bc] bg-[#fff6f3] px-4 py-3"
       >
         <img
           :src="suggestedSignature.dataUrl"
           :alt="t('SigningGuest.remembered_signature')"
           class="h-10 w-24 object-contain"
         />
-        <p class="min-w-0 flex-1 text-sm text-blue-900">
+        <p class="min-w-0 flex-1 text-sm text-[#79301f]">
           {{ t('SigningGuest.use_saved_question', { label: suggestedSignature.label }) }}
         </p>
         <button
           type="button"
-          class="px-4 py-1.5 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+          class="px-4 py-1.5 text-sm bg-[#cc432a] text-white rounded-lg hover:bg-[#b73b25]"
           @click="applyRememberedSignature(suggestedSignature.dataUrl)"
         >
           {{ t('SigningGuest.use_saved') }}
@@ -411,7 +411,7 @@ function handleFieldUpdate(fieldId: string, value: string | boolean) {
       <!-- Bottom submit button (mobile) -->
       <div class="flex justify-center pb-8">
         <button
-          class="px-6 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+          class="px-6 py-2 text-sm bg-[#cc432a] text-white rounded-lg hover:bg-[#b73b25] disabled:opacity-50 disabled:cursor-not-allowed"
           :disabled="!store.canSubmit || store.isSubmitting || isProcessing"
           @click="handleSubmit"
         >

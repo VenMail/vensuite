@@ -30,7 +30,7 @@
     "none_signed": "Keine unterzeichneten Dokumente.",
     "none_progress": "Keine laufenden Anfragen.",
     "sign": "Unterschreiben",
-    "choose_document": "Klicken, um PDF oder DOCX auszuwählen",
+    "choose_document": "Klicken, um PDF oder DOCX, ODT auszuwählen",
     "only_signer": "Sie sind der einzige Unterzeichner: {email}",
     "self_help": "Platzieren Sie nach dem Hochladen Ihre Felder im Editor und unterschreiben Sie direkt.",
     "sending_doc": "{name} wird gesendet. Unterzeichner erhalten eine Einladung per E-Mail.",
@@ -54,7 +54,7 @@
     "all_signed": "Alle haben unterschrieben",
     "declined_count": "Abgelehnt: {count}",
     "signed_count": "Unterschrieben: {completed}/{total}",
-    "doc_format": "PDF oder DOCX",
+    "doc_format": "PDF oder DOCX, ODT",
     "name_example": "z. B. Geheimhaltungsvereinbarung mit Acme",
     "note_placeholder": "Notiz für Unterzeichner hinzufügen…",
     "loading_error": "Unterschriftsanfragen konnten nicht geladen werden"

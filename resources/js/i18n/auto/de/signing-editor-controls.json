@@ -31,6 +31,11 @@
     "detected": "{count} Formularfelder aus dem PDF hinzugefügt.",
     "none_detected": "In diesem PDF wurden keine Formularfelder erkannt.",
     "already_added": "Alle erkannten Formularfelder wurden bereits hinzugefügt.",
-    "image": "Bild"
+    "image": "Bild",
+    "add_signer_action": "Unterzeichner hinzufügen",
+    "editor_tools": "Signaturwerkzeuge",
+    "close_tools": "Werkzeuge schließen",
+    "field_count": "{count} Felder",
+    "field_count_one": "1 Feld"
   }
 }

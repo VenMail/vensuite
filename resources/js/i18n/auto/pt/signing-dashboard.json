@@ -30,7 +30,7 @@
     "none_signed": "Nenhum documento assinado.",
     "none_progress": "Nenhuma solicitação em andamento.",
     "sign": "Assinar",
-    "choose_document": "Clique para selecionar um PDF ou DOCX",
+    "choose_document": "Clique para selecionar um PDF ou DOCX, ODT",
     "only_signer": "Você será o único signatário: {email}",
     "self_help": "Após enviar, posicione seus campos no editor e assine diretamente.",
     "sending_doc": "Enviando {name}. Os signatários receberão um convite por e-mail.",
@@ -54,7 +54,7 @@
     "all_signed": "Todos assinaram",
     "declined_count": "Recusados: {count}",
     "signed_count": "Assinados: {completed}/{total}",
-    "doc_format": "PDF ou DOCX",
+    "doc_format": "PDF ou DOCX, ODT",
     "name_example": "ex.: acordo de confidencialidade com Acme",
     "note_placeholder": "Adicione uma nota para os signatários…",
     "loading_error": "Falha ao carregar solicitações"

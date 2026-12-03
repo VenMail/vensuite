@@ -31,6 +31,11 @@
     "detected": "PDF से {count} फ़ॉर्म फ़ील्ड जोड़े गए।",
     "none_detected": "इस PDF में कोई फ़ॉर्म फ़ील्ड नहीं मिले।",
     "already_added": "पहचाने गए सभी फ़ील्ड पहले ही जोड़ दिए गए हैं।",
-    "image": "छवि"
+    "image": "छवि",
+    "add_signer_action": "हस्ताक्षरकर्ता जोड़ें",
+    "editor_tools": "हस्ताक्षर टूल",
+    "close_tools": "टूल बंद करें",
+    "field_count": "{count} फ़ील्ड",
+    "field_count_one": "1 फ़ील्ड"
   }
 }

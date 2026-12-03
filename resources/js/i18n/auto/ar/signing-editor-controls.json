@@ -31,6 +31,11 @@
     "detected": "تمت إضافة {count} من حقول النموذج من PDF.",
     "none_detected": "لم تُكتشف حقول نموذج في ملف PDF هذا.",
     "already_added": "تمت إضافة جميع الحقول المكتشفة بالفعل.",
-    "image": "صورة"
+    "image": "صورة",
+    "add_signer_action": "إضافة موقّع",
+    "editor_tools": "أدوات التوقيع",
+    "close_tools": "إغلاق الأدوات",
+    "field_count": "{count} حقول",
+    "field_count_one": "حقل واحد"
   }
 }

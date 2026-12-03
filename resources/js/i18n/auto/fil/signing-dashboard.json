@@ -30,7 +30,7 @@
     "none_signed": "Walang pirmadong dokumento.",
     "none_progress": "Walang isinasagawang kahilingan.",
     "sign": "Pirmahan",
-    "choose_document": "I-click para pumili ng PDF o DOCX",
+    "choose_document": "I-click para pumili ng PDF o DOCX, ODT",
     "only_signer": "Ikaw lang ang pipirma: {email}",
     "self_help": "Pagkatapos mag-upload, ilagay ang iyong mga field sa editor at direktang pumirma.",
     "sending_doc": "Ipinapadala ang {name}. Makakatanggap ng email na imbitasyon ang mga pipirma.",
@@ -54,7 +54,7 @@
     "all_signed": "Nakapirma na ang lahat",
     "declined_count": "Tinanggihan: {count}",
     "signed_count": "Napirmahan: {completed}/{total}",
-    "doc_format": "PDF o DOCX",
+    "doc_format": "PDF o DOCX, ODT",
     "name_example": "hal. kasunduan sa pagiging kumpidensyal sa Acme",
     "note_placeholder": "Magdagdag ng tala para sa mga pipirma…",
     "loading_error": "Hindi ma-load ang mga kahilingan"

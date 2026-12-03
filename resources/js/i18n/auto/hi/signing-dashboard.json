@@ -30,7 +30,7 @@
     "none_signed": "कोई हस्ताक्षरित दस्तावेज़ नहीं।",
     "none_progress": "कोई अनुरोध प्रगति पर नहीं है।",
     "sign": "हस्ताक्षर करें",
-    "choose_document": "PDF या DOCX चुनने के लिए क्लिक करें",
+    "choose_document": "PDF या DOCX, ODT चुनने के लिए क्लिक करें",
     "only_signer": "आप अकेले हस्ताक्षरकर्ता होंगे: {email}",
     "self_help": "अपलोड के बाद संपादक में फ़ील्ड रखें, फिर सीधे हस्ताक्षर करें।",
     "sending_doc": "{name} भेजा जा रहा है। हस्ताक्षरकर्ताओं को ईमेल निमंत्रण मिलेगा।",
@@ -54,7 +54,7 @@
     "all_signed": "सभी ने हस्ताक्षर किए",
     "declined_count": "अस्वीकृत: {count}",
     "signed_count": "हस्ताक्षरित: {completed}/{total}",
-    "doc_format": "PDF या DOCX",
+    "doc_format": "PDF या DOCX, ODT",
     "name_example": "जैसे Acme के साथ गोपनीयता समझौता",
     "note_placeholder": "हस्ताक्षरकर्ताओं के लिए नोट जोड़ें…",
     "loading_error": "हस्ताक्षर अनुरोध लोड नहीं हो सके"

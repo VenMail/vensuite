@@ -30,6 +30,7 @@ const containerWidth = ref(700);
 const containerRef = ref<HTMLElement | null>(null);
 const stampInputRef = ref<HTMLInputElement | null>(null);
 const isUploadingStamp = ref(false);
+const mobileToolsOpen = ref(false);
 let resizeObserver: ResizeObserver | null = null;
 
 function isAuthFailure(error: any): boolean {
@@ -155,6 +156,7 @@ function handlePageDrop(e: DragEvent, pageIndex: number) {
 function handleAddFieldFromPalette(type: SigningFieldType) {
   // Add to center of current page
   store.addField(type, store.currentPage, 40, 40);
+  mobileToolsOpen.value = false;
 }
 
 function handleAddImage(assigned: boolean) {
@@ -174,6 +176,7 @@ function handleAddImage(assigned: boolean) {
     y: 40,
     assigned: true,
   });
+  mobileToolsOpen.value = false;
 }
 
 async function handleStampSelected(e: Event) {
@@ -330,24 +333,28 @@ async function handleSave() {
 </script>
 
 <template>
-  <div class="signing-editor h-screen flex flex-col bg-[#f3efe6] text-slate-900">
+  <div class="signing-editor flex h-screen flex-col bg-[#f6f6f4] text-slate-900">
     <!-- Top bar -->
-    <header class="flex items-center justify-between gap-4 border-b border-stone-200 bg-white/90 px-4 py-3 shadow-sm backdrop-blur shrink-0">
+    <header class="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-slate-200 bg-white px-4 py-3 shadow-sm">
       <div class="min-w-0">
         <div class="flex items-center gap-3">
           <h1 class="truncate text-base font-semibold text-slate-900">
           {{ store.documentName || t('SigningEditorControls.prepare') }}
           </h1>
-          <span class="rounded-full bg-stone-100 px-2 py-1 text-xs font-medium text-stone-600">
-            {{ store.fields.length }} field(s)
+          <span class="whitespace-nowrap rounded-full bg-slate-100 px-2 py-1 text-xs font-medium text-slate-600">
+            {{ store.fields.length === 1 ? t('SigningEditorControls.field_count_one') : t('SigningEditorControls.field_count', { count: store.fields.length }) }}
           </span>
         </div>
-        <p class="mt-1 text-xs text-stone-500">
+        <p class="mt-1 hidden text-xs text-slate-500 sm:block">
           {{ t('SigningEditorControls.place_fields') }}
         </p>
       </div>
 
-      <div class="flex items-center gap-3 text-slate-700">
+      <div class="flex w-full flex-wrap items-center gap-2 text-slate-700 sm:w-auto">
+        <button type="button" class="inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-lg border border-[#edb2a5] bg-[#fff6f3] px-3 text-sm font-semibold text-[#a93b27] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#e95437] md:hidden"
+          :aria-expanded="mobileToolsOpen" aria-controls="signing-tools" @click="mobileToolsOpen = !mobileToolsOpen">
+          {{ mobileToolsOpen ? t('SigningEditorControls.close_tools') : t('SigningEditorControls.editor_tools') }}
+        </button>
         <div class="hidden rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-medium text-stone-600 md:block">
           {{ activeSignerLabel }}
         </div>
@@ -355,27 +362,27 @@ async function handleSave() {
         <!-- Zoom -->
         <button
           type="button"
-          class="flex h-9 w-9 items-center justify-center rounded-lg border border-stone-300 bg-white text-lg font-semibold leading-none text-slate-700 transition hover:border-stone-400 hover:bg-stone-50"
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-300 bg-white text-lg font-semibold leading-none text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#e95437]"
           :aria-label="t('Avnac.zoom_out')"
           @click="store.setZoom(store.zoom - 0.1)"
         >
           -
         </button>
-        <span class="w-14 text-center text-sm font-medium text-stone-600">{{ Math.round(store.zoom * 100) }}%</span>
+        <span class="w-12 shrink-0 text-center text-sm font-medium tabular-nums text-slate-600">{{ Math.round(store.zoom * 100) }}%</span>
         <button
           type="button"
-          class="flex h-9 w-9 items-center justify-center rounded-lg border border-stone-300 bg-white text-lg font-semibold leading-none text-slate-700 transition hover:border-stone-400 hover:bg-stone-50"
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-300 bg-white text-lg font-semibold leading-none text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#e95437]"
           :aria-label="t('Avnac.zoom_in')"
           @click="store.setZoom(store.zoom + 0.1)"
         >
           +
         </button>
 
-        <div class="mx-2 h-7 w-px bg-stone-200" />
+        <div class="hidden h-7 w-px bg-slate-200 sm:block" />
 
         <!-- Save -->
         <button
-          class="inline-flex items-center rounded-xl bg-[#2d6a4f] px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-[#25563f] disabled:cursor-not-allowed disabled:opacity-50"
+          class="ml-auto inline-flex min-h-10 items-center rounded-lg bg-[#cc432a] px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#b73b25] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc432a] disabled:cursor-not-allowed disabled:opacity-50"
           :disabled="isSaving || isUploadingStamp || store.fields.length === 0"
           @click="handleSave"
         >
@@ -384,9 +391,9 @@ async function handleSave() {
       </div>
     </header>
 
-    <div class="flex flex-1 min-h-0">
+    <div class="relative flex min-h-0 flex-1">
       <!-- Left sidebar -->
-      <aside class="w-72 shrink-0 overflow-y-auto border-r border-stone-200 bg-[#fcfaf6] p-4 space-y-6">
+      <aside id="signing-tools" :class="mobileToolsOpen ? 'block' : 'hidden md:block'" class="absolute inset-y-0 left-0 z-20 w-[min(21rem,90%)] space-y-6 overflow-y-auto border-r border-slate-200 bg-[#fbfbfa] p-4 shadow-xl md:relative md:z-auto md:w-72 md:shrink-0 md:shadow-none">
         <SignerList
           :signers="store.signers"
           :active-signer-email="store.activeSignerEmail"
@@ -427,7 +434,7 @@ async function handleSave() {
         <div class="space-y-2">
           <button
             type="button"
-            class="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-blue-300 bg-blue-50 px-3 py-2.5 text-sm font-medium text-blue-700 shadow-sm transition hover:border-blue-400 hover:bg-blue-100 disabled:cursor-not-allowed disabled:opacity-50"
+            class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:border-[#ed9d8c] hover:bg-[#fff7f4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#e95437] disabled:cursor-not-allowed disabled:opacity-50"
             :disabled="isDetecting || pdf.isLoading.value"
             @click="handleDetectFormFields"
           >
@@ -444,19 +451,19 @@ async function handleSave() {
       </aside>
 
       <!-- PDF area -->
-      <main ref="containerRef" class="flex-1 overflow-auto p-6">
+      <main ref="containerRef" class="min-w-0 flex-1 overflow-auto p-3 sm:p-6">
         <div v-if="suggestionNotice" role="status" class="mb-4 rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
           {{ suggestionNotice }}
         </div>
         <!-- Error -->
-        <div v-if="saveError" class="mb-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700 shadow-sm">
+        <div v-if="saveError" role="alert" class="mb-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700 shadow-sm">
           {{ saveError }}
         </div>
 
         <!-- Loading -->
         <div v-if="pdf.isLoading.value" class="flex items-center justify-center h-64">
           <div class="text-center">
-            <div class="mx-auto mb-3 h-10 w-10 rounded-full border-2 border-[#2d6a4f] border-t-transparent animate-spin" />
+            <div class="mx-auto mb-3 h-10 w-10 rounded-full border-2 border-[#cc432a] border-t-transparent animate-spin" />
             <p class="text-sm font-medium text-stone-600">{{ t('SigningGuest.loading_document') }}</p>
           </div>
         </div>
