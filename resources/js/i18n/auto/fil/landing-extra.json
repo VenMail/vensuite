@@ -1,7 +1,7 @@
 {
   "LandingExtra": {
     "office": "Office suite",
-    "workspace": "Workspace",
+    "workspace": "Lugar ng trabaho",
     "suite": "Suite",
     "trust": "Tiwala",
     "open": "Buksan ang suite",
@@ -18,6 +18,6 @@
     "private": "Pribado bilang default, para sa araw-araw na trabaho",
     "best": "Bigyan ng puwang ang pinakamahusay mong trabaho.",
     "deploy": "I-deploy sa paraang gusto mo",
-    "source": "Open source"
+    "source": "Bukas ang source code"
   }
 }
