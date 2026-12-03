@@ -1,0 +1,12 @@
+{
+  "FileResidual": {
+    "moved_count": "{count} fail dipindahkan ke tong sampah",
+    "conversion_failed": "Penukaran gagal: {error}",
+    "empty_conversion": "Penukaran menghasilkan kandungan kosong. Fail mungkin rosak atau formatnya tidak disokong.",
+    "save_conversion": "Dokumen yang ditukar tidak dapat disimpan pada pelayan.",
+    "image_preview": "Pratonton imej",
+    "video_thumbnail": "Lakaran kecil video",
+    "image_formats": "PNG, JPG atau GIF, sehingga 10 MB",
+    "library": "Pustaka"
+  }
+}

@@ -219,7 +219,7 @@ const handleImageStart = () => {
     <img 
       v-if="isImageFile"
       :src="fileData!.file_url" 
-      :alt="fileData!.title || 'Image preview'"
+      :alt="fileData!.title || $t('FileResidual.image_preview')"
       :class="imageClass"
       @error="handleImageError"
       @load="handleImageLoad"
@@ -230,7 +230,7 @@ const handleImageStart = () => {
     <div v-else-if="isVideoFile" class="relative">
       <img 
         :src="fileData!.file_url" 
-        :alt="fileData!.title || 'Video thumbnail'"
+        :alt="fileData!.title || $t('FileResidual.video_thumbnail')"
         :class="imageClass"
         @error="handleImageError"
         @load="handleImageLoad"

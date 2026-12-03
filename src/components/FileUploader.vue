@@ -642,7 +642,7 @@ const uploadFiles = async () => {
         files.value[index].progress = 0;
         // Store error message for display
         const errorMsg = e instanceof Error ? e.message : String(e);
-        files.value[index].errorMessage = `Conversion failed: ${errorMsg}`;
+        files.value[index].errorMessage = t('FileResidual.conversion_failed', { error: errorMsg });
       }
     }
   }
@@ -739,7 +739,7 @@ const createDocumentFromConvertedFile = async (file: FileData): Promise<any | nu
 
     // Validate content before saving
     if (!content || content.trim() === '' || content === '{}') {
-      throw new Error('Conversion produced empty content. The file may be corrupted or in an unsupported format.');
+      throw new Error(t('FileResidual.empty_conversion'));
     }
 
     const payload: any = {
@@ -759,7 +759,7 @@ const createDocumentFromConvertedFile = async (file: FileData): Promise<any | nu
       files.value[index].error = false;
       files.value[index].errorMessage = undefined;
     } else if (index !== -1) {
-      throw new Error('Failed to save converted document to server');
+      throw new Error(t('FileResidual.save_conversion'));
     }
 
     return saved;

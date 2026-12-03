@@ -1,0 +1,12 @@
+{
+  "FileResidual": {
+    "moved_count": "{count} फ़ाइलें ट्रैश में ले जाई गईं",
+    "conversion_failed": "रूपांतरण विफल: {error}",
+    "empty_conversion": "रूपांतरण से खाली सामग्री मिली। फ़ाइल क्षतिग्रस्त हो सकती है या उसका प्रारूप समर्थित नहीं है।",
+    "save_conversion": "रूपांतरित दस्तावेज़ सर्वर पर सहेजा नहीं जा सका।",
+    "image_preview": "चित्र पूर्वावलोकन",
+    "video_thumbnail": "वीडियो थंबनेल",
+    "image_formats": "PNG, JPG या GIF, अधिकतम 10 MB",
+    "library": "लाइब्रेरी"
+  }
+}

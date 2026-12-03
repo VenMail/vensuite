@@ -1,0 +1,12 @@
+{
+  "FileResidual": {
+    "moved_count": "{count} file dipindahkan ke sampah",
+    "conversion_failed": "Konversi gagal: {error}",
+    "empty_conversion": "Konversi menghasilkan konten kosong. File mungkin rusak atau formatnya tidak didukung.",
+    "save_conversion": "Dokumen hasil konversi tidak dapat disimpan ke server.",
+    "image_preview": "Pratinjau gambar",
+    "video_thumbnail": "Gambar mini video",
+    "image_formats": "PNG, JPG, atau GIF, hingga 10 MB",
+    "library": "Pustaka"
+  }
+}

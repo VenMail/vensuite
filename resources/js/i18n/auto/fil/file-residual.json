@@ -1,0 +1,12 @@
+{
+  "FileResidual": {
+    "moved_count": "{count} file ang inilipat sa basurahan",
+    "conversion_failed": "Nabigo ang conversion: {error}",
+    "empty_conversion": "Walang nilalaman ang resulta ng conversion. Maaaring sira ang file o hindi suportado ang format nito.",
+    "save_conversion": "Hindi na-save ang na-convert na dokumento sa server.",
+    "image_preview": "Preview ng larawan",
+    "video_thumbnail": "Thumbnail ng video",
+    "image_formats": "PNG, JPG o GIF, hanggang 10 MB",
+    "library": "Aklatan"
+  }
+}

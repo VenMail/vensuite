@@ -1,0 +1,12 @@
+{
+  "FileResidual": {
+    "moved_count": "{count} ficheiros movidos para o lixo",
+    "conversion_failed": "Falha na conversão: {error}",
+    "empty_conversion": "A conversão produziu conteúdo vazio. O ficheiro pode estar danificado ou num formato não suportado.",
+    "save_conversion": "Não foi possível guardar o documento convertido no servidor.",
+    "image_preview": "Pré-visualização da imagem",
+    "video_thumbnail": "Miniatura do vídeo",
+    "image_formats": "PNG, JPG ou GIF, até 10 MB",
+    "library": "Biblioteca"
+  }
+}
