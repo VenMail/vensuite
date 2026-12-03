@@ -1,0 +1,44 @@
+{
+  "SheetGalleryCopy": {
+    "blank": {
+      "name": "Feuille de calcul vierge",
+      "subtitle": "Partir de zéro"
+    },
+    "budget": {
+      "name": "Budget mensuel",
+      "subtitle": "Revenus, dépenses, épargne"
+    },
+    "expenses": {
+      "name": "Suivi des dépenses",
+      "subtitle": "Reçus et catégories"
+    },
+    "timeline": {
+      "name": "Calendrier du projet",
+      "subtitle": "Jalons et responsables"
+    },
+    "crm": {
+      "name": "CRM commercial",
+      "subtitle": "Pipeline et opportunités"
+    },
+    "inventory": {
+      "name": "Suivi des stocks",
+      "subtitle": "Stocks et seuils de réapprovisionnement"
+    },
+    "calendar": {
+      "name": "Calendrier de contenu",
+      "subtitle": "Campagnes et canaux"
+    },
+    "invoice": {
+      "name": "Facture",
+      "subtitle": "Facturez rapidement vos clients"
+    },
+    "okr": {
+      "name": "Suivi des OKR",
+      "subtitle": "Objectifs et résultats clés"
+    },
+    "tasks": {
+      "name": "Suivi des tâches",
+      "subtitle": "Tâches et responsables"
+    }
+  }
+}

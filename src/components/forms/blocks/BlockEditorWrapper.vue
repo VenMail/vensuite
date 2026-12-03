@@ -13,6 +13,7 @@
 
 <script setup lang="ts">
 import { ref, watch } from "vue";
+import { t } from "@/i18n";
 import BlockEditor from "./BlockEditor.vue";
 import type { FormBlock } from "@/components/forms/blocks/types";
 import type { FormQuestion, FormQuestionType, Option } from "@/types";
@@ -200,8 +201,8 @@ const convertBlockToQuestion = (block: FormBlock): FormQuestion => {
 
   if (block.type === "yesno") {
     const yesNoOptions: Option[] = block.optionValues ?? [
-      { label: "Yes", value: "yes" },
-      { label: "No", value: "no" },
+      { label: t('FormPlayer.yes'), value: "yes" },
+      { label: t('FormPlayer.no'), value: "no" },
     ];
     (question as any).options = yesNoOptions;
   }

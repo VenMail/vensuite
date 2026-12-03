@@ -1,0 +1,12 @@
+{
+  "SlideWorkspace": {
+    "all_presentations": "All presentations",
+    "presentations": "presentations",
+    "refresh": "Refresh presentations",
+    "edit_selected": "Edit selected presentation",
+    "all_sheets": "All spreadsheets",
+    "financial_sheets": "Financial spreadsheets",
+    "project_sheets": "Project tracking",
+    "other_sheets": "Other spreadsheets"
+  }
+}

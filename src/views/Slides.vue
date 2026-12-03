@@ -26,7 +26,7 @@ import {
   RefreshCw,
 } from "lucide-vue-next";
 import { fetchSlideDecks, slideDecks, getDeckThumbnail, createSlideDeck } from "@/services/slideDecks";
-import { createAvnacSlidesForTheme, type AvnacDeckTheme } from "@/utils/avnacSlideTemplates";
+import { createAvnacSlidesForTheme, getAvnacDeckThemeTitle, type AvnacDeckTheme } from "@/utils/avnacSlideTemplates";
 import { t } from '@/i18n';
 
 // Define types locally since they're not exported from WorkspaceTopBar
@@ -79,158 +79,125 @@ type SlideTemplate = {
   name: string;
   slug: AvnacDeckTheme;
   subtitle: string;
-  badge: string;
   icon: any;
   previewStyle: string;
   description?: string;
 };
 
-const slideTemplates: SlideTemplate[] = [
+const slideTemplates = computed<SlideTemplate[]>(() => [
   {
-    name: "Default Theme",
+    name: t("SlidesSamples.s93"),
     slug: "default",
-    subtitle: "Clean AVNAC slide with a simple title and content layout",
-    badge: "Default",
+    subtitle: t("SlidesExperience.template_detail"),
     icon: Presentation,
-    previewStyle: "background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);",
-    description: "A clean presentation canvas that opens directly in the AVNAC editor"
+    previewStyle: "background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);"
   },
   {
-    name: "Professional",
+    name: t("SlidesSamples.s32"),
     slug: "professional",
-    subtitle: "Business presentation with calm executive styling",
-    badge: "Business",
+    subtitle: t("SlidesSamples.s33"),
     icon: FileText,
-    previewStyle: "background: linear-gradient(135deg, #f8fafc 0%, #ccfbf1 100%);",
-    description: "A polished business deck with structured content slides"
+    previewStyle: "background: linear-gradient(135deg, #f8fafc 0%, #ccfbf1 100%);"
   },
   {
-    name: "Pitch Deck",
+    name: t("SlidesSamples.s36"),
     slug: "pitch",
-    subtitle: "Dark, high-contrast investor presentation",
-    badge: "Pitch",
+    subtitle: t("SlidesSamples.s37"),
     icon: TrendingUp,
-    previewStyle: "background: linear-gradient(135deg, #111827 0%, #1f2937 70%, #f97316 100%);",
-    description: "A focused pitch deck with strong contrast and accent color"
+    previewStyle: "background: linear-gradient(135deg, #111827 0%, #1f2937 70%, #f97316 100%);"
   },
   {
-    name: "Academic",
+    name: t("SlidesSamples.s40"),
     slug: "academic",
-    subtitle: "Research presentation with warm publication styling",
-    badge: "Academic",
+    subtitle: t("SlidesSamples.s41"),
     icon: FileText,
-    previewStyle: "background: linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%);",
-    description: "A readable research deck for findings, methods, and conclusions"
+    previewStyle: "background: linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%);"
   },
   {
-    name: "Product Roadmap",
+    name: t("SlidesSamples.s44"),
     slug: "product",
-    subtitle: "Product planning deck for milestones and launches",
-    badge: "Product",
+    subtitle: t("SlidesSamples.s45"),
     icon: TrendingUp,
-    previewStyle: "background: linear-gradient(135deg, #f5f3ff 0%, #ddd6fe 100%);",
-    description: "A roadmap deck for priorities, milestones, and product direction"
+    previewStyle: "background: linear-gradient(135deg, #f5f3ff 0%, #ddd6fe 100%);"
   },
   {
-    name: "Quarterly Report",
+    name: t("SlidesSamples.s48"),
     slug: "report",
-    subtitle: "Performance report with measured visual hierarchy",
-    badge: "Report",
+    subtitle: t("SlidesSamples.s49"),
     icon: BarChart,
-    previewStyle: "background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%);",
-    description: "A report deck for highlights, metrics, and recommendations"
+    previewStyle: "background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%);"
   },
   {
-    name: "Sales Proposal",
+    name: t("SlidesSamples.s52"),
     slug: "sales",
-    subtitle: "Value, proof, pricing, and next steps",
-    badge: "Sales",
+    subtitle: t("SlidesSamples.s53"),
     icon: Users,
-    previewStyle: "background: linear-gradient(135deg, #fefce8 0%, #fef3c7 64%, #16a34a 100%);",
-    description: "A client-ready sales narrative with metrics and closing slides"
+    previewStyle: "background: linear-gradient(135deg, #fefce8 0%, #fef3c7 64%, #16a34a 100%);"
   },
   {
-    name: "Strategy Brief",
+    name: t("SlidesSamples.s56"),
     slug: "strategy",
-    subtitle: "Choices, trade-offs, and execution plan",
-    badge: "Strategy",
+    subtitle: t("SlidesSamples.s57"),
     icon: Settings,
-    previewStyle: "background: linear-gradient(135deg, #f7fee7 0%, #d9f99d 58%, #0284c7 100%);",
-    description: "A leadership strategy deck with process and comparison layouts"
+    previewStyle: "background: linear-gradient(135deg, #f7fee7 0%, #d9f99d 58%, #0284c7 100%);"
   },
   {
-    name: "Training Module",
+    name: t("SlidesSamples.s60"),
     slug: "training",
-    subtitle: "Learning flow, practice, and recap",
-    badge: "Training",
+    subtitle: t("SlidesSamples.s61"),
     icon: FileText,
-    previewStyle: "background: linear-gradient(135deg, #fdf2f8 0%, #fbcfe8 65%, #4f46e5 100%);",
-    description: "A facilitator-friendly deck for classes and internal enablement"
+    previewStyle: "background: linear-gradient(135deg, #fdf2f8 0%, #fbcfe8 65%, #4f46e5 100%);"
   },
   {
-    name: "Portfolio Review",
+    name: t("SlidesSamples.s64"),
     slug: "portfolio",
-    subtitle: "Case studies, decisions, and outcomes",
-    badge: "Portfolio",
+    subtitle: t("SlidesSamples.s65"),
     icon: Image,
-    previewStyle: "background: linear-gradient(135deg, #fafaf9 0%, #e7e5e4 60%, #0ea5e9 100%);",
-    description: "A structured portfolio deck for showcasing work and impact"
+    previewStyle: "background: linear-gradient(135deg, #fafaf9 0%, #e7e5e4 60%, #0ea5e9 100%);"
   },
   {
-    name: "Financial Review",
+    name: t("SlidesSamples.s68"),
     slug: "financial",
-    subtitle: "KPIs, forecast, risks, and decisions",
-    badge: "Finance",
+    subtitle: t("SlidesSamples.s69"),
     icon: PieChart,
-    previewStyle: "background: linear-gradient(135deg, #f0fdf4 0%, #bbf7d0 62%, #0369a1 100%);",
-    description: "A finance deck tuned for executive review and board updates"
+    previewStyle: "background: linear-gradient(135deg, #f0fdf4 0%, #bbf7d0 62%, #0369a1 100%);"
   },
   {
-    name: "Marketing Plan",
+    name: t("SlidesSamples.s72"),
     slug: "marketing",
-    subtitle: "Audience, channels, campaign, and results",
-    badge: "Marketing",
+    subtitle: t("SlidesSamples.s73"),
     icon: TrendingUp,
-    previewStyle: "background: linear-gradient(135deg, #fff1f2 0%, #fecdd3 62%, #7c3aed 100%);",
-    description: "A campaign planning deck with channel and metric layouts"
+    previewStyle: "background: linear-gradient(135deg, #fff1f2 0%, #fecdd3 62%, #7c3aed 100%);"
   },
   {
-    name: "Operations Plan",
+    name: t("SlidesSamples.s76"),
     slug: "operations",
-    subtitle: "Processes, owners, and improvement plan",
-    badge: "Ops",
+    subtitle: t("SlidesSamples.s77"),
     icon: Settings,
-    previewStyle: "background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 62%, #ea580c 100%);",
-    description: "An operations deck for processes, cadence, and decisions"
+    previewStyle: "background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 62%, #ea580c 100%);"
   },
   {
-    name: "Lesson Deck",
+    name: t("SlidesSamples.s80"),
     slug: "education",
-    subtitle: "Concepts, activities, and review",
-    badge: "Lesson",
+    subtitle: t("SlidesSamples.s81"),
     icon: FileText,
-    previewStyle: "background: linear-gradient(135deg, #eef2ff 0%, #c7d2fe 65%, #0891b2 100%);",
-    description: "A classroom-ready deck with sections and activity prompts"
+    previewStyle: "background: linear-gradient(135deg, #eef2ff 0%, #c7d2fe 65%, #0891b2 100%);"
   },
   {
-    name: "Minimal Deck",
+    name: t("SlidesSamples.s84"),
     slug: "minimal",
-    subtitle: "Quiet executive layouts with strong hierarchy",
-    badge: "Minimal",
+    subtitle: t("SlidesSamples.s85"),
     icon: Presentation,
-    previewStyle: "background: linear-gradient(135deg, #ffffff 0%, #f4f4f5 70%, #18181b 100%);",
-    description: "A restrained template for focused internal storytelling"
+    previewStyle: "background: linear-gradient(135deg, #ffffff 0%, #f4f4f5 70%, #18181b 100%);"
   },
   {
-    name: "Blank Canvas",
+    name: t("SlidesSamples.s92"),
     slug: "blank",
-    subtitle: "Start from scratch",
-    badge: "Blank",
+    subtitle: t("FormTemplates.blank.subtitle"),
     icon: FileText,
-    previewStyle: "background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);",
-    description: "A blank AVNAC canvas with no pre-filled objects"
+    previewStyle: "background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);"
   }
-];
+]);
 
 const thumbnailUrls = ref<Record<string, string>>({});
 
@@ -274,25 +241,25 @@ const cardsContainerClass = computed(() => {
 });
 
 // Computed properties for WorkspaceTopBar
-const currentTitle = computed(() => "Slides");
-const slidesSubtitle = computed(() => "All presentations");
+const currentTitle = computed(() => t("Commons.heading.slides"));
+const slidesSubtitle = computed(() => t("SlideWorkspace.all_presentations"));
 const breadcrumbs = computed<BreadcrumbItem[]>(() => []);
 const canNavigateUp = computed(() => false);
 
 const stats = computed<StatItem[]>(() => [
-  { value: sortedSlideDecks.value.length, label: "presentations" },
-  ...(selectedSlideDeck.value ? [{ value: "1", label: "selected" }] : [])
+  { value: sortedSlideDecks.value.length, label: t("SlideWorkspace.presentations") },
+  ...(selectedSlideDeck.value ? [{ value: "1", label: t("WorkspaceExtra.selected") }] : [])
 ]);
 
 const filterOptions = computed<FilterItem[]>(() => [
-  { key: "all", label: "All", value: "all", icon: Presentation, active: activeFilter.value === "all" },
-  { key: "shared", label: "Shared", value: "shared", icon: Users, active: activeFilter.value === "shared" },
-  { key: "recent", label: "Recent", value: "recent", icon: FileText, active: activeFilter.value === "recent" },
+  { key: "all", label: t("Commons.heading.all"), value: "all", icon: Presentation, active: activeFilter.value === "all" },
+  { key: "shared", label: t("Avnac.shared"), value: "shared", icon: Users, active: activeFilter.value === "shared" },
+  { key: "recent", label: t("DocsToolbarExtra.recent"), value: "recent", icon: FileText, active: activeFilter.value === "recent" },
 ]);
 
 const viewOptions = computed<ViewOption[]>(() => [
-  { value: "grid", icon: Grid, label: "Grid", active: viewMode.value === "grid" },
-  { value: "list", icon: List, label: "List", active: viewMode.value === "list" },
+  { value: "grid", icon: Grid, label: t("FormWorkspace.grid"), active: viewMode.value === "grid" },
+  { value: "list", icon: List, label: t("FormWorkspace.list"), active: viewMode.value === "list" },
 ]);
 
 const actionIconClass = computed(
@@ -321,7 +288,7 @@ const topBarActions = computed<ActionItem[]>(() => {
       key: "refresh",
       icon: RefreshCw,
       component: Button,
-      props: iconActionProps("Refresh presentations"),
+      props: iconActionProps(t("SlideWorkspace.refresh")),
       onClick: () => refreshSlideDecks(),
     },
   ];
@@ -332,14 +299,14 @@ const topBarActions = computed<ActionItem[]>(() => {
         key: "edit",
         icon: Settings,
         component: Button,
-        props: iconActionProps("Edit selected presentation"),
+        props: iconActionProps(t("SlideWorkspace.edit_selected")),
         onClick: () => editSlideDeck(selectedSlideDeck.value!),
       },
       {
         key: "clear",
         icon: X,
         component: Button,
-        props: iconActionProps("Clear selection"),
+        props: iconActionProps(t("WorkspaceExtra.clear_selection")),
         onClick: () => { selectedSlideDeck.value = null; },
       },
     );
@@ -375,13 +342,15 @@ onMounted(async () => {
   await fetchSlideDecks();
 });
 
+watch(currentTitle, (newTitle) => { document.title = newTitle; });
+
 onUnmounted(() => {
   window.removeEventListener("global-search", handleGlobalSearch);
 });
 
 // Create new presentation with template
 async function createNewPresentation(template?: SlideTemplate) {
-  const title = template ? `${template.name} Presentation` : 'New Presentation';
+  const title = template ? getAvnacDeckThemeTitle(template.slug) : t('Commons.button.new_presentation');
   const slides = createAvnacSlidesForTheme(template?.slug ?? 'default')
   
   const newDeck = await createSlideDeck(title, slides, template?.slug ?? 'default');
@@ -512,9 +481,6 @@ async function refreshSlideDecks() {
                 :style="template.previewStyle"
               >
                 <div class="absolute inset-0 mix-blend-overlay opacity-70"></div>
-                <div class="absolute top-3 left-3 text-xs text-white/90 font-semibold bg-black/20 px-2 py-1 rounded">
-                  {{ template.badge }}
-                </div>
                 <div class="absolute top-3 right-3 text-xs text-white/90 font-semibold bg-primary-600/80 px-2 py-1 rounded">
                   AVNAC
                 </div>

@@ -1,0 +1,44 @@
+{
+  "SheetGalleryCopy": {
+    "blank": {
+      "name": "空白电子表格",
+      "subtitle": "从头开始"
+    },
+    "budget": {
+      "name": "月度预算",
+      "subtitle": "收入、支出与储蓄"
+    },
+    "expenses": {
+      "name": "支出跟踪",
+      "subtitle": "收据和类别"
+    },
+    "timeline": {
+      "name": "项目时间表",
+      "subtitle": "里程碑和负责人"
+    },
+    "crm": {
+      "name": "销售客户管理",
+      "subtitle": "销售流程和交易"
+    },
+    "inventory": {
+      "name": "库存跟踪",
+      "subtitle": "库存和补货水平"
+    },
+    "calendar": {
+      "name": "内容日历",
+      "subtitle": "活动和渠道"
+    },
+    "invoice": {
+      "name": "发票",
+      "subtitle": "快速向客户开具发票"
+    },
+    "okr": {
+      "name": "OKR 跟踪",
+      "subtitle": "目标和关键成果"
+    },
+    "tasks": {
+      "name": "任务跟踪",
+      "subtitle": "任务和负责人"
+    }
+  }
+}

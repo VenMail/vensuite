@@ -1001,7 +1001,7 @@
                 ? settingsStore.state.header.logo_url
                 : settingsStore.state.header.footer_image_url
             "
-            :submit-label="imagePickerMode === 'logo' ? 'Use logo' : 'Use image'"
+            :submit-label="imagePickerMode === 'logo' ? $t('FormResidual.use_logo') : $t('FormResidual.use_image')"
             @submit="handleImageSelected"
             @cancel="handleImagePickerCancel"
           />
@@ -1489,8 +1489,8 @@ const isSharePublic = computed(() => {
 const shareVisibilityDescription = computed(() => {
   if (!shareTarget.value) return "";
   return isSharePublic.value
-    ? "Anyone with the link can respond."
-    : "Only people in your organization (and invited collaborators) can access this form.";
+    ? t('Views.FormBuilder.text.anyone_with_the_link')
+    : t('FormResidual.private_visibility');
 });
 
 const shareHelperItems = computed(() => {
@@ -1498,7 +1498,7 @@ const shareHelperItems = computed(() => {
   if (!link) return [] as any[];
   return [
     {
-      label: "Open form",
+      label: t('Commons.button.open_form'),
       action: () => window.open(link, "_blank", "noopener,noreferrer"),
     },
   ];
@@ -2777,7 +2777,7 @@ const normalizeTemplateBlock = (block: any): FormBlock => ({
   id: block.id ?? crypto.randomUUID(),
   type: block.type ?? "short",
   category: block.category ?? "text",
-  question: block.question ?? "Untitled question",
+  question: block.question ?? t('FormPlayer.untitled_question'),
   description: block.description ?? "",
   placeholder: block.placeholder ?? "",
   required: Boolean(block.required),

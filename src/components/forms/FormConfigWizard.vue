@@ -326,7 +326,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import {
   X,
   ChevronLeft,
@@ -376,60 +376,60 @@ const config = ref<FormConfig>({
   notificationEmail: "",
 });
 
-const themes = [
-  { value: "light", label: "Light", icon: Sun },
-  { value: "dark", label: "Dark", icon: Moon },
-  { value: "auto", label: "Auto", icon: Palette },
-];
+const themes = computed(() => [
+  { value: "light", label: t('FormSetupWizard.light'), icon: Sun },
+  { value: "dark", label: t('FormSetupWizard.dark'), icon: Moon },
+  { value: "auto", label: t('FormDesign.auto'), icon: Palette },
+]);
 
-const headerStyles = [
+const headerStyles = computed(() => [
   {
     value: "minimal",
-    label: "Minimal",
+    label: t('Avnac.minimal'),
     description: t('Forms.FormConfigWizard.text.clean_header_with_just'),
   },
   {
     value: "full",
-    label: "Full",
-    description: "Header with logo, title, and description",
+    label: t('FormResidual.full_header'),
+    description: t('FormResidual.full_header_description'),
   },
-];
+]);
 
-const navigationTypes = [
+const navigationTypes = computed(() => [
   {
     value: "scroll",
-    label: "Scroll",
+    label: t('FormSetupWizard.scroll'),
     icon: List,
     description: t('Forms.FormConfigWizard.text.all_questions_on_one'),
   },
   {
     value: "paginated",
-    label: "Paginated",
+    label: t('FormSetupWizard.paginated'),
     icon: ArrowRight,
     description: t('Forms.FormConfigWizard.text.one_question_at_a'),
   },
-];
+]);
 
-const responseViews = [
+const responseViews = computed(() => [
   {
     value: "table",
-    label: "Table View",
+    label: t('FormSetupWizard.table'),
     icon: Table,
     description: t('Forms.FormConfigWizard.text.view_all_responses_in'),
   },
   {
     value: "individual",
-    label: "Individual View",
+    label: t('FormSetupWizard.individual'),
     icon: Layout,
     description: t('Forms.FormConfigWizard.text.review_responses_one_at'),
   },
   {
     value: "summary",
-    label: "Summary View",
+    label: t('FormSetupWizard.summary'),
     icon: BarChart3,
     description: t('Forms.FormConfigWizard.text.see_aggregated_statistics_and'),
   },
-];
+]);
 
 const handleComplete = () => {
   emit("complete", config.value);

@@ -1,0 +1,12 @@
+{
+  "SlideWorkspace": {
+    "all_presentations": "सभी प्रस्तुतियाँ",
+    "presentations": "प्रस्तुतियाँ",
+    "refresh": "प्रस्तुतियाँ रीफ़्रेश करें",
+    "edit_selected": "चयनित प्रस्तुति संपादित करें",
+    "all_sheets": "सभी स्प्रेडशीट",
+    "financial_sheets": "वित्तीय स्प्रेडशीट",
+    "project_sheets": "परियोजना ट्रैकिंग",
+    "other_sheets": "अन्य स्प्रेडशीट"
+  }
+}

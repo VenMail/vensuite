@@ -1,0 +1,44 @@
+{
+  "SheetGalleryCopy": {
+    "blank": {
+      "name": "Hamparan kosong",
+      "subtitle": "Mulakan dari awal"
+    },
+    "budget": {
+      "name": "Bajet bulanan",
+      "subtitle": "Pendapatan, perbelanjaan, simpanan"
+    },
+    "expenses": {
+      "name": "Penjejak perbelanjaan",
+      "subtitle": "Resit dan kategori"
+    },
+    "timeline": {
+      "name": "Garis masa projek",
+      "subtitle": "Pencapaian dan penanggungjawab"
+    },
+    "crm": {
+      "name": "CRM jualan",
+      "subtitle": "Saluran dan urus niaga"
+    },
+    "inventory": {
+      "name": "Penjejak inventori",
+      "subtitle": "Stok dan tahap pesanan semula"
+    },
+    "calendar": {
+      "name": "Kalendar kandungan",
+      "subtitle": "Kempen dan saluran"
+    },
+    "invoice": {
+      "name": "Invois",
+      "subtitle": "Invois pelanggan dengan cepat"
+    },
+    "okr": {
+      "name": "Penjejak OKR",
+      "subtitle": "Objektif dan hasil utama"
+    },
+    "tasks": {
+      "name": "Penjejak tugas",
+      "subtitle": "Tugas dan penanggungjawab"
+    }
+  }
+}

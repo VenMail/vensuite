@@ -1,0 +1,18 @@
+{
+  "FormResidual": {
+    "use_logo": "Gunakan logo",
+    "use_image": "Gunakan imej",
+    "private_visibility": "Hanya ahli organisasi dan kolaborator yang dijemput boleh mengakses borang ini.",
+    "responses_load_failed": "Respons tidak dapat dimuatkan. Cuba lagi.",
+    "exporting_responses": "Mengeksport respons…",
+    "csv_exported": "CSV berjaya dieksport",
+    "csv_failed": "CSV tidak dapat dieksport",
+    "preparing_sheet": "Menyediakan hamparan…",
+    "sheet_updated": "Hamparan berjaya dikemas kini",
+    "sheet_failed": "Tidak dapat mengeksport ke hamparan",
+    "response_detail_failed": "Butiran respons tidak dapat dimuatkan.",
+    "sheet_title": "Respons: {title}",
+    "full_header": "Penuh",
+    "full_header_description": "Pengepala dengan logo, tajuk dan penerangan"
+  }
+}

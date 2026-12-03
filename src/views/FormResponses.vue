@@ -450,7 +450,8 @@ const formId = computed(() => route.params.id as string);
 const isLoading = ref(false);
 const isExporting = ref(false);
 const loadError = ref<string | null>(null);
-const formTitle = ref('Form Responses');
+const rawFormTitle = ref('');
+const formTitle = computed(() => rawFormTitle.value || t('Commons.heading.form_responses'));
 const formDescription = ref<string>('');
 const formSettings = ref<any>(null);
 const sheetSettings = reactive<{ sheetId: string | null; autoSync: boolean }>({ sheetId: null, autoSync: false });
@@ -660,7 +661,7 @@ const formatStatus = (status: string) => {
     case 'draft':
       return t('Commons.text.draft');
     default:
-      return status ?? 'Unknown';
+      return status || t('FileActionFeedback.unknown');
   }
 };
 
@@ -837,7 +838,7 @@ const loadResponses = async (): Promise<void> => {
     if (!page) {
       responsesPage.value = null;
       pagination.total = 0;
-      const errorMessage = formStore.error || 'Failed to load responses';
+      const errorMessage = formStore.error || t('FormResidual.responses_load_failed');
       loadError.value = errorMessage;
       throw new Error(errorMessage);
     }
@@ -855,7 +856,7 @@ const loadResponses = async (): Promise<void> => {
     }
   } catch (error: any) {
     if (request === responseRequest) {
-      const message = error?.data?.message ?? error?.message ?? 'Failed to load responses.';
+      const message = error?.data?.message ?? error?.message ?? t('FormResidual.responses_load_failed');
       loadError.value = message;
     }
   } finally {
@@ -887,7 +888,7 @@ const loadFormInfo = async () => {
   try {
     const form = await formStore.fetchForm(formId.value);
     if (form) {
-      formTitle.value = form.title ?? 'Form Responses';
+      rawFormTitle.value = form.title ?? '';
       formDescription.value = form.description ?? '';
       formSettings.value = (form as any).settings || null;
       const sheetsCfg = (formSettings.value?.integrations?.sheets) || {};
@@ -1006,9 +1007,9 @@ const exportCsv = async () => {
     })();
 
     await toast.promise(promise, {
-      loading: 'Exporting responses…',
-      success: 'CSV exported successfully',
-      error: (e: any) => e?.message || 'Failed to export CSV',
+      loading: t('FormResidual.exporting_responses'),
+      success: t('FormResidual.csv_exported'),
+      error: (e: any) => e?.message || t('FormResidual.csv_failed'),
     });
   } finally {
     isExporting.value = false;
@@ -1078,7 +1079,7 @@ const exportToSheet = async () => {
       // Build VTable workbook from DEFAULT_WORKBOOK_DATA
       const workbook: any = JSON.parse(JSON.stringify(DEFAULT_WORKBOOK_DATA));
       workbook.id = workbook.id || 'ven-wkbook-strt-01';
-      workbook.name = formTitle.value || 'Responses';
+      workbook.name = formTitle.value || t('Commons.text.responses');
       if (!Array.isArray(workbook.sheets) || !workbook.sheets[0]) {
         workbook.sheets = [{
           sheetKey: 'sheet-01',
@@ -1122,7 +1123,7 @@ const exportToSheet = async () => {
       }
 
       if (!targetId) {
-        const title = `${formTitle.value || 'Form'} Responses`;
+        const title = t('FormResidual.sheet_title', { title: formTitle.value });
         const newDoc = await fileStore.createNewDocument('xlsx', title);
         const savedNew = await fileStore.saveDocument({ ...newDoc, content: JSON.stringify(workbook) } as any);
         const tid = (savedNew?.document?.id as string | undefined)
@@ -1158,9 +1159,9 @@ const exportToSheet = async () => {
     })();
 
     await toast.promise(promise, {
-      loading: 'Preparing spreadsheet…',
-      success: 'Sheet updated successfully',
-      error: (e: any) => e?.message || 'Failed to export to sheet',
+      loading: t('FormResidual.preparing_sheet'),
+      success: t('FormResidual.sheet_updated'),
+      error: (e: any) => e?.message || t('FormResidual.sheet_failed'),
     });
   } finally {
     isExporting.value = false;
@@ -1222,7 +1223,7 @@ const loadResponseDetail = async (responseId: string) => {
   } catch (error: any) {
     // Only update if this is still the latest request
     if (detailRequestId.value === requestId) {
-      const message = error?.data?.message ?? error?.message ?? 'Failed to load response detail.';
+      const message = error?.data?.message ?? error?.message ?? t('FormResidual.response_detail_failed');
       detailState.error = message;
       detailState.response = null;
     }

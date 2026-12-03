@@ -1206,8 +1206,8 @@ async function createFormFromQuestions() {
       },
       completion_screen: {
         enabled: true,
-        title: 'Thank you!',
-        message: 'Your response has been submitted successfully.',
+        title: t('FormPlayer.thank_you'),
+        message: t('FormPlayer.submission_success_detail'),
         button_text: t('FormPlayer.submit_another'),
         button_url: '',
         show_summary: false

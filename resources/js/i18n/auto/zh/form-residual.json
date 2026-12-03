@@ -1,0 +1,18 @@
+{
+  "FormResidual": {
+    "use_logo": "使用徽标",
+    "use_image": "使用图片",
+    "private_visibility": "只有您组织中的人员和受邀协作者可以访问此表单。",
+    "responses_load_failed": "无法加载回复，请重试。",
+    "exporting_responses": "正在导出回复…",
+    "csv_exported": "CSV 导出成功",
+    "csv_failed": "无法导出 CSV",
+    "preparing_sheet": "正在准备电子表格…",
+    "sheet_updated": "电子表格更新成功",
+    "sheet_failed": "无法导出到电子表格",
+    "response_detail_failed": "无法加载回复详情。",
+    "sheet_title": "{title}的回复",
+    "full_header": "完整",
+    "full_header_description": "包含徽标、标题和描述的页眉"
+  }
+}

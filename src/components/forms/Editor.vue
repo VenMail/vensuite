@@ -196,7 +196,7 @@ onMounted(() => {
       .catch((err) => {
         console.error("Error fetching form:", err);
         form.value = {
-          title: "New Form",
+          title: t('Commons.button.new_form'),
           form: createEmptyFormData(),
         } as AppForm;
         formData.value = createEmptyFormData();
@@ -247,8 +247,8 @@ const createNewField = (type: FormQuestionType): FormQuestion => {
       break;
     case "yesno":
       base.options = [
-        { value: "yes", label: "Yes" },
-        { value: "no", label: "No" },
+        { value: "yes", label: t('FormPlayer.yes') },
+        { value: "no", label: t('FormPlayer.no') },
       ] as Option[];
       break;
     case "slider":
@@ -396,7 +396,7 @@ const getFieldOptions = (currentFieldIndex: number) => {
     .filter((_, index) => index < currentFieldIndex)
     .map(field => ({
       value: field.id,
-      label: field.question || `Field ${field.id}`,
+      label: field.question || t('FormResponseExtra.question_id', { id: field.id }),
     }));
 };
 </script>

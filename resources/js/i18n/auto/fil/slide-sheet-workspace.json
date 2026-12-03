@@ -1,0 +1,12 @@
+{
+  "SlideWorkspace": {
+    "all_presentations": "Lahat ng presentasyon",
+    "presentations": "mga presentasyon",
+    "refresh": "I-refresh ang mga presentasyon",
+    "edit_selected": "I-edit ang napiling presentasyon",
+    "all_sheets": "Lahat ng spreadsheet",
+    "financial_sheets": "Mga spreadsheet sa pananalapi",
+    "project_sheets": "Pagsubaybay sa proyekto",
+    "other_sheets": "Iba pang spreadsheet"
+  }
+}

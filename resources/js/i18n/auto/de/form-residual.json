@@ -1,0 +1,18 @@
+{
+  "FormResidual": {
+    "use_logo": "Logo verwenden",
+    "use_image": "Bild verwenden",
+    "private_visibility": "Nur Personen in Ihrer Organisation und eingeladene Mitarbeitende können auf dieses Formular zugreifen.",
+    "responses_load_failed": "Antworten konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "exporting_responses": "Antworten werden exportiert…",
+    "csv_exported": "CSV erfolgreich exportiert",
+    "csv_failed": "CSV konnte nicht exportiert werden",
+    "preparing_sheet": "Tabelle wird vorbereitet…",
+    "sheet_updated": "Tabelle erfolgreich aktualisiert",
+    "sheet_failed": "Export in die Tabelle fehlgeschlagen",
+    "response_detail_failed": "Antwortdetails konnten nicht geladen werden.",
+    "sheet_title": "{title} – Antworten",
+    "full_header": "Vollständig",
+    "full_header_description": "Kopfzeile mit Logo, Titel und Beschreibung"
+  }
+}

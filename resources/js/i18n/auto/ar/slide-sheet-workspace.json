@@ -1,0 +1,12 @@
+{
+  "SlideWorkspace": {
+    "all_presentations": "كل العروض التقديمية",
+    "presentations": "العروض التقديمية",
+    "refresh": "تحديث العروض التقديمية",
+    "edit_selected": "تعديل العرض التقديمي المحدد",
+    "all_sheets": "كل جداول البيانات",
+    "financial_sheets": "جداول البيانات المالية",
+    "project_sheets": "متابعة المشاريع",
+    "other_sheets": "جداول بيانات أخرى"
+  }
+}
