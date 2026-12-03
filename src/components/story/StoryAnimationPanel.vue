@@ -27,6 +27,7 @@ import type {
   StoryAnimationTrigger,
   EasingPreset,
 } from '@/types/story';
+import { storyPresetKeys, storyTriggerKeys, storyCategoryKeys, storyBlockKeys } from './storyLabels';
 
 const store = inject<StoryStoreReturn>('storyStore')!;
 const animations = inject<StoryAnimationsReturn>('storyAnimations')!;
@@ -44,34 +45,26 @@ const expandedAnimId = ref<string | null>(null);
 const showPresetPicker = ref(false);
 
 // ── Trigger labels ──────────────────────────────────────────────────
-const triggerLabels: Record<StoryAnimationTrigger, string> = {
-  'on-enter': 'On Enter',
-  'on-click': 'On Click',
-  'on-load': 'On Load',
-  'after-previous': 'After Previous',
-  'with-previous': 'With Previous',
-};
-
 const triggerOptions: StoryAnimationTrigger[] = [
   'on-enter', 'on-click', 'on-load', 'after-previous', 'with-previous',
 ];
 
 // ── Easing options ──────────────────────────────────────────────────
 const easingOptions: { value: EasingPreset; label: string }[] = [
-  { value: 'linear', label: 'Linear' },
-  { value: 'ease', label: 'Ease' },
-  { value: 'ease-in', label: 'Ease In' },
-  { value: 'ease-out', label: 'Ease Out' },
-  { value: 'ease-in-out', label: 'Ease In Out' },
-  { value: 'power1.out', label: 'Power 1' },
-  { value: 'power2.out', label: 'Power 2' },
-  { value: 'power3.out', label: 'Power 3' },
-  { value: 'power4.out', label: 'Power 4' },
-  { value: 'back.out', label: 'Back' },
-  { value: 'elastic.out', label: 'Elastic' },
-  { value: 'bounce.out', label: 'Bounce' },
-  { value: 'circ.out', label: 'Circular' },
-  { value: 'expo.out', label: 'Expo' },
+  { value: 'linear', label: 'StoryEditor.linear' },
+  { value: 'ease', label: 'StoryEditor.ease' },
+  { value: 'ease-in', label: 'StoryEditor.ease_in' },
+  { value: 'ease-out', label: 'StoryEditor.ease_out' },
+  { value: 'ease-in-out', label: 'StoryEditor.ease_in_out' },
+  { value: 'power1.out', label: 'StoryEditor.power_n' },
+  { value: 'power2.out', label: 'StoryEditor.power_n' },
+  { value: 'power3.out', label: 'StoryEditor.power_n' },
+  { value: 'power4.out', label: 'StoryEditor.power_n' },
+  { value: 'back.out', label: 'Avnac.back' },
+  { value: 'elastic.out', label: 'StoryEditor.elastic' },
+  { value: 'bounce.out', label: 'StoryEditor.bounce' },
+  { value: 'circ.out', label: 'StoryEditor.circular' },
+  { value: 'expo.out', label: 'StoryEditor.exponential' },
 ];
 
 // ── Category colors ─────────────────────────────────────────────────
@@ -126,7 +119,7 @@ function toggleExpand(animId: string) {
     <div v-if="!selectedBlock" class="text-center py-8">
       <Sparkles class="w-8 h-8 text-gray-300 dark:text-gray-600 mx-auto mb-2" />
       <p class="text-xs text-gray-400 dark:text-gray-500">
-        Select a block to configure animations.
+        {{ $t('StoryEditor.select_block') }}
       </p>
     </div>
 
@@ -140,10 +133,10 @@ function toggleExpand(animId: string) {
               class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium
                      bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400"
             >
-              {{ selectedBlock.type }}
+              {{ $t(storyBlockKeys[selectedBlock.type]) }}
             </span>
             <span class="text-xs text-gray-500 dark:text-gray-400">
-              {{ blockAnimations.length }} animation{{ blockAnimations.length !== 1 ? 's' : '' }}
+              {{ $t('StoryEditor.animations_count', { count: blockAnimations.length }) }}
             </span>
           </div>
         </div>
@@ -171,10 +164,10 @@ function toggleExpand(animId: string) {
                   categoryColors[ANIMATION_PRESETS[anim.preset]?.category ?? 'entrance'],
                 ]"
               >
-                {{ ANIMATION_PRESETS[anim.preset]?.label ?? anim.preset }}
+                {{ $t(storyPresetKeys[anim.preset]) }}
               </span>
               <span class="text-[10px] text-gray-400 flex-shrink-0">
-                {{ triggerLabels[anim.trigger] }}
+                {{ $t(storyTriggerKeys[anim.trigger]) }}
               </span>
               <span class="flex-1" />
               <span class="text-[10px] text-gray-400 tabular-nums flex-shrink-0">
@@ -182,14 +175,14 @@ function toggleExpand(animId: string) {
               </span>
               <button
                 class="p-0.5 rounded text-gray-400 hover:text-green-500 flex-shrink-0"
-                title="Preview"
+                :title="$t('FormPlayer.preview')"
                 @click.stop="previewSingleAnimation(anim)"
               >
                 <Play class="w-3 h-3" />
               </button>
               <button
                 class="p-0.5 rounded text-gray-400 hover:text-red-500 flex-shrink-0"
-                title="Remove"
+                :title="$t('Avnac.remove')"
                 @click.stop="removeAnimation(anim.id)"
               >
                 <Trash2 class="w-3 h-3" />
@@ -204,7 +197,7 @@ function toggleExpand(animId: string) {
             >
               <!-- Preset -->
               <label class="flex items-center gap-2">
-                <span class="text-[10px] text-gray-400 w-12">Preset</span>
+                <span class="text-[10px] text-gray-400 w-12">{{ $t('Commons.text.preset') }}</span>
                 <select
                   :value="anim.preset"
                   class="flex-1 text-xs bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700
@@ -214,23 +207,23 @@ function toggleExpand(animId: string) {
                   <optgroup
                     v-for="cat in PRESET_CATEGORIES"
                     :key="cat.id"
-                    :label="cat.label"
+                    :label="$t(storyCategoryKeys[cat.id])"
                   >
                     <option
                       v-for="p in cat.presets"
                       :key="p"
                       :value="p"
                     >
-                      {{ ANIMATION_PRESETS[p].label }}
+                      {{ $t(storyPresetKeys[p]) }}
                     </option>
                   </optgroup>
-                  <option value="custom">Custom</option>
+                  <option value="custom">{{ $t('DocsToolbarExtra.custom') }}</option>
                 </select>
               </label>
 
               <!-- Trigger -->
               <label class="flex items-center gap-2">
-                <span class="text-[10px] text-gray-400 w-12">Trigger</span>
+                <span class="text-[10px] text-gray-400 w-12">{{ $t('Avnac.trigger') }}</span>
                 <select
                   :value="anim.trigger"
                   class="flex-1 text-xs bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700
@@ -242,7 +235,7 @@ function toggleExpand(animId: string) {
                     :key="t"
                     :value="t"
                   >
-                    {{ triggerLabels[t] }}
+                    {{ $t(storyTriggerKeys[t]) }}
                   </option>
                 </select>
               </label>
@@ -250,7 +243,7 @@ function toggleExpand(animId: string) {
               <!-- Duration -->
               <label class="flex items-center gap-2">
                 <Clock class="w-3 h-3 text-gray-400 flex-shrink-0" />
-                <span class="text-[10px] text-gray-400 w-8">Dur</span>
+                <span class="text-[10px] text-gray-400 w-8">{{ $t('Commons.label.duration') }}</span>
                 <input
                   type="number"
                   :value="anim.duration"
@@ -267,7 +260,7 @@ function toggleExpand(animId: string) {
               <!-- Delay -->
               <label class="flex items-center gap-2">
                 <Zap class="w-3 h-3 text-gray-400 flex-shrink-0" />
-                <span class="text-[10px] text-gray-400 w-8">Delay</span>
+                <span class="text-[10px] text-gray-400 w-8">{{ $t('Commons.label.delay') }}</span>
                 <input
                   type="number"
                   :value="anim.delay"
@@ -283,7 +276,7 @@ function toggleExpand(animId: string) {
 
               <!-- Easing -->
               <label class="flex items-center gap-2">
-                <span class="text-[10px] text-gray-400 w-12">Easing</span>
+                <span class="text-[10px] text-gray-400 w-12">{{ $t('Avnac.easing') }}</span>
                 <select
                   :value="anim.easing"
                   class="flex-1 text-xs bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700
@@ -295,7 +288,7 @@ function toggleExpand(animId: string) {
                     :key="e.value"
                     :value="e.value"
                   >
-                    {{ e.label }}
+                    {{ $t(e.label, { number: e.value.match(/power(\d)/)?.[1] ?? '' }) }}
                   </option>
                 </select>
               </label>
@@ -309,7 +302,7 @@ function toggleExpand(animId: string) {
           class="text-center py-4 rounded-lg border border-dashed border-gray-200 dark:border-gray-700"
         >
           <p class="text-xs text-gray-400 dark:text-gray-500">
-            No animations yet
+            {{ $t('StoryEditor.no_animations_yet') }}
           </p>
         </div>
 
@@ -323,7 +316,7 @@ function toggleExpand(animId: string) {
             @click="showPresetPicker = !showPresetPicker"
           >
             <Plus class="w-3.5 h-3.5" />
-            Add Animation
+            {{ $t('StoryEditor.add_animation') }}
           </button>
 
           <!-- Preset picker dropdown -->
@@ -335,7 +328,7 @@ function toggleExpand(animId: string) {
           >
             <div v-for="cat in PRESET_CATEGORIES" :key="cat.id" class="p-1.5">
               <div class="text-[10px] font-semibold text-gray-400 uppercase tracking-wider px-2 py-1">
-                {{ cat.label }}
+                {{ $t(storyCategoryKeys[cat.id]) }}
               </div>
               <div class="grid grid-cols-2 gap-0.5">
                 <button
@@ -345,7 +338,7 @@ function toggleExpand(animId: string) {
                          rounded hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                   @click="addAnimation(preset)"
                 >
-                  {{ ANIMATION_PRESETS[preset].label }}
+                  {{ $t(storyPresetKeys[preset]) }}
                 </button>
               </div>
             </div>
@@ -362,7 +355,7 @@ function toggleExpand(animId: string) {
           @click="previewAllAnimations"
         >
           <Play class="w-3.5 h-3.5" />
-          Preview Scene
+          {{ $t('StoryEditor.preview_scene') }}
         </button>
       </div>
     </template>

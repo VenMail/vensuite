@@ -17,10 +17,10 @@ type SidebarTab = 'layers' | 'properties' | 'theme' | 'animate';
 const activeTab = ref<SidebarTab>('properties');
 
 const tabs: { id: SidebarTab; label: string; icon: typeof Layers }[] = [
-  { id: 'properties', label: 'Properties', icon: Settings2 },
-  { id: 'layers', label: 'Layers', icon: Layers },
-  { id: 'animate', label: 'Animate', icon: Sparkles },
-  { id: 'theme', label: 'Theme', icon: Palette },
+  { id: 'properties', label: 'Commons.heading.properties', icon: Settings2 },
+  { id: 'layers', label: 'Avnac.layers', icon: Layers },
+  { id: 'animate', label: 'Avnac.animations', icon: Sparkles },
+  { id: 'theme', label: 'Commons.label.theme', icon: Palette },
 ];
 
 // Auto-switch to properties when a block is selected
@@ -51,7 +51,7 @@ watch(() => store.editor.selectedBlockIds.value.size, (size) => {
         @click="activeTab = tab.id"
       >
         <component :is="tab.icon" class="w-3.5 h-3.5" />
-        {{ tab.label }}
+      {{ $t(tab.label) }}
       </button>
     </div>
 

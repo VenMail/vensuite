@@ -20,6 +20,7 @@ import {
 } from 'lucide-vue-next';
 import type { StoryStoreReturn } from '@/store/story';
 import type { StoryBlock, StoryBlockType } from '@/types/story';
+import { storyBlockKeys } from './storyLabels';
 
 const store = inject<StoryStoreReturn>('storyStore')!;
 const editor = computed(() => store.editor);
@@ -45,10 +46,6 @@ const typeIcons: Partial<Record<StoryBlockType, typeof Type>> = {
   image: Image,
   shape: Square,
 };
-
-function getBlockLabel(block: StoryBlock): string {
-  return block.name || `${block.type.charAt(0).toUpperCase() + block.type.slice(1)}`;
-}
 
 function handleSelect(blockId: string, e: MouseEvent) {
   editor.value.selectBlock(blockId, e.shiftKey);
@@ -93,7 +90,7 @@ function handleDelete(blockId: string) {
   <div class="p-2">
     <div v-if="blocks.length === 0" class="p-4 text-center">
       <p class="text-xs text-gray-400 dark:text-gray-500">
-        No blocks in this scene. Add blocks from the toolbar.
+        {{ $t('StoryEditor.no_blocks') }}
       </p>
     </div>
 
@@ -137,7 +134,7 @@ function handleDelete(blockId: string) {
             class="text-xs text-gray-700 dark:text-gray-300 truncate block"
             @dblclick.stop="startRename(block)"
           >
-            {{ getBlockLabel(block) }}
+            {{ block.name || $t(storyBlockKeys[block.type]) }}
           </span>
         </div>
 
@@ -145,21 +142,21 @@ function handleDelete(blockId: string) {
         <div class="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0">
           <button
             class="p-0.5 rounded text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
-            title="Bring to front"
+            :title="$t('StoryEditor.bring_front')"
             @click.stop="handleMoveUp(block.id)"
           >
             <ArrowUpToLine class="w-3 h-3" />
           </button>
           <button
             class="p-0.5 rounded text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
-            title="Send to back"
+            :title="$t('StoryEditor.send_back')"
             @click.stop="handleMoveDown(block.id)"
           >
             <ArrowDownToLine class="w-3 h-3" />
           </button>
           <button
             class="p-0.5 rounded text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
-            :title="block.locked ? 'Unlock' : 'Lock'"
+            :title="$t(block.locked ? 'StoryEditor.unlock' : 'StoryEditor.lock')"
             @click.stop="toggleLock(block)"
           >
             <Lock v-if="block.locked" class="w-3 h-3 text-amber-500" />
@@ -167,7 +164,7 @@ function handleDelete(blockId: string) {
           </button>
           <button
             class="p-0.5 rounded text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
-            :title="block.hidden ? 'Show' : 'Hide'"
+            :title="$t(block.hidden ? 'Avnac.show' : 'Avnac.hide')"
             @click.stop="toggleVisibility(block)"
           >
             <EyeOff v-if="block.hidden" class="w-3 h-3 text-gray-400" />
@@ -175,14 +172,14 @@ function handleDelete(blockId: string) {
           </button>
           <button
             class="p-0.5 rounded text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
-            title="Duplicate"
+            :title="$t('Avnac.duplicate')"
             @click.stop="handleDuplicate(block.id)"
           >
             <Copy class="w-3 h-3" />
           </button>
           <button
             class="p-0.5 rounded text-gray-400 hover:text-red-500 dark:hover:text-red-400"
-            title="Delete"
+            :title="$t('Avnac.delete')"
             @click.stop="handleDelete(block.id)"
           >
             <Trash2 class="w-3 h-3" />

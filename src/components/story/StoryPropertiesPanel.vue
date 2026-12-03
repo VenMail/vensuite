@@ -63,9 +63,9 @@ function updateSceneBg(value: string) {
         <div class="space-y-4">
           <div>
             <h4 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">
-              Scene
+              {{ $t('StoryEditor.scene') }}
             </h4>
-            <label class="block text-xs text-gray-600 dark:text-gray-400 mb-1">Background</label>
+            <label class="block text-xs text-gray-600 dark:text-gray-400 mb-1">{{ $t('Avnac.background') }}</label>
             <div class="flex items-center gap-2">
               <input
                 type="color"
@@ -84,7 +84,7 @@ function updateSceneBg(value: string) {
           </div>
 
           <p class="text-xs text-gray-400 dark:text-gray-500 pt-2 border-t border-gray-100 dark:border-gray-800">
-            Select a block to edit its properties.
+            {{ $t('StoryEditor.select_properties') }}
           </p>
         </div>
       </div>
@@ -113,7 +113,7 @@ function updateSceneBg(value: string) {
         <!-- Position & Size -->
         <section>
           <h4 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">
-            Position & Size
+            {{ $t('StoryEditor.position_size') }}
           </h4>
           <div class="grid grid-cols-2 gap-2">
             <label class="block">
@@ -178,12 +178,12 @@ function updateSceneBg(value: string) {
         <!-- Style -->
         <section>
           <h4 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">
-            Style
+            {{ $t('Avnac.style') }}
           </h4>
 
           <!-- Background color -->
           <label class="flex items-center gap-2 mb-2">
-            <span class="text-[10px] text-gray-400 w-8">Fill</span>
+            <span class="text-[10px] text-gray-400 w-8">{{ $t('Avnac.fill') }}</span>
             <input
               type="color"
               :value="singleBlock.style.backgroundColor || '#ffffff'"
@@ -202,7 +202,7 @@ function updateSceneBg(value: string) {
 
           <!-- Border radius -->
           <label class="flex items-center gap-2 mb-2">
-            <span class="text-[10px] text-gray-400 w-8">Rad</span>
+            <span class="text-[10px] text-gray-400 w-8">{{ $t('Avnac.radius') }}</span>
             <input
               type="text"
               :value="singleBlock.style.borderRadius || '0'"
@@ -214,7 +214,7 @@ function updateSceneBg(value: string) {
 
           <!-- Border -->
           <label class="flex items-center gap-2 mb-2">
-            <span class="text-[10px] text-gray-400 w-8">Bdr</span>
+            <span class="text-[10px] text-gray-400 w-8">{{ $t('StoryEditor.border') }}</span>
             <input
               type="text"
               :value="singleBlock.style.border || ''"
@@ -227,7 +227,7 @@ function updateSceneBg(value: string) {
 
           <!-- Box shadow -->
           <label class="flex items-center gap-2 mb-2">
-            <span class="text-[10px] text-gray-400 w-8">Shd</span>
+            <span class="text-[10px] text-gray-400 w-8">{{ $t('Avnac.shadow') }}</span>
             <input
               type="text"
               :value="singleBlock.style.boxShadow || ''"
@@ -240,7 +240,7 @@ function updateSceneBg(value: string) {
 
           <!-- Opacity -->
           <label class="flex items-center gap-2 mb-2">
-            <span class="text-[10px] text-gray-400 w-8">Opa</span>
+            <span class="text-[10px] text-gray-400 w-8">{{ $t('Avnac.opacity') }}</span>
             <input
               type="range"
               :value="(singleBlock.style.opacity ?? 1) * 100"
@@ -257,7 +257,7 @@ function updateSceneBg(value: string) {
 
           <!-- Padding -->
           <label class="flex items-center gap-2">
-            <span class="text-[10px] text-gray-400 w-8">Pad</span>
+            <span class="text-[10px] text-gray-400 w-8">{{ $t('StoryEditor.padding') }}</span>
             <input
               type="text"
               :value="singleBlock.style.padding || '0'"
@@ -272,12 +272,12 @@ function updateSceneBg(value: string) {
         <!-- Text-specific properties -->
         <section v-if="singleBlock.type === 'text' || singleBlock.type === 'heading'">
           <h4 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">
-            Typography
+            {{ $t('StoryEditor.typography') }}
           </h4>
 
           <!-- Font size -->
           <label class="flex items-center gap-2 mb-2">
-            <span class="text-[10px] text-gray-400 w-8">Size</span>
+            <span class="text-[10px] text-gray-400 w-8">{{ $t('Commons.heading.size') }}</span>
             <input
               type="number"
               :value="(singleBlock.content as StoryTextContent).fontSize ?? 16"
@@ -291,7 +291,7 @@ function updateSceneBg(value: string) {
 
           <!-- Font family -->
           <label class="flex items-center gap-2 mb-2">
-            <span class="text-[10px] text-gray-400 w-8">Font</span>
+            <span class="text-[10px] text-gray-400 w-8">{{ $t('Commons.label.font') }}</span>
             <select
               :value="(singleBlock.content as StoryTextContent).fontFamily || 'Inter, system-ui, sans-serif'"
               class="flex-1 text-xs bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700
@@ -309,26 +309,26 @@ function updateSceneBg(value: string) {
 
           <!-- Font weight -->
           <label class="flex items-center gap-2 mb-2">
-            <span class="text-[10px] text-gray-400 w-8">Wgt</span>
+            <span class="text-[10px] text-gray-400 w-8">{{ $t('Commons.label.font_weight') }}</span>
             <select
               :value="(singleBlock.content as StoryTextContent).fontWeight || '400'"
               class="flex-1 text-xs bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700
                      rounded px-2 py-1 text-gray-700 dark:text-gray-300"
               @change="updateContent('fontWeight', ($event.target as HTMLSelectElement).value)"
             >
-              <option value="300">Light</option>
-              <option value="400">Regular</option>
-              <option value="500">Medium</option>
-              <option value="600">Semibold</option>
-              <option value="700">Bold</option>
-              <option value="800">Extra Bold</option>
-              <option value="900">Black</option>
+              <option value="300">{{ $t('StoryEditor.light') }}</option>
+              <option value="400">{{ $t('FormDesign.regular') }}</option>
+              <option value="500">{{ $t('StoryEditor.medium') }}</option>
+              <option value="600">{{ $t('StoryEditor.semibold') }}</option>
+              <option value="700">{{ $t('FormDesign.bold') }}</option>
+              <option value="800">{{ $t('StoryEditor.extra_bold') }}</option>
+              <option value="900">{{ $t('StoryEditor.black_weight') }}</option>
             </select>
           </label>
 
           <!-- Text color -->
           <label class="flex items-center gap-2 mb-2">
-            <span class="text-[10px] text-gray-400 w-8">Color</span>
+            <span class="text-[10px] text-gray-400 w-8">{{ $t('Avnac.color') }}</span>
             <input
               type="color"
               :value="(singleBlock.content as StoryTextContent).color || '#1a1a2e'"
@@ -346,7 +346,7 @@ function updateSceneBg(value: string) {
 
           <!-- Text align -->
           <div class="flex items-center gap-1 mb-2">
-            <span class="text-[10px] text-gray-400 w-8">Align</span>
+            <span class="text-[10px] text-gray-400 w-8">{{ $t('Commons.text.align') }}</span>
             <div class="flex rounded-md border border-gray-200 dark:border-gray-700 overflow-hidden">
               <button
                 v-for="align in [
@@ -371,7 +371,7 @@ function updateSceneBg(value: string) {
 
           <!-- Line height -->
           <label class="flex items-center gap-2 mb-2">
-            <span class="text-[10px] text-gray-400 w-8">LH</span>
+            <span class="text-[10px] text-gray-400 w-8">{{ $t('Avnac.line_height') }}</span>
             <input
               type="number"
               :value="(singleBlock.content as StoryTextContent).lineHeight ?? 1.5"
@@ -386,7 +386,7 @@ function updateSceneBg(value: string) {
 
           <!-- Letter spacing -->
           <label class="flex items-center gap-2">
-            <span class="text-[10px] text-gray-400 w-8">LS</span>
+            <span class="text-[10px] text-gray-400 w-8">{{ $t('StoryEditor.letter_spacing') }}</span>
             <input
               type="number"
               :value="(singleBlock.content as StoryTextContent).letterSpacing ?? 0"
@@ -401,11 +401,11 @@ function updateSceneBg(value: string) {
         <!-- Image-specific properties -->
         <section v-if="singleBlock.type === 'image'">
           <h4 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">
-            Image
+            {{ $t('SlidesToolbar.image') }}
           </h4>
 
           <label class="block mb-2">
-            <span class="text-[10px] text-gray-400 uppercase">Source URL</span>
+            <span class="text-[10px] text-gray-400 uppercase">{{ $t('StoryEditor.source_url') }}</span>
             <input
               type="text"
               :value="(singleBlock.content as StoryImageContent).src"
@@ -417,11 +417,11 @@ function updateSceneBg(value: string) {
           </label>
 
           <label class="block mb-2">
-            <span class="text-[10px] text-gray-400 uppercase">Alt Text</span>
+            <span class="text-[10px] text-gray-400 uppercase">{{ $t('Commons.label.alt_text') }}</span>
             <input
               type="text"
               :value="(singleBlock.content as StoryImageContent).alt || ''"
-              placeholder="Describe the image"
+              :placeholder="$t('StoryEditor.describe_image')"
               class="w-full text-xs bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700
                      rounded px-2 py-1.5 text-gray-700 dark:text-gray-300"
               @change="updateContent('alt', ($event.target as HTMLInputElement).value)"
@@ -429,17 +429,17 @@ function updateSceneBg(value: string) {
           </label>
 
           <label class="flex items-center gap-2 mb-2">
-            <span class="text-[10px] text-gray-400 w-8">Fit</span>
+            <span class="text-[10px] text-gray-400 w-8">{{ $t('Avnac.fit') }}</span>
             <select
               :value="(singleBlock.content as StoryImageContent).objectFit || 'cover'"
               class="flex-1 text-xs bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700
                      rounded px-2 py-1 text-gray-700 dark:text-gray-300"
               @change="updateContent('objectFit', ($event.target as HTMLSelectElement).value)"
             >
-              <option value="cover">Cover</option>
-              <option value="contain">Contain</option>
-              <option value="fill">Fill</option>
-              <option value="none">None</option>
+              <option value="cover">{{ $t('StoryEditor.cover') }}</option>
+              <option value="contain">{{ $t('StoryEditor.contain') }}</option>
+              <option value="fill">{{ $t('Avnac.fill') }}</option>
+              <option value="none">{{ $t('DocsToolbarExtra.none') }}</option>
             </select>
           </label>
         </section>
@@ -447,29 +447,29 @@ function updateSceneBg(value: string) {
         <!-- Shape-specific properties -->
         <section v-if="singleBlock.type === 'shape'">
           <h4 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">
-            Shape
+            {{ $t('StoryEditor.shape') }}
           </h4>
 
           <label class="flex items-center gap-2 mb-2">
-            <span class="text-[10px] text-gray-400 w-8">Type</span>
+            <span class="text-[10px] text-gray-400 w-8">{{ $t('SigningGuest.type') }}</span>
             <select
               :value="(singleBlock.content as StoryShapeContent).shape"
               class="flex-1 text-xs bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700
                      rounded px-2 py-1 text-gray-700 dark:text-gray-300"
               @change="updateContent('shape', ($event.target as HTMLSelectElement).value)"
             >
-              <option value="rectangle">Rectangle</option>
-              <option value="circle">Circle</option>
-              <option value="ellipse">Ellipse</option>
-              <option value="triangle">Triangle</option>
-              <option value="star">Star</option>
-              <option value="line">Line</option>
-              <option value="arrow">Arrow</option>
+              <option value="rectangle">{{ $t('Avnac.rectangle') }}</option>
+              <option value="circle">{{ $t('Avnac.circle') }}</option>
+              <option value="ellipse">{{ $t('Avnac.ellipse') }}</option>
+              <option value="triangle">{{ $t('Avnac.triangle') }}</option>
+              <option value="star">{{ $t('Avnac.star') }}</option>
+              <option value="line">{{ $t('Avnac.line') }}</option>
+              <option value="arrow">{{ $t('Avnac.arrow') }}</option>
             </select>
           </label>
 
           <label class="flex items-center gap-2 mb-2">
-            <span class="text-[10px] text-gray-400 w-8">Fill</span>
+            <span class="text-[10px] text-gray-400 w-8">{{ $t('Avnac.fill') }}</span>
             <input
               type="color"
               :value="(singleBlock.content as StoryShapeContent).fill || '#e5e7eb'"
@@ -486,7 +486,7 @@ function updateSceneBg(value: string) {
           </label>
 
           <label class="flex items-center gap-2 mb-2">
-            <span class="text-[10px] text-gray-400 w-8">Strk</span>
+            <span class="text-[10px] text-gray-400 w-8">{{ $t('Avnac.stroke') }}</span>
             <input
               type="color"
               :value="(singleBlock.content as StoryShapeContent).stroke || '#000000'"

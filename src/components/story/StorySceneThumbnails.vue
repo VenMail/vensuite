@@ -87,7 +87,7 @@ function sceneBgStyle(bg: { type: string; value: string }) {
              border-gray-100 dark:border-gray-800"
     >
       <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-        Scenes
+        {{ $t('StoryEditor.scenes') }}
       </span>
       <span class="text-[10px] tabular-nums text-gray-400 dark:text-gray-500">
         {{ store.scenes.length }}
@@ -171,7 +171,7 @@ function sceneBgStyle(bg: { type: string; value: string }) {
             class="p-0.5 rounded bg-white dark:bg-gray-800 border
                    border-gray-200 dark:border-gray-700 shadow-sm
                    hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
-            title="Move up"
+            :title="$t('Avnac.move_up')"
             @click.stop="moveUp(index)"
           >
             <ChevronUp class="w-3 h-3 text-gray-500" />
@@ -181,7 +181,7 @@ function sceneBgStyle(bg: { type: string; value: string }) {
             class="p-0.5 rounded bg-white dark:bg-gray-800 border
                    border-gray-200 dark:border-gray-700 shadow-sm
                    hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
-            title="Move down"
+            :title="$t('Avnac.move_down')"
             @click.stop="moveDown(index)"
           >
             <ChevronDown class="w-3 h-3 text-gray-500" />
@@ -190,7 +190,7 @@ function sceneBgStyle(bg: { type: string; value: string }) {
             class="p-0.5 rounded bg-white dark:bg-gray-800 border
                    border-gray-200 dark:border-gray-700 shadow-sm
                    hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
-            title="Duplicate"
+            :title="$t('Avnac.duplicate')"
             @click.stop="duplicateScene(index)"
           >
             <Copy class="w-3 h-3 text-gray-500" />
@@ -200,7 +200,7 @@ function sceneBgStyle(bg: { type: string; value: string }) {
             class="p-0.5 rounded bg-white dark:bg-gray-800 border
                    border-red-200 dark:border-red-800 shadow-sm
                    hover:bg-red-50 dark:hover:bg-red-900/30 transition-colors"
-            title="Delete"
+            :title="$t('Avnac.delete')"
             @click.stop="deleteScene(index)"
           >
             <Trash2 class="w-3 h-3 text-red-500" />
@@ -222,7 +222,7 @@ function sceneBgStyle(bg: { type: string; value: string }) {
         @click="addScene"
       >
         <Plus class="w-3.5 h-3.5" />
-        Add Scene
+        {{ $t('StoryEditor.add_scene') }}
       </button>
     </div>
   </aside>

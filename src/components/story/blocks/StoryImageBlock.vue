@@ -74,7 +74,7 @@ function handleKeydown(e: KeyboardEvent) {
     >
       <ImagePlus class="w-10 h-10 text-gray-400 dark:text-gray-500" />
       <span class="text-sm font-medium text-gray-500 dark:text-gray-400">
-        Click to add image
+        {{ $t('StoryEditor.click_add_image') }}
       </span>
     </div>
 
@@ -92,7 +92,7 @@ function handleKeydown(e: KeyboardEvent) {
           @click.stop="openUrlDialog"
         >
           <Replace class="w-3.5 h-3.5" />
-          Change image
+          {{ $t('StoryEditor.change_image') }}
         </button>
       </div>
     </Transition>
@@ -122,7 +122,7 @@ function handleKeydown(e: KeyboardEvent) {
           @click.stop
         >
           <p class="text-sm font-semibold text-gray-800 dark:text-gray-200">
-            Image URL
+            {{ $t('Commons.label.image_url') }}
           </p>
           <input
             ref="urlInputRef"
@@ -145,7 +145,7 @@ function handleKeydown(e: KeyboardEvent) {
                      dark:hover:bg-gray-700 transition-colors"
               @click="cancelUrlInput"
             >
-              Cancel
+              {{ $t('Commons.button.cancel') }}
             </button>
             <button
               class="px-3 py-1.5 text-xs font-medium text-white
@@ -153,7 +153,7 @@ function handleKeydown(e: KeyboardEvent) {
                      transition-colors shadow-sm"
               @click="confirmUrl"
             >
-              Apply
+              {{ $t('Commons.button.apply') }}
             </button>
           </div>
         </div>

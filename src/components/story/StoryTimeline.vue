@@ -16,6 +16,7 @@ import {
 import type { StoryStoreReturn } from '@/store/story';
 import type { StoryAnimationsReturn } from '@/composables/useStoryAnimations';
 import { ANIMATION_PRESETS, type AnimationCategory } from '@/composables/useStoryAnimations';
+import { storyPresetKeys, storyBlockKeys } from './storyLabels';
 import type { StoryBlock, StoryAnimation } from '@/types/story';
 
 const emit = defineEmits<{
@@ -79,10 +80,6 @@ const barColors: Record<AnimationCategory, string> = {
 function getBarColor(anim: StoryAnimation): string {
   const preset = ANIMATION_PRESETS[anim.preset];
   return barColors[preset?.category ?? 'entrance'];
-}
-
-function getBlockLabel(block: StoryBlock): string {
-  return block.name || `${block.type.charAt(0).toUpperCase() + block.type.slice(1)}`;
 }
 
 // ── Playhead position ───────────────────────────────────────────────
@@ -162,7 +159,7 @@ function handleBarMouseUp() {
     <div class="flex items-center justify-between px-3 py-1.5 border-b border-gray-100 dark:border-gray-800">
       <div class="flex items-center gap-2">
         <GripHorizontal class="w-4 h-4 text-gray-300 dark:text-gray-600" />
-        <span class="text-xs font-medium text-gray-600 dark:text-gray-400">Timeline</span>
+        <span class="text-xs font-medium text-gray-600 dark:text-gray-400">{{ $t('Avnac.timeline') }}</span>
       </div>
 
       <!-- Controls -->
@@ -170,7 +167,7 @@ function handleBarMouseUp() {
         <button
           class="p-1 rounded text-gray-500 hover:text-gray-700 dark:hover:text-gray-300
                  hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-          title="Restart"
+          :title="$t('StoryEditor.restart')"
           @click="handleRestart"
         >
           <RotateCcw class="w-3.5 h-3.5" />
@@ -182,7 +179,7 @@ function handleBarMouseUp() {
               ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/30'
               : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800',
           ]"
-          :title="animations?.isPlaying.value ? 'Pause' : 'Play'"
+          :title="$t(animations?.isPlaying.value ? 'StoryEditor.pause' : 'StoryEditor.play')"
           @click="togglePlay"
         >
           <Pause v-if="animations?.isPlaying.value" class="w-3.5 h-3.5" />
@@ -218,7 +215,7 @@ function handleBarMouseUp() {
         <button
           class="p-1 rounded text-gray-500 hover:text-gray-700 dark:hover:text-gray-300
                  hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-          title="Close timeline"
+          :title="$t('StoryEditor.close_timeline')"
           @click="emit('close')"
         >
           <X class="w-3.5 h-3.5" />
@@ -239,7 +236,7 @@ function handleBarMouseUp() {
           class="h-8 flex items-center px-2 border-b border-gray-50 dark:border-gray-800/50"
         >
           <span class="text-[10px] text-gray-500 dark:text-gray-400 truncate">
-            {{ getBlockLabel(block) }}
+            {{ block.name || $t(storyBlockKeys[block.type]) }}
           </span>
         </div>
         <!-- Empty state -->
@@ -247,7 +244,7 @@ function handleBarMouseUp() {
           v-if="animatedBlocks.length === 0"
           class="flex items-center justify-center h-full"
         >
-          <span class="text-[10px] text-gray-400">No animations</span>
+          <span class="text-[10px] text-gray-400">{{ $t('StoryEditor.no_animations') }}</span>
         </div>
       </div>
 
@@ -300,11 +297,11 @@ function handleBarMouseUp() {
                 width: `${Math.max(anim.duration * pixelsPerSecond, 20)}px`,
                 backgroundColor: getBarColor(anim),
               }"
-              :title="`${ANIMATION_PRESETS[anim.preset]?.label ?? anim.preset} — ${anim.duration}s`"
+              :title="`${$t(storyPresetKeys[anim.preset])} — ${anim.duration}s`"
               @mousedown="handleBarMouseDown(block.id, anim, $event)"
             >
               <span class="truncate">
-                {{ ANIMATION_PRESETS[anim.preset]?.label ?? anim.preset }}
+                {{ $t(storyPresetKeys[anim.preset]) }}
               </span>
             </div>
           </div>

@@ -3,6 +3,7 @@
  * Manages document state, scene/block CRUD, selection, and snapshot undo/redo
  */
 import { ref, computed } from 'vue';
+import { t } from '@/i18n';
 import {
   type StoryDocument,
   type StoryScene,
@@ -28,9 +29,16 @@ export function useStoryEditor(options: UseStoryEditorOptions = {}) {
   const { onDocumentChange } = options;
 
   // ─── Core State ──────────────────────────────────────────────────
-  const document = ref<StoryDocument>(
-    options.initialDocument || createDefaultDocument()
-  );
+  const initialDocument = options.initialDocument || createDefaultDocument(t('StoryEditor.untitled_story'));
+  if (!options.initialDocument && initialDocument.scenes[0]) {
+    initialDocument.scenes[0].name = t('StoryEditor.scene_number', { number: 1 });
+    const escapeHtml = (text: string) => text.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!);
+    const heading = initialDocument.scenes[0].blocks[0];
+    const body = initialDocument.scenes[0].blocks[1];
+    if (heading && 'html' in heading.content) heading.content.html = `<h1>${escapeHtml(t('StoryEditor.default_heading'))}</h1>`;
+    if (body && 'html' in body.content) body.content.html = `<p>${escapeHtml(t('StoryEditor.default_text'))}</p>`;
+  }
+  const document = ref<StoryDocument>(initialDocument);
   const currentSceneIndex = ref(0);
   const selectedBlockIds = ref<Set<string>>(new Set());
   const clipboard = ref<StoryBlock[]>([]);
@@ -103,7 +111,7 @@ export function useStoryEditor(options: UseStoryEditorOptions = {}) {
   }
 
   function addScene(name?: string): StoryScene {
-    const scene = createDefaultScene(name || `Scene ${document.value.scenes.length + 1}`);
+    const scene = createDefaultScene(name || t('StoryEditor.scene_number', { number: document.value.scenes.length + 1 }));
     document.value.scenes.push(scene);
     currentSceneIndex.value = document.value.scenes.length - 1;
     notifyChange();

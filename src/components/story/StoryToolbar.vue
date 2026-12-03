@@ -33,10 +33,10 @@ interface BlockOption {
 }
 
 const blockOptions: BlockOption[] = [
-  { type: 'text', label: 'Text', icon: Type },
-  { type: 'heading', label: 'Heading', icon: Heading },
-  { type: 'image', label: 'Image', icon: Image },
-  { type: 'shape', label: 'Shape', icon: Square },
+  { type: 'text', label: 'Commons.text.text', icon: Type },
+  { type: 'heading', label: 'StoryEditor.heading', icon: Heading },
+  { type: 'image', label: 'SlidesToolbar.image', icon: Image },
+  { type: 'shape', label: 'StoryEditor.shape', icon: Square },
 ];
 
 const currentLayout = computed<StoryLayoutMode>(() => {
@@ -89,7 +89,7 @@ function fitToScreen() {
         @click="addBlock(opt.type)"
       >
         <component :is="opt.icon" class="w-3.5 h-3.5" />
-        {{ opt.label }}
+        {{ $t(opt.label) }}
       </button>
     </div>
 
@@ -106,11 +106,11 @@ function fitToScreen() {
           : 'bg-gray-50 text-gray-600 border-gray-200 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-700',
         'hover:shadow-sm',
       ]"
-      :title="currentLayout === 'auto-stack' ? 'Switch to Freeform' : 'Switch to Auto Stack'"
+      :title="$t(currentLayout === 'auto-stack' ? 'StoryEditor.switch_freeform' : 'StoryEditor.switch_auto_stack')"
       @click="toggleLayout"
     >
       <Layers class="w-3.5 h-3.5" />
-      {{ currentLayout === 'auto-stack' ? 'Auto Stack' : 'Freeform' }}
+      {{ $t(currentLayout === 'auto-stack' ? 'StoryEditor.auto_stack' : 'StoryEditor.freeform') }}
     </button>
 
     <!-- Separator -->
@@ -121,7 +121,7 @@ function fitToScreen() {
       <button
         class="p-1.5 rounded-full text-gray-500 dark:text-gray-400
                hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-        title="Zoom out"
+        :title="$t('Avnac.zoom_out')"
         @click="handleZoomOut"
       >
         <ZoomOut class="w-4 h-4" />
@@ -137,7 +137,7 @@ function fitToScreen() {
       <button
         class="p-1.5 rounded-full text-gray-500 dark:text-gray-400
                hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-        title="Zoom in"
+        :title="$t('Avnac.zoom_in')"
         @click="handleZoomIn"
       >
         <ZoomIn class="w-4 h-4" />
@@ -146,7 +146,7 @@ function fitToScreen() {
       <button
         class="p-1.5 rounded-full text-gray-500 dark:text-gray-400
                hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-        title="Fit to screen"
+        :title="$t('StoryEditor.fit_screen')"
         @click="fitToScreen"
       >
         <Maximize class="w-4 h-4" />
@@ -167,11 +167,11 @@ function fitToScreen() {
              dark:hover:bg-primary-900/30 dark:hover:text-primary-400
              dark:hover:border-primary-700
              transition-all duration-150"
-      title="Toggle timeline (Ctrl+T)"
+      :title="$t('StoryEditor.toggle_timeline')"
       @click="emit('toggle-timeline')"
     >
       <Timer class="w-3.5 h-3.5" />
-      Timeline
+      {{ $t('Avnac.timeline') }}
     </button>
 
     <!-- Separator -->
@@ -184,11 +184,11 @@ function fitToScreen() {
              bg-purple-600 rounded-full
              hover:bg-purple-700
              transition-all duration-150"
-      title="Present (F5)"
+      :title="$t('Avnac.present')"
       @click="emit('present')"
     >
       <Presentation class="w-3.5 h-3.5" />
-      Present
+      {{ $t('SlidesToolbar.present') }}
     </button>
   </div>
 </template>

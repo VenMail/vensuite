@@ -3,6 +3,7 @@
  * Handles save, load, autosave, and sharing operations for StoryTeller documents
  */
 import { ref, onUnmounted, computed } from 'vue';
+import { t } from '@/i18n';
 import { useFileStore } from '@/store/files';
 import { useAuthStore } from '@/store/auth';
 import { toast } from 'vue-sonner';
@@ -38,7 +39,11 @@ export function useStoryPersistence(options: UseStoryPersistenceOptions) {
 
   // State
   const storyId = ref<string | null>(null);
-  const storyTitle = ref('Untitled Story');
+  const defaultTitle = t('StoryEditor.untitled_story');
+  const defaultSceneName = editor.document.value.scenes[0]?.name;
+  // Do not treat unchanged starter copy as a title supplied by the author.
+  const starterContent = new Map(editor.document.value.scenes[0]?.blocks.map(block => [block.id, (block.content as { html?: string }).html]) ?? []);
+  const storyTitle = ref(defaultTitle);
   const isSaving = ref(false);
   const isLoading = ref(false);
   const hasUnsavedChanges = ref(false);
@@ -85,11 +90,11 @@ export function useStoryPersistence(options: UseStoryPersistenceOptions) {
       hasUserMadeChanges.value = true;
 
       // Auto-guess title from document if still untitled
-      if (storyTitle.value === 'Untitled Story') {
+      if (storyTitle.value === defaultTitle || storyTitle.value === 'Untitled Story') {
         const guessedTitle = guessTitleFromDocument();
-        if (guessedTitle && guessedTitle !== 'Untitled Story') {
+        if (guessedTitle && guessedTitle !== 'Untitled Story' && guessedTitle !== defaultTitle) {
           storyTitle.value = guessedTitle;
-          toast.info(`Auto-detected title: "${guessedTitle}"`);
+          toast.info(t('StoryEditor.detected_title', { title: guessedTitle }));
         }
       }
     }
@@ -181,7 +186,7 @@ export function useStoryPersistence(options: UseStoryPersistenceOptions) {
       return true;
     } catch (error) {
       console.error('Failed to save story:', error);
-      toast.error('Failed to save story');
+      toast.error(t('DocsNotices.save_failed'));
 
       if (saveQueue.value.length > 0) {
         const queued = saveQueue.value.splice(0);
@@ -220,11 +225,11 @@ export function useStoryPersistence(options: UseStoryPersistenceOptions) {
 
       const file = await fileStore.loadDocument(id, 'story');
       if (!file) {
-        throw new Error('Story not found');
+        throw new Error(t('FileFlowsExtra.file_missing'));
       }
 
       storyId.value = file.id || id;
-      storyTitle.value = file.title || 'Untitled Story';
+      storyTitle.value = file.title || defaultTitle;
 
       if (file.content) {
         try {
@@ -259,7 +264,7 @@ export function useStoryPersistence(options: UseStoryPersistenceOptions) {
       return true;
     } catch (error) {
       console.error('Failed to load story:', error);
-      toast.error('Failed to load story');
+      toast.error(t('DocsNotices.load_failed'));
       editor.setDocument(createDefaultDocument());
       return false;
     } finally {
@@ -288,7 +293,7 @@ export function useStoryPersistence(options: UseStoryPersistenceOptions) {
 
   async function updateVisibility(value: number): Promise<boolean> {
     if (!storyId.value) {
-      toast.info('Save the story first');
+      toast.info(t('StoryEditor.save_first'));
       return false;
     }
     try {
@@ -301,11 +306,11 @@ export function useStoryPersistence(options: UseStoryPersistenceOptions) {
         headers: { Authorization: `Bearer ${fileStore.getToken()}` },
       });
       privacyType.value = value;
-      toast.success('Visibility updated');
+      toast.success(t('Commons.toast.visibility_updated'));
       return true;
     } catch (error) {
       console.error('Failed to update visibility:', error);
-      toast.error('Failed to update visibility');
+      toast.error(t('Commons.toast.failed_to_update'));
       return false;
     }
   }
@@ -316,10 +321,10 @@ export function useStoryPersistence(options: UseStoryPersistenceOptions) {
     markDirty();
   }
 
-  function guessTitleFromDocument(): string {
+  function guessTitleFromDocument(): string | null {
     const doc = editor.document.value;
     if (!doc || !doc.scenes || doc.scenes.length === 0) {
-      return 'Untitled Story';
+      return null;
     }
 
     const firstScene = doc.scenes[0];
@@ -329,6 +334,7 @@ export function useStoryPersistence(options: UseStoryPersistenceOptions) {
       if (block.type === 'heading' || block.type === 'text') {
         const content = block.content as { html?: string };
         if (content.html) {
+          if (starterContent.get(block.id) === content.html) continue;
           // Strip HTML tags and get text
           const text = content.html.replace(/<[^>]+>/g, '').trim();
           if (text.length > 0 && text.length < 80) {
@@ -339,11 +345,11 @@ export function useStoryPersistence(options: UseStoryPersistenceOptions) {
     }
 
     // Fallback to scene name if it's not the default
-    if (firstScene.name && firstScene.name !== 'Untitled Scene' && firstScene.name !== 'Scene 1') {
+    if (firstScene.name && firstScene.name !== 'Untitled Scene' && firstScene.name !== 'Scene 1' && firstScene.name !== defaultSceneName) {
       return firstScene.name;
     }
 
-    return 'Untitled Story';
+    return null;
   }
 
   // ─── Initialize New Story ───────────────────────────────────────────
@@ -355,9 +361,9 @@ export function useStoryPersistence(options: UseStoryPersistenceOptions) {
     }
 
     const guessedTitle = guessTitleFromDocument();
-    if (guessedTitle && guessedTitle !== 'Untitled Story') {
+    if (guessedTitle && guessedTitle !== 'Untitled Story' && guessedTitle !== defaultTitle) {
       storyTitle.value = guessedTitle;
-      toast.info(`Auto-detected title: "${guessedTitle}"`);
+      toast.info(t('StoryEditor.detected_title', { title: guessedTitle }));
     }
 
     hasUserMadeChanges.value = false;
