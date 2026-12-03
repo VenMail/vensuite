@@ -155,8 +155,9 @@ onMounted(async () => {
       v-if="modelValue"
       class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
       @click.self="close"
+      @keydown.esc.stop.prevent="close"
     >
-      <div class="bg-white dark:bg-gray-900 rounded-xl shadow-2xl w-full max-w-lg mx-4">
+      <div role="dialog" aria-modal="true" :aria-label="t('SigningGuest.add_signature')" class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white shadow-2xl dark:bg-gray-900 mx-4">
         <!-- Header -->
         <div class="flex items-center justify-between px-4 py-3 border-b border-gray-200 dark:border-gray-800">
           <h3 class="font-semibold text-gray-900 dark:text-white">{{ t('SigningGuest.add_signature') }}</h3>
@@ -169,21 +170,21 @@ onMounted(async () => {
         <div class="flex border-b border-gray-200 dark:border-gray-800">
           <button
             class="flex-1 px-3 py-2 text-sm font-medium transition-colors"
-            :class="mode === 'draw' ? 'text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400' : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'"
+            :class="mode === 'draw' ? 'text-[#b73b25] dark:text-blue-400 border-b-2 border-[#cc432a] dark:border-blue-400' : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'"
             @click="mode = 'draw'"
           >
             {{ t('SigningGuest.draw') }}
           </button>
           <button
             class="flex-1 px-3 py-2 text-sm font-medium transition-colors"
-            :class="mode === 'type' ? 'text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400' : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'"
+            :class="mode === 'type' ? 'text-[#b73b25] dark:text-blue-400 border-b-2 border-[#cc432a] dark:border-blue-400' : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'"
             @click="mode = 'type'"
           >
             {{ t('SigningGuest.type') }}
           </button>
           <button
             class="flex-1 px-3 py-2 text-sm font-medium transition-colors"
-            :class="mode === 'upload' ? 'text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400' : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'"
+            :class="mode === 'upload' ? 'text-[#b73b25] dark:text-blue-400 border-b-2 border-[#cc432a] dark:border-blue-400' : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'"
             @click="mode = 'upload'"
           >
             {{ t('SigningGuest.upload') }}
@@ -191,7 +192,7 @@ onMounted(async () => {
           <button
             v-if="hasSavedSignatures"
             class="flex-1 px-3 py-2 text-sm font-medium transition-colors"
-            :class="mode === 'saved' ? 'text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400' : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'"
+            :class="mode === 'saved' ? 'text-[#b73b25] dark:text-blue-400 border-b-2 border-[#cc432a] dark:border-blue-400' : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'"
             @click="mode = 'saved'"
           >
             {{ t('SigningGuest.saved') }}
@@ -218,7 +219,7 @@ onMounted(async () => {
                 {{ t('SigningGuest.clear') }}
               </button>
               <button
-                class="px-4 py-1.5 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                class="px-4 py-1.5 text-sm bg-[#cc432a] text-white rounded-lg hover:bg-[#b73b25]"
                 @click="saveDrawn"
               >
                 {{ t('SigningGuest.apply_signature') }}
@@ -231,6 +232,7 @@ onMounted(async () => {
             <input
               v-model="typedName"
               type="text"
+              :aria-label="t('SigningGuest.type_name')"
               :placeholder="t('SigningGuest.type_name')"
               class="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg text-lg bg-white dark:bg-gray-800 text-slate-950 dark:text-white placeholder:text-slate-500 [color-scheme:light]"
             />
@@ -241,7 +243,7 @@ onMounted(async () => {
             </div>
             <div class="flex justify-end">
               <button
-                class="px-4 py-1.5 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                class="px-4 py-1.5 text-sm bg-[#cc432a] text-white rounded-lg hover:bg-[#b73b25]"
                 :disabled="!typedName.trim()"
                 @click="saveTyped"
               >
@@ -259,9 +261,10 @@ onMounted(async () => {
               class="hidden"
               @change="handleFileSelect"
             />
-            <div
+            <button
+              type="button"
               v-if="!uploadPreview"
-              class="border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-800 flex flex-col items-center justify-center cursor-pointer hover:border-blue-400 hover:bg-blue-50/30 dark:hover:bg-blue-900/20 transition-colors"
+              class="w-full border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-800 flex flex-col items-center justify-center cursor-pointer hover:border-blue-400 hover:bg-blue-50/30 dark:hover:bg-blue-900/20 transition-colors"
               style="height: 200px;"
               @click="triggerFileInput"
             >
@@ -270,7 +273,7 @@ onMounted(async () => {
               </svg>
               <p class="text-sm text-gray-500 dark:text-gray-400">{{ t('SigningGuest.upload_signature') }}</p>
               <p class="text-xs text-gray-400 dark:text-gray-500 mt-1">{{ t('SigningGuest.image_limit') }}</p>
-            </div>
+            </button>
             <div v-else class="space-y-3">
               <div class="border-2 border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 flex items-center justify-center overflow-hidden" style="height: 200px;">
                 <img :src="uploadPreview" :alt="t('SigningGuest.signature_preview')" class="max-w-full max-h-full object-contain" />
@@ -283,7 +286,7 @@ onMounted(async () => {
                   {{ t('SigningGuest.choose_different') }}
                 </button>
                 <button
-                  class="px-4 py-1.5 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                  class="px-4 py-1.5 text-sm bg-[#cc432a] text-white rounded-lg hover:bg-[#b73b25]"
                   @click="saveUploaded"
                 >
                   {{ t('SigningGuest.apply_signature') }}
@@ -302,21 +305,21 @@ onMounted(async () => {
               <div
                 v-for="sig in savedSignatures"
                 :key="sig.id"
-                class="relative group border-2 border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 p-2 cursor-pointer hover:border-blue-400 dark:hover:border-blue-500 transition-colors"
-                @click="useSavedSignature(sig.dataUrl)"
+                class="relative group rounded-lg border-2 border-gray-200 bg-white p-2 dark:border-gray-700 dark:bg-gray-800"
               >
-                <img :src="sig.dataUrl" :alt="t('SigningGuest.remembered_signature')" class="w-full h-16 object-contain" />
-                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400 truncate">{{ sig.label }}</p>
+                <button type="button" class="w-full rounded-md text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#cc432a]" :title="sig.label" @click="useSavedSignature(sig.dataUrl)">
+                  <img :src="sig.dataUrl" :alt="t('SigningGuest.remembered_signature')" class="h-16 w-full object-contain" />
+                  <span class="mt-1 block truncate text-xs text-gray-500 dark:text-gray-400">{{ sig.label }}</span>
+                </button>
                 <button
-                  class="absolute top-1 right-1 w-6 h-6 rounded-full bg-red-500 text-white text-xs opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
-                  :title="t('SigningGuest.delete')"
+                  class="absolute top-1 right-1 w-8 h-8 rounded-full bg-red-600 text-white text-xs flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+                  :title="t('SigningGuest.delete')" :aria-label="`${t('SigningGuest.delete')}: ${sig.label}`"
                   @click="handleDeleteSaved(sig.id, $event)"
                 >
                   &times;
                 </button>
               </div>
             </div>
-            <p class="text-xs text-gray-400 dark:text-gray-500 text-center">{{ t('SigningGuest.saved_hint') }}</p>
           </div>
         </div>
       </div>

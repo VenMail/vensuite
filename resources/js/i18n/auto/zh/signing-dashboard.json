@@ -30,7 +30,7 @@
     "none_signed": "没有已签署文档。",
     "none_progress": "没有进行中的请求。",
     "sign": "签署",
-    "choose_document": "点击选择 PDF 或 DOCX",
+    "choose_document": "点击选择 PDF 或 DOCX, ODT",
     "only_signer": "您将是唯一的签署人：{email}",
     "self_help": "上传后，在编辑器中放置字段并直接签署。",
     "sending_doc": "正在发送 {name}。签署人将收到电子邮件邀请。",
@@ -54,7 +54,7 @@
     "all_signed": "全部已签署",
     "declined_count": "已拒绝：{count}",
     "signed_count": "已签署：{completed}/{total}",
-    "doc_format": "PDF 或 DOCX",
+    "doc_format": "PDF 或 DOCX, ODT",
     "name_example": "例如与 Acme 的保密协议",
     "note_placeholder": "为签署人添加备注…",
     "loading_error": "加载签署请求失败"

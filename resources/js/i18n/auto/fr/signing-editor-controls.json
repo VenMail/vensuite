@@ -31,6 +31,11 @@
     "detected": "{count} champs ajoutés depuis le PDF.",
     "none_detected": "Aucun champ détecté dans ce PDF.",
     "already_added": "Tous les champs détectés ont déjà été ajoutés.",
-    "image": "Image"
+    "image": "Image",
+    "add_signer_action": "Ajouter un signataire",
+    "editor_tools": "Outils de signature",
+    "close_tools": "Fermer les outils",
+    "field_count": "{count} champs",
+    "field_count_one": "1 champ"
   }
 }

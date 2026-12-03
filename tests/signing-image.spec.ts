@@ -250,9 +250,9 @@ test('prefilled signers with duplicate or missing colors receive distinct colors
     { name: 'Dara', email: 'dara@example.com', color: '#10B981' },
   ]);
   await page.goto(`${APP}/signing/editor/${REQUEST_ID}?token=${EDITOR_TOKEN}`);
-  const signers = page.locator('.signer-list > div.cursor-pointer');
+  const signers = page.locator('.signer-list > .signer-row');
   await expect(signers).toHaveCount(4);
-  const colors = await signers.locator('div.rounded-xl').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).backgroundColor));
+  const colors = await signers.locator('span.rounded-xl').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).backgroundColor));
   expect(new Set(colors).size).toBe(4);
   await signers.first().getByTitle('Remove signer').click();
   await page.locator('.signer-list > button').click();
@@ -260,8 +260,38 @@ test('prefilled signers with duplicate or missing colors receive distinct colors
   await page.locator('.signer-list input[type="email"]').fill('erin@example.com');
   await page.locator('.signer-list').getByRole('button', { name: 'Add', exact: true }).click();
   await expect(signers).toHaveCount(4);
-  const updated = await signers.locator('div.rounded-xl').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).backgroundColor));
+  const updated = await signers.locator('span.rounded-xl').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).backgroundColor));
   expect(new Set(updated).size).toBe(4);
+});
+
+test('mobile editor keeps the document visible and signer tools keyboard accessible', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await mockDocument(page);
+  await mockEditorSession(page, [], [
+    { name: 'Alice', email: 'alice@example.com', color: '#3B82F6' },
+    { name: 'Bob', email: 'bob@example.com', color: '#d9482d' },
+  ]);
+  await page.goto(`${APP}/signing/editor/${REQUEST_ID}?token=${EDITOR_TOKEN}`);
+  const document = page.locator('.pdf-page');
+  await expect(document).toBeVisible();
+  expect((await document.boundingBox())!.width).toBeGreaterThan(300);
+  const tools = page.getByRole('button', { name: 'Signing tools' });
+  await expect(tools).toHaveAttribute('aria-expanded', 'false');
+  await tools.click();
+  const signer = page.locator('.signer-row button[aria-pressed]').filter({ hasText: 'Bob' });
+  await expect(signer).toHaveAttribute('aria-pressed', 'false');
+  await signer.focus();
+  await page.keyboard.press('Enter');
+  await expect(signer).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Signature', exact: true }).click();
+  await expect(page.locator('#signing-tools')).toBeHidden();
+  await expect(page.locator('.signing-field-overlay')).toHaveCount(1);
+  await expect(page.getByRole('button', { name: 'Signing tools' })).toHaveAttribute('aria-expanded', 'false');
+  await page.setViewportSize({ width: 320, height: 740 });
+  const done = page.getByRole('button', { name: 'Done', exact: true });
+  const bounds = await done.boundingBox();
+  expect(bounds).not.toBeNull();
+  expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(320);
 });
 
 test('renders the guest signing flow in Arabic with right-to-left direction', async ({ page }) => {
@@ -1331,6 +1361,28 @@ test('offers a signer\'s own saved signatures in the capture modal', async ({ pa
   await page.getByText('Click to Sign').click();
 
   await expect(page.getByRole('button', { name: 'Saved', exact: true })).toBeVisible();
+});
+
+test('signature upload and saved signatures are available by keyboard on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await mockDocument(page);
+  await seedSavedSignatures(page, 'alice@example.com', [savedSignature('Alice signature')]);
+  await mockSignerSession(page, [signatureField('sig-1')]);
+  await page.goto(`${APP}/signing/sign/${SIGNER_TOKEN}`);
+  await page.getByText('Click to Sign').click();
+  await page.getByRole('button', { name: 'Upload', exact: true }).click();
+  const upload = page.getByRole('button', { name: /upload a signature image/i });
+  await upload.focus();
+  await expect(upload).toBeFocused();
+  await page.getByRole('button', { name: 'Saved', exact: true }).click();
+  const saved = page.getByRole('button', { name: /Alice signature/ }).first();
+  await saved.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: 'Saved', exact: true })).toHaveCount(0);
+  const complete = page.getByRole('button', { name: 'Complete Signing' }).first();
+  const rect = await complete.boundingBox();
+  expect(rect).not.toBeNull();
+  expect(rect!.x + rect!.width).toBeLessThanOrEqual(390);
 });
 
 test('purges legacy global saved signatures instead of offering them to the next signer', async ({ page }) => {

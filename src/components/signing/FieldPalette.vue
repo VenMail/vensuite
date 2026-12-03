@@ -38,14 +38,15 @@ function onDragStart(e: DragEvent, type: SigningFieldType) {
       <button
         v-for="ft in fieldTypes"
         :key="ft.type"
-        class="cursor-grab rounded-2xl border border-stone-200 bg-white px-3 py-3 text-xs shadow-sm transition hover:-translate-y-0.5 hover:border-stone-300 hover:bg-stone-50 active:cursor-grabbing"
+        class="cursor-grab rounded-2xl border border-stone-200 bg-white px-3 py-3 text-xs shadow-sm transition-colors hover:border-[#f09c89] hover:bg-[#fff7f4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#e95437] active:cursor-grabbing"
         :draggable="true"
         @dragstart="onDragStart($event, ft.type)"
         @click="emit('addField', ft.type)"
       >
         <span
+          aria-hidden="true"
           class="mx-auto flex h-10 w-10 items-center justify-center rounded-xl text-sm font-bold text-white shadow-sm"
-          :style="{ backgroundColor: activeSignerColor || '#3B82F6' }"
+          :style="{ backgroundColor: activeSignerColor || '#cc432a' }"
         >
           {{ ft.icon }}
         </span>
@@ -58,12 +59,13 @@ function onDragStart(e: DragEvent, type: SigningFieldType) {
       <button
         type="button"
         data-testid="add-image-field"
-        class="w-full cursor-pointer rounded-2xl border border-stone-200 bg-white px-3 py-3 text-xs shadow-sm transition hover:-translate-y-0.5 hover:border-stone-300 hover:bg-stone-50"
+        class="w-full cursor-pointer rounded-2xl border border-stone-200 bg-white px-3 py-3 text-xs shadow-sm transition-colors hover:border-[#f09c89] hover:bg-[#fff7f4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#e95437]"
         @click="emit('addImage', true)"
       >
         <span
+          aria-hidden="true"
           class="mx-auto flex h-10 w-10 items-center justify-center rounded-xl text-xs font-bold text-white shadow-sm"
-          :style="{ backgroundColor: activeSignerColor || '#3B82F6' }"
+          :style="{ backgroundColor: activeSignerColor || '#cc432a' }"
         >
           IMG
         </span>
@@ -76,10 +78,10 @@ function onDragStart(e: DragEvent, type: SigningFieldType) {
         type="button"
         data-testid="add-stamp-field"
         :disabled="uploadingStamp"
-        class="w-full cursor-pointer rounded-2xl border border-stone-200 bg-white px-3 py-3 text-xs shadow-sm transition hover:-translate-y-0.5 hover:border-stone-300 hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-60"
+        class="w-full cursor-pointer rounded-2xl border border-stone-200 bg-white px-3 py-3 text-xs shadow-sm transition-colors hover:border-[#f09c89] hover:bg-[#fff7f4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#e95437] disabled:cursor-not-allowed disabled:opacity-60"
         @click="emit('addImage', false)"
       >
-        <span class="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-stone-700 text-xs font-bold text-white shadow-sm">
+        <span aria-hidden="true" class="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-stone-700 text-xs font-bold text-white shadow-sm">
           IMG
         </span>
         <span class="mt-2 block font-semibold text-slate-800">

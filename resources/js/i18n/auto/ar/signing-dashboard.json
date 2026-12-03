@@ -30,7 +30,7 @@
     "none_signed": "لا توجد مستندات موقّعة.",
     "none_progress": "لا توجد طلبات قيد التنفيذ.",
     "sign": "توقيع",
-    "choose_document": "انقر لاختيار ملف PDF أو DOCX",
+    "choose_document": "انقر لاختيار ملف PDF أو DOCX, ODT",
     "only_signer": "ستكون الموقّع الوحيد: {email}",
     "self_help": "بعد الرفع، ضع حقولك في المحرر ثم وقّع مباشرة.",
     "sending_doc": "جارٍ إرسال {name}. سيتلقى الموقّعون دعوة عبر البريد الإلكتروني.",
@@ -54,7 +54,7 @@
     "all_signed": "وقّع الجميع",
     "declined_count": "المرفوضة: {count}",
     "signed_count": "الموقّعة: {completed}/{total}",
-    "doc_format": "PDF أو DOCX",
+    "doc_format": "PDF أو DOCX, ODT",
     "name_example": "مثلاً اتفاقية سرية مع Acme",
     "note_placeholder": "أضف ملاحظة للموقّعين…",
     "loading_error": "تعذر تحميل طلبات التوقيع"

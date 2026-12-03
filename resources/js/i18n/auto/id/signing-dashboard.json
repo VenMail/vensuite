@@ -30,7 +30,7 @@
     "none_signed": "Tidak ada dokumen yang ditandatangani.",
     "none_progress": "Tidak ada permintaan yang berlangsung.",
     "sign": "Tandatangani",
-    "choose_document": "Klik untuk memilih PDF atau DOCX",
+    "choose_document": "Klik untuk memilih PDF atau DOCX, ODT",
     "only_signer": "Anda akan menjadi satu-satunya penandatangan: {email}",
     "self_help": "Setelah mengunggah, tempatkan bidang di editor lalu tandatangani langsung.",
     "sending_doc": "Mengirim {name}. Penandatangan akan menerima undangan melalui email.",
@@ -54,7 +54,7 @@
     "all_signed": "Semua sudah menandatangani",
     "declined_count": "Ditolak: {count}",
     "signed_count": "Ditandatangani: {completed}/{total}",
-    "doc_format": "PDF atau DOCX",
+    "doc_format": "PDF atau DOCX, ODT",
     "name_example": "mis. perjanjian kerahasiaan dengan Acme",
     "note_placeholder": "Tambahkan catatan untuk penandatangan…",
     "loading_error": "Gagal memuat permintaan tanda tangan"

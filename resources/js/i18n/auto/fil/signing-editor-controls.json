@@ -31,6 +31,11 @@
     "detected": "Nagdagdag ng {count} field mula sa PDF.",
     "none_detected": "Walang nahanap na field sa PDF na ito.",
     "already_added": "Naidagdag na ang lahat ng nahanap na field.",
-    "image": "Larawan"
+    "image": "Larawan",
+    "add_signer_action": "Magdagdag ng lalagda",
+    "editor_tools": "Mga tool sa pagpirma",
+    "close_tools": "Isara ang mga tool",
+    "field_count": "{count} field",
+    "field_count_one": "1 field"
   }
 }

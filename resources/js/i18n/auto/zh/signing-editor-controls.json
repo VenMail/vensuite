@@ -31,6 +31,11 @@
     "detected": "已从 PDF 添加 {count} 个表单字段。",
     "none_detected": "此 PDF 中未检测到表单字段。",
     "already_added": "所有检测到的表单字段均已添加。",
-    "image": "图片"
+    "image": "图片",
+    "add_signer_action": "添加签署人",
+    "editor_tools": "签署工具",
+    "close_tools": "关闭工具",
+    "field_count": "{count} 个字段",
+    "field_count_one": "1 个字段"
   }
 }

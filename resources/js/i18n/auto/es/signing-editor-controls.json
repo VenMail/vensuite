@@ -31,6 +31,11 @@
     "detected": "Se añadieron {count} campos del PDF.",
     "none_detected": "No se detectaron campos en este PDF.",
     "already_added": "Ya se añadieron todos los campos detectados.",
-    "image": "Imagen"
+    "image": "Imagen",
+    "add_signer_action": "Añadir firmante",
+    "editor_tools": "Herramientas de firma",
+    "close_tools": "Cerrar herramientas",
+    "field_count": "{count} campos",
+    "field_count_one": "1 campo"
   }
 }

@@ -366,7 +366,7 @@ onMounted(() => {
     <header class="flex flex-col gap-4 border-b border-gray-200 bg-white px-6 py-5 dark:border-gray-800 dark:bg-gray-900 sm:flex-row sm:items-center sm:justify-between shrink-0">
       <div>
         <h1 class="flex items-center gap-2 text-xl font-bold text-gray-900 dark:text-white">
-          <PenTool class="h-5 w-5 text-cyan-600" />
+          <PenTool class="h-5 w-5 text-[#bd432b]" />
           {{ t('SigningDashboard.title') }}
         </h1>
         <p class="mt-0.5 text-sm text-gray-500 dark:text-gray-400">{{ t('SigningDashboard.subtitle') }}</p>
@@ -394,7 +394,7 @@ onMounted(() => {
     <div class="flex-1 min-h-0 overflow-auto bg-gray-50 p-4 dark:bg-gray-950 sm:p-6">
       <!-- Loading -->
       <div v-if="isLoading" class="flex items-center justify-center py-20">
-        <Loader2 class="w-8 h-8 text-cyan-600 animate-spin" />
+        <Loader2 class="w-8 h-8 text-[#bd432b] animate-spin" />
       </div>
 
       <!-- Error -->
@@ -411,10 +411,10 @@ onMounted(() => {
           <h2 class="text-sm font-semibold text-gray-900 dark:text-white">{{ t('SigningDashboard.send_signing') }}</h2>
           <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ t('SigningDashboard.signer_required') }}</p>
           <button
-            class="mt-5 flex w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-200 px-5 py-8 text-center transition hover:border-cyan-400 hover:bg-cyan-50/50 dark:border-gray-700 dark:hover:bg-cyan-400/5"
+            class="mt-5 flex w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-200 px-5 py-8 text-center transition hover:border-[#e77961] hover:bg-cyan-50/50 dark:border-gray-700 dark:hover:bg-[#f58c76]/5"
             @click="openUploadDialog"
           >
-            <span class="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-cyan-50 text-cyan-700 dark:bg-cyan-400/10 dark:text-cyan-300">
+            <span class="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-cyan-50 text-cyan-700 dark:bg-[#f1775d]/10 dark:text-cyan-300">
               <Upload class="h-5 w-5" />
             </span>
             <span class="text-sm font-semibold text-gray-900 dark:text-white">{{ t('SigningDashboard.upload_doc') }}</span>
@@ -441,7 +441,7 @@ onMounted(() => {
                 ] as Array<{ id: SigningFilter; label: string }>)"
                 :key="filter.id"
                 class="rounded-md px-3 py-1.5 font-medium transition"
-                :class="activeFilter === filter.id ? 'bg-slate-950 text-white dark:bg-cyan-400 dark:text-slate-950' : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'"
+                :class="activeFilter === filter.id ? 'bg-slate-950 text-white dark:bg-[#f1775d] dark:text-slate-950' : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'"
                 @click="selectFilter(filter.id)"
               >
                 {{ t(filter.label) }}
@@ -455,7 +455,7 @@ onMounted(() => {
             </span>
             <h3 class="mt-4 text-base font-semibold text-gray-700 dark:text-gray-300">{{ t('SigningDashboard.no_requests') }}</h3>
             <button
-              class="mt-5 inline-flex items-center gap-2 rounded-lg bg-slate-950 px-4 py-2 text-sm font-medium text-white transition hover:bg-cyan-700 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400"
+              class="mt-5 inline-flex items-center gap-2 rounded-lg bg-slate-950 px-4 py-2 text-sm font-medium text-white transition hover:bg-[#b73b25] dark:bg-[#f1775d] dark:text-slate-950 dark:hover:bg-[#f58c76]"
               @click="openUploadDialog"
             >
               <Upload class="h-4 w-4" />
@@ -497,7 +497,7 @@ onMounted(() => {
           <div class="flex flex-wrap items-center gap-2 sm:justify-end">
             <button
               v-if="req.status === 'draft' && req.editor_url"
-              class="inline-flex items-center gap-1.5 rounded-lg bg-cyan-50 dark:bg-cyan-400/10 px-3 py-1.5 text-xs font-medium text-cyan-700 dark:text-cyan-300 hover:bg-cyan-100 dark:hover:bg-cyan-400/20 transition"
+              class="inline-flex items-center gap-1.5 rounded-lg bg-cyan-50 dark:bg-[#f1775d]/10 px-3 py-1.5 text-xs font-medium text-cyan-700 dark:text-cyan-300 hover:bg-cyan-100 dark:hover:bg-[#f58c76]/20 transition"
               @click="openEditor(req)"
             >
               <PenTool class="w-3.5 h-3.5" />
@@ -586,7 +586,7 @@ onMounted(() => {
         <div class="bg-white dark:bg-gray-900 rounded-xl shadow-2xl w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto">
           <div class="flex items-center justify-between px-5 py-4 border-b border-gray-200 dark:border-gray-800">
             <h3 class="font-semibold text-gray-900 dark:text-white">{{ t('SigningDashboard.upload_doc') }}</h3>
-            <button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300" @click="showUploadDialog = false">
+            <button type="button" :aria-label="t('SigningGuest.close')" class="flex h-10 w-10 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800" @click="showUploadDialog = false">
               <span class="text-xl">&times;</span>
             </button>
           </div>
@@ -594,27 +594,25 @@ onMounted(() => {
             <!-- File input -->
             <div>
               <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">{{ t('SigningDashboard.document_file') }}</label>
-              <div
-                class="border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-lg p-4 text-center cursor-pointer hover:border-cyan-400 transition"
-                @click="fileInputRef?.click()"
-              >
-                <input
+              <input
                   ref="fileInputRef"
                   type="file"
-                  accept=".pdf,.docx,.doc"
+                  accept=".pdf,.docx,.odt"
                   class="hidden"
                   @change="handleFileSelect"
                 />
+              <button type="button" class="w-full rounded-lg border-2 border-dashed border-gray-300 p-4 text-center hover:border-[#cc432a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#cc432a] dark:border-gray-700" @click="fileInputRef?.click()">
                 <Upload class="w-8 h-8 text-gray-400 mx-auto mb-2" />
                 <p v-if="!uploadFile" class="text-sm text-gray-500">{{ t('SigningDashboard.choose_document') }}</p>
-                <p v-else class="text-sm text-cyan-600 font-medium">{{ uploadFile.name }}</p>
-              </div>
+                <p v-else class="text-sm text-[#bd432b] font-medium">{{ uploadFile.name }}</p>
+              </button>
             </div>
 
             <!-- Document name -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">{{ t('SigningDashboard.document_name') }}</label>
+              <label for="signing-document-name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">{{ t('SigningDashboard.document_name') }}</label>
               <input
+                id="signing-document-name"
                 v-model="uploadName"
                 type="text"
                 :placeholder="t('SigningDashboard.name_example')"
@@ -626,14 +624,15 @@ onMounted(() => {
             <div class="flex items-center gap-3 rounded-lg border border-gray-200 dark:border-gray-700 p-3 bg-gray-50 dark:bg-gray-800/50">
               <button
                 type="button"
-                class="relative inline-flex h-5 w-9 shrink-0 rounded-full transition-colors"
-                :class="signSelfMode ? 'bg-green-500' : 'bg-gray-300 dark:bg-gray-600'"
+                role="switch"
+                :aria-checked="signSelfMode"
+                :aria-label="t('SigningDashboard.sign_myself')"
+                class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#cc432a]"
                 @click="toggleSignSelf"
               >
-                <span
-                  class="inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform mt-0.5"
-                  :class="signSelfMode ? 'translate-x-4' : 'translate-x-0.5'"
-                />
+                <span aria-hidden="true" class="inline-flex h-5 w-9 rounded-full transition-colors" :class="signSelfMode ? 'bg-[#cc432a]' : 'bg-gray-300 dark:bg-gray-600'">
+                  <span class="mt-0.5 inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform" :class="signSelfMode ? 'translate-x-4' : 'translate-x-0.5'" />
+                </span>
               </button>
               <div class="flex items-center gap-1.5">
                 <UserRound class="w-4 h-4 text-gray-400" />
@@ -653,17 +652,20 @@ onMounted(() => {
                   <input
                     v-model="signer.name"
                     type="text"
+                    :aria-label="t('Commons.button.name')"
                     :placeholder="t('Commons.button.name')"
                     class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white"
                   />
                   <input
                     v-model="signer.email"
                     type="email"
+                    :aria-label="t('FormQuestionPicker.email')"
                     :placeholder="t('FormQuestionPicker.email')"
                     class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white"
                   />
                   <button
                     v-if="uploadSigners.length > 1"
+                    type="button" :aria-label="t('SigningEditorControls.remove_signer')"
                     class="text-red-400 hover:text-red-600 p-1"
                     @click="removeSigner(i)"
                   >
@@ -672,10 +674,10 @@ onMounted(() => {
                 </div>
               </div>
               <button
-                class="mt-2 text-sm text-cyan-600 hover:text-cyan-700 font-medium"
+                class="mt-2 text-sm text-[#bd432b] hover:text-[#9b3220] font-medium"
                 @click="addSigner"
               >
-                + {{ t('SigningEditorControls.add_signer') }}
+                + {{ t('SigningEditorControls.add_signer_action') }}
               </button>
             </div>
 
@@ -708,7 +710,7 @@ onMounted(() => {
               {{ t('Avnac.cancel') }}
             </button>
             <button
-              class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-cyan-600 rounded-lg hover:bg-cyan-700 disabled:opacity-50 disabled:cursor-not-allowed"
+              class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#cc432a] rounded-lg hover:bg-[#b73b25] disabled:opacity-50 disabled:cursor-not-allowed"
               :disabled="isUploading || !uploadFile"
               @click="handleUpload"
             >
@@ -728,10 +730,10 @@ onMounted(() => {
         class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
         @click.self="showSendDialog = false"
       >
-        <div class="bg-white dark:bg-gray-900 rounded-xl shadow-2xl w-full max-w-lg mx-4">
+        <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white shadow-2xl dark:bg-gray-900 mx-4">
           <div class="flex items-center justify-between px-5 py-4 border-b border-gray-200 dark:border-gray-800">
             <h3 class="font-semibold text-gray-900 dark:text-white">{{ t('SigningDashboard.send_signature') }}</h3>
-            <button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300" @click="showSendDialog = false">
+            <button type="button" :aria-label="t('SigningGuest.close')" class="flex h-10 w-10 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800" @click="showSendDialog = false">
               <span class="text-xl">&times;</span>
             </button>
           </div>
@@ -760,17 +762,20 @@ onMounted(() => {
                   <input
                     v-model="signer.name"
                     type="text"
+                    :aria-label="t('Commons.button.name')"
                     :placeholder="t('Commons.button.name')"
                     class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white"
                   />
                   <input
                     v-model="signer.email"
                     type="email"
+                    :aria-label="t('FormQuestionPicker.email')"
                     :placeholder="t('FormQuestionPicker.email')"
                     class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white"
                   />
                   <button
                     v-if="sendSigners.length > 1"
+                    type="button" :aria-label="t('SigningEditorControls.remove_signer')"
                     class="text-red-400 hover:text-red-600 p-1"
                     @click="removeSendSigner(i)"
                   >
@@ -779,10 +784,10 @@ onMounted(() => {
                 </div>
               </div>
               <button
-                class="mt-2 text-sm text-cyan-600 hover:text-cyan-700 font-medium"
+                class="mt-2 text-sm text-[#bd432b] hover:text-[#9b3220] font-medium"
                 @click="addSendSigner"
               >
-                + {{ t('SigningEditorControls.add_signer') }}
+                + {{ t('SigningEditorControls.add_signer_action') }}
               </button>
             </div>
           </div>
@@ -794,7 +799,7 @@ onMounted(() => {
               {{ t('Avnac.cancel') }}
             </button>
             <button
-              class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+              class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#cc432a] rounded-lg hover:bg-[#b73b25] disabled:opacity-50 disabled:cursor-not-allowed"
               :disabled="isSending"
               @click="handleSend"
             >

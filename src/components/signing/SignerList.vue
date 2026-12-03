@@ -46,51 +46,47 @@ function handleAdd() {
     <div
       v-for="signer in signers"
       :key="signer.email"
-      class="flex items-center gap-3 rounded-2xl border p-3 cursor-pointer transition-all shadow-sm"
-      :class="activeSignerEmail === signer.email
-        ? 'border-stone-300 bg-white shadow-md'
-        : 'border-stone-200 bg-white/80 hover:border-stone-300 hover:bg-white'"
-      @click="emit('selectSigner', signer.email)"
+      class="signer-row flex items-center gap-1 rounded-xl border bg-white p-1 shadow-sm"
+      :class="activeSignerEmail === signer.email ? 'border-[#f06950] ring-2 ring-[#f06950]/15' : 'border-slate-200'"
     >
-      <div
-        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xs font-semibold text-white shadow-sm"
-        :style="{ backgroundColor: signer.color }"
-      >
-        {{ getInitials(signer.name, signer.email) }}
-      </div>
-      <div class="flex-1 min-w-0">
-        <div class="truncate text-sm font-semibold text-slate-900">{{ signer.name }}</div>
-        <div class="truncate text-xs text-stone-600">{{ signer.email }}</div>
-      </div>
-      <span class="rounded-full bg-stone-100 px-2 py-1 text-xs font-semibold text-stone-600">
-        {{ fieldCounts[signer.email] || 0 }}
-      </span>
-      <button
-        class="rounded-lg p-1 text-stone-400 transition hover:bg-red-50 hover:text-red-500"
-        @click.stop="emit('removeSigner', signer.email)"
-        :title="t('SigningEditorControls.remove_signer')"
-      >
-        x
+      <button type="button" class="flex min-w-0 flex-1 items-center gap-3 rounded-lg px-2 py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e95437]"
+        :aria-pressed="activeSignerEmail === signer.email" :title="signer.email" @click="emit('selectSigner', signer.email)">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xs font-semibold text-white" :style="{ backgroundColor: signer.color }">
+          {{ getInitials(signer.name, signer.email) }}
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block truncate text-sm font-semibold text-slate-900">{{ signer.name || signer.email }}</span>
+          <span class="block truncate text-xs text-slate-500">{{ signer.email }}</span>
+        </span>
+        <span class="rounded-full bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-600">{{ fieldCounts[signer.email] || 0 }}</span>
       </button>
+      <button type="button" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#e95437]"
+        @click="emit('removeSigner', signer.email)" :title="t('SigningEditorControls.remove_signer')" :aria-label="`${t('SigningEditorControls.remove_signer')}: ${signer.name || signer.email}`">×</button>
     </div>
 
     <div v-if="showAddForm" class="space-y-2 rounded-2xl border border-stone-200 bg-white p-3 shadow-sm">
+      <label class="block text-xs font-medium text-slate-700">{{ t('Commons.button.name') }}
       <input
         v-model="newName"
         type="text"
+        :aria-label="t('Commons.button.name')"
         :placeholder="t('Commons.button.name')"
-        class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-[#2d6a4f] focus:ring-2 focus:ring-[#2d6a4f]/15"
+        class="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-[#e95437] focus:ring-2 focus:ring-[#e95437]/15"
       />
+      </label>
+      <label class="block text-xs font-medium text-slate-700">{{ t('FormQuestionPicker.email') }}
       <input
         v-model="newEmail"
         type="email"
+        :aria-label="t('FormQuestionPicker.email')"
         :placeholder="t('FormQuestionPicker.email')"
-        class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-[#2d6a4f] focus:ring-2 focus:ring-[#2d6a4f]/15"
+        class="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-[#e95437] focus:ring-2 focus:ring-[#e95437]/15"
         @keydown.enter="handleAdd"
       />
+      </label>
       <div class="flex gap-2">
         <button
-          class="flex-1 rounded-xl bg-[#2d6a4f] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#25563f]"
+          class="flex-1 rounded-xl bg-[#cc432a] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#bd3f27]"
           @click="handleAdd"
         >
           {{ t('Avnac.add') }}
@@ -106,10 +102,10 @@ function handleAdd() {
 
     <button
       v-if="!showAddForm"
-      class="w-full rounded-2xl border border-dashed border-[#7eb58f] bg-[#f4fbf6] px-3 py-3 text-xs font-semibold text-[#2d6a4f] transition hover:bg-[#edf7f0]"
+      class="w-full rounded-2xl border border-dashed border-[#f0b5a8] bg-[#fff7f4] px-3 py-3 text-xs font-semibold text-[#b73f29] transition hover:bg-[#ffede7]"
       @click="showAddForm = true"
     >
-      + {{ t('SigningEditorControls.add_signer') }}
+      + {{ t('SigningEditorControls.add_signer_action') }}
     </button>
   </div>
 </template>

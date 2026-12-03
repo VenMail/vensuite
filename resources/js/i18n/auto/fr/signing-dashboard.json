@@ -30,7 +30,7 @@
     "none_signed": "Aucun document signé.",
     "none_progress": "Aucune demande en cours.",
     "sign": "Signer",
-    "choose_document": "Cliquez pour choisir un PDF ou DOCX",
+    "choose_document": "Cliquez pour choisir un PDF ou DOCX, ODT",
     "only_signer": "Vous serez le seul signataire : {email}",
     "self_help": "Après le téléversement, placez vos champs dans l’éditeur puis signez.",
     "sending_doc": "Envoi de {name}. Les signataires recevront une invitation par e-mail.",
@@ -54,7 +54,7 @@
     "all_signed": "Tous ont signé",
     "declined_count": "Refusés : {count}",
     "signed_count": "Signés : {completed}/{total}",
-    "doc_format": "PDF ou DOCX",
+    "doc_format": "PDF ou DOCX, ODT",
     "name_example": "Ex. accord de confidentialité avec Acme",
     "note_placeholder": "Ajoutez une note aux signataires…",
     "loading_error": "Impossible de charger les demandes"

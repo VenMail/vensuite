@@ -31,6 +31,11 @@
     "detected": "Menambahkan {count} bidang formulir dari PDF.",
     "none_detected": "Tidak ada bidang formulir dalam PDF ini.",
     "already_added": "Semua bidang yang terdeteksi sudah ditambahkan.",
-    "image": "Gambar"
+    "image": "Gambar",
+    "add_signer_action": "Tambah penandatangan",
+    "editor_tools": "Alat tanda tangan",
+    "close_tools": "Tutup alat",
+    "field_count": "{count} kolom",
+    "field_count_one": "1 kolom"
   }
 }

@@ -31,6 +31,11 @@
     "detected": "{count} medan borang ditambah daripada PDF.",
     "none_detected": "Tiada medan borang dikesan dalam PDF ini.",
     "already_added": "Semua medan yang dikesan telah ditambah.",
-    "image": "Imej"
+    "image": "Imej",
+    "add_signer_action": "Tambah penandatangan",
+    "editor_tools": "Alat tandatangan",
+    "close_tools": "Tutup alat",
+    "field_count": "{count} medan",
+    "field_count_one": "1 medan"
   }
 }

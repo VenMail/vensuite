@@ -3,6 +3,22 @@ import { test, expect } from '@playwright/test';
 const cors = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': '*' };
 const request = (id: string, status: string) => ({ id, document_name: `Contract ${id}`, status, signers: [{name:'Sam',email:'sam@example.test',status:'pending'}], field_count: 2, can_finalize: true, editor_url: `http://localhost:5173/signing/editor/${id}?token=test-editor-token`, created_at:'2026-11-01T00:00:00Z', signed_document_url:null });
 
+test('upload dialog exposes the document picker and self-sign switch to keyboard users', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => { localStorage.setItem('venAuthToken', 'market-token'); localStorage.setItem('app-locale', 'en'); });
+  await page.route('**/api/**', route => route.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ data: [], stats: { total: 0, draft: 0, pending: 0, completed: 0 }, meta: { current_page: 1, per_page: 20, total: 0, last_page: 1 } }) }));
+  await page.goto('/signing/documents');
+  await page.getByRole('button', { name: /upload document/i }).first().click();
+  const picker = page.getByRole('button', { name: /select a pdf or docx/i });
+  await picker.focus();
+  await expect(picker).toBeFocused();
+  const selfSign = page.getByRole('switch', { name: 'Sign Myself' });
+  await expect(selfSign).toHaveAttribute('aria-checked', 'false');
+  await selfSign.focus();
+  await page.keyboard.press('Space');
+  await expect(selfSign).toHaveAttribute('aria-checked', 'true');
+});
+
 test('loads the market-authenticated dashboard, global stats, pages and a protected editor link', async ({ page }) => {
   const calls: string[] = [];
   await page.addInitScript(() => { localStorage.setItem('venAuthToken', 'market-token'); localStorage.setItem('app-locale', 'en'); });

@@ -30,7 +30,7 @@
     "none_signed": "No signed documents.",
     "none_progress": "No requests in progress.",
     "sign": "Sign",
-    "choose_document": "Click to select a PDF or DOCX",
+    "choose_document": "Click to select a PDF or DOCX, ODT",
     "only_signer": "You will be the only signer: {email}",
     "self_help": "After uploading, place your fields in the editor, then sign directly.",
     "sending_doc": "Sending {name}. Signers will receive an email invitation to sign.",
@@ -54,7 +54,7 @@
     "all_signed": "All signed",
     "declined_count": "Declined: {count}",
     "signed_count": "Signed: {completed}/{total}",
-    "doc_format": "PDF or DOCX",
+    "doc_format": "PDF or DOCX, ODT",
     "name_example": "e.g. NDA with Acme Corp",
     "note_placeholder": "Add a note for the signers…",
     "loading_error": "Failed to load signing requests"
