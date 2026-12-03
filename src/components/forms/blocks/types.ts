@@ -75,7 +75,7 @@ export const slashMenuItems: SlashMenuItem[] = [
   {
     id: "short",
     label: "Short Text",
-    description: t('Forms.Blocks.Types.text.single_line_text_input'),
+    get description() { return t('Forms.Blocks.Types.text.single_line_text_input'); },
     icon: "Type",
     type: "short",
     category: "text",
@@ -84,7 +84,7 @@ export const slashMenuItems: SlashMenuItem[] = [
   {
     id: "long",
     label: "Long Text",
-    description: t('Forms.Blocks.Types.text.multi_line_text_area'),
+    get description() { return t('Forms.Blocks.Types.text.multi_line_text_area'); },
     icon: "AlignLeft",
     type: "long",
     category: "text",
@@ -93,7 +93,7 @@ export const slashMenuItems: SlashMenuItem[] = [
   {
     id: "email",
     label: "Email",
-    description: t('Forms.Blocks.Types.text.email_address_input'),
+    get description() { return t('Forms.Blocks.Types.text.email_address_input'); },
     icon: "Mail",
     type: "email",
     category: "text",
@@ -102,7 +102,7 @@ export const slashMenuItems: SlashMenuItem[] = [
   {
     id: "phone",
     label: "Phone",
-    description: t('Forms.Blocks.Types.text.phone_number_input'),
+    get description() { return t('Forms.Blocks.Types.text.phone_number_input'); },
     icon: "Phone",
     type: "phone",
     category: "text",
@@ -129,7 +129,7 @@ export const slashMenuItems: SlashMenuItem[] = [
   {
     id: "radio",
     label: "Multiple Choice",
-    description: t('Forms.Blocks.Types.text.single_selection_from_options'),
+    get description() { return t('Forms.Blocks.Types.text.single_selection_from_options'); },
     icon: "CircleDot",
     type: "radio",
     category: "choice",
@@ -138,7 +138,7 @@ export const slashMenuItems: SlashMenuItem[] = [
   {
     id: "checkbox",
     label: "Checkboxes",
-    description: t('Forms.Blocks.Types.text.multiple_selections_allowed'),
+    get description() { return t('Forms.Blocks.Types.text.multiple_selections_allowed'); },
     icon: "CheckSquare",
     type: "checkbox",
     category: "choices",
@@ -156,7 +156,7 @@ export const slashMenuItems: SlashMenuItem[] = [
   {
     id: "rating",
     label: "Rating",
-    description: t('Forms.Blocks.Types.text.star_or_number_rating'),
+    get description() { return t('Forms.Blocks.Types.text.star_or_number_rating'); },
     icon: "Star",
     type: "rating",
     category: "rating",
@@ -165,7 +165,7 @@ export const slashMenuItems: SlashMenuItem[] = [
   {
     id: "slider",
     label: "Slider",
-    description: t('Forms.Blocks.Types.text.numeric_slider_input'),
+    get description() { return t('Forms.Blocks.Types.text.numeric_slider_input'); },
     icon: "SlidersHorizontal",
     type: "slider",
     category: "rating",

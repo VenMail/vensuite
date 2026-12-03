@@ -231,8 +231,8 @@ const FILE_TYPE_CONFIG: Record<
   all: {
     extensions: [],
     mimeTypes: [],
-    description: t('components.FileUploader.text.description_all'),
-    instructions: t('components.FileUploader.text.instructions_all'),
+    get description() { return t('components.FileUploader.text.description_all'); },
+    get instructions() { return t('components.FileUploader.text.instructions_all'); },
   },
   documents: {
     extensions: ["doc", "docx", "pdf", "txt", "rtf", "odt", "pages", "html", "htm"],
@@ -246,7 +246,7 @@ const FILE_TYPE_CONFIG: Record<
       "application/vnd.oasis.opendocument.text",
       "application/vnd.apple.pages",
     ],
-    description: t('components.FileUploader.text.description_documents'),
+    get description() { return t('components.FileUploader.text.description_documents'); },
     instructions: 'Drop documents here (HTML, DOCX, PDF will be auto-converted)',
   },
   spreadsheets: {
@@ -258,7 +258,7 @@ const FILE_TYPE_CONFIG: Record<
       "application/vnd.oasis.opendocument.spreadsheet",
       "application/vnd.apple.numbers",
     ],
-    description: t('components.FileUploader.text.description_spreadsheets'),
+    get description() { return t('components.FileUploader.text.description_spreadsheets'); },
     instructions: 'Drop spreadsheets here (XLSX, CSV will be auto-converted)',
   },
   media: {
@@ -280,8 +280,8 @@ const FILE_TYPE_CONFIG: Record<
       "aac",
     ],
     mimeTypes: ["image/*", "video/*", "audio/*"],
-    description: t('components.FileUploader.text.description_media'),
-    instructions: t('components.FileUploader.text.instructions_media'),
+    get description() { return t('components.FileUploader.text.description_media'); },
+    get instructions() { return t('components.FileUploader.text.instructions_media'); },
   },
 };
 
