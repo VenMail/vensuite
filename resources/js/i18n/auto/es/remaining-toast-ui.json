@@ -1,0 +1,21 @@
+{
+  "RemainingToast": {
+    "read": "No se pudo leer {name}",
+    "already": "El documento ya está adjunto",
+    "empty": "El documento no tiene contenido legible",
+    "load": "No se pudo cargar el documento",
+    "range": "Formato de rango no válido. Usa un formato como A1:C10",
+    "help": "Escribe el rango manualmente (por ejemplo, A1:C10) o usa clic derecho → Visualizar selección para crear gráficos rápidos.",
+    "config": "Corrige los errores de configuración",
+    "imported": "Importado al documento",
+    "import_fail": "No se pudo importar el archivo",
+    "form_fail": "No se pudo crear el formulario. Inténtalo de nuevo.",
+    "trashed": "Historia movida a la papelera",
+    "delete_fail": "No se pudo eliminar la historia",
+    "copied": "Enlace para compartir copiado",
+    "share": "Enlace para compartir: {link}",
+    "save_first": "Guarda la historia primero para obtener un enlace",
+    "generated": "Se generó «{title}» con {count} escenas",
+    "about": "Venmail Sheets - editor de hojas de cálculo"
+  }
+}

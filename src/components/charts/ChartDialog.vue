@@ -147,6 +147,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@/i18n';
 import { ref, computed, watch, onMounted, nextTick } from 'vue'
 import {
   Dialog,
@@ -291,7 +292,7 @@ function parseDataRange() {
   // Parse range like "A1:C10"
   const match = range.match(/^([A-Z]+)(\d+):([A-Z]+)(\d+)$/i)
   if (!match) {
-    toast.error('Invalid range format. Use format like A1:C10')
+    toast.error(t('RemainingToast.range'))
     return
   }
   
@@ -317,7 +318,7 @@ function columnNameToIndex(column: string): number {
 }
 
 function selectDataRange() {
-  toast.info('Type the range manually (e.g., A1:C10), or use right-click → Visualize Selection for quick charts.')
+  toast.info(t('RemainingToast.help'))
 }
 
 function closeDialog() {
@@ -326,7 +327,7 @@ function closeDialog() {
 
 function saveChart() {
   if (!isValidConfig.value) {
-    toast.error('Please fix the configuration errors')
+    toast.error(t('RemainingToast.config'))
     return
   }
   

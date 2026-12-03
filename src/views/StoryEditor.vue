@@ -37,6 +37,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@/i18n';
 import { computed, provide, ref, onMounted, onUnmounted, watch } from 'vue';
 import { useRoute, useRouter, onBeforeRouteLeave } from 'vue-router';
 import { toast } from 'vue-sonner';
@@ -125,12 +126,12 @@ async function handleShare() {
   if (link) {
     try {
       await navigator.clipboard.writeText(link);
-      toast.success('Share link copied to clipboard');
+      toast.success(t('RemainingToast.copied'));
     } catch {
-      toast.info(`Share link: ${link}`);
+      toast.info(t('RemainingToast.share', { link }));
     }
   } else {
-    toast.info('Save the story first to get a share link');
+    toast.info(t('RemainingToast.save_first'));
   }
 }
 
@@ -158,7 +159,7 @@ function handleAIGenerated(data: AIGenerateStoryResponse) {
   };
   storyStore.editor.setDocument(doc);
   storyStore.setTitle(data.title);
-  toast.success(`Generated "${data.title}" with ${scenes.length} scenes`);
+  toast.success(t('RemainingToast.generated', { title: data.title, count: scenes.length }));
 }
 
 // Undo / Redo

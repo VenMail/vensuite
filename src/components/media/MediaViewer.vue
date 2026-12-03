@@ -279,6 +279,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@/i18n';
 import { ref, computed, watch, nextTick, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import {
@@ -465,14 +466,14 @@ const handleImportToDocument = async () => {
   try {
     const converted = await fileStore.convertAttachmentClientSide(f, 'pdf')
     if (converted?.id) {
-      toast.success('Imported to document')
+      toast.success(t('RemainingToast.imported'))
       await router.push({ name: 'docs-edit', params: { appFileId: converted.id } })
       handleClose()
     } else {
-      toast.error('Failed to import file')
+      toast.error(t('RemainingToast.import_fail'))
     }
   } catch {
-    toast.error('Failed to import file')
+    toast.error(t('RemainingToast.import_fail'))
   } finally {
     importing.value = false
   }

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/i18n';
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useRouter } from 'vue-router';
 import WorkspaceTopBar from '@/components/layout/WorkspaceTopBar.vue';
@@ -138,9 +139,9 @@ async function handleDeleteStory(storyId: string) {
   const success = await deleteStory(storyId);
   if (success) {
     storyList.value = storyList.value.filter(s => s.id !== storyId);
-    toast.success('Story moved to trash');
+    toast.success(t('RemainingToast.trashed'));
   } else {
-    toast.error('Failed to delete story');
+    toast.error(t('RemainingToast.delete_fail'));
   }
 }
 

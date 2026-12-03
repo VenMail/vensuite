@@ -1,0 +1,21 @@
+{
+  "RemainingToast": {
+    "read": "Could not read {name}",
+    "already": "That document is already attached",
+    "empty": "That document has no readable content",
+    "load": "Could not load that document",
+    "range": "Invalid range format. Use a format like A1:C10",
+    "help": "Type the range manually (e.g., A1:C10), or use right-click → Visualize Selection for quick charts.",
+    "config": "Please fix the configuration errors",
+    "imported": "Imported to document",
+    "import_fail": "Failed to import file",
+    "form_fail": "Failed to create form. Please try again.",
+    "trashed": "Story moved to trash",
+    "delete_fail": "Failed to delete story",
+    "copied": "Share link copied to clipboard",
+    "share": "Share link: {link}",
+    "save_first": "Save the story first to get a share link",
+    "generated": "Generated \"{title}\" with {count} scenes",
+    "about": "Venmail Sheets - spreadsheet editor"
+  }
+}

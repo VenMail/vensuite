@@ -1,0 +1,21 @@
+{
+  "RemainingToast": {
+    "read": "{name} konnte nicht gelesen werden",
+    "already": "Dieses Dokument ist bereits angehängt",
+    "empty": "Dieses Dokument enthält keinen lesbaren Inhalt",
+    "load": "Das Dokument konnte nicht geladen werden",
+    "range": "Ungültiges Bereichsformat. Verwenden Sie z. B. A1:C10",
+    "help": "Geben Sie den Bereich manuell ein (z. B. A1:C10) oder nutzen Sie Rechtsklick → Auswahl visualisieren für schnelle Diagramme.",
+    "config": "Bitte beheben Sie die Konfigurationsfehler",
+    "imported": "In Dokument importiert",
+    "import_fail": "Datei konnte nicht importiert werden",
+    "form_fail": "Formular konnte nicht erstellt werden. Bitte erneut versuchen.",
+    "trashed": "Story in den Papierkorb verschoben",
+    "delete_fail": "Story konnte nicht gelöscht werden",
+    "copied": "Freigabelink kopiert",
+    "share": "Freigabelink: {link}",
+    "save_first": "Speichern Sie die Story zuerst, um einen Freigabelink zu erhalten",
+    "generated": "„{title}“ mit {count} Szenen erstellt",
+    "about": "Venmail Sheets - Tabelleneditor"
+  }
+}

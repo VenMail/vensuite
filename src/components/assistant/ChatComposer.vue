@@ -230,6 +230,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@/i18n';
 import { ref, computed, watch, watchEffect, nextTick, onMounted } from 'vue';
 import {
   Paperclip,
@@ -417,7 +418,7 @@ async function attachUpload(file: File) {
     });
   } catch (error) {
     console.error('Failed to convert uploaded document:', error);
-    toast.error(`Could not read ${file.name}`);
+    toast.error(t('RemainingToast.read', { name: file.name }));
   } finally {
     pendingNames.value = pendingNames.value.filter((n) => n !== file.name);
   }
@@ -444,7 +445,7 @@ async function pickWorkspaceDoc(meta: FileData) {
   const name = meta.title || meta.file_name || 'Document';
   const id = String(meta.id);
   if (chatStore.draftAttachments.some((a) => a.sourceFileId === id)) {
-    toast.info('That document is already attached');
+    toast.info(t('RemainingToast.already'));
     return;
   }
   pendingNames.value.push(name);
@@ -463,7 +464,7 @@ async function pickWorkspaceDoc(meta: FileData) {
       html = converted?.content || '';
     }
     if (!html) {
-      toast.error('That document has no readable content');
+      toast.error(t('RemainingToast.empty'));
       return;
     }
     chatStore.addDraftAttachment({
@@ -475,7 +476,7 @@ async function pickWorkspaceDoc(meta: FileData) {
     });
   } catch (error) {
     console.error('Failed to resolve picked document:', error);
-    toast.error('Could not load that document');
+    toast.error(t('RemainingToast.load'));
   } finally {
     pendingNames.value = pendingNames.value.filter((n) => n !== name);
   }

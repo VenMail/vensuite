@@ -827,7 +827,7 @@ function handleMenuAction(action: string, payload?: string) {
       dataTools.handleWrapText()
       break
     case 'open-about':
-      toast.info('Venmail Sheets - spreadsheet editor')
+      toast.info(t('RemainingToast.about'))
       break
   }
 }
@@ -1228,7 +1228,7 @@ async function createFormFromQuestions() {
     }
   } catch (error) {
     console.error('Error creating form:', error)
-    toast.error('Failed to create form. Please try again.')
+    toast.error(t('RemainingToast.form_fail'))
   } finally {
     isConvertingToForm.value = false
   }

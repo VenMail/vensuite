@@ -1,0 +1,21 @@
+{
+  "RemainingToast": {
+    "read": "Não foi possível ler {name}",
+    "already": "Este documento já está anexado",
+    "empty": "Este documento não tem conteúdo legível",
+    "load": "Não foi possível carregar o documento",
+    "range": "Formato de intervalo inválido. Use um formato como A1:C10",
+    "help": "Digite o intervalo manualmente (por exemplo, A1:C10) ou use clique direito → Visualizar seleção para gráficos rápidos.",
+    "config": "Corrija os erros de configuração",
+    "imported": "Importado para o documento",
+    "import_fail": "Não foi possível importar o arquivo",
+    "form_fail": "Não foi possível criar o formulário. Tente novamente.",
+    "trashed": "História movida para a lixeira",
+    "delete_fail": "Não foi possível excluir a história",
+    "copied": "Link de compartilhamento copiado",
+    "share": "Link de compartilhamento: {link}",
+    "save_first": "Salve a história primeiro para obter um link",
+    "generated": "“{title}” gerado com {count} cenas",
+    "about": "Venmail Sheets - editor de planilhas"
+  }
+}
