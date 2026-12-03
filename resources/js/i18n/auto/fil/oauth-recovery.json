@@ -1,0 +1,7 @@
+{
+  "OAuthRecovery": {
+    "authentication_failed": "Nabigo ang pagpapatunay. Pakisubukang muli.",
+    "connection_failed": "Hindi makakonekta sa serbisyo ng pagpapatunay. Pakisubukang muli.",
+    "missing_credentials": "Walang nahanap na authentication code o sesyon. Mangyaring mag-sign in muli."
+  }
+}

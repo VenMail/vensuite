@@ -1,0 +1,7 @@
+{
+  "OAuthRecovery": {
+    "authentication_failed": "Autentikasi gagal. Silakan coba lagi.",
+    "connection_failed": "Tidak dapat terhubung ke layanan autentikasi. Silakan coba lagi.",
+    "missing_credentials": "Kode autentikasi atau sesi tidak ditemukan. Silakan masuk kembali."
+  }
+}

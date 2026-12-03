@@ -1,0 +1,7 @@
+{
+  "OAuthRecovery": {
+    "authentication_failed": "身份验证失败，请重试。",
+    "connection_failed": "无法连接身份验证服务，请重试。",
+    "missing_credentials": "未找到身份验证码或会话，请重新登录。"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "OAuthRecovery": {
+    "authentication_failed": "Die Anmeldung ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "connection_failed": "Der Authentifizierungsdienst ist nicht erreichbar. Bitte versuchen Sie es erneut.",
+    "missing_credentials": "Es wurde kein Anmeldecode und keine Sitzung gefunden. Bitte melden Sie sich erneut an."
+  }
+}
