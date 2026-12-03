@@ -1,0 +1,20 @@
+{
+  "DocumentsPolish": {
+    "word_documents": "Word ஆவணங்கள்",
+    "pdf_files": "PDF கோப்புகள்",
+    "text_documents": "உரை ஆவணங்கள்",
+    "other_documents": "பிற ஆவணங்கள்",
+    "all_documents": "அனைத்து ஆவணங்களும்",
+    "download_count": "பதிவிறக்கு ({count})",
+    "delete_count": "நீக்கு ({count})",
+    "blank_subtitle": "புதிதாகத் தொடங்குங்கள்",
+    "notes_subtitle": "நிகழ்ச்சி நிரல், முடிவுகள், பொறுப்பாளர்கள்",
+    "proposal_subtitle": "நிர்வாகச் சுருக்கமும் திட்டமும்",
+    "report_subtitle": "நிலை, அபாயங்கள், அடுத்த படிகள்",
+    "letter_subtitle": "முறையான கடிதப் பரிமாற்றம்",
+    "resume_subtitle": "நவீன சுயவிவர வடிவமைப்பு",
+    "case_subtitle": "சிக்கல், தீர்வு, முடிவுகள்",
+    "sop_subtitle": "நிலையான செயல்முறை",
+    "open_assistant": "AI உதவியாளரைத் திற"
+  }
+}

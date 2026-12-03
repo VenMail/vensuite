@@ -1,0 +1,20 @@
+{
+  "DocumentsPolish": {
+    "word_documents": "Dokumen Word",
+    "pdf_files": "File PDF",
+    "text_documents": "Dokumen teks",
+    "other_documents": "Dokumen lainnya",
+    "all_documents": "Semua dokumen",
+    "download_count": "Unduh ({count})",
+    "delete_count": "Hapus ({count})",
+    "blank_subtitle": "Mulai dari awal",
+    "notes_subtitle": "Agenda, keputusan, penanggung jawab",
+    "proposal_subtitle": "Ringkasan eksekutif dan rencana",
+    "report_subtitle": "Status, risiko, langkah berikutnya",
+    "letter_subtitle": "Korespondensi resmi",
+    "resume_subtitle": "Tata letak CV modern",
+    "case_subtitle": "Masalah, solusi, hasil",
+    "sop_subtitle": "Prosedur standar",
+    "open_assistant": "Buka asisten AI"
+  }
+}

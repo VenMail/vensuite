@@ -88,6 +88,8 @@
                 variant="ghost"
                 size="sm"
                 :class="option.active ? 'bg-white dark:bg-gray-700 shadow-sm' : ''"
+                :aria-label="option.label"
+                :title="option.label"
                 @click="handleViewChange(option.value)"
               >
                 <component v-if="option.icon" :is="option.icon" class="h-4 w-4" />
@@ -134,7 +136,7 @@
                     'h-24 flex flex-col items-center justify-center transition-all',
                     'hover:bg-gray-50 hover:border-primary-400 dark:hover:bg-gray-700 dark:hover:border-primary-400',
                   ]"
-                  @click="createNewDocument(template.name)"
+                  @click="createNewDocument(template.slug)"
                 >
                   <component :is="template.icon" class="w-8 h-8 text-primary-600" />
                   <span class="mt-2 text-sm font-medium text-gray-800 dark:text-gray-100">{{ template.name }}</span>
@@ -297,7 +299,7 @@
           </p>
           <div class="empty-actions">
             <Button
-              @click="createNewDocument('Blank Document')"
+              @click="createNewDocument('blank')"
               class="bg-primary-600 hover:bg-primary-700"
             >
               <Plus class="mr-2 h-4 w-4" />
@@ -333,7 +335,7 @@
 </template>
 
 <script setup lang="ts">
-import { t } from "@/i18n";
+import { currentLocale, t } from "@/i18n";
 import { ref, computed, onMounted, onUnmounted, watch } from "vue";
 import { useRouter } from "vue-router";
 import { useExplorerNavigation } from "@/composables/useExplorerNavigation";
@@ -438,22 +440,26 @@ const {
   refresh,
   initialize,
 } = useExplorerNavigation({
-  rootTitle: 'Documents',
+  rootTitle: t('Commons.text.documents'),
   onNavigate: () => clearSelection(),
+});
+
+watch(currentLocale, () => {
+  if (breadcrumbs.value[0]?.id === null) breadcrumbs.value[0].title = t('Commons.text.documents');
 });
 
 const documentsSubtitle = computed(() => {
   switch (currentFilter.value) {
     case "word":
-      return "Word documents";
+      return t('DocumentsPolish.word_documents');
     case "pdf":
-      return "PDF files";
+      return t('DocumentsPolish.pdf_files');
     case "text":
-      return "Text documents";
+      return t('DocumentsPolish.text_documents');
     case "other":
-      return "Other documents";
+      return t('DocumentsPolish.other_documents');
     default:
-      return "All documents";
+      return t('DocumentsPolish.all_documents');
   }
 });
 
@@ -485,7 +491,7 @@ function buildContextMenuActions({
   if (numSelected === 1) {
     actions.push(
       {
-        label: "Open",
+        label: t('Commons.button.open'),
         icon: FolderOpen,
         action: () => {
           const id = selectedIds[0];
@@ -496,7 +502,7 @@ function buildContextMenuActions({
         },
       },
       {
-        label: "Rename",
+        label: t('Commons.button.rename'),
         icon: Edit,
         action: () => {
           handleRename();
@@ -508,7 +514,7 @@ function buildContextMenuActions({
 
   if (hasFiles) {
     actions.push({
-      label: `Download ${numSelected > 1 ? `(${numSelected})` : ""}`.trim(),
+      label: numSelected > 1 ? t('DocumentsPolish.download_count', { count: numSelected }) : t('Commons.button.download'),
       icon: Download,
       action: () => {
         handleBulkDownload();
@@ -518,7 +524,7 @@ function buildContextMenuActions({
   }
 
   actions.push({
-    label: `Delete ${numSelected > 1 ? `(${numSelected})` : ""}`.trim(),
+    label: numSelected > 1 ? t('DocumentsPolish.delete_count', { count: numSelected }) : t('Commons.button.delete'),
     icon: Trash2,
     action: () => {
       handleBulkDelete();
@@ -554,72 +560,72 @@ type DocumentTemplate = {
   previewStyle: string;
 };
 
-const documentTemplates: DocumentTemplate[] = [
+const documentTemplates = computed<DocumentTemplate[]>(() => [
   {
-    name: "Blank Document",
+    name: t('Commons.text.blank_document'),
     slug: "blank",
-    subtitle: "Start from scratch",
-    badge: "Blank",
+    subtitle: t('DocumentsPolish.blank_subtitle'),
+    badge: t('Commons.button.blank'),
     icon: defaultIcons.IconMicrosoftWord,
     previewStyle: "background: linear-gradient(135deg, #2563eb 0%, #60a5fa 100%);",
   },
   {
-    name: "Meeting Notes",
+    name: t('DocsTemplateTitles.notes'),
     slug: "notes",
-    subtitle: "Agenda, decisions, owners",
-    badge: "Notes",
+    subtitle: t('DocumentsPolish.notes_subtitle'),
+    badge: t('DocsTemplateTitles.notes'),
     icon: defaultIcons.IconMicrosoftWord,
     previewStyle: "background: linear-gradient(135deg, #0ea5e9 0%, #22d3ee 100%);",
   },
   {
-    name: "Project Proposal",
+    name: t('DocsTemplateTitles.proposal'),
     slug: "proposal",
-    subtitle: "Executive summary & plan",
-    badge: "Proposal",
+    subtitle: t('DocumentsPolish.proposal_subtitle'),
+    badge: t('DocsTemplateTitles.proposal'),
     icon: defaultIcons.IconMicrosoftWord,
     previewStyle: "background: linear-gradient(135deg, #10b981 0%, #6ee7b7 100%);",
   },
   {
-    name: "Progress Report",
+    name: t('DocsTemplateTitles.report'),
     slug: "report",
-    subtitle: "Status, risks, next steps",
-    badge: "Report",
+    subtitle: t('DocumentsPolish.report_subtitle'),
+    badge: t('DocsTemplateTitles.report'),
     icon: defaultIcons.IconMicrosoftWord,
     previewStyle: "background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);",
   },
   {
-    name: "Business Letter",
+    name: t('DocsTemplateTitles.letter'),
     slug: "letter",
-    subtitle: "Formal correspondence",
-    badge: "Letter",
+    subtitle: t('DocumentsPolish.letter_subtitle'),
+    badge: t('DocsTemplateTitles.letter'),
     icon: defaultIcons.IconMicrosoftWord,
     previewStyle: "background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);",
   },
   {
-    name: "Resume",
+    name: t('DocsTemplateTitles.resume'),
     slug: "resume",
-    subtitle: "Modern CV layout",
-    badge: "Resume",
+    subtitle: t('DocumentsPolish.resume_subtitle'),
+    badge: t('DocsTemplateTitles.resume'),
     icon: defaultIcons.IconMicrosoftWord,
     previewStyle: "background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);",
   },
   {
-    name: "Case Study",
+    name: t('DocsTemplateTitles.case_study'),
     slug: "case-study",
-    subtitle: "Problem, solution, results",
-    badge: "Case Study",
+    subtitle: t('DocumentsPolish.case_subtitle'),
+    badge: t('DocsTemplateTitles.case_study'),
     icon: defaultIcons.IconMicrosoftWord,
     previewStyle: "background: linear-gradient(135deg, #1d4ed8 0%, #22c55e 100%);",
   },
   {
-    name: "SOP",
+    name: t('DocsTemplateTitles.sop'),
     slug: "sop",
-    subtitle: "Standard procedure",
-    badge: "Operations",
+    subtitle: t('DocumentsPolish.sop_subtitle'),
+    badge: t('DocsTemplateTitles.sop'),
     icon: defaultIcons.IconMicrosoftWord,
     previewStyle: "background: linear-gradient(135deg, #0f172a 0%, #475569 100%);",
   },
-];
+]);
 
 const folderItems = computed(() => []);
 
@@ -708,9 +714,9 @@ const activeFilterLabel = computed(() => {
 });
 
 const viewControls = computed<ViewModeOption[]>(() => [
-  { value: "grid", icon: Grid, label: "Grid", active: viewMode.value === "grid" },
-  { value: "list", icon: List, label: "List", active: viewMode.value === "list" },
-  { value: "thumbnail", icon: LayoutGrid, label: "Thumbnail", active: viewMode.value === "thumbnail" },
+  { value: "grid", icon: Grid, label: t('FileFlowsExtra.grid'), active: viewMode.value === "grid" },
+  { value: "list", icon: List, label: t('FileFlowsExtra.list'), active: viewMode.value === "list" },
+  { value: "thumbnail", icon: LayoutGrid, label: t('WorkspaceExtra.thumbnail'), active: viewMode.value === "thumbnail" },
 ]);
 
 const actionIconClass = computed(
@@ -738,7 +744,7 @@ const topBarActions = computed(() => {
       key: "create-folder",
       icon: FolderPlusIcon,
       component: Button,
-      props: iconActionProps("Create folder"),
+      props: iconActionProps(t('WorkspaceExtra.create_folder')),
       onClick: createNewFolder,
       requiresSelection: false,
     },
@@ -746,7 +752,7 @@ const topBarActions = computed(() => {
       key: "upload",
       icon: Upload,
       component: Button,
-      props: iconActionProps("Upload documents"),
+      props: iconActionProps(t('WorkspaceExtra.upload_files')),
       onClick: openUploadDialog,
       requiresSelection: false,
     },
@@ -754,7 +760,7 @@ const topBarActions = computed(() => {
       key: "generate-from-docs",
       icon: Wand2,
       component: Button,
-      props: iconActionProps("Open AI Assistant"),
+      props: iconActionProps(t('DocumentsPolish.open_assistant')),
       onClick: () => router.push("/assistant"),
       requiresSelection: false,
     },
@@ -772,7 +778,7 @@ const topBarActions = computed(() => {
         key: "open",
         icon: FolderOpen,
         component: Button,
-        props: iconActionProps("Open selected document"),
+        props: iconActionProps(t('WorkspaceExtra.open_selected')),
         onClick: () => openFile(firstSelectedId.value as string),
         requiresSelection: true,
       });
@@ -781,7 +787,7 @@ const topBarActions = computed(() => {
         key: "rename",
         icon: Edit,
         component: Button,
-        props: iconActionProps("Rename selected document"),
+        props: iconActionProps(t('WorkspaceExtra.rename_selected')),
         onClick: handleRename,
         requiresSelection: true,
       });
@@ -792,7 +798,7 @@ const topBarActions = computed(() => {
         key: "download",
         icon: Download,
         component: Button,
-        props: iconActionProps("Download selected documents"),
+        props: iconActionProps(t('WorkspaceExtra.download_selected')),
         onClick: handleBulkDownload,
         requiresSelection: true,
       },
@@ -800,7 +806,7 @@ const topBarActions = computed(() => {
         key: "delete",
         icon: Trash2,
         component: Button,
-        props: iconActionProps("Move selected documents to trash"),
+        props: iconActionProps(t('WorkspaceExtra.trash_selected')),
         onClick: handleBulkDelete,
         requiresSelection: true,
       },
@@ -808,7 +814,7 @@ const topBarActions = computed(() => {
         key: "clear",
         icon: X,
         component: Button,
-        props: iconActionProps("Clear selection"),
+        props: iconActionProps(t('WorkspaceExtra.clear_selection')),
         onClick: () => clearSelection(),
         requiresSelection: true,
       }
@@ -841,7 +847,7 @@ const handleBreadcrumbNavigate = async (index: number) => {
 };
 
 function createNewDocument(template: string) {
-  const selected = documentTemplates.find(
+  const selected = documentTemplates.value.find(
     (t) => t.name === template || t.slug === template
   );
   const slug = selected?.slug || template.toLowerCase();

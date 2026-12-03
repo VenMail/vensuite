@@ -1,0 +1,20 @@
+{
+  "DocumentsPolish": {
+    "word_documents": "Documentos Word",
+    "pdf_files": "Ficheiros PDF",
+    "text_documents": "Documentos de texto",
+    "other_documents": "Outros documentos",
+    "all_documents": "Todos os documentos",
+    "download_count": "Transferir ({count})",
+    "delete_count": "Eliminar ({count})",
+    "blank_subtitle": "Começar do zero",
+    "notes_subtitle": "Agenda, decisões e responsáveis",
+    "proposal_subtitle": "Resumo executivo e plano",
+    "report_subtitle": "Estado, riscos e próximos passos",
+    "letter_subtitle": "Correspondência formal",
+    "resume_subtitle": "Modelo de currículo moderno",
+    "case_subtitle": "Problema, solução e resultados",
+    "sop_subtitle": "Procedimento padrão",
+    "open_assistant": "Abrir assistente de IA"
+  }
+}

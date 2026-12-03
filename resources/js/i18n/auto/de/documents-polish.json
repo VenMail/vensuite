@@ -1,0 +1,20 @@
+{
+  "DocumentsPolish": {
+    "word_documents": "Word-Dokumente",
+    "pdf_files": "PDF-Dateien",
+    "text_documents": "Textdokumente",
+    "other_documents": "Andere Dokumente",
+    "all_documents": "Alle Dokumente",
+    "download_count": "Herunterladen ({count})",
+    "delete_count": "Löschen ({count})",
+    "blank_subtitle": "Von Grund auf beginnen",
+    "notes_subtitle": "Agenda, Entscheidungen, Verantwortliche",
+    "proposal_subtitle": "Zusammenfassung und Plan",
+    "report_subtitle": "Status, Risiken, nächste Schritte",
+    "letter_subtitle": "Formelle Korrespondenz",
+    "resume_subtitle": "Modernes Lebenslauf-Layout",
+    "case_subtitle": "Problem, Lösung, Ergebnisse",
+    "sop_subtitle": "Standardverfahren",
+    "open_assistant": "KI-Assistent öffnen"
+  }
+}

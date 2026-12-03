@@ -1,0 +1,20 @@
+{
+  "DocumentsPolish": {
+    "word_documents": "Word 文档",
+    "pdf_files": "PDF 文件",
+    "text_documents": "文本文档",
+    "other_documents": "其他文档",
+    "all_documents": "所有文档",
+    "download_count": "下载（{count}）",
+    "delete_count": "删除（{count}）",
+    "blank_subtitle": "从头开始",
+    "notes_subtitle": "议程、决定、负责人",
+    "proposal_subtitle": "执行摘要和计划",
+    "report_subtitle": "状态、风险、后续步骤",
+    "letter_subtitle": "正式信函",
+    "resume_subtitle": "现代简历布局",
+    "case_subtitle": "问题、解决方案、结果",
+    "sop_subtitle": "标准流程",
+    "open_assistant": "打开 AI 助手"
+  }
+}
