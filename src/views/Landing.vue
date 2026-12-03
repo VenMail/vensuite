@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { t } from '@/i18n'
 import { Button } from '@/components/ui/button'
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
@@ -12,10 +12,42 @@ import {
   Globe2,
   LockKeyhole,
   Presentation,
+  Pause,
+  Play,
   Table2,
 } from 'lucide-vue-next'
 
-const activeDemo = ref<'forms' | 'slides' | 'signing' | 'sheets'>('forms')
+const demoOrder = ['forms', 'slides', 'signing', 'sheets'] as const
+const activeDemo = ref<(typeof demoOrder)[number]>('forms')
+const playing = ref(true)
+const reducedMotion = ref(false)
+const hovering = ref(false)
+const focused = ref(false)
+let demoTimer: ReturnType<typeof setInterval> | undefined
+let motionQuery: MediaQueryList | undefined
+const syncMotionPreference = () => { reducedMotion.value = motionQuery?.matches ?? false }
+const selectDemo = (demo: (typeof demoOrder)[number]) => {
+  activeDemo.value = demo
+  playing.value = false
+}
+const handleDemoFocusOut = (event: FocusEvent) => {
+  focused.value = (event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)
+}
+
+onMounted(() => {
+  motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+  syncMotionPreference()
+  motionQuery.addEventListener('change', syncMotionPreference)
+  demoOrder.forEach(demo => { const image = new Image(); image.src = deviceScreens.value[demo].image })
+  demoTimer = setInterval(() => {
+    if (!playing.value || reducedMotion.value || hovering.value || focused.value || document.hidden) return
+    activeDemo.value = demoOrder[(demoOrder.indexOf(activeDemo.value) + 1) % demoOrder.length]
+  }, 7000)
+})
+onUnmounted(() => {
+  if (demoTimer) clearInterval(demoTimer)
+  motionQuery?.removeEventListener('change', syncMotionPreference)
+})
 
 const deviceScreens = computed(() => ({
   forms: { label: t('LandingDemo.forms'), title: t('LandingDemo.forms_head'), description: t('LandingDemo.forms_sub'), image: '/landing/forms-workspace.jpg' },
@@ -69,12 +101,12 @@ const goToGithub = () => {
         </nav>
 
         <div class="flex items-center gap-2">
-          <LanguageSwitcher />
-          <Button variant="ghost" class="hidden text-slate-700 hover:bg-white/70 sm:inline-flex" @click="goToGithub">
+          <LanguageSwitcher class="landing-language" />
+          <Button variant="ghost" class="hidden text-slate-700 hover:bg-white/70 dark:text-slate-700 dark:hover:bg-white/70 dark:hover:text-slate-950 sm:inline-flex" @click="goToGithub">
             <Github class="mr-2 h-4 w-4" />
             GitHub
           </Button>
-          <Button class="bg-slate-950 text-white hover:bg-slate-800" @click="goToLogin">
+          <Button class="bg-slate-950 text-white hover:bg-slate-800 dark:bg-slate-950 dark:hover:bg-slate-800" @click="goToLogin">
             {{ $t('LandingExtra.open') }}
             <ArrowRight class="ml-2 h-4 w-4" />
           </Button>
@@ -99,7 +131,7 @@ const goToGithub = () => {
         </p>
 
         <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-          <Button size="lg" class="h-12 bg-cyan-600 px-6 text-base font-semibold text-white hover:bg-cyan-700" @click="goToLogin">
+          <Button size="lg" class="h-12 bg-cyan-600 px-6 text-base font-semibold text-white hover:bg-cyan-700 dark:bg-cyan-600 dark:hover:bg-cyan-700" @click="goToLogin">
             <ArrowRight class="mr-2 h-5 w-5" />
             {{ $t('LandingExtra.start') }}
           </Button>
@@ -110,7 +142,7 @@ const goToGithub = () => {
         </div>
       </div>
 
-      <div id="workspace" class="device-showcase relative z-10 mx-auto mt-12 w-full max-w-6xl">
+      <div id="workspace" class="device-showcase relative z-10 mx-auto mt-12 w-full max-w-6xl" @mouseenter="hovering = true" @mouseleave="hovering = false" @focusin="focused = true" @focusout="handleDemoFocusOut">
         <div class="device-showcase-header">
           <div>
             <p class="device-eyebrow">{{ t('LandingDemo.sample') }}</p>
@@ -118,13 +150,14 @@ const goToGithub = () => {
             <p class="device-description">{{ deviceScreens[activeDemo].description }}</p>
           </div>
           <div class="device-tabs" role="group" :aria-label="t('LandingSamples.workflows')">
-            <button v-for="demo in (['forms', 'slides', 'signing', 'sheets'] as const)" :key="demo" type="button" :aria-pressed="activeDemo === demo" :class="{ selected: activeDemo === demo }" @click="activeDemo = demo">{{ deviceScreens[demo].label }}</button>
+            <button v-for="demo in demoOrder" :key="demo" type="button" :aria-pressed="activeDemo === demo" :class="{ selected: activeDemo === demo }" @click="selectDemo(demo)">{{ deviceScreens[demo].label }}</button>
+            <button v-if="!reducedMotion" type="button" class="demo-playback" :aria-label="playing ? t('StoryEditor.pause') : t('StoryEditor.play')" :title="playing ? t('StoryEditor.pause') : t('StoryEditor.play')" @click="playing = !playing"><Pause v-if="playing" :size="16" aria-hidden="true" /><Play v-else :size="16" aria-hidden="true" /></button>
           </div>
         </div>
         <div class="device-scene">
-          <div class="laptop" :key="activeDemo">
+          <div class="laptop">
             <div class="laptop-screen">
-              <img :src="deviceScreens[activeDemo].image" :alt="t('LandingDevices.screenshot', { product: deviceScreens[activeDemo].label })" width="1440" height="900" />
+              <Transition name="demo-fade" mode="out-in"><img :key="activeDemo" :src="deviceScreens[activeDemo].image" :alt="t('LandingDevices.screenshot', { product: deviceScreens[activeDemo].label })" width="1440" height="900" /></Transition>
             </div>
             <div class="laptop-base" aria-hidden="true"><span></span></div>
           </div>
@@ -195,11 +228,11 @@ const goToGithub = () => {
           <h2 class="section-title max-w-3xl">{{ $t('LandingExtra.best') }}</h2>
         </div>
         <div class="flex flex-col gap-3 sm:flex-row">
-          <Button size="lg" class="h-12 bg-cyan-500 px-6 text-base font-semibold text-slate-950 hover:bg-cyan-400" @click="goToLogin">
+          <Button size="lg" class="h-12 bg-cyan-500 px-6 text-base font-semibold text-slate-950 hover:bg-cyan-400 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400" @click="goToLogin">
             {{ $t('LandingExtra.open') }}
             <ArrowRight class="ml-2 h-5 w-5" />
           </Button>
-          <Button size="lg" variant="outline" class="h-12 border-white/25 bg-white/10 px-6 text-base font-semibold text-white hover:bg-white hover:text-slate-950" @click="goToGithub">
+          <Button size="lg" variant="outline" class="h-12 border-white/25 bg-white/10 px-6 text-base font-semibold text-white hover:bg-white hover:text-slate-950 dark:border-white/25 dark:bg-white/10 dark:text-white dark:hover:bg-white dark:hover:text-slate-950" @click="goToGithub">
             <Globe2 class="mr-2 h-5 w-5" />
             {{ $t('LandingExtra.deploy') }}
           </Button>
@@ -222,6 +255,9 @@ const goToGithub = () => {
 
 <style scoped>
 .landing-secondary { color: #0f172a !important; background: #fff !important; }
+.landing-language :deep(> button) { background: #f8fafc; border-color: #e2e8f0; color: #475569; }
+.landing-language :deep(> button > svg) { color: #475569; }
+.landing-language :deep(> button > span) { background: #334155; border-color: #475569; color: white; }
 
 .landing-shell {
   --grid-line: rgba(15, 23, 42, 0.08);
@@ -285,8 +321,12 @@ const goToGithub = () => {
 .device-tabs button:focus-visible { outline:2px solid #0d9488; outline-offset:2px; }
 .device-scene { position:relative; display:flex; justify-content:center; overflow:hidden; padding:44px 8% 22px 5%; background:radial-gradient(circle at 75% 35%,#bde4d5,transparent 38%),linear-gradient(135deg,#e9f4ee,#edf4f7); }
 .laptop { position:relative; width:min(100%,900px); margin-inline-end:4%; filter:drop-shadow(0 20px 24px #173c3c27); }
-.laptop-screen { overflow:hidden; border:8px solid #233344; border-bottom-width:10px; border-radius:17px 17px 6px 6px; background:#fff; aspect-ratio: 1440 / 900; }
-.laptop-screen img { display:block; width:100%; height:100%; object-fit:cover; object-position:top; }
+.laptop-screen { position:relative; overflow:hidden; border:8px solid #233344; border-bottom-width:10px; border-radius:17px 17px 6px 6px; background:#fff; aspect-ratio: 1440 / 900; }
+.laptop-screen img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:top; }
+.demo-fade-enter-active, .demo-fade-leave-active { transition: opacity 450ms ease; }
+.demo-fade-enter-from, .demo-fade-leave-to { opacity:0; }
+.demo-playback { display:flex; align-items:center; justify-content:center; min-width:40px; }
+@media (prefers-reduced-motion: reduce) { .demo-fade-enter-active, .demo-fade-leave-active { transition:none; } }
 .laptop-base { position:relative; height:15px; margin-inline:-2%; border-radius:3px 3px 14px 14px; background:linear-gradient(#cbd5dc,#eef3f6 45%,#aabac4); }
 .laptop-base span { display:block; width:14%; height:4px; margin:auto; border-radius:0 0 5px 5px; background:#a5b4bf; }
 .phone { position:absolute; right:4%; bottom:13px; width:clamp(92px,15%,168px); overflow:hidden; border:6px solid #253344; border-radius:23px; background:#fff; aspect-ratio:390 / 844; box-shadow:0 16px 30px #0f172a38; }
