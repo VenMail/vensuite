@@ -23,7 +23,7 @@
       },
       "label": {
         "amount_to_charge": "Halagang sisingilin",
-        "stripe_account_id": "Stripe account ID",
+        "stripe_account_id": "ID ng Stripe account",
         "stripe_publishable_key": "Publishable key ng Stripe"
       },
       "text": {
