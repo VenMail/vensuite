@@ -308,7 +308,7 @@
     >
       <EyeOff v-if="editorMode === 'editing'" class="h-4 w-4" />
       <Eye v-else class="h-4 w-4" />
-      <span>{{ editorMode === 'editing' ? 'Read mode' : 'Edit mode' }}</span>
+      <span>{{ editorMode === 'editing' ? $t('SurfaceCopy.read_mode') : $t('SurfaceCopy.edit_mode') }}</span>
     </button>
 
   </div>

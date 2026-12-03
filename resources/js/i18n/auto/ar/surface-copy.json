@@ -1,0 +1,25 @@
+{
+  "SurfaceCopy": {
+    "changes_saved": "تم حفظ التغييرات",
+    "autosave_failed": "فشل الحفظ التلقائي",
+    "session_expired": "انتهت الجلسة. سجّل الدخول مجددًا للمتابعة.",
+    "authentication_failed": "فشلت المصادقة. حاول مرة أخرى.",
+    "logging_in": "جارٍ تسجيل الدخول…",
+    "search": "بحث",
+    "search_email": "البحث في البريد",
+    "read_mode": "وضع القراءة",
+    "edit_mode": "وضع التحرير",
+    "item_count": "{count} عناصر",
+    "sort_by": "الترتيب: {value}",
+    "name": "الاسم",
+    "date": "التاريخ",
+    "all": "الكل",
+    "text": "نص",
+    "other": "أخرى",
+    "minimum_length": "الحد الأدنى للطول هو {count} حرفًا",
+    "maximum_length": "الحد الأقصى للطول هو {count} حرفًا",
+    "invalid_format": "تنسيق غير صالح",
+    "invalid_email": "تنسيق البريد الإلكتروني غير صالح",
+    "invalid_url": "تنسيق الرابط غير صالح"
+  }
+}

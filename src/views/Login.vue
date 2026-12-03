@@ -14,7 +14,7 @@ const authStore = useAuthStore()
 const processing = ref(false)
 const error = ref<string | null>(null)
 
-const { locale, setLocale } = useTranslation()
+const { t, locale, setLocale } = useTranslation()
 
 const redirectUri = `${window.location.origin}/oauth/callback`
 const authUrl = ref(authStore.getAuthUrl(redirectUri))
@@ -54,7 +54,7 @@ onMounted(async () => {
   // Show a minimal toast if we arrived here because the session expired
   const reason = route.query.reason as string | undefined
   if (reason === 'session-expired') {
-    toast.info('Session expired. Please sign in again to continue.')
+    toast.info(t('SurfaceCopy.session_expired'))
   }
 
   const existingToken = authStore.getToken()
@@ -80,7 +80,7 @@ onMounted(async () => {
     localStorage.removeItem('loginRedirect')
     await router.push(redirect)
   } catch (err) {
-    error.value = 'Failed to authenticate. Please try again.'
+    error.value = 'SurfaceCopy.authentication_failed'
     console.error('Login error:', err)
   } finally {
     processing.value = false
@@ -117,7 +117,7 @@ onMounted(async () => {
       </div>
 
       <div v-if="error" class="mb-4 p-3 bg-red-50 text-red-600 rounded-sm text-sm">
-        {{ error }}
+        {{ $t(error) }}
       </div>
 
       <Button 
@@ -127,7 +127,7 @@ onMounted(async () => {
         size="lg"
       >
         <LoaderCircle v-if="processing" class="h-5 w-5 animate-spin mr-2" />
-        {{ processing ? 'Logging in...' : $t('Views.Login.button.login_with_venmail') }}
+        {{ processing ? $t('SurfaceCopy.logging_in') : $t('Views.Login.button.login_with_venmail') }}
       </Button>
     </div>
 

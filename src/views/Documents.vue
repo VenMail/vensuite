@@ -28,8 +28,8 @@
           <div
             class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300"
           >
-            <span>{{ sortedDocuments.length }} items</span>
-            <span v-if="selectedFiles.size > 0">&middot; {{ selectedFiles.size }} selected</span>
+            <span>{{ $t('SurfaceCopy.item_count', { count: sortedDocuments.length }) }}</span>
+            <span v-if="selectedFiles.size > 0">&middot; {{ $t('WorkspaceMicrocopy.selected_count', { count: selectedFiles.size }) }}</span>
           </div>
         </template>
 
@@ -42,7 +42,7 @@
                   class="border-gray-300 dark:border-gray-600 dark:text-gray-100"
                 >
                   <ArrowUpDown class="h-4 w-4 mr-2" />
-                  Sort: {{ sortLabel }}
+                  {{ $t('SurfaceCopy.sort_by', { value: sortLabel }) }}
                   <ChevronDown class="h-4 w-4 ml-2" />
                 </Button>
               </DropdownMenuTrigger>
@@ -688,23 +688,23 @@ const sortedDocumentFiles = computed(() => {
 
 const sortedDocuments = computed(() => [...folderItems.value, ...sortedDocumentFiles.value]);
 
-const sortOptions: SortOption[] = [
-  { value: "name", label: "Name" },
-  { value: "date", label: "Date" },
-];
+const sortOptions = computed<SortOption[]>(() => [
+  { value: "name", label: t('SurfaceCopy.name') },
+  { value: "date", label: t('SurfaceCopy.date') },
+]);
 
-const sortLabel = computed(() => (sortBy.value === "date" ? "Date" : "Name"));
+const sortLabel = computed(() => t(sortBy.value === "date" ? 'SurfaceCopy.date' : 'SurfaceCopy.name'));
 
 const filterOptions = computed<FilterOption[]>(() => [
-  { key: "all", label: "All", value: "all", icon: FileIcon, active: currentFilter.value === "all" },
+  { key: "all", label: t('SurfaceCopy.all'), value: "all", icon: FileIcon, active: currentFilter.value === "all" },
   { key: "word", label: "Word", value: "word", icon: FileText, active: currentFilter.value === "word" },
   { key: "pdf", label: "PDF", value: "pdf", icon: FileText, active: currentFilter.value === "pdf" },
-  { key: "text", label: "Text", value: "text", icon: FileText, active: currentFilter.value === "text" },
-  { key: "other", label: "Other", value: "other", icon: FileText, active: currentFilter.value === "other" },
+  { key: "text", label: t('SurfaceCopy.text'), value: "text", icon: FileText, active: currentFilter.value === "text" },
+  { key: "other", label: t('SurfaceCopy.other'), value: "other", icon: FileText, active: currentFilter.value === "other" },
 ]);
 
 const activeFilterLabel = computed(() => {
-  return filterOptions.value.find((option) => option.value === currentFilter.value)?.label || "All";
+  return filterOptions.value.find((option) => option.value === currentFilter.value)?.label || t('SurfaceCopy.all');
 });
 
 const viewControls = computed<ViewModeOption[]>(() => [

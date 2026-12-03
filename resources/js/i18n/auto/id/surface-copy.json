@@ -1,0 +1,25 @@
+{
+  "SurfaceCopy": {
+    "changes_saved": "Perubahan disimpan",
+    "autosave_failed": "Penyimpanan otomatis gagal",
+    "session_expired": "Sesi berakhir. Masuk kembali untuk melanjutkan.",
+    "authentication_failed": "Autentikasi gagal. Silakan coba lagi.",
+    "logging_in": "Sedang masuk…",
+    "search": "Cari",
+    "search_email": "Cari email",
+    "read_mode": "Mode baca",
+    "edit_mode": "Mode edit",
+    "item_count": "{count} item",
+    "sort_by": "Urutkan: {value}",
+    "name": "Nama",
+    "date": "Tanggal",
+    "all": "Semua",
+    "text": "Teks",
+    "other": "Lainnya",
+    "minimum_length": "Panjang minimum adalah {count} karakter",
+    "maximum_length": "Panjang maksimum adalah {count} karakter",
+    "invalid_format": "Format tidak valid",
+    "invalid_email": "Format email tidak valid",
+    "invalid_url": "Format URL tidak valid"
+  }
+}

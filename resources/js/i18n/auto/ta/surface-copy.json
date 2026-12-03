@@ -1,0 +1,25 @@
+{
+  "SurfaceCopy": {
+    "changes_saved": "மாற்றங்கள் சேமிக்கப்பட்டன",
+    "autosave_failed": "தானியங்கி சேமிப்பு தோல்வியடைந்தது",
+    "session_expired": "அமர்வு காலாவதியானது. தொடர மீண்டும் உள்நுழையவும்.",
+    "authentication_failed": "அங்கீகாரம் தோல்வியடைந்தது. மீண்டும் முயற்சிக்கவும்.",
+    "logging_in": "உள்நுழைகிறது…",
+    "search": "தேடு",
+    "search_email": "மின்னஞ்சலைத் தேடு",
+    "read_mode": "வாசிப்பு முறை",
+    "edit_mode": "திருத்தும் முறை",
+    "item_count": "{count} உருப்படிகள்",
+    "sort_by": "வரிசை: {value}",
+    "name": "பெயர்",
+    "date": "தேதி",
+    "all": "அனைத்தும்",
+    "text": "உரை",
+    "other": "மற்றவை",
+    "minimum_length": "குறைந்தபட்ச நீளம் {count} எழுத்துகள்",
+    "maximum_length": "அதிகபட்ச நீளம் {count} எழுத்துகள்",
+    "invalid_format": "தவறான வடிவம்",
+    "invalid_email": "தவறான மின்னஞ்சல் வடிவம்",
+    "invalid_url": "தவறான URL வடிவம்"
+  }
+}

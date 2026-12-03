@@ -1,0 +1,25 @@
+{
+  "SurfaceCopy": {
+    "changes_saved": "Modifications enregistrées",
+    "autosave_failed": "Échec de l’enregistrement automatique",
+    "session_expired": "Session expirée. Reconnectez-vous pour continuer.",
+    "authentication_failed": "Échec de l’authentification. Réessayez.",
+    "logging_in": "Connexion…",
+    "search": "Rechercher",
+    "search_email": "Rechercher un e-mail",
+    "read_mode": "Mode lecture",
+    "edit_mode": "Mode édition",
+    "item_count": "{count} éléments",
+    "sort_by": "Trier : {value}",
+    "name": "Nom",
+    "date": "Date",
+    "all": "Tout",
+    "text": "Texte",
+    "other": "Autre",
+    "minimum_length": "La longueur minimale est de {count} caractères",
+    "maximum_length": "La longueur maximale est de {count} caractères",
+    "invalid_format": "Format invalide",
+    "invalid_email": "Format d’e-mail invalide",
+    "invalid_url": "Format d’URL invalide"
+  }
+}

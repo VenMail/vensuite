@@ -70,3 +70,36 @@ test('server validation errors use the selected guest language', async ({ page }
   await page.getByRole('button', { name: 'Envoyer le formulaire' }).click()
   await expect(page.getByText('Cette question contient un modèle de validation incorrect ou non pris en charge.')).toBeVisible()
 })
+
+test('legacy text field uses bounded patterns and updates validation copy when language changes', async ({ page }) => {
+  await page.goto('/f/pattern')
+  await page.evaluate(async () => {
+    const { createApp, h, ref } = await import(/* @vite-ignore */ '/node_modules/.vite/deps/vue.js')
+    const { default: TextQuestion } = await import(/* @vite-ignore */ '/src/components/forms/fields/TextQuestion.vue')
+    const { setLocale } = await import(/* @vite-ignore */ '/src/i18n/index.ts')
+    setLocale('en')
+    const target = document.createElement('div')
+    target.id = 'legacy-pattern-test'
+    document.body.appendChild(target)
+    createApp({ setup() {
+      const value = ref('')
+      return () => h(TextQuestion, {
+        question: { id: 'legacy-reference', text: 'Legacy reference', type: 'text', pattern: '(a+)+$' },
+        value: value.value,
+        'onUpdate:value': (next: string) => { value.value = next },
+      })
+    } }).mount(target)
+  })
+  const field = page.locator('#legacy-reference')
+  await field.fill('a'.repeat(5000) + '!')
+  await field.blur()
+  await expect(page.locator('#legacy-pattern-test')).toContainText('Invalid format', { timeout: 5000 })
+  await page.evaluate(async () => {
+    const { setLocale } = await import(/* @vite-ignore */ '/src/i18n/index.ts')
+    setLocale('es')
+  })
+  await expect(page.locator('#legacy-pattern-test')).toContainText('Formato no válido')
+  await field.fill('aaaa')
+  await field.blur()
+  await expect(page.locator('#legacy-pattern-test .text-red-500')).toHaveCount(0)
+})

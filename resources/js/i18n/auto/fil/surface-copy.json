@@ -1,0 +1,25 @@
+{
+  "SurfaceCopy": {
+    "changes_saved": "Nai-save ang mga pagbabago",
+    "autosave_failed": "Hindi nagtagumpay ang awtomatikong pag-save",
+    "session_expired": "Nag-expire ang session. Mag-sign in muli upang magpatuloy.",
+    "authentication_failed": "Hindi nagtagumpay ang pagpapatunay. Subukan muli.",
+    "logging_in": "Nagsa-sign in…",
+    "search": "Maghanap",
+    "search_email": "Maghanap ng email",
+    "read_mode": "Mode ng pagbasa",
+    "edit_mode": "Mode ng pag-edit",
+    "item_count": "{count} item",
+    "sort_by": "Ayusin: {value}",
+    "name": "Pangalan",
+    "date": "Petsa",
+    "all": "Lahat",
+    "text": "Teksto",
+    "other": "Iba pa",
+    "minimum_length": "Ang minimum na haba ay {count} character",
+    "maximum_length": "Ang maximum na haba ay {count} character",
+    "invalid_format": "Hindi wastong format",
+    "invalid_email": "Hindi wastong format ng email",
+    "invalid_url": "Hindi wastong format ng URL"
+  }
+}
