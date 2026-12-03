@@ -1,0 +1,11 @@
+{
+  "LandingDevices": {
+    "signing": "التوقيع",
+    "signing_title": "أنجز اتفاقياتك بسلاسة.",
+    "signing_description": "جهّز المستندات، وضع حقول التوقيع، وراجع كل طلب قبل إرساله.",
+    "slides_title": "قدّم أفكارك بأناقة.",
+    "sample_note": "تعرض صور المنتج واجهة إنجليزية وبيانات تجريبية.",
+    "screenshot": "مثال على مساحة عمل {product}",
+    "copyright": "حقوق النشر {year} Venmail Office Suite."
+  }
+}

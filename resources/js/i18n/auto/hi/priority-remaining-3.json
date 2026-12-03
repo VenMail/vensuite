@@ -1,0 +1,94 @@
+{
+  "Services": {
+    "SlidevService": {
+      "text": {
+        "brick_wall_background_theme": "ईंट की दीवार वाली पृष्ठभूमि थीम",
+        "compact_presentation_theme": "सघन प्रस्तुति थीम",
+        "dark_carbon_fiber_theme": "गहरी कार्बन फ़ाइबर थीम",
+        "default_slidev_theme": "डिफ़ॉल्ट Slidev थीम",
+        "gradient_background_theme": "ग्रेडिएंट पृष्ठभूमि थीम",
+        "linux_penguin_theme": "Linux पेंगुइन थीम",
+        "purple_gradient_theme": "बैंगनी ग्रेडिएंट थीम",
+        "scientific_presentation_theme": "वैज्ञानिक प्रस्तुति थीम",
+        "serif_typography_theme": "सेरिफ़ टाइपोग्राफ़ी थीम",
+        "tech_circuit_board_theme": "टेक सर्किट बोर्ड थीम",
+        "vibrant_colors_theme": "चटक रंगों की थीम"
+      },
+      "toast": {
+        "opening_print_dialog_for": "PDF निर्यात के लिए प्रिंट विंडो खोली जा रही है..."
+      }
+    }
+  },
+  "Utils": {
+    "Helpers": {
+      "text": {
+        "target_position_is_invalid": "लक्षित स्थान अमान्य है; आप {type} {originIndex} को {targetIndex} पर नहीं ले जा सकते क्योंकि लक्ष्य को विभाजित नहीं किया जा सकता। tryToFit विकल्प आज़माएँ।"
+      }
+    },
+    "SlidevMarkdown": {
+      "text": {
+        "bold_and_structured": "स्पष्ट और व्यवस्थित",
+        "bold_statement_or_quote": "ज़ोरदार कथन या उद्धरण",
+        "centered_content_for_emphasis": "ज़ोर देने के लिए केंद्रित सामग्री",
+        "clean_and_minimal": "सरल और साफ़",
+        "closing_with_next_steps": "अगले कदमों के साथ समापन",
+        "dark_blue_developer_theme": "गहरी नीली डेवलपर थीम",
+        "dark_purple_theme": "गहरी बैंगनी थीम",
+        "elegant_serif_typography": "सुंदर सेरिफ़ टाइपोग्राफ़ी",
+        "embedded_video_content": "एम्बेड की गई वीडियो सामग्री",
+        "four_equal_sections": "चार बराबर अनुभाग",
+        "header_spanning_both_columns": "दोनों स्तंभों तक फैला हेडर",
+        "highlight_a_key_number": "किसी महत्वपूर्ण संख्या या तथ्य को उभारें",
+        "image_as_main_content": "मुख्य सामग्री के रूप में चित्र",
+        "introduction_slide_with_speaker": "वक्ता की जानकारी वाली परिचय स्लाइड",
+        "mermaid_flowchart_diagram": "Mermaid फ़्लोचार्ट आरेख",
+        "mermaid_pie_chart": "Mermaid पाई चार्ट",
+        "mermaid_sequence_diagram": "Mermaid अनुक्रम आरेख",
+        "mermaid_timeline_diagram": "Mermaid समयरेखा आरेख",
+        "opening_slide_with_title": "शीर्षक और उपशीर्षक वाली आरंभिक स्लाइड",
+        "quotation_with_attribution": "स्रोत सहित उद्धरण",
+        "section_break_with_large": "बड़े शीर्षक के साथ अनुभाग विभाजन",
+        "soft_and_elegant_dark": "मुलायम और सुंदर डार्क थीम",
+        "standard_content_slide_with": "बुलेट वाली सामान्य सामग्री स्लाइड",
+        "syntax_highlighted_code": "सिंटैक्स हाइलाइट वाला कोड",
+        "warm_and_friendly": "सहज और मैत्रीपूर्ण"
+      }
+    }
+  },
+  "Views": {
+    "text": {
+      "100_open_source": "100% ओपन सोर्स",
+      "a_blank_canvas_to": "शुरुआत से प्रस्तुति बनाने के लिए खाली कैनवास",
+      "a_modern_theme_inspired": "Vue.js डिज़ाइन सिद्धांतों से प्रेरित आधुनिक थीम",
+      "a_modern_theme_with": "बैंगनी ग्रेडिएंट और साफ़ डिज़ाइन वाली आधुनिक थीम",
+      "a_personal_theme_for": "अलग शैली वाली व्यक्तिगत Slidev थीम",
+      "an_education_academia_oriented": "रोचक तत्वों वाली शिक्षा और अकादमिक Slidev थीम",
+      "an_official_theme_using": "पेशेवर प्रस्तुतियों के लिए सेरिफ़ फ़ॉन्ट वाली आधिकारिक थीम",
+      "build_surveys_and_collect": "भुगतान एकीकरण के साथ सर्वेक्षण बनाएँ और डेटा जुटाएँ",
+      "create_presentations_with_templates": "टेम्पलेट और रीयल-टाइम सहयोग से प्रस्तुतियाँ बनाएँ",
+      "deploy_on_your_own": "अधिक नियंत्रण और गोपनीयता के लिए अपने इंफ्रास्ट्रक्चर पर तैनात करें",
+      "get_started_by_creating": "अपनी पहली प्रस्तुति बनाकर शुरुआत करें",
+      "inspired_by_the_basic": "Apple Keynote की बेसिक ब्लैक/व्हाइट थीम से प्रेरित",
+      "join_thousands_of_users": "गोपनीयता को प्राथमिकता देने वाले उत्पादकता उपकरण अपनाने वाले हज़ारों लोगों से जुड़ें।",
+      "modern_slide_decks": "आधुनिक स्लाइड प्रस्तुतियाँ",
+      "modern_theme_for_digital": "डिजिटल एजेंसियों और तकनीकी प्रस्तुतियों के लिए आधुनिक थीम",
+      "modern_theme_with_brick": "ईंट पर आधारित डिज़ाइन तत्वों वाली आधुनिक थीम",
+      "open_source_productivity_suite": "आधुनिक टीमों के लिए ओपन-सोर्स उत्पादकता सूट।",
+      "playful_theme_inspired_by": "शिबा इनु कुत्ते की नस्ल से प्रेरित चंचल थीम",
+      "privacy_first_productivity_suite": "गोपनीयता को प्राथमिकता देने वाला उत्पादकता सूट",
+      "professional_theme_for_nearform": "Nearform प्रस्तुतियों और कार्यशालाओं के लिए पेशेवर थीम",
+      "rich_text_editor_with": "रीयल-टाइम सहयोग और AI सहायता वाला रिच टेक्स्ट संपादक",
+      "simplifies_creating_academic_presentations": "ज़रूरी घटकों और लेआउट से अकादमिक प्रस्तुतियाँ बनाना आसान बनाता है",
+      "start_a_new_presentation": "नई प्रस्तुति शुरू करें",
+      "take_control_of_your": "अपनी गोपनीयता का सम्मान करने वाले ओपन-सोर्स विकल्प से अपने डेटा और कार्यप्रवाह पर नियंत्रण रखें।",
+      "theme_designed_for_e": "ई-कॉमर्स और व्यावसायिक प्रस्तुतियों के लिए डिज़ाइन की गई थीम",
+      "theme_designed_for_scientific": "वैज्ञानिक और शोध प्रस्तुतियों के लिए डिज़ाइन की गई थीम"
+    }
+  },
+  "commons": {
+    "text": {
+      "loading_response": "जवाब लोड हो रहा है…",
+      "loading_responses": "जवाब लोड हो रहे हैं…"
+    }
+  }
+}

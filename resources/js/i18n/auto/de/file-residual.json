@@ -1,0 +1,12 @@
+{
+  "FileResidual": {
+    "moved_count": "{count} Dateien in den Papierkorb verschoben",
+    "conversion_failed": "Konvertierung fehlgeschlagen: {error}",
+    "empty_conversion": "Die Konvertierung ergab keinen Inhalt. Die Datei ist möglicherweise beschädigt oder hat ein nicht unterstütztes Format.",
+    "save_conversion": "Das konvertierte Dokument konnte nicht auf dem Server gespeichert werden.",
+    "image_preview": "Bildvorschau",
+    "video_thumbnail": "Videovorschaubild",
+    "image_formats": "PNG, JPG oder GIF, bis zu 10 MB",
+    "library": "Bibliothek"
+  }
+}

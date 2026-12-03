@@ -1,0 +1,11 @@
+{
+  "FormBlockExtra": {
+    "drag": "क्रम बदलने के लिए खींचें",
+    "add_below": "नीचे जोड़ें",
+    "question_placeholder": "अपना प्रश्न यहाँ लिखें…",
+    "short_answer": "संक्षिप्त उत्तर",
+    "long_answer": "विस्तृत उत्तर…",
+    "your_answer": "आपका उत्तर",
+    "option": "विकल्प {number}"
+  }
+}

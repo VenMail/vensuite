@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue';
+import { t } from '@/i18n';
 import {
   getApiErrorMessage,
   retryOnSigningLock,
@@ -33,7 +34,9 @@ function todayLocalDate(): string {
 
 const showSignaturePad = ref(false);
 const todayValue = todayLocalDate();
-const formInputClass = 'w-full h-full px-1 text-xs border-2 border-blue-400 rounded bg-white text-slate-950 placeholder:text-slate-500 dark:text-slate-950 dark:placeholder:text-slate-500 [color-scheme:light]';
+// Keep the document visible beneath the entered value. The border and focus
+// ring identify interactive fields without painting an opaque rectangle over it.
+const formInputClass = 'w-full h-full px-1 text-xs border-2 border-blue-400 rounded bg-transparent text-slate-950 placeholder:text-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:text-slate-950 dark:placeholder:text-slate-600 [color-scheme:light]';
 
 const style = computed(() => ({
   left: `${(props.field.x / 100) * props.pageWidth}px`,
@@ -96,7 +99,7 @@ async function onImageSelected(e: Event) {
     const uploaded = await uploadWithRetry(file);
     emit('updateValue', props.field.id, uploaded.path);
   } catch (err: unknown) {
-    uploadError.value = getApiErrorMessage(err, 'Upload failed. Please try again.');
+    uploadError.value = getApiErrorMessage(err, t('SigningGuest.upload_failed'));
   } finally {
     isUploading.value = false;
   }
@@ -113,19 +116,21 @@ onMounted(() => {
   <div class="signing-field-input absolute" :data-signing-field-id="field.id" :style="style">
     <!-- Signature / Initials -->
     <template v-if="field.type === 'signature' || field.type === 'initials'">
-      <div
+      <button
         v-if="hasValue && typeof value === 'string'"
-        class="w-full h-full border-2 border-blue-400 rounded bg-white cursor-pointer flex items-center justify-center"
+        type="button"
+        :aria-label="field.type === 'initials' ? t('SigningEditorControls.initials') : t('SigningGuest.signature')"
+        class="w-full h-full border-2 border-blue-400 rounded bg-transparent cursor-pointer flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
         @click="showSignaturePad = true"
       >
-        <img :src="value as string" class="max-w-full max-h-full object-contain" alt="Signature" />
-      </div>
+        <img :src="value as string" class="max-w-full max-h-full object-contain" :alt="t('SigningGuest.signature')" />
+      </button>
       <button
         v-else
         class="w-full h-full border-2 border-dashed border-blue-400 rounded bg-blue-50 hover:bg-blue-100 transition-colors flex items-center justify-center text-blue-600 text-xs font-medium"
         @click="showSignaturePad = true"
       >
-        {{ field.type === 'signature' ? 'Click to Sign' : 'Click for Initials' }}
+        {{ field.type === 'signature' ? t('SigningGuest.click_sign') : t('SigningGuest.click_initials') }}
       </button>
 
       <SignatureCapture
@@ -151,7 +156,7 @@ onMounted(() => {
       <input
         type="text"
         :value="(value as string) || ''"
-        :placeholder="field.label || 'Enter text'"
+        :placeholder="field.label || t('SigningGuest.enter_text')"
         :class="formInputClass"
         @input="onTextChange"
       />
@@ -159,7 +164,7 @@ onMounted(() => {
 
     <!-- Checkbox -->
     <template v-else-if="field.type === 'checkbox'">
-      <label class="w-full h-full border-2 border-blue-400 rounded bg-white flex items-center justify-center cursor-pointer">
+      <label class="w-full h-full border-2 border-blue-400 rounded bg-transparent flex items-center justify-center cursor-pointer focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-blue-700">
         <input
           type="checkbox"
           :checked="!!value"
@@ -172,12 +177,12 @@ onMounted(() => {
     <!-- Image (signer upload) -->
     <template v-else-if="field.type === 'image'">
       <div class="relative w-full h-full overflow-visible">
-        <div class="w-full h-full border-2 border-dashed border-blue-400 rounded bg-blue-50 flex items-center justify-center overflow-hidden focus-within:ring-2 focus-within:ring-inset focus-within:ring-blue-600">
+        <div class="w-full h-full border-2 border-dashed border-blue-400 rounded flex items-center justify-center overflow-hidden focus-within:ring-2 focus-within:ring-inset focus-within:ring-blue-600" :class="hasValue ? 'bg-transparent' : 'bg-blue-50/60'">
           <!-- A failed preview load must not clear the uploaded path or block signing. -->
           <img
             v-if="hasValue && typeof value === 'string'"
             :src="signingApi.signerImageUrl(signerToken, field.id)"
-            :alt="field.label || 'Uploaded image'"
+            :alt="field.label || t('SigningGuest.uploaded_image')"
             class="max-w-full max-h-full object-contain"
           />
           <label
@@ -185,8 +190,8 @@ onMounted(() => {
             :for="imageInputId"
             class="w-full h-full flex flex-col items-center justify-center gap-1 text-xs font-medium text-blue-700 cursor-pointer peer-focus:ring-2 peer-focus:ring-inset peer-focus:ring-blue-600"
           >
-            <span>{{ field.label || 'Upload image' }}</span>
-            <span class="text-[10px] font-normal text-blue-600">Click to choose a file</span>
+            <span>{{ field.label || t('SigningGuest.upload_image') }}</span>
+            <span class="text-[10px] font-normal text-blue-600">{{ t('SigningGuest.choose_file') }}</span>
           </label>
           <input
             v-if="!hasValue || typeof value !== 'string'"
@@ -203,7 +208,7 @@ onMounted(() => {
         v-if="isUploading"
         class="absolute inset-0 flex items-center justify-center rounded bg-white/80 text-xs font-medium text-blue-700"
       >
-        Uploading…
+        {{ t('SigningGuest.uploading') }}
       </p>
       <p
         v-if="uploadError"

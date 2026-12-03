@@ -8,7 +8,7 @@ import { useAuthStore } from '@/auth/index';
 const authStore = useAuthStore();
 const router = useRouter();
 const API_BASE_URI = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api/v1";
-const errorMessage = ref<string | null>(null);
+const errorKey = ref<string | null>(null);
 const isLoading = ref(true);
 
 // Function to get a cookie value by name
@@ -83,13 +83,13 @@ function authenticateWithCookie(authCookie: string) {
         const redirectPath = getIntendedRedirect();
         router.push(redirectPath);
       } else {
-        errorMessage.value = data.message || "Authentication failed. Please try again.";
+        errorKey.value = 'OAuthRecovery.authentication_failed';
         isLoading.value = false;
       }
     })
     .catch((error) => {
       console.error("Error during authentication with cookie:", error);
-      errorMessage.value = "Failed to connect to authentication service. Please try again.";
+      errorKey.value = 'OAuthRecovery.connection_failed';
       isLoading.value = false;
     });
 }
@@ -113,13 +113,13 @@ function authenticateWithCode(code: string) {
         const redirectPath = getIntendedRedirect();
         router.push(redirectPath);
       } else {
-        errorMessage.value = data.message || "Authentication failed. Please try again.";
+        errorKey.value = 'OAuthRecovery.authentication_failed';
         isLoading.value = false;
       }
     })
     .catch((error) => {
       console.error("Error during authentication with code:", error);
-      errorMessage.value = "Failed to connect to authentication service. Please try again.";
+      errorKey.value = 'OAuthRecovery.connection_failed';
       isLoading.value = false;
     });
 }
@@ -138,7 +138,7 @@ onMounted(() => {
   } else if (code) {
     authenticateWithCode(code);
   } else {
-    errorMessage.value = "No authentication code or cookie found. Please try logging in again.";
+    errorKey.value = 'OAuthRecovery.missing_credentials';
     isLoading.value = false;
   }
 });
@@ -162,7 +162,7 @@ onMounted(() => {
     <div class="relative w-full max-w-lg overflow-hidden p-8 text-center">
       <div class="mb-8">
         <h2 class="mb-4 text-[40px] text-black font-semibold leading-normal">
-          {{ errorMessage ? $t('Views.OauthCallback.heading.oops_login_failed') : $t('Views.OauthCallback.heading.completing_authentication') }}
+          {{ errorKey ? $t('Views.OauthCallback.heading.oops_login_failed') : $t('Views.OauthCallback.heading.completing_authentication') }}
         </h2>
         <div class="flex flex-col items-center justify-center space-y-4">
           <template v-if="isLoading">
@@ -170,7 +170,7 @@ onMounted(() => {
             <p class="text-gray-600">{{$t('Views.OauthCallback.text.securely_connecting_to_venmail')}}</p>
           </template>
           <template v-else>
-            <p class="text-red-600 mb-4">{{$t('Views.OauthCallback.text.we_re_sorry_an')}}</p>
+            <p class="text-red-600 mb-4" role="alert">{{ errorKey ? $t(errorKey) : '' }}</p>
             <Button 
               @click="returnToLogin"
               class="bg-primary-600 text-white px-6 py-2 rounded-sm hover:bg-primary-700"

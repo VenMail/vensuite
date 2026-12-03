@@ -1,0 +1,18 @@
+{
+  "FormResponseExtra": {
+    "auto_sync": "Segerak automatik",
+    "total_responses": "Jumlah respons",
+    "showing_count": "Memaparkan {shown} daripada {total} respons",
+    "page_count": "Halaman {page} daripada {total}",
+    "response_id": "Respons #{id}",
+    "paid": "Dibayar",
+    "requires_action": "Tindakan diperlukan",
+    "pending": "Menunggu",
+    "cancelled": "Dibatalkan",
+    "download_file": "Muat turun fail",
+    "untitled_question": "Soalan tanpa tajuk",
+    "submitted_at": "Dihantar pada",
+    "payment_status": "Status pembayaran",
+    "question_id": "Soalan {id}"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "SigningSuggestions": {
+    "review": "{count} medan dicadangkan. Semak setiap medan dan penandatangan, kemudian simpan perubahan.",
+    "none": "Tiada medan dapat dicadangkan dengan yakin. Tambahkan medan tandatangan secara manual.",
+    "assign": "Tetapkan medan yang dipilih kepada"
+  }
+}

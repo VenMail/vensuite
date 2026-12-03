@@ -1,0 +1,11 @@
+{
+  "FormBlockExtra": {
+    "drag": "Zum Sortieren ziehen",
+    "add_below": "Darunter hinzufügen",
+    "question_placeholder": "Geben Sie hier Ihre Frage ein…",
+    "short_answer": "Kurze Antwort",
+    "long_answer": "Lange Antwort…",
+    "your_answer": "Ihre Antwort",
+    "option": "Option {number}"
+  }
+}

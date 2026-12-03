@@ -197,7 +197,7 @@ export function useFileManager() {
     try {
       const name = (folderName?.trim() && folderName.trim().length > 0)
         ? folderName.trim()
-        : 'New Folder'
+        : t('Commons.text.new_folder')
 
       const newFolder = await fileStore.makeFolder({
         title: name,
@@ -256,7 +256,7 @@ export function useFileManager() {
           document.body.removeChild(link)
         }
       })
-      toast.success(`Downloading ${fileIds.length} file(s)`)
+      toast.success(t('WorkspaceExtra.downloading', { count: fileIds.length }))
     } catch (error) {
       toast.error(t('Composables.UseFileManager.toast.failed_to_download_files'))
       throw error
@@ -300,7 +300,7 @@ export function useFileManager() {
       )
       const results = await Promise.all(deletePromises)
       if (results.some(result => !result)) throw new Error('Failed to move one or more files to trash')
-      toast.success(`${selectedFiles.value.size} files moved to trash`)
+      toast.success(t('FileResidual.moved_count', { count: selectedFiles.value.size }))
       clearSelection()
     } catch (error) {
       toast.error(t('Composables.UseFileManager.toast.failed_to_delete_some'))

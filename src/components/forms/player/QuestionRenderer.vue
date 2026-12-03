@@ -203,7 +203,7 @@
       <input
         :id="inputId"
         type="file"
-        class="file-input-themed w-full cursor-pointer rounded-lg border border-slate-300 bg-white text-sm text-slate-900 file:mr-4 file:cursor-pointer file:rounded-md file:border-0 file:px-4 file:py-1.5 file:text-xs file:font-semibold focus:outline-none focus:ring-1 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+        class="file-input-themed w-full cursor-pointer rounded-lg border border-slate-300 bg-white text-sm text-slate-900 file:cursor-pointer file:rounded-md file:border-0 file:px-4 file:py-1.5 file:text-xs file:font-semibold focus:outline-none focus:ring-1 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
         :multiple="isMultipleFiles"
         :disabled="disabled"
         :required="required"
@@ -565,6 +565,7 @@ textarea.form-control { border-radius: min(var(--player-control-radius, 0.75rem)
 }
 
 .file-input-themed::file-selector-button {
+  margin-inline-end: 1rem;
   background-color: color-mix(in srgb, var(--player-accent, #3b82f6) 15%, transparent);
   color: var(--player-accent, #3b82f6);
 }

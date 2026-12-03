@@ -1,0 +1,20 @@
+{
+  "DocumentsPolish": {
+    "word_documents": "Dokumen Word",
+    "pdf_files": "Fail PDF",
+    "text_documents": "Dokumen teks",
+    "other_documents": "Dokumen lain",
+    "all_documents": "Semua dokumen",
+    "download_count": "Muat turun ({count})",
+    "delete_count": "Padam ({count})",
+    "blank_subtitle": "Mulakan dari awal",
+    "notes_subtitle": "Agenda, keputusan, pemilik",
+    "proposal_subtitle": "Ringkasan eksekutif dan pelan",
+    "report_subtitle": "Status, risiko, langkah seterusnya",
+    "letter_subtitle": "Surat-menyurat rasmi",
+    "resume_subtitle": "Susun atur CV moden",
+    "case_subtitle": "Masalah, penyelesaian, hasil",
+    "sop_subtitle": "Prosedur standard",
+    "open_assistant": "Buka pembantu AI"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "FileResidual": {
+    "moved_count": "{count} fichiers placés dans la corbeille",
+    "conversion_failed": "Échec de la conversion : {error}",
+    "empty_conversion": "La conversion a produit un contenu vide. Le fichier est peut-être endommagé ou dans un format non pris en charge.",
+    "save_conversion": "Impossible d’enregistrer le document converti sur le serveur.",
+    "image_preview": "Aperçu de l’image",
+    "video_thumbnail": "Miniature de la vidéo",
+    "image_formats": "PNG, JPG ou GIF, jusqu’à 10 Mo",
+    "library": "Bibliothèque"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "FileActionFeedback": {
+    "uploaded": "Fichiers téléversés : {count}",
+    "load_failed": "Impossible de charger les médias",
+    "trash_load_failed": "Impossible de charger la corbeille",
+    "restored": "Élément restauré",
+    "restore_failed": "Impossible de restaurer les éléments",
+    "permanently_deleted": "Élément supprimé définitivement",
+    "permanent_delete_failed": "Impossible de supprimer définitivement les éléments",
+    "cannot_download": "Cet élément ne peut pas être téléchargé",
+    "trash_emptied": "Éléments supprimés de la corbeille : {count}",
+    "partial_delete": "Supprimés : {count} ; échecs : {failed}",
+    "empty_failed": "Impossible de vider la corbeille",
+    "none_selected": "Sélectionnez au moins un élément",
+    "restored_count": "Éléments restaurés : {count}",
+    "partial_restore": "Restaurés : {count} ; échecs : {failed}",
+    "deleted_count": "Éléments supprimés définitivement : {count}",
+    "downloading_one": "Téléchargement de {name}",
+    "unknown": "Inconnu",
+    "details": "Détails : {name}",
+    "empty_confirm": "Tous les éléments de la corbeille seront définitivement supprimés : {count}. Cette action est irréversible.",
+    "restore_confirm": "Les éléments sélectionnés seront restaurés à leur emplacement d’origine : {count}.",
+    "delete_confirm": "Les éléments sélectionnés seront définitivement supprimés : {count}. Cette action est irréversible."
+  }
+}

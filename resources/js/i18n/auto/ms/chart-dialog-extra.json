@@ -1,0 +1,14 @@
+{
+  "ChartDialogExtra": {
+    "create": "Cipta carta",
+    "update": "Kemas kini carta",
+    "range": "Julat data",
+    "range_hint": "Pilih atau masukkan julat, contohnya A1:C10.",
+    "title": "Tajuk carta",
+    "title_placeholder": "Masukkan tajuk carta",
+    "x_axis": "Label paksi X",
+    "y_axis": "Label paksi Y",
+    "options": "Pilihan carta",
+    "show_grid": "Tunjukkan grid"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "WorkspaceExtra": {
+    "item_count": "项目：{count}",
+    "selected_count": "已选择：{count}",
+    "file_summary": "文件概览",
+    "selected": "已选择",
+    "create_item": "创建项目",
+    "syncing": "正在同步",
+    "online": "在线",
+    "thumbnail": "缩略图",
+    "create_folder": "创建文件夹",
+    "upload_files": "上传文件",
+    "open_selected": "打开所选项目",
+    "rename_selected": "重命名所选项目",
+    "download_selected": "下载所选项目",
+    "trash_selected": "将所选项目移至回收站",
+    "clear_selection": "清除选择",
+    "folder_created": "文件夹已创建",
+    "cannot_open": "暂时无法打开此文件",
+    "moved_to_trash": "项目已移至回收站",
+    "delete_failed": "部分项目删除失败",
+    "download_failed": "无法下载 {name}",
+    "downloading": "正在下载 {count} 个文件",
+    "downloaded": "已下载 {name}",
+    "all_files": "所有文件",
+    "expand_header": "展开标题详情",
+    "collapse_header": "收起标题详情",
+    "up_level": "上一级",
+    "more_actions": "更多操作"
+  }
+}

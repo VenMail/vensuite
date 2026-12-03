@@ -1,0 +1,11 @@
+{
+  "DocsEditorExtra": {
+    "message_optional": "رسالة (اختياري)",
+    "request_placeholder": "أود عرض هذا المستند.",
+    "is_editing": "{name} يحرر المستند",
+    "contents": "جدول المحتويات",
+    "comments_chat": "التعليقات والمحادثة",
+    "bytes": "{count} بايت",
+    "difference": "الفرق: {count} بايت"
+  }
+}

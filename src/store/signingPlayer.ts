@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
+import { t } from '@/i18n';
 import type { SigningSession, SigningField, SigningFieldValue, SigningCompletionResponse } from '@/types/signing';
 import {
   getApiErrorMessage,
@@ -88,11 +89,16 @@ export const useSigningPlayerStore = defineStore('signing-player', () => {
     session.value?.fields.filter(f => hasCompletedValue(answers.value[f.id])) || []
   );
 
+  // The progress numerator and denominator must refer to the same set of
+  // fields. Optional answers may be filled, but do not satisfy requirements.
+  const completedRequiredFields = computed(() =>
+    requiredFields.value.filter(f => hasCompletedValue(answers.value[f.id]))
+  );
+
   const progress = computed(() => {
     const required = requiredFields.value.length;
     if (required === 0) return 1;
-    const filled = requiredFields.value.filter(f => hasCompletedValue(answers.value[f.id])).length;
-    return filled / required;
+    return completedRequiredFields.value.length / required;
   });
 
   const canSubmit = computed(() =>
@@ -136,12 +142,12 @@ export const useSigningPlayerStore = defineStore('signing-player', () => {
       currentPage.value = 0;
       isCompleted.value = alreadyCompleted;
       isAlreadyCompleted.value = alreadyCompleted;
-      signedDocumentReady.value = false;
-      downloadUrl.value = null;
+      signedDocumentReady.value = alreadyCompleted && Boolean(data.signedDocumentReady);
+      downloadUrl.value = alreadyCompleted ? data.downloadUrl || null : null;
       signedDocumentStatusUrl.value = null;
       statusPollRun += 1;
     } catch (e: unknown) {
-      error.value = getApiErrorMessage(e, 'Failed to load signing session');
+      error.value = getApiErrorMessage(e, t('SigningGuest.unable_load'));
     } finally {
       isLoading.value = false;
     }
@@ -187,7 +193,7 @@ export const useSigningPlayerStore = defineStore('signing-player', () => {
 
       return true;
     } catch (e: unknown) {
-      submitError.value = getApiErrorMessage(e, 'Failed to submit signatures');
+      submitError.value = getApiErrorMessage(e, t('SigningGuest.submit_failed'));
       return false;
     } finally {
       isSubmitting.value = false;
@@ -257,6 +263,7 @@ export const useSigningPlayerStore = defineStore('signing-player', () => {
     signedDocumentStatusUrl,
     requiredFields,
     completedFields,
+    completedRequiredFields,
     progress,
     canSubmit,
     emptySignatureFields,

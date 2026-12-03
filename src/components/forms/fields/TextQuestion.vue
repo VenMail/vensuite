@@ -3,6 +3,8 @@ import { ref, computed } from 'vue';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
+import { t } from '@/i18n';
+import { matchFormPattern } from '@/utils/safeFormPattern';
 
 interface TextQuestionProps {
   question: {
@@ -25,21 +27,25 @@ const localValue = computed({
   set: (value) => emit('update:value', value)
 });
 
-const error = ref('');
+const errorKey = ref('');
+const error = computed(() => errorKey.value ? t(errorKey.value, {
+  count: errorKey.value === 'SurfaceCopy.minimum_length' ? (props.question.minLength ?? 0) : (props.question.maxLength ?? 0),
+}) : '');
 
 const validate = () => {
-  error.value = '';
+  errorKey.value = '';
+  const patternResult = props.question.pattern ? matchFormPattern(props.question.pattern, localValue.value) : 'match';
   
   if (props.question.minLength && localValue.value.length < props.question.minLength) {
-    error.value = `Minimum length is ${props.question.minLength} characters`;
+    errorKey.value = 'SurfaceCopy.minimum_length';
   } else if (props.question.maxLength && localValue.value.length > props.question.maxLength) {
-    error.value = `Maximum length is ${props.question.maxLength} characters`;
-  } else if (props.question.pattern && !new RegExp(props.question.pattern).test(localValue.value)) {
-    error.value = 'Invalid format';
+    errorKey.value = 'SurfaceCopy.maximum_length';
+  } else if (patternResult !== 'match') {
+    errorKey.value = patternResult === 'invalid' ? 'FormPattern.invalid' : patternResult === 'too_long' ? 'FormPattern.too_long' : 'SurfaceCopy.invalid_format';
   } else if (props.question.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(localValue.value)) {
-    error.value = 'Invalid email format';
+    errorKey.value = 'SurfaceCopy.invalid_email';
   } else if (props.question.type === 'url' && !/^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$/.test(localValue.value)) {
-    error.value = 'Invalid URL format';
+    errorKey.value = 'SurfaceCopy.invalid_url';
   }
 };
 </script>

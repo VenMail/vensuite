@@ -1,0 +1,21 @@
+{
+  "DocsAIExtra": {
+    "writer": "AI लेखक",
+    "custom_instruction": "कस्टम निर्देश…",
+    "prompt_placeholder": "AI को बताएँ कि क्या लिखना है या चुने हुए पाठ को कैसे बदलना है…",
+    "generate_shortcut": "बनाएँ (Ctrl+Enter)",
+    "improve": "लेखन सुधारें",
+    "grammar": "व्याकरण सुधारें",
+    "longer": "लंबा करें",
+    "shorter": "छोटा करें",
+    "rewrite": "फिर से लिखें",
+    "tone": "लहजा बदलें",
+    "summarize": "सारांश बनाएँ",
+    "translate": "अनुवाद करें",
+    "write": "सामग्री लिखें",
+    "continue": "लिखना जारी रखें",
+    "brainstorm": "विचार सुझाएँ",
+    "add_list": "सूची जोड़ें",
+    "discard": "हटाएँ"
+  }
+}

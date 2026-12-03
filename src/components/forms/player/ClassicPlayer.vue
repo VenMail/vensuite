@@ -34,7 +34,7 @@
       <p v-if="submissionError" role="alert">{{ submissionError }}</p>
       <button type="button" :disabled="isSubmitting" @click="emitSubmit">
         {{ isSubmitting ? t('FormPlayer.submitting') : $t('Commons.button.submit_form') }}
-        <ArrowRight v-if="!isSubmitting" :size="17" aria-hidden="true" />
+        <ArrowRight v-if="!isSubmitting" class="navigation-arrow" :size="17" aria-hidden="true" />
       </button>
     </footer>
   </div>
@@ -193,6 +193,7 @@ const emitSubmit = async () => {
 </script>
 
 <style scoped>
+.navigation-arrow:dir(rtl) { transform: scaleX(-1); }
 .classic-player {
   width: min(100%, 42rem);
   margin: 0 auto;

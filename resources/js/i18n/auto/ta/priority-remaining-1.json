@@ -1,0 +1,131 @@
+{
+  "Commons": {
+    "button": {
+      "all_sources": "அனைத்து மூலங்களும்",
+      "all_types": "அனைத்து வகைகளும்",
+      "center": "⬜️ நடுவில்",
+      "circle": "⭕ வட்டம்",
+      "hex": "⬡ அறுகோணம்",
+      "infographics": "தகவல் வரைபடங்கள்",
+      "insert_infographic": "தகவல் வரைபடத்தைச் செருகு",
+      "left": "⬅️ இடது",
+      "none": "◻️ எதுவுமில்லை",
+      "org_only": "நிறுவனம் மட்டும்",
+      "preview_animation": "அசைவூட்ட முன்னோட்டம்",
+      "refresh_key": "விசையைப் புதுப்பி",
+      "replace": "🔄 மாற்று",
+      "right": "➡️ வலது",
+      "root": "மூலக் கோப்புறை",
+      "rounded": "▫️ வளைந்தது",
+      "serif_theme": "செரிஃப் தீம்",
+      "skip_configuration": "உள்ளமைவைத் தவிர்",
+      "skip_setup": "அமைப்பைத் தவிர்",
+      "transpose": "🔄 வரிசை நெடுவரிசை மாற்று",
+      "upload": "📁 பதிவேற்று",
+      "url": "🔗 URL"
+    },
+    "placeholder": {
+      "all_responses": "அனைத்துப் பதில்களும்"
+    },
+    "text": {
+      "axios": "Axios",
+      "bounce_in": "துள்ளி நுழை",
+      "bounce_out": "துள்ளி வெளியேறு",
+      "ease": "மென்மையான வேகம்",
+      "ease_in": "மெதுவாகத் தொடங்கு",
+      "ease_out": "மெதுவாக முடி",
+      "elastic_in": "நெகிழ்வுடன் நுழை",
+      "elastic_out": "நெகிழ்வுடன் வெளியேறு",
+      "fade": "மங்குதல்",
+      "fade_in": "மெதுவாகத் தோன்று",
+      "fade_out": "மெதுவாக மறை",
+      "fetch_api": "Fetch API",
+      "flip_in": "புரண்டு நுழை",
+      "flip_out": "புரண்டு வெளியேறு",
+      "heart_beat": "இதயத் துடிப்பு",
+      "jello": "ஜெல்லோ",
+      "regex": "வழக்கமான வெளிப்பாடு",
+      "rotate_in": "சுழன்று நுழை",
+      "rotate_out": "சுழன்று வெளியேறு",
+      "shake": "குலுக்கு",
+      "slide_left": "இடதுபுறம் நகர்த்து",
+      "slide_right": "வலதுபுறம் நகர்த்து",
+      "slide_up": "மேலே நகர்த்து",
+      "slidev": "Slidev",
+      "swing": "ஊசலாடு",
+      "tada": "டாடா",
+      "venmail_drive": "Venmail Drive",
+      "wobble": "தள்ளாடுதல்"
+    },
+    "toast": {
+      "visibility_updated": "தெரிவுநிலை புதுப்பிக்கப்பட்டது",
+      "failed_to_update": "தெரிவுநிலையைப் புதுப்பிக்க முடியவில்லை"
+    }
+  },
+  "Composables": {
+    "UseFileManager": {
+      "toast": {
+        "failed_to_create_folder": "கோப்புறையை உருவாக்க முடியவில்லை",
+        "failed_to_create_type": "{type} ஐ உருவாக்க முடியவில்லை",
+        "failed_to_delete_file": "கோப்பை நீக்க முடியவில்லை",
+        "failed_to_delete_some": "சில கோப்புகளை நீக்க முடியவில்லை",
+        "failed_to_download_files": "கோப்புகளைப் பதிவிறக்க முடியவில்லை",
+        "failed_to_rename_file": "கோப்பின் பெயரை மாற்ற முடியவில்லை",
+        "file_moved_to_trash": "கோப்பு குப்பைத்தொட்டிக்கு நகர்த்தப்பட்டது",
+        "file_renamed_successfully": "கோப்பின் பெயர் மாற்றப்பட்டது",
+        "folder_created_successfully": "கோப்புறை உருவாக்கப்பட்டது",
+        "type_created_successfully": "{type} வெற்றிகரமாக உருவாக்கப்பட்டது"
+      }
+    },
+    "UseFileOperations": {
+      "toast": {
+        "cannot_open_this_file": "இந்த வகைக் கோப்பைத் திறக்க முடியாது",
+        "failed_to_open_file": "கோப்பைத் திறக்க முடியவில்லை",
+        "file_not_found": "கோப்பு கிடைக்கவில்லை",
+        "file_renamed_successfully": "கோப்பின் பெயர் மாற்றப்பட்டது",
+        "links_copied_to_clipboard": "இணைப்புகள் கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டன",
+        "opening_file_in_appropriate": "கோப்பு பொருத்தமான திருத்தியில் திறக்கப்படுகிறது...",
+        "select_a_file_to": "பெயரை மாற்ற ஒரு கோப்பைத் தேர்ந்தெடுக்கவும்",
+        "select_a_file_to_2": "பகிர ஒரு கோப்பைத் தேர்ந்தெடுக்கவும்",
+        "select_files_to_share": "பகிர்வதற்குக் கோப்புகளைத் தேர்ந்தெடுக்கவும்",
+        "selected_files_do_not": "தேர்ந்தெடுத்த கோப்புகளில் பகிரக்கூடிய இணைப்புகள் இல்லை",
+        "share_sheet_opened": "பகிர்வுப் பலகம் திறக்கப்பட்டது",
+        "this_file_does_not": "இந்தக் கோப்பிற்குப் பகிரக்கூடிய இணைப்பு இன்னும் இல்லை"
+      }
+    },
+    "UseFormAutosave": {
+      "toast": {
+        "autosave_failed_retry_or": "தானாகச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும் அல்லது இணைப்பைச் சரிபார்க்கவும்.",
+        "this_form_was_updated": "இந்தப் படிவம் வேறிடத்தில் புதுப்பிக்கப்பட்டுள்ளது. தொடர்ந்து திருத்த மீண்டும் ஏற்றவும்."
+      }
+    },
+    "UseMobileFileManager": {
+      "toast": {
+        "failed_to_load_more": "மேலும் கோப்புகளை ஏற்ற முடியவில்லை",
+        "failed_to_refresh_files": "கோப்புகளைப் புதுப்பிக்க முடியவில்லை",
+        "failed_to_share_file": "கோப்பைப் பகிர முடியவில்லை",
+        "file_not_found": "கோப்பு கிடைக்கவில்லை",
+        "file_shared_successfully": "கோப்பு பகிரப்பட்டது",
+        "this_file_does_not": "இந்தக் கோப்பிற்குப் பகிரக்கூடிய இணைப்பு இன்னும் இல்லை"
+      }
+    },
+    "UseSlidePersistence": {
+      "toast": {
+        "exporting_pdf": "PDF ஏற்றுமதி செய்யப்படுகிறது...",
+        "exporting_pptx": "PPTX ஏற்றுமதி செய்யப்படுகிறது...",
+        "failed_to_import_html": "HTML இறக்குமதி செய்ய முடியவில்லை",
+        "failed_to_import_powerpoint": "PowerPoint கோப்பை இறக்குமதி செய்ய முடியவில்லை",
+        "failed_to_load_presentation": "விளக்கக்காட்சியை ஏற்ற முடியவில்லை",
+        "failed_to_save_presentation": "விளக்கக்காட்சியைச் சேமிக்க முடியவில்லை",
+        "failed_to_update_visibility": "தெரிவுநிலையைப் புதுப்பிக்க முடியவில்லை",
+        "html_imported_successfully": "HTML வெற்றிகரமாக இறக்குமதி செய்யப்பட்டது",
+        "importing_powerpoint": "PowerPoint இறக்குமதி செய்யப்படுகிறது...",
+        "pdf_export_failed_please": "PDF ஏற்றுமதி தோல்வியடைந்தது. மீண்டும் முயற்சிக்கவும்.",
+        "pdf_exported_successfully": "PDF வெற்றிகரமாக ஏற்றுமதி செய்யப்பட்டது",
+        "pptx_export_failed_please": "PPTX ஏற்றுமதி தோல்வியடைந்தது. மீண்டும் முயற்சிக்கவும்.",
+        "pptx_exported_successfully": "PPTX வெற்றிகரமாக ஏற்றுமதி செய்யப்பட்டது",
+        "save_the_presentation_first": "முதலில் விளக்கக்காட்சியைச் சேமிக்கவும்"
+      }
+    }
+  }
+}

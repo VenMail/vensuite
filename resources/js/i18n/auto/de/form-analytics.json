@@ -1,0 +1,12 @@
+{
+  "FormAnalytics": {
+    "title": "Antwortanalyse",
+    "description": "Die Diagramme fassen alle eingereichten Antworten zusammen, unabhängig von Tabellenfilter und Seite.",
+    "loading": "Antwortanalyse wird geladen…",
+    "failed": "Die Antwortanalyse konnte nicht geladen werden.",
+    "empty": "Diagramme erscheinen, sobald eingereichte Antworten Auswahl-, Bewertungs- oder Skalenfragen enthalten.",
+    "answered": "{count} Antworten auf diese Frage",
+    "chart_label": "Ergebnisse für {question}",
+    "additional": "{count} weitere Auswahlen werden nicht angezeigt."
+  }
+}

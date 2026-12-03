@@ -1,0 +1,31 @@
+{
+  "ShareAccessExtra": {
+    "share_title": "Share “{title}”",
+    "owner": "Owner",
+    "restricted": "Restricted",
+    "private": "Private access",
+    "document": "Document",
+    "sheet": "Sheet",
+    "restricted_desc": "Only people explicitly added can access this item.",
+    "org_desc": "People in {organization} will see this in search results.",
+    "link_desc": "Share the link with anyone to give them access.",
+    "public_desc": "This may appear in search results and be visible to anyone.",
+    "org_view": "{organization} can view",
+    "org_edit": "{organization} can edit",
+    "link_view": "Anyone with the link can view",
+    "link_edit": "Anyone with the link can edit",
+    "public_view": "Anyone on the internet can view",
+    "public_edit": "Anyone on the internet can edit",
+    "editors_help": "Editors can change permissions and share this item with others.",
+    "download_heading": "People who can download, copy and print",
+    "edit_download": "People with edit access can download, copy and print.",
+    "comment_download": "People with comment or view access can download, copy and print.",
+    "email_placeholder": "Enter email address",
+    "note_placeholder": "Write a message to include with the invitation…",
+    "accepted": "Accepted",
+    "pending": "Pending",
+    "declined": "Declined",
+    "remove_invitee": "Remove invitee",
+    "back": "Back"
+  }
+}

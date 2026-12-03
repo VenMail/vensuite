@@ -1,0 +1,18 @@
+{
+  "FormResidual": {
+    "use_logo": "लोगो उपयोग करें",
+    "use_image": "छवि उपयोग करें",
+    "private_visibility": "केवल आपके संगठन के लोग और आमंत्रित सहयोगी इस फ़ॉर्म को खोल सकते हैं।",
+    "responses_load_failed": "जवाब लोड नहीं हो सके। फिर से कोशिश करें।",
+    "exporting_responses": "जवाब निर्यात हो रहे हैं…",
+    "csv_exported": "CSV सफलतापूर्वक निर्यात हुआ",
+    "csv_failed": "CSV निर्यात नहीं हो सका",
+    "preparing_sheet": "स्प्रेडशीट तैयार हो रही है…",
+    "sheet_updated": "स्प्रेडशीट सफलतापूर्वक अपडेट हुई",
+    "sheet_failed": "स्प्रेडशीट में निर्यात नहीं हो सका",
+    "response_detail_failed": "जवाब का विवरण लोड नहीं हो सका।",
+    "sheet_title": "{title} के जवाब",
+    "full_header": "पूरा",
+    "full_header_description": "लोगो, शीर्षक और विवरण वाला हेडर"
+  }
+}

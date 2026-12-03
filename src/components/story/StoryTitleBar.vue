@@ -7,7 +7,7 @@
       <button
         type="button"
         class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-        title="Back to stories"
+        :title="$t('StoryEditor.back_to_stories')"
         @click="emit('back')"
       >
         <ArrowLeft class="w-4 h-4 text-gray-600 dark:text-gray-400" />
@@ -28,7 +28,7 @@
           rounded px-2 py-1 min-w-[120px] max-w-[320px] truncate
           transition-colors duration-150
         "
-        placeholder="Untitled Story"
+        :placeholder="$t('StoryEditor.untitled_story')"
         @input="onTitleInput"
         @keydown.enter="blurTitle"
         @blur="commitTitle"
@@ -39,15 +39,15 @@
     <div class="flex items-center gap-2 text-xs">
       <template v-if="props.isSaving">
         <Loader2 class="w-3.5 h-3.5 text-gray-400 animate-spin" />
-        <span class="text-gray-500 dark:text-gray-400">Saving…</span>
+        <span class="text-gray-500 dark:text-gray-400">{{ $t('SlidesToolbar.saving') }}</span>
       </template>
       <template v-else-if="props.hasUnsavedChanges">
         <span class="w-2 h-2 rounded-full bg-amber-400 inline-block" />
-        <span class="text-amber-600 dark:text-amber-400">Unsaved changes</span>
+        <span class="text-amber-600 dark:text-amber-400">{{ $t('Commons.text.unsaved_changes') }}</span>
       </template>
       <template v-else>
         <Check class="w-3.5 h-3.5 text-green-500" />
-        <span class="text-gray-500 dark:text-gray-400">Saved</span>
+        <span class="text-gray-500 dark:text-gray-400">{{ $t('SlidesExperience.saved') }}</span>
       </template>
     </div>
 
@@ -59,7 +59,7 @@
         size="icon"
         class="h-8 w-8"
         :disabled="!props.canUndo"
-        title="Undo (Ctrl+Z)"
+        :title="$t('StoryEditor.undo_shortcut')"
         @click="emit('undo')"
       >
         <Undo2 class="w-4 h-4" />
@@ -71,7 +71,7 @@
         size="icon"
         class="h-8 w-8"
         :disabled="!props.canRedo"
-        title="Redo (Ctrl+Shift+Z)"
+        :title="$t('StoryEditor.redo_shortcut')"
         @click="emit('redo')"
       >
         <Redo2 class="w-4 h-4" />
@@ -84,11 +84,11 @@
         variant="ghost"
         size="sm"
         class="h-8 gap-1.5 text-xs"
-        title="Preview story"
+        :title="$t('StoryEditor.preview_story')"
         @click="emit('preview')"
       >
         <Eye class="w-4 h-4" />
-        Preview
+        {{ $t('FormPlayer.preview') }}
       </Button>
 
       <!-- Share -->
@@ -96,11 +96,11 @@
         variant="ghost"
         size="sm"
         class="h-8 gap-1.5 text-xs"
-        title="Share story"
+        :title="$t('StoryEditor.share_story')"
         @click="emit('share')"
       >
         <Share2 class="w-4 h-4" />
-        Share
+        {{ $t('SlidesToolbar.share') }}
       </Button>
 
       <div class="w-px h-5 bg-gray-200 dark:bg-gray-700 mx-1" />
@@ -114,7 +114,7 @@
         @click="emit('save')"
       >
         <Save class="w-4 h-4" />
-        Save
+        {{ $t('SlidesToolbar.save') }}
       </Button>
     </div>
   </header>

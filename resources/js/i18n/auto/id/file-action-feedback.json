@@ -1,0 +1,25 @@
+{
+  "FileActionFeedback": {
+    "uploaded": "File diunggah: {count}",
+    "load_failed": "File media tidak dapat dimuat",
+    "trash_load_failed": "Sampah tidak dapat dimuat",
+    "restored": "Item dipulihkan",
+    "restore_failed": "Item tidak dapat dipulihkan",
+    "permanently_deleted": "Item dihapus permanen",
+    "permanent_delete_failed": "Item tidak dapat dihapus permanen",
+    "cannot_download": "Item ini tidak dapat diunduh",
+    "trash_emptied": "Item dihapus dari sampah: {count}",
+    "partial_delete": "Dihapus: {count}; gagal: {failed}",
+    "empty_failed": "Sampah tidak dapat dikosongkan",
+    "none_selected": "Pilih setidaknya satu item",
+    "restored_count": "Item dipulihkan: {count}",
+    "partial_restore": "Dipulihkan: {count}; gagal: {failed}",
+    "deleted_count": "Item dihapus permanen: {count}",
+    "downloading_one": "Mengunduh {name}",
+    "unknown": "Tidak diketahui",
+    "details": "Detail: {name}",
+    "empty_confirm": "Semua item di sampah akan dihapus permanen: {count}. Tindakan ini tidak dapat dibatalkan.",
+    "restore_confirm": "Item yang dipilih akan dipulihkan ke lokasi semula: {count}.",
+    "delete_confirm": "Item yang dipilih akan dihapus permanen: {count}. Tindakan ini tidak dapat dibatalkan."
+  }
+}

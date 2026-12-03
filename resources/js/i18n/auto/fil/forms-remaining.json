@@ -1,0 +1,113 @@
+{
+  "Forms": {
+    "Blocks": {
+      "BlockEditor": {
+        "heading": {
+          "start_building_your_form": "Simulan ang paggawa ng iyong form"
+        },
+        "text": {
+          "add_a_question": "Magdagdag ng tanong",
+          "for_commands_or_click": "para sa mga command o i-click ang button sa itaas"
+        }
+      },
+      "BlockItem": {
+        "text": {
+          "click_or_drag_files": "I-click o i-drag ang mga file dito"
+        }
+      },
+      "BlockItemNew": {
+        "text": {
+          "click_or_drag_files": "I-click o i-drag ang mga file dito"
+        }
+      },
+      "SlashMenu": {
+        "text": {
+          "no_blocks_found": "Walang nahanap na bloke"
+        }
+      },
+      "Types": {
+        "text": {
+          "email_address_input": "Input ng email address",
+          "multi_line_text_area": "Tekstong may maraming linya",
+          "multiple_selections_allowed": "Pinapayagan ang maraming pagpili",
+          "numeric_slider_input": "Numeric na slider input",
+          "phone_number_input": "Input ng numero ng telepono",
+          "single_line_text_input": "Tekstong may isang linya",
+          "single_selection_from_options": "Isang pagpili mula sa mga opsyon",
+          "star_or_number_rating": "Rating gamit ang bituin o numero"
+        }
+      }
+    },
+    "DocsTitleBar": {
+      "text": {
+        "no_previous_versions": "Walang naunang bersyon"
+      }
+    },
+    "Editor": {
+      "text": {
+        "edit_your_form_fields": "I-edit ang mga field ng iyong form sa ibaba"
+      }
+    },
+    "Editors": {
+      "FileEditor": {
+        "heading": {
+          "file_upload_properties": "Mga katangian ng pag-upload ng file"
+        },
+        "label": {
+          "allow_multiple_files": "Payagan ang maraming file:",
+          "allowed_file_types": "Mga pinapayagang uri ng file:"
+        }
+      },
+      "LogicEditor": {
+        "label": {
+          "if_question_id": "Kung question ID:",
+          "jump_to_question_id": "Tumalon sa question ID:"
+        }
+      },
+      "RatingEditor": {
+        "label": {
+          "allow_half_ratings": "Payagan ang kalahating rating:"
+        }
+      },
+      "TextEditor": {
+        "heading": {
+          "current_validation_rules": "Kasalukuyang mga panuntunan sa pagpapatunay:",
+          "text_field_properties": "Mga katangian ng text field"
+        }
+      }
+    },
+    "FormConfigWizard": {
+      "label": {
+        "allow_multiple_submissions": "Payagan ang maraming pagsusumite",
+        "collect_email_addresses": "Mangolekta ng mga email address",
+        "default_response_view": "Default na tanaw ng mga tugon",
+        "notify_on_new_response": "Mag-abiso sa bagong tugon",
+        "show_confirmation_page": "Ipakita ang pahina ng kumpirmasyon",
+        "show_progress_bar": "Ipakita ang progress bar"
+      },
+      "text": {
+        "all_questions_on_one": "Lahat ng tanong sa isang pahinang maaaring i-scroll",
+        "choose_how_you_want": "Piliin kung paano mo gustong tumanggap at tumingin ng mga tugon",
+        "clean_header_with_just": "Malinis na header na may pamagat lamang",
+        "control_how_responses_are": "Kontrolin kung paano kinokolekta at pinoproseso ang mga tugon",
+        "customize_how_your_form": "I-customize ang hitsura ng iyong form sa mga respondente",
+        "display_a_thank_you": "Magpakita ng mensahe ng pasasalamat pagkatapos magsumite",
+        "display_completion_progress_to": "Ipakita sa mga respondente ang progreso ng pagkumpleto",
+        "get_an_email_for": "Tumanggap ng email para sa bawat bagong isinumite",
+        "one_question_at_a": "Isang tanong bawat pagkakataon na may mga button na susunod/nakaraan",
+        "require_respondents_to_provide": "Hilingin sa mga respondente na ibigay ang kanilang email",
+        "review_responses_one_at": "Suriin ang mga tugon nang paisa-isa",
+        "see_aggregated_statistics_and": "Tingnan ang pinagsamang estadistika at mga chart",
+        "users_can_submit_the": "Maaaring magsumite ang mga user ng form nang maraming beses",
+        "view_all_responses_in": "Tingnan ang lahat ng tugon sa talahanayang parang spreadsheet"
+      }
+    },
+    "WebhooksPanel": {
+      "text": {
+        "add_new_webhook": "Magdagdag ng bagong webhook",
+        "connect_form_events_to": "Ikonekta ang mga event ng form sa mga external na serbisyo na may mabilis na validation.",
+        "no_webhooks_configured_yet": "Wala pang naka-configure na webhook."
+      }
+    }
+  }
+}

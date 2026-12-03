@@ -1,0 +1,31 @@
+{
+  "SheetHistoryExtra": {
+    "close": "关闭版本历史",
+    "title": "版本历史",
+    "description": "将任意保存的版本与当前电子表格进行比较。",
+    "loading": "正在加载版本历史…",
+    "empty": "暂无之前的版本。",
+    "version": "版本 {number}",
+    "loading_selected": "正在加载所选版本…",
+    "current_sheet": "当前电子表格",
+    "live_workbook": "编辑器中加载的实时工作簿",
+    "unavailable_summary": "无法汇总此版本。",
+    "change_summary": "更改摘要",
+    "comparison_description": "所选版本与当前工作簿的结构比较。",
+    "size_delta": "大小差异：{size}",
+    "added": "新增",
+    "changed": "已更改",
+    "removed": "已删除",
+    "unchanged": "未更改",
+    "no_added": "没有新增工作表",
+    "no_changed": "没有更改的工作表",
+    "no_removed": "没有删除的工作表",
+    "no_unchanged": "没有未更改的工作表",
+    "unavailable_comparison": "此版本的比较数据不可用。",
+    "change_note": "更改说明",
+    "select_version": "选择一个版本与当前电子表格比较。",
+    "sheet_count": "工作表：{count}",
+    "filled_count": "已填充单元格：{count}",
+    "summary_unavailable": "摘要不可用。"
+  }
+}

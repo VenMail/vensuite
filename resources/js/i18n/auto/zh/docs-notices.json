@@ -1,0 +1,22 @@
+{
+  "DocsNotices": {
+    "add_content": "请先添加内容再保存。",
+    "saved": "文档已保存",
+    "saved_local": "更改已保存在本地并等待同步。",
+    "save_failed": "无法保存文档",
+    "prepare_pdf": "正在准备可打印的 PDF…",
+    "print_opened": "已打开打印对话框。请选择“另存为 PDF”。",
+    "no_export": "没有可导出的内容",
+    "pdf_failed": "无法导出 PDF",
+    "docx_exporting": "正在导出 DOCX…",
+    "docx_failed": "无法导出 DOCX",
+    "export_failed": "导出失败",
+    "created": "文档已创建",
+    "create_failed": "无法创建文档",
+    "load_failed": "无法加载文档",
+    "invited": "已邀请成员",
+    "version_failed": "无法加载版本内容",
+    "exported": "已导出 {format}",
+    "version_loaded": "已加载版本 {version}"
+  }
+}

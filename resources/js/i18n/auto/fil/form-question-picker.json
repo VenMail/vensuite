@@ -1,0 +1,28 @@
+{
+  "FormQuestionPicker": {
+    "question_type": "Uri ng tanong",
+    "add_question": "Magdagdag ng tanong",
+    "search_types": "Maghanap ng mga uri ng tanong",
+    "current_type": "Kasalukuyang uri",
+    "no_matches": "Walang tumugmang uri ng tanong.",
+    "text_contact": "Teksto at contact",
+    "choice": "Pagpipilian",
+    "numbers_dates": "Mga numero at petsa",
+    "attachments": "Mga kalakip",
+    "number": "Numero",
+    "calculated": "Pagkalkula",
+    "short": "Maikling teksto",
+    "long": "Mahabang teksto",
+    "email": "Email",
+    "phone": "Telepono",
+    "date": "Petsa",
+    "time": "Oras",
+    "radio": "Maramihang pagpipilian",
+    "checkbox": "Mga checkbox",
+    "select": "Dropdown",
+    "rating": "Rating",
+    "slider": "Slider",
+    "file": "Pag-upload ng file",
+    "yesno": "Oo/Hindi"
+  }
+}

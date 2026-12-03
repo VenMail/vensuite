@@ -1,0 +1,44 @@
+{
+  "SheetGalleryCopy": {
+    "blank": {
+      "name": "Planilha em branco",
+      "subtitle": "Comece do zero"
+    },
+    "budget": {
+      "name": "Orçamento mensal",
+      "subtitle": "Receitas, despesas e economias"
+    },
+    "expenses": {
+      "name": "Controle de despesas",
+      "subtitle": "Recibos e categorias"
+    },
+    "timeline": {
+      "name": "Cronograma do projeto",
+      "subtitle": "Marcos e responsáveis"
+    },
+    "crm": {
+      "name": "CRM de vendas",
+      "subtitle": "Funil e negócios"
+    },
+    "inventory": {
+      "name": "Controle de estoque",
+      "subtitle": "Estoque e níveis de reposição"
+    },
+    "calendar": {
+      "name": "Calendário de conteúdo",
+      "subtitle": "Campanhas e canais"
+    },
+    "invoice": {
+      "name": "Fatura",
+      "subtitle": "Fature clientes rapidamente"
+    },
+    "okr": {
+      "name": "Acompanhamento de OKRs",
+      "subtitle": "Objetivos e resultados-chave"
+    },
+    "tasks": {
+      "name": "Acompanhamento de tarefas",
+      "subtitle": "Tarefas e responsáveis"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "FormIntegrationExtra": {
+    "allow_external": "السماح للتطبيقات الخارجية بإرسال البيانات.",
+    "key_warning": "احتفظ بهذا المفتاح بأمان. يمكن لأي شخص يملكه إرسال البيانات.",
+    "url_copied": "تم نسخ الرابط",
+    "embed_copied": "تم نسخ رمز التضمين",
+    "endpoint_copied": "تم نسخ نقطة النهاية",
+    "code_copied": "تم نسخ الرمز",
+    "openapi_copied": "تم نسخ مواصفات OpenAPI",
+    "curl_copied": "تم نسخ أمر cURL",
+    "python_copied": "تم نسخ رمز Python",
+    "key_copied": "تم نسخ مفتاح API",
+    "postman_downloaded": "تم تنزيل مجموعة Postman",
+    "copy_failed": "تعذر النسخ. حاول النسخ يدويًا.",
+    "copy_endpoint": "نسخ نقطة النهاية",
+    "copy_code": "نسخ الرمز",
+    "copy_key": "نسخ مفتاح API"
+  }
+}

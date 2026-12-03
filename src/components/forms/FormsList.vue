@@ -133,7 +133,7 @@ watch(() => [props.hasMore, props.loading, props.forms.length, props.viewMode, p
           @click="handleCreateBlank"
           class="bg-primary-600 hover:bg-primary-700"
         >
-          <Plus class="mr-2 h-4 w-4" />
+          <Plus class="me-2 h-4 w-4" />
           {{ t('Commons.button.new') }}
         </Button>
         <Button
@@ -141,7 +141,7 @@ watch(() => [props.hasMore, props.loading, props.forms.length, props.viewMode, p
           class="border-gray-300 hover:border-gray-400"
           @click="handleCreateTemplate"
         >
-          <MessageSquare class="mr-2 h-4 w-4" />
+          <MessageSquare class="me-2 h-4 w-4" />
           {{$t('Commons.button.contact_form')}}
         </Button>
       </div>
@@ -155,8 +155,8 @@ watch(() => [props.hasMore, props.loading, props.forms.length, props.viewMode, p
     <!-- Loading state -->
     <div v-if="loading && hasMore" class="text-center mt-6 sm:mt-8 p-4">
       <div class="inline-block w-8 h-8 rounded-full border-4 border-gray-300 dark:border-gray-600 border-r-transparent animate-spin" role="status"></div>
-      <span class="ml-2 text-gray-600 dark:text-gray-400 text-sm sm:text-base" v-if="forms.length > 0">{{ t('Views.Forms.text.loading_more_forms') }}</span>
-      <span class="ml-2 text-gray-600 dark:text-gray-400 text-sm sm:text-base" v-else>{{ t('Views.Forms.text.loading') }}</span>
+      <span class="ms-2 text-gray-600 dark:text-gray-400 text-sm sm:text-base" v-if="forms.length > 0">{{ t('Views.Forms.text.loading_more_forms') }}</span>
+      <span class="ms-2 text-gray-600 dark:text-gray-400 text-sm sm:text-base" v-else>{{ t('Views.Forms.text.loading') }}</span>
     </div>
 
     <div v-if="hasMore" ref="loadMoreSentinel" class="h-px" aria-hidden="true"></div>

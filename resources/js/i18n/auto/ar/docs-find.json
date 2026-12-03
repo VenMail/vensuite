@@ -1,0 +1,16 @@
+{
+  "DocsFind": {
+    "find": "بحث…",
+    "find_document": "بحث في المستند…",
+    "previous": "السابق",
+    "next": "التالي",
+    "replace_with": "استبدال بـ…",
+    "replace": "استبدال",
+    "replace_all": "استبدال الكل",
+    "close_escape": "إغلاق (Esc)",
+    "previous_shift_enter": "السابق (Shift+Enter)",
+    "next_enter": "التالي (Enter)",
+    "match_case": "مطابقة حالة الأحرف",
+    "toggle_replace": "إظهار أو إخفاء الاستبدال"
+  }
+}

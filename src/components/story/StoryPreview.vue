@@ -153,10 +153,10 @@ onBeforeUnmount(() => {
     >
       <DialogHeader class="px-5 py-3 border-b border-gray-200 dark:border-gray-700">
         <DialogTitle class="text-sm font-semibold">
-          Preview: {{ store.storyTitle || 'Untitled Story' }}
+          {{ $t('FormPlayer.preview') }}: {{ store.storyTitle || $t('StoryEditor.untitled_story') }}
         </DialogTitle>
         <DialogDescription class="sr-only">
-          Preview your story scenes
+          {{ $t('StoryEditor.preview_scenes') }}
         </DialogDescription>
       </DialogHeader>
 
@@ -232,7 +232,7 @@ onBeforeUnmount(() => {
               @click="playAnimations"
             >
               <Play class="w-3.5 h-3.5" />
-              Play Animations
+              {{ $t('StoryEditor.play_animations') }}
             </Button>
             <Button
               size="sm"
@@ -240,7 +240,7 @@ onBeforeUnmount(() => {
               @click="emit('start-presentation')"
             >
               <Presentation class="w-3.5 h-3.5" />
-              Present
+              {{ $t('SlidesToolbar.present') }}
             </Button>
           </div>
         </div>

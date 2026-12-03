@@ -1,0 +1,18 @@
+{
+  "InterfaceLabels": {
+    "search_images": "Search images…",
+    "search_field_types": "Search field types…",
+    "collapse_categories": "Collapse category menu",
+    "expand_categories": "Expand category menu",
+    "search_trash": "Search trash items…",
+    "breadcrumb": "Breadcrumb",
+    "open_navigation": "Open navigation",
+    "clear_search": "Clear search",
+    "filter_search": "Filter search results",
+    "dataset_name": "Dataset name",
+    "chart": "Chart",
+    "edit_chart": "Edit chart",
+    "delete_chart": "Delete chart",
+    "search_media": "Search media files…"
+  }
+}

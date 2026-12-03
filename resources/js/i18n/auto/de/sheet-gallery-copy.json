@@ -1,0 +1,44 @@
+{
+  "SheetGalleryCopy": {
+    "blank": {
+      "name": "Leere Tabelle",
+      "subtitle": "Von Grund auf beginnen"
+    },
+    "budget": {
+      "name": "Monatsbudget",
+      "subtitle": "Einnahmen, Ausgaben und Ersparnisse"
+    },
+    "expenses": {
+      "name": "Ausgabenübersicht",
+      "subtitle": "Belege und Kategorien"
+    },
+    "timeline": {
+      "name": "Projektzeitplan",
+      "subtitle": "Meilensteine und Verantwortliche"
+    },
+    "crm": {
+      "name": "Vertriebs-CRM",
+      "subtitle": "Pipeline und Geschäftsabschlüsse"
+    },
+    "inventory": {
+      "name": "Bestandsübersicht",
+      "subtitle": "Bestand und Nachbestellgrenzen"
+    },
+    "calendar": {
+      "name": "Redaktionskalender",
+      "subtitle": "Kampagnen und Kanäle"
+    },
+    "invoice": {
+      "name": "Rechnung",
+      "subtitle": "Kunden schnell abrechnen"
+    },
+    "okr": {
+      "name": "OKR-Übersicht",
+      "subtitle": "Ziele und Schlüsselergebnisse"
+    },
+    "tasks": {
+      "name": "Aufgabenübersicht",
+      "subtitle": "Aufgaben und Verantwortliche"
+    }
+  }
+}

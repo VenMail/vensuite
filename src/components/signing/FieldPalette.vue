@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/i18n';
 import type { SigningFieldType } from '@/types/signing';
 
 const props = defineProps<{
@@ -12,11 +13,11 @@ const emit = defineEmits<{
 }>();
 
 const fieldTypes: Array<{ type: SigningFieldType; label: string; icon: string }> = [
-  { type: 'signature', label: 'Signature', icon: 'S' },
-  { type: 'initials', label: 'Initials', icon: 'I' },
-  { type: 'date', label: 'Date', icon: 'D' },
-  { type: 'text', label: 'Text', icon: 'T' },
-  { type: 'checkbox', label: 'Checkbox', icon: '~' },
+  { type: 'signature', label: 'SigningGuest.signature', icon: 'S' },
+  { type: 'initials', label: 'SigningEditorControls.initials', icon: 'I' },
+  { type: 'date', label: 'Commons.text.date', icon: 'D' },
+  { type: 'text', label: 'Commons.text.text', icon: 'T' },
+  { type: 'checkbox', label: 'FormQuestionPicker.checkbox', icon: '~' },
 ];
 
 function onDragStart(e: DragEvent, type: SigningFieldType) {
@@ -28,9 +29,9 @@ function onDragStart(e: DragEvent, type: SigningFieldType) {
 <template>
   <div class="field-palette space-y-3">
     <div class="px-1">
-      <h3 class="text-xs font-semibold uppercase tracking-[0.22em] text-stone-500">Fields</h3>
+      <h3 class="text-xs font-semibold uppercase tracking-[0.22em] text-stone-500">{{ t('FormWorkspace.fields') }}</h3>
       <p class="mt-1 text-xs leading-5 text-stone-500">
-        Drag fields onto the document or tap a field to drop it on the current page.
+        {{ t('SigningEditorControls.drag_fields') }}
       </p>
     </div>
     <div class="grid grid-cols-2 gap-2">
@@ -48,12 +49,12 @@ function onDragStart(e: DragEvent, type: SigningFieldType) {
         >
           {{ ft.icon }}
         </span>
-        <span class="mt-2 block font-semibold text-slate-800">{{ ft.label }}</span>
+        <span class="mt-2 block font-semibold text-slate-800">{{ t(ft.label) }}</span>
       </button>
     </div>
 
     <div class="mt-5 space-y-2">
-      <h3 class="px-1 text-xs font-semibold uppercase tracking-[0.22em] text-stone-500">Images</h3>
+      <h3 class="px-1 text-xs font-semibold uppercase tracking-[0.22em] text-stone-500">{{ t('SigningEditorControls.images') }}</h3>
       <button
         type="button"
         data-testid="add-image-field"
@@ -66,9 +67,9 @@ function onDragStart(e: DragEvent, type: SigningFieldType) {
         >
           IMG
         </span>
-        <span class="mt-2 block font-semibold text-slate-800">Image (signer uploads)</span>
+        <span class="mt-2 block font-semibold text-slate-800">{{ t('SigningEditorControls.image_signer') }}</span>
         <span class="mt-1 block text-[11px] leading-4 text-stone-500">
-          Places an empty slot for the selected signer, e.g. a passport photo.
+          {{ t('SigningEditorControls.image_signer_help') }}
         </span>
       </button>
       <button
@@ -82,10 +83,10 @@ function onDragStart(e: DragEvent, type: SigningFieldType) {
           IMG
         </span>
         <span class="mt-2 block font-semibold text-slate-800">
-          {{ uploadingStamp ? 'Uploading…' : 'Stamp / Logo' }}
+          {{ uploadingStamp ? t('SigningGuest.uploading') : t('SigningEditorControls.stamp') }}
         </span>
         <span class="mt-1 block text-[11px] leading-4 text-stone-500">
-          Uploads an image and places it on the document for everyone.
+          {{ t('SigningEditorControls.stamp_help') }}
         </span>
       </button>
     </div>

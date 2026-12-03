@@ -1,0 +1,24 @@
+{
+  "FormEditorLegacy": {
+    "enter_question": "输入问题",
+    "select_operator": "选择运算符",
+    "select_destination": "选择目标字段",
+    "step": "步长",
+    "left_label": "左侧标签",
+    "right_label": "右侧标签",
+    "question_id": "问题 ID",
+    "expected_value": "预期值",
+    "match_type": "匹配类型",
+    "destination_id": "目标问题 ID",
+    "validation_type": "验证类型",
+    "regex": "正则表达式",
+    "regex_placeholder": "输入自定义正则表达式（可选）",
+    "min_length": "最小长度",
+    "min_length_placeholder": "最小长度（可选）",
+    "max_length": "最大长度",
+    "max_length_placeholder": "最大长度（可选）",
+    "address": "地址",
+    "website": "网站",
+    "text": "文本"
+  }
+}

@@ -2,34 +2,34 @@
   <Dialog v-model:open="isOpenModel">
     <DialogContent class="max-w-md">
       <DialogHeader>
-        <DialogTitle>Format Cells</DialogTitle>
+        <DialogTitle>{{ $t('SheetDialogs.format_cells') }}</DialogTitle>
       </DialogHeader>
 
       <div class="space-y-4 py-4">
         <!-- Format Category -->
         <div class="space-y-2">
-          <Label for="format-category">Category</Label>
+          <Label for="format-category">{{ $t('SheetDialogs.category') }}</Label>
           <Select v-model="numberFormatType" @update:model-value="resetFormatValues">
             <SelectTrigger id="format-category">
-              <SelectValue placeholder="Select format category" />
+              <SelectValue :placeholder="$t('SheetDialogs.select_category')" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="general">General</SelectItem>
-              <SelectItem value="number">Number</SelectItem>
-              <SelectItem value="currency">Currency</SelectItem>
-              <SelectItem value="accounting">Accounting</SelectItem>
-              <SelectItem value="percentage">Percentage</SelectItem>
-              <SelectItem value="fraction">Fraction</SelectItem>
-              <SelectItem value="scientific">Scientific</SelectItem>
-              <SelectItem value="text">Text</SelectItem>
-              <SelectItem value="custom">Custom</SelectItem>
+              <SelectItem value="general">{{ $t('SheetControlsExtra.general') }}</SelectItem>
+              <SelectItem value="number">{{ $t('FormQuestionPicker.number') }}</SelectItem>
+              <SelectItem value="currency">{{ $t('SheetControlsExtra.currency') }}</SelectItem>
+              <SelectItem value="accounting">{{ $t('SheetControlsExtra.accounting') }}</SelectItem>
+              <SelectItem value="percentage">{{ $t('SheetControlsExtra.percentage') }}</SelectItem>
+              <SelectItem value="fraction">{{ $t('SheetControlsExtra.fraction') }}</SelectItem>
+              <SelectItem value="scientific">{{ $t('SheetControlsExtra.scientific') }}</SelectItem>
+              <SelectItem value="text">{{ $t('Commons.text.text') }}</SelectItem>
+              <SelectItem value="custom">{{ $t('FormWebhookExtra.custom') }}</SelectItem>
             </SelectContent>
           </Select>
         </div>
 
         <!-- Decimal Places (for numeric formats) -->
         <div v-if="showDecimalPlaces" class="space-y-2">
-          <Label for="decimal-places">Decimal places</Label>
+          <Label for="decimal-places">{{ $t('SheetControlsExtra.decimal_places') }}</Label>
           <Input
             id="decimal-places"
             v-model.number="numberFormatDecimals"
@@ -42,38 +42,38 @@
 
         <!-- Symbol (for currency/accounting) -->
         <div v-if="showSymbol" class="space-y-2">
-          <Label for="currency-symbol">Symbol</Label>
+          <Label for="currency-symbol">{{ $t('SheetControlsExtra.currency_symbol') }}</Label>
           <Select v-model="numberFormatSymbol">
             <SelectTrigger id="currency-symbol">
-              <SelectValue placeholder="Select symbol" />
+              <SelectValue :placeholder="$t('SheetDialogs.select_symbol')" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="$">$ (Dollar)</SelectItem>
-              <SelectItem value="€">€ (Euro)</SelectItem>
-              <SelectItem value="£">£ (Pound)</SelectItem>
-              <SelectItem value="¥">¥ (Yen)</SelectItem>
-              <SelectItem value="₹">₹ (Rupee)</SelectItem>
-              <SelectItem value="₽">₽ (Ruble)</SelectItem>
+              <SelectItem value="$">$ (USD)</SelectItem>
+              <SelectItem value="€">€ (EUR)</SelectItem>
+              <SelectItem value="£">£ (GBP)</SelectItem>
+              <SelectItem value="¥">¥ (JPY)</SelectItem>
+              <SelectItem value="₹">₹ (INR)</SelectItem>
+              <SelectItem value="₽">₽ (RUB)</SelectItem>
             </SelectContent>
           </Select>
         </div>
 
         <!-- Custom Format Code -->
         <div v-if="numberFormatType === 'custom'" class="space-y-2">
-          <Label for="custom-format">Custom format code</Label>
+          <Label for="custom-format">{{ $t('SheetControlsExtra.custom_format') }}</Label>
           <Input
             id="custom-format"
             v-model="numberFormatCustomCode"
-            placeholder="e.g., #,##0.00;[Red]-#,##0.00"
+            :placeholder="$t('SheetDialogs.example', { value: '#,##0.00;[Red]-#,##0.00' })"
           />
           <p class="text-sm text-gray-600 dark:text-gray-400">
-            Use Excel-style format codes. Examples: #,##0.00, 0.00%, dd/mm/yyyy
+            {{ $t('SheetDialogs.format_help') }}
           </p>
         </div>
 
         <!-- Format Examples -->
         <div class="space-y-2">
-          <Label>Preview</Label>
+          <Label>{{ $t('Commons.button.preview') }}</Label>
           <div class="border border-gray-300 dark:border-gray-600 rounded p-3 bg-gray-50 dark:bg-gray-800">
             <div class="space-y-1">
               <div class="flex justify-between">
@@ -100,10 +100,10 @@
 
       <DialogFooter>
         <Button variant="outline" @click="closeDialog">
-          Cancel
+          {{ $t('Commons.button.cancel') }}
         </Button>
         <Button @click="applyNumberFormat">
-          Apply Format
+          {{ $t('SheetDialogs.apply_format') }}
         </Button>
       </DialogFooter>
     </DialogContent>
@@ -130,6 +130,7 @@ import {
   SelectValue
 } from '@/components/ui/select'
 import { toast } from '@/composables/useToast'
+import { getLocale, t } from '@/i18n'
 
 interface Props {
   isOpen: boolean
@@ -185,13 +186,13 @@ function resetFormatValues() {
 function formatExample(value: number): string {
   switch (numberFormatType.value) {
     case 'number':
-      return new Intl.NumberFormat(undefined, {
+      return new Intl.NumberFormat(getLocale(), {
         minimumFractionDigits: numberFormatDecimals.value,
         maximumFractionDigits: numberFormatDecimals.value
       }).format(value)
     case 'currency':
     case 'accounting':
-      return `${numberFormatSymbol.value}${new Intl.NumberFormat(undefined, {
+      return `${numberFormatSymbol.value}${new Intl.NumberFormat(getLocale(), {
         minimumFractionDigits: numberFormatDecimals.value,
         maximumFractionDigits: numberFormatDecimals.value
       }).format(value)}`
@@ -217,23 +218,23 @@ function formatExample(value: number): string {
 function getFormatDescription(): string {
   switch (numberFormatType.value) {
     case 'general':
-      return 'No specific formatting. Displays numbers as entered.'
+      return t('SheetDialogs.general_desc')
     case 'number':
-      return 'Display numbers with specified decimal places.'
+      return t('SheetDialogs.number_desc')
     case 'currency':
-      return 'Display numbers as currency with a symbol.'
+      return t('SheetDialogs.currency_desc')
     case 'accounting':
-      return 'Accounting format for financial data.'
+      return t('SheetDialogs.accounting_desc')
     case 'percentage':
-      return 'Display numbers as percentages.'
+      return t('SheetDialogs.percentage_desc')
     case 'fraction':
-      return 'Display numbers as fractions.'
+      return t('SheetDialogs.fraction_desc')
     case 'scientific':
-      return 'Display numbers in scientific notation.'
+      return t('SheetDialogs.scientific_desc')
     case 'text':
-      return 'Treat values as text, preventing calculations.'
+      return t('SheetDialogs.text_desc')
     case 'custom':
-      return 'Use a custom format code for advanced formatting.'
+      return t('SheetDialogs.custom_desc')
     default:
       return ''
   }
@@ -253,7 +254,7 @@ function applyNumberFormat() {
 
   emit('apply', config)
   closeDialog()
-  toast.success('Number format applied')
+  toast.success(t('SheetDialogs.format_applied'))
 }
 
 // Reset form when dialog opens

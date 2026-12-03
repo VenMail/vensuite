@@ -1,0 +1,28 @@
+{
+  "LandingDemo": {
+    "docs": "Dokumente",
+    "sheets": "Tabellen",
+    "slides": "Präsentationen",
+    "forms": "Formulare",
+    "docs_desc": "Dokumente mit Formatierung, Kommentaren und Venmail-Dateispeicher erstellen und bearbeiten.",
+    "sheets_desc": "Mit Tabellen, Formeln, Diagrammen, CSV und XLSX arbeiten.",
+    "slides_desc": "Präsentationen mit Designs, Notizen, Layouts und Freigaben erstellen.",
+    "forms_desc": "Formulare erstellen, Antworten sammeln, Zahlungen einrichten und teilen.",
+    "open_source": "Open-Source-Grundlage",
+    "hosted": "Selbsthosting oder verwaltete Cloud",
+    "permissions": "Arbeitsbereichsbezogene Berechtigungen",
+    "sample": "Beispielarbeitsbereich",
+    "forms_head": "Bessere Fragen, bessere Antworten.",
+    "sheets_head": "Zahlen in Entscheidungen verwandeln.",
+    "docs_head": "Ideen gemeinsam voranbringen.",
+    "forms_sub": "Antworten mit bedingten Fragen und berechneten Feldern gestalten.",
+    "sheets_sub": "Formeln und Diagramme für Ihre Daten nutzen.",
+    "docs_sub": "Gemeinsam schreiben, formatieren und teilen.",
+    "branching": "Verzweigungen",
+    "calculations": "Berechnungen",
+    "formulas": "Formeln",
+    "charts": "Diagramme",
+    "rich": "Formatierung",
+    "comments": "Kommentare"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "FormSlashDesc": {
+    "number": "Numeric answer",
+    "calculated": "Calculate a value",
+    "short": "Single-line text",
+    "long": "Multi-line text",
+    "email": "Email address",
+    "phone": "Phone number",
+    "date": "Choose a date",
+    "time": "Choose a time",
+    "radio": "Select one option",
+    "checkbox": "Select multiple options",
+    "select": "Choose from a dropdown",
+    "rating": "Star or number rating",
+    "slider": "Numeric slider",
+    "file": "Attach a file",
+    "yesno": "Yes or no choice",
+    "add_description": "Add a description…"
+  }
+}

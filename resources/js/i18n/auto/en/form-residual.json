@@ -1,0 +1,18 @@
+{
+  "FormResidual": {
+    "use_logo": "Use logo",
+    "use_image": "Use image",
+    "private_visibility": "Only people in your organization and invited collaborators can access this form.",
+    "responses_load_failed": "Could not load responses. Please try again.",
+    "exporting_responses": "Exporting responses…",
+    "csv_exported": "CSV exported successfully",
+    "csv_failed": "Could not export CSV",
+    "preparing_sheet": "Preparing spreadsheet…",
+    "sheet_updated": "Spreadsheet updated successfully",
+    "sheet_failed": "Could not export to spreadsheet",
+    "response_detail_failed": "Could not load response details.",
+    "sheet_title": "{title} Responses",
+    "full_header": "Full",
+    "full_header_description": "Header with logo, title, and description"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "FormQuestionPicker": {
+    "question_type": "نوع السؤال",
+    "add_question": "إضافة سؤال",
+    "search_types": "البحث عن أنواع الأسئلة",
+    "current_type": "النوع الحالي",
+    "no_matches": "لا توجد أنواع أسئلة مطابقة.",
+    "text_contact": "النص ومعلومات الاتصال",
+    "choice": "الاختيار",
+    "numbers_dates": "الأرقام والتواريخ",
+    "attachments": "المرفقات",
+    "number": "رقم",
+    "calculated": "عملية حسابية",
+    "short": "نص قصير",
+    "long": "نص طويل",
+    "email": "البريد الإلكتروني",
+    "phone": "الهاتف",
+    "date": "التاريخ",
+    "time": "الوقت",
+    "radio": "اختيار من متعدد",
+    "checkbox": "مربعات اختيار",
+    "select": "قائمة منسدلة",
+    "rating": "تقييم",
+    "slider": "شريط تمرير",
+    "file": "رفع ملف",
+    "yesno": "نعم/لا"
+  }
+}

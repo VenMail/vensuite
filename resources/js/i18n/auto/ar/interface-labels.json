@@ -1,0 +1,18 @@
+{
+  "InterfaceLabels": {
+    "search_images": "البحث عن صور…",
+    "search_field_types": "البحث عن أنواع الحقول…",
+    "collapse_categories": "طي قائمة الفئات",
+    "expand_categories": "توسيع قائمة الفئات",
+    "search_trash": "البحث في سلة المهملات…",
+    "breadcrumb": "مسار التنقل",
+    "open_navigation": "فتح التنقل",
+    "clear_search": "مسح البحث",
+    "filter_search": "تصفية نتائج البحث",
+    "dataset_name": "اسم مجموعة البيانات",
+    "chart": "مخطط",
+    "edit_chart": "تعديل المخطط",
+    "delete_chart": "حذف المخطط",
+    "search_media": "البحث عن ملفات الوسائط…"
+  }
+}

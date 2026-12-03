@@ -1,0 +1,23 @@
+{
+  "LandingExtra": {
+    "office": "Suite bureautique",
+    "workspace": "Espace de travail",
+    "suite": "Suite",
+    "trust": "Confiance",
+    "open": "Ouvrir la suite",
+    "hero_label": "Suite bureautique pour équipes privées",
+    "hero_title": "Votre suite bureautique privée.",
+    "hero_copy": "Formulaires, présentations, signatures et feuilles de calcul pour votre équipe.",
+    "start": "Commencer dans Venmail",
+    "self_host": "Auto-héberger",
+    "one_suite": "Une suite",
+    "tools": "Les outils dont votre équipe a besoin.",
+    "trust_model": "Modèle de confiance",
+    "trust_title": "La suite bureautique doit rester sous votre contrôle.",
+    "trust_copy": "Venmail Office lie le travail aux accès et au choix de déploiement pour préserver la maîtrise de vos outils.",
+    "private": "Privé par défaut, conçu pour le quotidien",
+    "best": "Faites place à votre meilleur travail.",
+    "deploy": "Déployez à votre façon",
+    "source": "Open source"
+  }
+}

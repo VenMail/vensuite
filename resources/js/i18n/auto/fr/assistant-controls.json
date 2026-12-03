@@ -1,0 +1,21 @@
+{
+  "AssistantControls": {
+    "prompt_update": "Adaptez ma proposition aux exigences du nouvel appel d’offres.",
+    "prompt_summary": "Résumez les points clés du document joint.",
+    "prompt_draft": "Rédigez un document soigné à partir de ces notes : ",
+    "prompt_translate": "Traduisez le document joint en ",
+    "writing": "Rédaction…",
+    "ready": "Prêt",
+    "expand": "Développer l’aperçu",
+    "collapse": "Réduire l’aperçu",
+    "open": "Ouvrir le document",
+    "editor": "Ouvrir dans l’éditeur",
+    "created": "Document créé",
+    "create_failed": "Impossible de créer le document",
+    "copied": "Copié dans le presse-papiers",
+    "copy_failed": "Impossible de copier le document",
+    "wait": "En attente de contenu…",
+    "role": "{name}, rôle {role}. Cliquez pour changer de rôle.",
+    "remove_file": "Retirer {name}"
+  }
+}

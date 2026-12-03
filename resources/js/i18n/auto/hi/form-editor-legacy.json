@@ -1,0 +1,24 @@
+{
+  "FormEditorLegacy": {
+    "enter_question": "प्रश्न दर्ज करें",
+    "select_operator": "ऑपरेटर चुनें",
+    "select_destination": "गंतव्य फ़ील्ड चुनें",
+    "step": "चरण",
+    "left_label": "बायाँ लेबल",
+    "right_label": "दायाँ लेबल",
+    "question_id": "प्रश्न ID",
+    "expected_value": "अपेक्षित मान",
+    "match_type": "मिलान का प्रकार",
+    "destination_id": "गंतव्य प्रश्न ID",
+    "validation_type": "सत्यापन का प्रकार",
+    "regex": "नियमित अभिव्यक्ति",
+    "regex_placeholder": "कस्टम नियमित अभिव्यक्ति दर्ज करें (वैकल्पिक)",
+    "min_length": "न्यूनतम लंबाई",
+    "min_length_placeholder": "न्यूनतम लंबाई (वैकल्पिक)",
+    "max_length": "अधिकतम लंबाई",
+    "max_length_placeholder": "अधिकतम लंबाई (वैकल्पिक)",
+    "address": "पता",
+    "website": "वेबसाइट",
+    "text": "टेक्स्ट"
+  }
+}

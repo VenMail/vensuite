@@ -2,13 +2,13 @@
   <Dialog v-model:open="isOpenModel">
     <DialogContent class="max-w-2xl">
       <DialogHeader>
-        <DialogTitle>{{ isEditing ? 'Edit Chart' : 'Create Chart' }}</DialogTitle>
+        <DialogTitle>{{ isEditing ? $t('Commons.heading.edit_chart') : $t('ChartDialogExtra.create') }}</DialogTitle>
       </DialogHeader>
 
       <div class="space-y-6 py-4">
         <!-- Chart Type Selection -->
         <div class="space-y-2">
-          <Label>Chart Type</Label>
+          <Label>{{ $t('Commons.label.chart_type') }}</Label>
           <div class="grid grid-cols-5 gap-2">
             <button
               v-for="type in chartTypes"
@@ -22,14 +22,14 @@
               ]"
             >
               <component :is="type.icon" class="h-6 w-6" />
-              <span class="text-xs">{{ type.label }}</span>
+              <span class="text-xs">{{ $t(`Avnac.${type.value}`) }}</span>
             </button>
           </div>
         </div>
 
         <!-- Data Range Selection -->
         <div class="space-y-2">
-          <Label>Data Range</Label>
+          <Label>{{ $t('ChartDialogExtra.range') }}</Label>
           <div class="flex items-center gap-2">
             <Input
               v-model="dataRangeText"
@@ -42,61 +42,61 @@
               variant="outline"
               size="sm"
             >
-              Select
+              {{ $t('FileFlowsExtra.select') }}
             </Button>
           </div>
           <p class="text-sm text-gray-600 dark:text-gray-400">
-            Click Select or enter the range manually (e.g., A1:C10)
+            {{ $t('ChartDialogExtra.range_hint') }}
           </p>
         </div>
 
         <!-- Chart Title -->
         <div class="space-y-2">
-          <Label for="chart-title">Chart Title</Label>
+          <Label for="chart-title">{{ $t('ChartDialogExtra.title') }}</Label>
           <Input
             id="chart-title"
             v-model="chartConfig.title"
-            placeholder="Enter chart title"
+            :placeholder="$t('ChartDialogExtra.title_placeholder')"
           />
         </div>
 
         <!-- Axis Labels (for non-pie charts) -->
         <div v-if="chartConfig.type !== 'pie'" class="grid grid-cols-2 gap-4">
           <div class="space-y-2">
-            <Label for="x-axis-label">X-Axis Label</Label>
+            <Label for="x-axis-label">{{ $t('ChartDialogExtra.x_axis') }}</Label>
             <Input
               id="x-axis-label"
               v-model="chartConfig.xAxisLabel"
-              placeholder="X-axis label"
+              :placeholder="$t('ChartDialogExtra.x_axis')"
             />
           </div>
           <div class="space-y-2">
-            <Label for="y-axis-label">Y-Axis Label</Label>
+            <Label for="y-axis-label">{{ $t('ChartDialogExtra.y_axis') }}</Label>
             <Input
               id="y-axis-label"
               v-model="chartConfig.yAxisLabel"
-              placeholder="Y-axis label"
+              :placeholder="$t('ChartDialogExtra.y_axis')"
             />
           </div>
         </div>
 
         <!-- Chart Options -->
         <div class="space-y-3">
-          <Label>Chart Options</Label>
+          <Label>{{ $t('ChartDialogExtra.options') }}</Label>
           <div class="space-y-2">
             <label class="flex items-center gap-2">
               <Checkbox
                 v-model:checked="chartConfig.showLegend"
                 id="show-legend"
               />
-              <Label for="show-legend" class="text-sm">Show Legend</Label>
+              <Label for="show-legend" class="text-sm">{{ $t('Avnac.show_legend') }}</Label>
             </label>
             <label v-if="chartConfig.type !== 'pie'" class="flex items-center gap-2">
               <Checkbox
                 v-model:checked="chartConfig.showGrid"
                 id="show-grid"
               />
-              <Label for="show-grid" class="text-sm">Show Grid</Label>
+              <Label for="show-grid" class="text-sm">{{ $t('ChartDialogExtra.show_grid') }}</Label>
             </label>
           </div>
         </div>
@@ -104,7 +104,7 @@
         <!-- Chart Size -->
         <div class="grid grid-cols-2 gap-4">
           <div class="space-y-2">
-            <Label for="chart-width">Width</Label>
+            <Label for="chart-width">{{ $t('Commons.label.width') }}</Label>
             <Input
               id="chart-width"
               v-model.number="chartConfig.width"
@@ -114,7 +114,7 @@
             />
           </div>
           <div class="space-y-2">
-            <Label for="chart-height">Height</Label>
+            <Label for="chart-height">{{ $t('Commons.label.height') }}</Label>
             <Input
               id="chart-height"
               v-model.number="chartConfig.height"
@@ -127,7 +127,7 @@
 
         <!-- Preview -->
         <div v-if="previewData" class="space-y-2">
-          <Label>Preview</Label>
+          <Label>{{ $t('Commons.button.preview') }}</Label>
           <div class="border border-gray-300 dark:border-gray-600 rounded p-4 bg-gray-50 dark:bg-gray-800">
             <canvas ref="previewCanvas" width="400" height="200" />
           </div>
@@ -136,10 +136,10 @@
 
       <DialogFooter>
         <Button variant="outline" @click="closeDialog">
-          Cancel
+          {{ $t('Commons.button.cancel') }}
         </Button>
         <Button @click="saveChart" :disabled="!isValidConfig">
-          {{ isEditing ? 'Update Chart' : 'Create Chart' }}
+          {{ isEditing ? $t('ChartDialogExtra.update') : $t('ChartDialogExtra.create') }}
         </Button>
       </DialogFooter>
     </DialogContent>
@@ -147,6 +147,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '@/i18n';
 import { ref, computed, watch, onMounted, nextTick } from 'vue'
 import {
   Dialog,
@@ -291,7 +292,7 @@ function parseDataRange() {
   // Parse range like "A1:C10"
   const match = range.match(/^([A-Z]+)(\d+):([A-Z]+)(\d+)$/i)
   if (!match) {
-    toast.error('Invalid range format. Use format like A1:C10')
+    toast.error(t('RemainingToast.range'))
     return
   }
   
@@ -317,7 +318,7 @@ function columnNameToIndex(column: string): number {
 }
 
 function selectDataRange() {
-  toast.info('Type the range manually (e.g., A1:C10), or use right-click → Visualize Selection for quick charts.')
+  toast.info(t('RemainingToast.help'))
 }
 
 function closeDialog() {
@@ -326,7 +327,7 @@ function closeDialog() {
 
 function saveChart() {
   if (!isValidConfig.value) {
-    toast.error('Please fix the configuration errors')
+    toast.error(t('RemainingToast.config'))
     return
   }
   

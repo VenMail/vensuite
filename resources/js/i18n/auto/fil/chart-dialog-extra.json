@@ -1,0 +1,14 @@
+{
+  "ChartDialogExtra": {
+    "create": "Gumawa ng chart",
+    "update": "I-update ang chart",
+    "range": "Saklaw ng data",
+    "range_hint": "Pumili o maglagay ng saklaw, halimbawa A1:C10.",
+    "title": "Pamagat ng chart",
+    "title_placeholder": "Ilagay ang pamagat ng chart",
+    "x_axis": "Label ng X-axis",
+    "y_axis": "Label ng Y-axis",
+    "options": "Mga opsyon ng chart",
+    "show_grid": "Ipakita ang grid"
+  }
+}

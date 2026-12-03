@@ -1,3 +1,4 @@
+import { t } from '@/i18n'
 import { toast } from '@/composables/useToast'
 
 export function useSheetExport(vtableRef: any) {
@@ -141,7 +142,7 @@ export function useSheetExport(vtableRef: any) {
 
     const printWindow = window.open('', '_blank')
     if (!printWindow) {
-      toast.error('Please allow popups to export PDF')
+      toast.error(t('SheetOperations.allow_popups'))
       return
     }
 
@@ -181,37 +182,37 @@ export function useSheetExport(vtableRef: any) {
   async function handleImport(options?: { clearExisting?: boolean }) {
     const instance = getInstance()
     if (!instance) {
-      toast.error('Sheet not ready')
+      toast.error(t('SheetOperations.sheet_not_ready'))
       return
     }
     if (typeof instance.importFileToSheet !== 'function') {
-      toast.error('Import not supported')
+      toast.error(t('SheetOperations.import_unsupported'))
       return
     }
     try {
       const result = await instance.importFileToSheet({ clearExisting: options?.clearExisting ?? false })
       if (result) {
-        toast.success('Import completed')
+        toast.success(t('SheetOperations.import_done'))
       }
     } catch (err) {
       console.error('Import failed:', err)
-      toast.error(`Import failed: ${err instanceof Error ? err.message : 'Unknown error'}`)
+      toast.error(t('SheetOperations.import_failed', { error: err instanceof Error ? err.message : t('SheetOperations.unknown_error') }))
     }
   }
 
   async function handleExportAll() {
     if (tryNativeExport('xlsx', true)) {
-      toast.success('All sheets exported')
+      toast.success(t('SheetOperations.all_exported'))
       return
     }
-    toast.error('All-sheets export not supported')
+    toast.error(t('SheetOperations.all_export_unsupported'))
   }
 
   async function handleExport(format: string) {
     try {
       const sheet = getActiveSheet()
       if (!sheet) {
-        toast.error('No active sheet to export')
+        toast.error(t('SheetOperations.no_sheet_export'))
         return
       }
 
@@ -221,26 +222,26 @@ export function useSheetExport(vtableRef: any) {
       switch (format) {
         case 'xlsx':
           await exportToXLSX(sheet, `${baseName}.xlsx`)
-          toast.success('Exported to XLSX')
+          toast.success(t('SheetOperations.exported', { format: 'XLSX' }))
           break
         case 'csv':
           await exportToCSV(sheet, `${baseName}.csv`)
-          toast.success('Exported to CSV')
+          toast.success(t('SheetOperations.exported', { format: 'CSV' }))
           break
         case 'html':
           await exportToHTML(sheet, `${baseName}.html`)
-          toast.success('Exported to HTML')
+          toast.success(t('SheetOperations.exported', { format: 'HTML' }))
           break
         case 'pdf':
           await exportToPDF(sheet, `${baseName}.pdf`)
-          toast.success('PDF export opened in print dialog')
+          toast.success(t('SheetOperations.pdf_print'))
           break
         default:
-          toast.error(`Unsupported format: ${format}`)
+          toast.error(t('SheetOperations.unsupported_format', { format }))
       }
     } catch (err) {
       console.error('Export failed', err)
-      toast.error(`Export failed: ${err instanceof Error ? err.message : 'Unknown error'}`)
+      toast.error(t('SheetOperations.export_failed', { error: err instanceof Error ? err.message : t('SheetOperations.unknown_error') }))
     }
   }
 

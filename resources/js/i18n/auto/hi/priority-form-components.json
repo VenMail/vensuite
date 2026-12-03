@@ -1,0 +1,87 @@
+{
+  "Forms": {
+    "Blocks": {
+      "BlockEditor": {
+        "heading": {
+          "start_building_your_form": "अपना फ़ॉर्म बनाना शुरू करें"
+        },
+        "text": {
+          "add_a_question": "प्रश्न जोड़ें",
+          "for_commands_or_click": "कमांड के लिए या ऊपर दिए गए बटन पर क्लिक करें"
+        }
+      },
+      "BlockItem": {
+        "text": {
+          "click_or_drag_files": "क्लिक करें या फ़ाइलें यहाँ खींचें"
+        }
+      },
+      "BlockItemNew": {
+        "text": {
+          "click_or_drag_files": "क्लिक करें या फ़ाइलें यहाँ खींचें"
+        }
+      },
+      "SlashMenu": {
+        "text": {
+          "no_blocks_found": "कोई ब्लॉक नहीं मिला"
+        }
+      }
+    },
+    "FormWizard": {
+      "button": {
+        "generate_form": "फ़ॉर्म बनाएँ →",
+        "skip_create_blank": "छोड़कर खाली फ़ॉर्म बनाएँ"
+      },
+      "heading": {
+        "create_your_form": "अपना फ़ॉर्म बनाएँ",
+        "review_your_form": "अपने फ़ॉर्म की समीक्षा करें"
+      },
+      "label": {
+        "what_kind_of_form": "आप किस प्रकार का फ़ॉर्म बनाना चाहते हैं?"
+      },
+      "text": {
+        "ai_generated_form_ready": "AI से बना फ़ॉर्म तैयार है!",
+        "ai_is_analyzing_your": "AI आपके विवरण का विश्लेषण करके फ़ॉर्म तैयार कर रहा है",
+        "ai_is_building_your": "AI आपके फ़ॉर्म की संरचना बना रहा है",
+        "create_your_account": "अपना खाता बनाएँ",
+        "describe_what_you_want": "जो बनाना चाहते हैं उसका सरल शब्दों में वर्णन करें",
+        "get_in_touch_with": "हमसे संपर्क करें",
+        "help_us_improve_by": "अपना फ़ीडबैक देकर हमें बेहतर बनाने में मदद करें",
+        "or_choose_a_template": "या कोई टेम्पलेट चुनें:",
+        "product_and_shipping_info": "उत्पाद और डिलीवरी की जानकारी",
+        "rating_and_comments": "रेटिंग और टिप्पणियाँ",
+        "review_and_customize_your": "अपने फ़ॉर्म की समीक्षा करें और उसे अनुकूलित करें",
+        "user_signup_details": "उपयोगकर्ता पंजीकरण विवरण"
+      }
+    },
+    "Player": {
+      "ClassicPlayer": {
+        "text": {
+          "complete_required_fields": "ज़रूरी फ़ील्ड पूरे करें",
+          "no_questions_available_in": "इस फ़ॉर्म में कोई प्रश्न नहीं है।",
+          "please_complete_required_fields": "कृपया ज़रूरी फ़ील्ड पूरे करें",
+          "ready_to_submit": "भेजने के लिए तैयार",
+          "required_fields_are_marked": "ज़रूरी फ़ील्ड पर * लगा है",
+          "review_your_responses_before": "भेजने से पहले अपने जवाबों की समीक्षा करें।"
+        }
+      },
+      "FocusPlayer": {
+        "text": {
+          "no_questions_available": "कोई प्रश्न उपलब्ध नहीं है।"
+        }
+      },
+      "PaymentStep": {
+        "button": {
+          "pay_submit": "भुगतान करें और भेजें"
+        },
+        "text": {
+          "please_complete_the_payment": "अपना जवाब भेजने के लिए भुगतान पूरा करें।"
+        }
+      },
+      "QuestionRenderer": {
+        "text": {
+          "select_an_option": "कोई विकल्प चुनें"
+        }
+      }
+    }
+  }
+}

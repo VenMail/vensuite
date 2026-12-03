@@ -1,0 +1,21 @@
+{
+  "DocsTitleBarExtra": {
+    "back": "Voltar",
+    "untitled": "Documento sem título",
+    "light_mode": "Mudar para o modo claro",
+    "dark_mode": "Mudar para o modo escuro",
+    "offline_sync": "Offline — as alterações serão sincronizadas ao reconectar",
+    "last_saved": "Último salvamento",
+    "hide_history": "Ocultar histórico de versões",
+    "show_history": "Mostrar histórico de versões",
+    "version": "Versão {number}",
+    "offline": "Offline",
+    "online": "Online",
+    "saved_now": "Salvo agora mesmo",
+    "saved_seconds": "Salvo há {count} segundos",
+    "saved_minutes": "Salvo há {count} minutos",
+    "saved_at": "Salvo às {time}",
+    "close": "Fechar",
+    "saved_minute": "Salvo há um minuto"
+  }
+}

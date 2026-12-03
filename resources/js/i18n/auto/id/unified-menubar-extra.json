@@ -1,0 +1,26 @@
+{
+  "UnifiedMenuExtra": {
+    "import_file": "Impor (XLSX/CSV)",
+    "current_sheet": "XLSX (lembar saat ini)",
+    "all_sheets": "XLSX (semua lembar)",
+    "freeze_panes": "Bekukan panel",
+    "freeze_top": "Bekukan baris teratas",
+    "freeze_first": "Bekukan kolom pertama",
+    "unfreeze": "Lepaskan panel",
+    "alignment": "Perataan",
+    "middle": "Tengah",
+    "borders": "Garis tepi",
+    "all_borders": "Semua garis tepi",
+    "no_border": "Tanpa garis tepi",
+    "wrap": "Bungkus teks",
+    "row_above": "Baris di atas",
+    "row_below": "Baris di bawah",
+    "column_left": "Kolom di kiri",
+    "column_right": "Kolom di kanan",
+    "chart": "Bagan",
+    "quick_sort": "Urutkan cepat",
+    "formatting_marks": "Tanda pemformatan",
+    "collaborator": "Buka posisi {name}",
+    "cell": "Sel {cell}"
+  }
+}

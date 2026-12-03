@@ -1,0 +1,12 @@
+{
+  "FormAnalytics": {
+    "title": "回复分析",
+    "description": "图表汇总所有已提交的回复，不受表格筛选条件或页码影响。",
+    "loading": "正在加载回复分析…",
+    "failed": "无法加载回复分析。",
+    "empty": "提交的回复包含选择、评分或量表答案时将显示图表。",
+    "answered": "{count} 条回复回答了此题",
+    "chart_label": "{question}的结果",
+    "additional": "另有 {count} 个选项未显示。"
+  }
+}

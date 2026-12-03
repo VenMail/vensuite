@@ -1,0 +1,33 @@
+{
+  "DocsToolbarExtra": {
+    "superscript": "Superscript",
+    "subscript": "Subscript",
+    "font_family": "Pamilya ng font",
+    "increase_size": "Palakihin ang font",
+    "decrease_size": "Paliitin ang font",
+    "highlight": "Kulay ng highlight",
+    "paragraph": "Talata",
+    "heading": "Pamagat {number}",
+    "ordered_list": "Listahang may numero",
+    "insert_link": "Maglagay ng hyperlink",
+    "page_break": "Maglagay ng page break",
+    "separator": "Maglagay ng separator",
+    "find_shortcut": "Hanapin (Ctrl+F)",
+    "save_pdf": "Buksan ang print dialog para i-save bilang PDF",
+    "export_word": "I-export sa Word",
+    "page_size": "Laki ng pahina",
+    "letter": "Liham",
+    "legal": "Legal",
+    "orientation": "Palitan ang landscape/portrait",
+    "view_options": "Mga opsyon sa view",
+    "horizontal_ruler": "Pahalang na ruler",
+    "comments": "Mga komento",
+    "paragraph_style": "Estilo ng talata",
+    "normal_text": "Normal na teksto",
+    "recent": "Kamakailan",
+    "custom": "Pasadya",
+    "none": "Wala",
+    "zoom": "Zoom: {zoom}%",
+    "word_details": "{words} salita, {characters} character"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "DocsNotices": {
+    "add_content": "أضف محتوى قبل الحفظ.",
+    "saved": "تم حفظ المستند",
+    "saved_local": "حُفظت التغييرات محلياً وهي في انتظار المزامنة.",
+    "save_failed": "تعذر حفظ المستند",
+    "prepare_pdf": "جارٍ إعداد ملف PDF للطباعة…",
+    "print_opened": "فُتحت نافذة الطباعة. اختر «حفظ بصيغة PDF».",
+    "no_export": "لا يوجد محتوى للتصدير",
+    "pdf_failed": "تعذر تصدير PDF",
+    "docx_exporting": "جارٍ تصدير DOCX…",
+    "docx_failed": "تعذر تصدير DOCX",
+    "export_failed": "فشل التصدير",
+    "created": "تم إنشاء المستند",
+    "create_failed": "تعذر إنشاء المستند",
+    "load_failed": "تعذر تحميل المستند",
+    "invited": "تمت دعوة العضو",
+    "version_failed": "تعذر تحميل محتوى الإصدار",
+    "exported": "تم تصدير {format}",
+    "version_loaded": "تم تحميل الإصدار {version}"
+  }
+}

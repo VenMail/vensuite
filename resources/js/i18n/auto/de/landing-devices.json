@@ -1,0 +1,11 @@
+{
+  "LandingDevices": {
+    "signing": "Signieren",
+    "signing_title": "Bringen Sie Vereinbarungen voran.",
+    "signing_description": "Bereiten Sie Dokumente vor, platzieren Sie Signaturfelder und prüfen Sie jede Anfrage vor dem Senden.",
+    "slides_title": "Präsentieren Sie Ideen überzeugend.",
+    "sample_note": "Produktansichten auf Englisch mit Beispieldaten.",
+    "screenshot": "Beispiel für den Arbeitsbereich {product}",
+    "copyright": "Urheberrecht {year} Venmail Office Suite."
+  }
+}

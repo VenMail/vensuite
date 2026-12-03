@@ -1,0 +1,31 @@
+{
+  "ShareAccessExtra": {
+    "share_title": "Bagikan “{title}”",
+    "owner": "Pemilik",
+    "restricted": "Terbatas",
+    "private": "Akses pribadi",
+    "document": "Dokumen",
+    "sheet": "Lembar",
+    "restricted_desc": "Hanya orang yang ditambahkan yang dapat mengakses item ini.",
+    "org_desc": "Orang di {organization} akan melihatnya di hasil pencarian.",
+    "link_desc": "Bagikan tautan untuk memberikan akses.",
+    "public_desc": "Item ini dapat muncul di hasil pencarian dan terlihat oleh siapa saja.",
+    "org_view": "{organization} dapat melihat",
+    "org_edit": "{organization} dapat mengedit",
+    "link_view": "Siapa pun yang memiliki tautan dapat melihat",
+    "link_edit": "Siapa pun yang memiliki tautan dapat mengedit",
+    "public_view": "Siapa pun di internet dapat melihat",
+    "public_edit": "Siapa pun di internet dapat mengedit",
+    "editors_help": "Editor dapat mengubah izin dan membagikan item ini.",
+    "download_heading": "Orang yang dapat mengunduh, menyalin, dan mencetak",
+    "edit_download": "Orang dengan akses edit dapat mengunduh, menyalin, dan mencetak.",
+    "comment_download": "Orang dengan akses komentar atau lihat dapat mengunduh, menyalin, dan mencetak.",
+    "email_placeholder": "Masukkan alamat email",
+    "note_placeholder": "Tulis pesan untuk disertakan dalam undangan…",
+    "accepted": "Diterima",
+    "pending": "Menunggu",
+    "declined": "Ditolak",
+    "remove_invitee": "Hapus undangan",
+    "back": "Kembali"
+  }
+}

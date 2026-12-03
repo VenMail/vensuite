@@ -1,0 +1,25 @@
+{
+  "SurfaceCopy": {
+    "changes_saved": "Perubahan disimpan",
+    "autosave_failed": "Simpanan automatik gagal",
+    "session_expired": "Sesi tamat. Sila log masuk semula untuk meneruskan.",
+    "authentication_failed": "Pengesahan gagal. Sila cuba lagi.",
+    "logging_in": "Sedang log masuk…",
+    "search": "Cari",
+    "search_email": "Cari e-mel",
+    "read_mode": "Mod baca",
+    "edit_mode": "Mod sunting",
+    "item_count": "{count} item",
+    "sort_by": "Susun: {value}",
+    "name": "Nama",
+    "date": "Tarikh",
+    "all": "Semua",
+    "text": "Teks",
+    "other": "Lain-lain",
+    "minimum_length": "Panjang minimum ialah {count} aksara",
+    "maximum_length": "Panjang maksimum ialah {count} aksara",
+    "invalid_format": "Format tidak sah",
+    "invalid_email": "Format e-mel tidak sah",
+    "invalid_url": "Format URL tidak sah"
+  }
+}

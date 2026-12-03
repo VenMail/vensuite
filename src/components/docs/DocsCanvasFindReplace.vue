@@ -10,15 +10,15 @@
           ref="findInputRef"
           v-model="findText"
           type="text"
-          placeholder="Find..."
+          :placeholder="$t('DocsFind.find')"
           class="find-input"
           @keydown.enter="searchNext"
           @input="runSearch"
         />
-        <button class="find-btn" title="Previous" @click="searchPrev">
+        <button class="find-btn" :title="$t('DocsFind.previous')" :aria-label="$t('DocsFind.previous')" @click="searchPrev">
           <ChevronUp class="h-4 w-4" />
         </button>
-        <button class="find-btn" title="Next" @click="searchNext">
+        <button class="find-btn" :title="$t('DocsFind.next')" :aria-label="$t('DocsFind.next')" @click="searchNext">
           <ChevronDown class="h-4 w-4" />
         </button>
         <span v-if="navInfo" class="text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap">
@@ -33,15 +33,15 @@
         <input
           v-model="replaceText"
           type="text"
-          placeholder="Replace with..."
+          :placeholder="$t('DocsFind.replace_with')"
           class="find-input"
           @keydown.enter="replaceOne"
         />
-        <button class="find-btn" @click="replaceOne">Replace</button>
-        <button class="find-btn" @click="replaceAll">Replace All</button>
+        <button class="find-btn" @click="replaceOne">{{ $t('DocsFind.replace') }}</button>
+        <button class="find-btn" @click="replaceAll">{{ $t('DocsFind.replace_all') }}</button>
       </div>
 
-      <button class="ml-auto find-btn" title="Close (Esc)" @click="emit('close')">
+      <button class="ml-auto find-btn" :title="$t('DocsFind.close_escape')" :aria-label="$t('DocsFind.close_escape')" @click="emit('close')">
         <X class="h-4 w-4" />
       </button>
     </div>
@@ -51,6 +51,9 @@
 <script setup lang="ts">
 import { ref, watch, nextTick } from 'vue';
 import { ChevronUp, ChevronDown, X } from 'lucide-vue-next';
+import { useTranslation } from '@/composables/useTranslation';
+
+const { t: $t } = useTranslation();
 
 const props = defineProps<{
   editorInstance: any;

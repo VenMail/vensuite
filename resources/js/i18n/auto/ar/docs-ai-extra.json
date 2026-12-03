@@ -1,0 +1,21 @@
+{
+  "DocsAIExtra": {
+    "writer": "كاتب الذكاء الاصطناعي",
+    "custom_instruction": "تعليمات مخصصة…",
+    "prompt_placeholder": "أخبر الذكاء الاصطناعي بما يكتبه أو كيفية تعديل النص المحدد…",
+    "generate_shortcut": "إنشاء (Ctrl+Enter)",
+    "improve": "تحسين الكتابة",
+    "grammar": "تصحيح القواعد",
+    "longer": "إطالة النص",
+    "shorter": "اختصار النص",
+    "rewrite": "إعادة الصياغة",
+    "tone": "تغيير النبرة",
+    "summarize": "تلخيص",
+    "translate": "ترجمة",
+    "write": "كتابة محتوى",
+    "continue": "متابعة الكتابة",
+    "brainstorm": "اقتراح أفكار",
+    "add_list": "إضافة قائمة",
+    "discard": "تجاهل"
+  }
+}

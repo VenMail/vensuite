@@ -1,0 +1,28 @@
+{
+  "FormQuestionPicker": {
+    "question_type": "Tipo de pregunta",
+    "add_question": "Añadir pregunta",
+    "search_types": "Buscar tipos de pregunta",
+    "current_type": "Tipo actual",
+    "no_matches": "No hay tipos de pregunta coincidentes.",
+    "text_contact": "Texto y contacto",
+    "choice": "Elección",
+    "numbers_dates": "Números y fechas",
+    "attachments": "Adjuntos",
+    "number": "Número",
+    "calculated": "Cálculo",
+    "short": "Texto corto",
+    "long": "Texto largo",
+    "email": "Correo",
+    "phone": "Teléfono",
+    "date": "Fecha",
+    "time": "Hora",
+    "radio": "Opción múltiple",
+    "checkbox": "Casillas de verificación",
+    "select": "Lista desplegable",
+    "rating": "Valoración",
+    "slider": "Control deslizante",
+    "file": "Subida de archivo",
+    "yesno": "Sí/No"
+  }
+}

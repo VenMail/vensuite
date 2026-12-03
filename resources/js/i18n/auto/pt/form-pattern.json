@@ -1,0 +1,6 @@
+{
+  "FormPattern": {
+    "invalid": "Esta pergunta tem um padrão de validação inválido ou não suportado.",
+    "too_long": "A resposta é demasiado longa para ser validada."
+  }
+}

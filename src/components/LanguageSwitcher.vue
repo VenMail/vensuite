@@ -44,12 +44,13 @@
       </span>
     </button>
 
-    <!-- Mobile version - compact cycling -->
+    <!-- Mobile version -->
     <button
       v-else
       type="button"
       :aria-label="t('components.LanguageSwitcher.aria_label.change_language')"
-      @click="cycleLanguage"
+      :aria-expanded="open"
+      @click.stop="toggle"
       class="
         relative inline-flex items-center justify-center
         h-8 w-8 rounded-md
@@ -60,19 +61,21 @@
       <span class="text-xs font-medium text-gray-700 dark:text-gray-300">{{ currentLanguageShort }}</span>
     </button>
 
-    <!-- Desktop dropdown -->
+    <!-- Language menu -->
+    <Teleport to="body">
     <div
-      v-if="!props.isMobile && open"
+      v-if="open"
+      ref="menu"
       class="
-        absolute top-12 min-w-[220px]
+        fixed min-w-[220px]
         bg-white dark:bg-gray-800 rounded-lg
         border border-slate-200 dark:border-gray-600
         shadow-xl dark:shadow-gray-900/50
         overflow-hidden
-        z-50
+        z-[10000]
         animate-in fade-in slide-in-from-top-2 duration-200
-        right-0
       "
+      :style="menuStyle"
       @click.stop
     >
       <div class="px-4 py-2.5 bg-slate-50 dark:bg-gray-700 border-b border-slate-200 dark:border-gray-600">
@@ -81,7 +84,7 @@
         </p>
       </div>
 
-      <div class="py-1">
+      <div class="max-h-[min(60vh,28rem)] overflow-y-auto py-1">
         <button
           v-for="lang in languages"
           :key="lang.code"
@@ -93,10 +96,10 @@
           "
           :class="locale === lang.code ? 'bg-slate-50 dark:bg-gray-700 text-slate-900 dark:text-gray-100' : 'text-slate-700 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-700'"
         >
-          <span class="text-lg leading-none">{{ lang.flag }}</span>
+
           <div class="flex-1 text-left">
             <div class="font-medium">{{ lang.nativeLabel }}</div>
-            <div class="text-xs text-slate-500 dark:text-gray-400">{{ lang.label }}</div>
+
           </div>
           <svg v-if="locale === lang.code" class="w-4 h-4 text-slate-600 dark:text-gray-300" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
             <path d="M5 13.5l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
@@ -104,12 +107,14 @@
         </button>
       </div>
     </div>
+    </Teleport>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, computed } from 'vue';
+import { ref, onMounted, onUnmounted, computed, nextTick } from 'vue';
 import { setLocale } from '@/i18n';
+import { languages } from '@/i18n/languages';
 import { useTranslation } from '@/composables/useTranslation';
 
 const props = defineProps({
@@ -120,12 +125,26 @@ const props = defineProps({
 });
 
 const root = ref(null);
+const menu = ref(null);
 const open = ref(false);
+const menuStyle = ref({});
 
 const { t, locale } = useTranslation();
 
-function toggle() {
+function positionMenu() {
+  if (!root.value || !open.value) return;
+  const rect = root.value.getBoundingClientRect();
+  const width = Math.min(220, window.innerWidth - 16);
+  const maxHeight = Math.min(window.innerHeight * 0.6, 448);
+  const top = rect.bottom + 8 + maxHeight <= window.innerHeight
+    ? rect.bottom + 8
+    : Math.max(8, rect.top - maxHeight - 8);
+  menuStyle.value = { top: `${top}px`, left: `${Math.max(8, Math.min(rect.right - width, window.innerWidth - width - 8))}px`, width: `${width}px`, minWidth: '0' };
+}
+
+async function toggle() {
   open.value = !open.value;
+  if (open.value) { positionMenu(); await nextTick(); positionMenu(); }
 }
 
 function set(lng) {
@@ -133,11 +152,7 @@ function set(lng) {
   setLocale(lng);
 }
 
-function cycleLanguage() {
-  const currentIndex = languages.findIndex(lang => lang.code === locale.value);
-  const nextIndex = (currentIndex + 1) % languages.length;
-  setLocale(languages[nextIndex].code);
-}
+
 
 const badgeText = computed(() => {
   const key = `LanguageSwitcher.text.${locale.value}`;
@@ -149,17 +164,27 @@ const currentLanguageShort = computed(() => {
   return String(locale.value || '').toUpperCase();
 });
 
-const languages = [
-  { code: 'en', flag: '\ud83c\uddfa\ud83c\uddf8', label: t('LanguageSwitcher.text.english'), nativeLabel: 'English' },
-  { code: 'fr', flag: '\ud83c\uddeb\ud83c\uddf7', label: t('components.LanguageSwitcher.text.francais'), nativeLabel: 'Français' },
-  { code: 'zh', flag: '\ud83c\udde8\ud83c\uddf3', label: t('LanguageSwitcher.text.chinese'), nativeLabel: '中文' },
-];
+
 
 function onDocClick(e) {
   if (!root.value) return;
-  if (!root.value.contains(e.target)) open.value = false;
+  if (!root.value.contains(e.target) && !menu.value?.contains(e.target)) open.value = false;
 }
 
-onMounted(() => document.addEventListener('click', onDocClick));
-onUnmounted(() => document.removeEventListener('click', onDocClick));
+function onKeydown(e) {
+  if (e.key === 'Escape' && open.value) { open.value = false; root.value?.querySelector('button')?.focus(); }
+}
+
+onMounted(() => {
+  document.addEventListener('click', onDocClick);
+  document.addEventListener('keydown', onKeydown);
+  window.addEventListener('resize', positionMenu);
+  window.addEventListener('scroll', positionMenu, true);
+});
+onUnmounted(() => {
+  document.removeEventListener('click', onDocClick);
+  document.removeEventListener('keydown', onKeydown);
+  window.removeEventListener('resize', positionMenu);
+  window.removeEventListener('scroll', positionMenu, true);
+});
 </script>

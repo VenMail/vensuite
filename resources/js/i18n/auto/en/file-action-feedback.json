@@ -1,0 +1,25 @@
+{
+  "FileActionFeedback": {
+    "uploaded": "Files uploaded: {count}",
+    "load_failed": "Could not load media files",
+    "trash_load_failed": "Could not load trash",
+    "restored": "Item restored",
+    "restore_failed": "Could not restore items",
+    "permanently_deleted": "Item permanently deleted",
+    "permanent_delete_failed": "Could not permanently delete items",
+    "cannot_download": "This item cannot be downloaded",
+    "trash_emptied": "Items deleted from trash: {count}",
+    "partial_delete": "Deleted: {count}; failed: {failed}",
+    "empty_failed": "Could not empty trash",
+    "none_selected": "Select at least one item",
+    "restored_count": "Items restored: {count}",
+    "partial_restore": "Restored: {count}; failed: {failed}",
+    "deleted_count": "Items permanently deleted: {count}",
+    "downloading_one": "Downloading {name}",
+    "unknown": "Unknown",
+    "details": "Details: {name}",
+    "empty_confirm": "This will permanently delete all items in the trash: {count}. This action cannot be undone.",
+    "restore_confirm": "The selected items will be restored to their original location: {count}.",
+    "delete_confirm": "The selected items will be permanently deleted: {count}. This action cannot be undone."
+  }
+}

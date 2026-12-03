@@ -1,0 +1,91 @@
+{
+  "FormTemplates": {
+    "project_inquiry": {
+      "name": "Projektanfrage",
+      "subtitle": "Neue Projekte einschätzen",
+      "title": "Erzählen Sie uns von Ihrem Projekt",
+      "questions": {
+        "0": "Ihr Name",
+        "1": "E-Mail-Adresse",
+        "2": "Was benötigen Sie?",
+        "3": "Erzählen Sie uns von Ihrem Projekt",
+        "4": "Geschätztes Budget"
+      },
+      "options": {
+        "2": {
+          "0": "Strategie",
+          "1": "Design",
+          "2": "Entwicklung",
+          "3": "Sonstiges"
+        },
+        "4": {
+          "0": "Unter 5.000 $",
+          "1": "5.000–15.000 $",
+          "2": "15.000–50.000 $",
+          "3": "Ab 50.000 $"
+        }
+      }
+    },
+    "event_rsvp": {
+      "name": "Veranstaltungszusage",
+      "subtitle": "Planen Sie Ihre Gästeliste",
+      "title": "Seien Sie dabei",
+      "questions": {
+        "0": "Ihr Name",
+        "1": "E-Mail-Adresse",
+        "2": "Werden Sie teilnehmen?",
+        "3": "Ernährungsanforderungen"
+      },
+      "options": {
+        "2": {
+          "0": "Ja",
+          "1": "Nein"
+        }
+      }
+    },
+    "customer_feedback": {
+      "name": "Kundenfeedback",
+      "subtitle": "Die Erfahrungen verstehen",
+      "title": "Teilen Sie uns Ihr Feedback mit",
+      "questions": {
+        "0": "Wie war Ihre Erfahrung?",
+        "1": "Was hat gut funktioniert?",
+        "2": "Was könnte besser sein?",
+        "3": "E-Mail-Adresse"
+      },
+      "options": {}
+    },
+    "contact": {
+      "name": "Kontaktformular",
+      "subtitle": "Kontaktdaten erfassen"
+    },
+    "feedback": {
+      "name": "Feedbackformular",
+      "subtitle": "Feedback von Nutzern sammeln"
+    },
+    "registration": {
+      "name": "Anmeldeformular",
+      "subtitle": "Anmeldung für Veranstaltung oder Dienst"
+    },
+    "order": {
+      "name": "Bestellformular",
+      "subtitle": "Bestellungen für Produkte oder Dienste"
+    },
+    "survey": {
+      "name": "Umfrageformular",
+      "subtitle": "Forschung und Meinungen"
+    },
+    "event": {
+      "name": "Veranstaltungsanmeldung",
+      "subtitle": "Anmeldung für Konferenz oder Treffen"
+    },
+    "application": {
+      "name": "Bewerbungsformular",
+      "subtitle": "Bewerbungen für Stellen oder Programme"
+    },
+    "blank": {
+      "name": "Leeres Formular",
+      "subtitle": "Von Grund auf beginnen"
+    }
+  }
+}

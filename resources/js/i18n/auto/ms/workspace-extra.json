@@ -1,0 +1,31 @@
+{
+  "WorkspaceExtra": {
+    "item_count": "Item: {count}",
+    "selected_count": "Dipilih: {count}",
+    "file_summary": "Ringkasan fail",
+    "selected": "Dipilih",
+    "create_item": "Cipta item",
+    "syncing": "Menyegerakkan",
+    "online": "Dalam talian",
+    "thumbnail": "Gambar kecil",
+    "create_folder": "Cipta folder",
+    "upload_files": "Muat naik fail",
+    "open_selected": "Buka item yang dipilih",
+    "rename_selected": "Namakan semula item yang dipilih",
+    "download_selected": "Muat turun item yang dipilih",
+    "trash_selected": "Alihkan item yang dipilih ke tong sampah",
+    "clear_selection": "Kosongkan pilihan",
+    "folder_created": "Folder dicipta",
+    "cannot_open": "Fail ini belum boleh dibuka",
+    "moved_to_trash": "Item dialihkan ke tong sampah",
+    "delete_failed": "Gagal memadam beberapa item",
+    "download_failed": "Gagal memuat turun {name}",
+    "downloading": "Memuat turun {count} fail",
+    "downloaded": "{name} dimuat turun",
+    "all_files": "Semua fail",
+    "expand_header": "Kembangkan butiran pengepala",
+    "collapse_header": "Runtuhkan butiran pengepala",
+    "up_level": "Naik satu aras",
+    "more_actions": "Lagi tindakan"
+  }
+}

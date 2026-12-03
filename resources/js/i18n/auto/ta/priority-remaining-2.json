@@ -1,0 +1,323 @@
+{
+  "Buttons": {
+    "AddFieldButton": {
+      "text": {
+        "no_field_types_found": "புல வகைகள் எதுவும் இல்லை."
+      }
+    }
+  },
+  "Components": {
+    "Editor": {
+      "ChartConfigurator": {
+        "text": {
+          "no_labels_yet_add": "இன்னும் பெயர்ச்சீட்டுகள் இல்லை. வரைபடத்தின் X அச்சிற்குப் பெயர்ச்சீட்டுகளைச் சேர்க்கவும்."
+        }
+      }
+    },
+    "Forms": {
+      "DocsTitleBar": {
+        "text": {
+          "loading_versions": "பதிப்புகள் ஏற்றப்படுகின்றன..."
+        }
+      },
+      "DocsToolbar": {
+        "text": {
+          "resume_cv": "சுயவிவரம்/CV"
+        }
+      },
+      "Editors": {
+        "FileEditor": {
+          "label": {
+            "max_file_size_mb": "அதிகபட்ச கோப்பு அளவு (MB):"
+          }
+        }
+      },
+      "FormConfigWizardSimple": {
+        "text": {
+          "use_device_s_default": "சாதனத்தின் இயல்புநிலை எழுத்துருவைப் பயன்படுத்து"
+        }
+      },
+      "FormWizard": {
+        "text": {
+          "you_can_edit_any": "உருவாக்கிய பிறகு படிவத் திருத்தியில் எந்தப் புலத்தையும் திருத்தலாம். தொடர “படிவத்தை உருவாக்கு” என்பதைக் கிளிக் செய்யவும்."
+        }
+      },
+      "IntegrationDialog": {
+        "button": {
+          "copy_embed_code": "உட்பொதி குறியீட்டை நகலெடு",
+          "copy_public_url": "பொது URL ஐ நகலெடு"
+        },
+        "text": {
+          "enable_api_to_use": "ஒருங்கிணைப்பு எடுத்துக்காட்டுகளைப் பயன்படுத்த API ஐ இயக்கு",
+          "response_submitted_successfully": "பதில் வெற்றிகரமாகச் சமர்ப்பிக்கப்பட்டது",
+          "submit_a_new_response": "படிவத்தில் புதிய பதிலைச் சமர்ப்பி"
+        }
+      },
+      "heading": {
+        "create_new_form": "புதிய படிவத்தை உருவாக்கு",
+        "no_forms_found": "படிவங்கள் எதுவும் இல்லை"
+      },
+      "text": {
+        "get_started_by_creating": "உங்கள் முதல் படிவத்தை உருவாக்கித் தொடங்குங்கள்",
+        "start_a_new_form": "புதிய படிவத்தைத் தொடங்கு"
+      }
+    },
+    "Home": {
+      "text": {
+        "loading_more": "மேலும் ஏற்றப்படுகிறது...",
+        "refreshing": "புதுப்பிக்கப்படுகிறது..."
+      }
+    },
+    "ImagePicker": {
+      "text": {
+        "loading_images": "படங்கள் ஏற்றப்படுகின்றன..."
+      }
+    },
+    "Media": {
+      "MediaGrid": {
+        "text": {
+          "loading_media_files": "ஊடகக் கோப்புகள் ஏற்றப்படுகின்றன...",
+          "upload_your_first_media": "தொடங்க உங்கள் முதல் ஊடகக் கோப்புகளைப் பதிவேற்றவும். படங்கள், காணொளிகள் மற்றும் ஒலி கோப்புகள் ஆதரிக்கப்படுகின்றன."
+        }
+      },
+      "MediaViewer": {
+        "text": {
+          "loading_media": "ஊடகம் ஏற்றப்படுகிறது..."
+        }
+      }
+    },
+    "Menu": {
+      "SheetMenu": {
+        "text": {
+          "export_as": "இவ்வாறு ஏற்றுமதி செய்..."
+        }
+      },
+      "SlideMenu": {
+        "text": {
+          "export_as": "இவ்வாறு ஏற்றுமதி செய்..."
+        }
+      },
+      "UnifiedMenubar": {
+        "text": {
+          "export_as": "இவ்வாறு ஏற்றுமதி செய்..."
+        }
+      }
+    },
+    "ShareCard": {
+      "heading": {
+        "add_a_note_optional": "குறிப்பைச் சேர் (விருப்பமானது)"
+      }
+    },
+    "Slides": {
+      "button": {
+        "add_footer": "📝 அடிக்குறிப்பைச் சேர்",
+        "add_header": "📋 தலைப்புப் பகுதியைச் சேர்",
+        "remove_column": "➖ நெடுவரிசையை நீக்கு",
+        "remove_row": "➖ வரிசையை நீக்கு",
+        "row_above": "➕ மேலே வரிசை",
+        "row_below": "➕ கீழே வரிசை",
+        "sort_column": "📊 நெடுவரிசையை வரிசைப்படுத்து"
+      },
+      "heading": {
+        "choose_from_professionally_designed": "தொழில்முறையாக வடிவமைக்கப்பட்ட தகவல் வரைபட வார்ப்புருக்களில் ஒன்றைத் தேர்ந்தெடுக்கவும். முன்னோட்டமிடக் கிளிக் செய்து ஸ்லைடில் செருகவும்.",
+        "replace_with_emoji": "ஈமோஜியால் மாற்று"
+      },
+      "label": {
+        "shape_style": "வடிவமும் பாணியும்",
+        "smart_font_sizing": "நுண்ணறிவு எழுத்துரு அளவு"
+      },
+      "text": {
+        "add_entrance_emphasis_or": "இந்த உறுப்புக்கு நுழைவு, முக்கியத்துவம் அல்லது வெளியேறும் அசைவூட்டத்தைச் சேர்க்கவும்",
+        "decision_based_process_flow": "கிளைகளுடன் கூடிய முடிவு சார்ந்த செயல்முறை ஓட்டம்",
+        "detailed_timeline_with_descriptions": "மாறி மாறி இருபுறமும் விளக்கங்களுடன் விரிவான காலவரிசை",
+        "ease_in_out": "மெதுவாகத் தொடங்கி முடி",
+        "end_of_presentation": "விளக்கக்காட்சி முடிவு",
+        "export_as_pdf": "PDF ஆக ஏற்றுமதி செய்",
+        "export_as_powerpoint": "PowerPoint ஆக ஏற்றுமதி செய்",
+        "export_as_pptx": "PPTX ஆக ஏற்றுமதி செய்",
+        "export_for_web": "இணையத்திற்காக ஏற்றுமதி செய்",
+        "help_documentation": "உதவியும் ஆவணங்களும்",
+        "no_emojis_found": "ஈமோஜிகள் எதுவும் இல்லை",
+        "no_image_loaded": "படம் எதுவும் ஏற்றப்படவில்லை",
+        "select_an_element_in": "அசைவூட்டங்களை அமைக்க ஸ்லைடில் ஓர் உறுப்பைத் தேர்ந்தெடுக்கவும்",
+        "show_a_linear_process": "எண்ணிடப்பட்ட படிகளுடன் நேரியல் செயல்முறையைக் காட்டு",
+        "show_events_or_milestones": "நிகழ்வுகள் அல்லது மைல்கற்களை நேர வரிசையில் காட்டு",
+        "slide_in_down": "மேலிருந்து கீழே நுழை",
+        "slide_in_left": "வலமிருந்து இடமாக நுழை",
+        "slide_in_right": "இடமிருந்து வலமாக நுழை",
+        "slide_in_up": "கீழிருந்து மேலே நுழை",
+        "slide_out_down": "கீழே வெளியேறு",
+        "slide_out_left": "இடதுபுறம் வெளியேறு",
+        "slide_out_right": "வலதுபுறம் வெளியேறு",
+        "slide_out_up": "மேலே வெளியேறு",
+        "tip_after_inserting_you": "உதவிக்குறிப்பு: செருகிய பிறகு மார்க்டவுன் திருத்தியில் உரையை நேரடியாகத் திருத்தலாம்"
+      }
+    }
+  },
+  "Editor": {
+    "ChartConfigurator": {
+      "button": {
+        "add_first_dataset": "முதல் தரவுத்தொகுப்பைச் சேர்"
+      },
+      "text": {
+        "no_datasets_yet": "இன்னும் தரவுத்தொகுப்புகள் இல்லை",
+        "polar_area_chart": "துருவப் பகுதி வரைபடம்"
+      }
+    },
+    "ChartNode": {
+      "text": {
+        "no_data_to_display": "காட்டத் தரவு இல்லை"
+      }
+    }
+  },
+  "FileUploader": {
+    "text": {
+      "allowed_file_types": "அனுமதிக்கப்பட்ட கோப்பு வகைகள்:",
+      "file_already_selected": "கோப்பு ஏற்கனவே தேர்ந்தெடுக்கப்பட்டுள்ளது",
+      "file_type_not_allowed": "இந்தக் கோப்பு வகை அனுமதிக்கப்படவில்லை",
+      "mime_type_not_allowed": "இந்த MIME வகை அனுமதிக்கப்படவில்லை",
+      "status_failed": "தோல்வியடைந்தது"
+    }
+  },
+  "ImagePicker": {
+    "label": {
+      "select_from_library": "நூலகத்திலிருந்து தேர்ந்தெடு"
+    },
+    "text": {
+      "click_to_upload_or": "பதிவேற்றக் கிளிக் செய்யவும் அல்லது இழுத்து விடவும்",
+      "no_images_found": "படங்கள் எதுவும் இல்லை"
+    }
+  },
+  "LanguageSwitcher": {
+    "text": {
+      "chinese": "சீனம்",
+      "english": "ஆங்கிலம்",
+      "select_language": "மொழியைத் தேர்ந்தெடு"
+    }
+  },
+  "Layout": {
+    "SearchBar": {
+      "text": {
+        "filter_by_type": "வகையின்படி வடிகட்டு"
+      }
+    }
+  },
+  "Media": {
+    "MediaGrid": {
+      "heading": {
+        "no_media_files": "ஊடகக் கோப்புகள் இல்லை"
+      }
+    },
+    "MediaPreview": {
+      "text": {
+        "failed_to_load": "ஏற்ற முடியவில்லை"
+      }
+    },
+    "MediaViewer": {
+      "heading": {
+        "failed_to_load_media": "ஊடகத்தை ஏற்ற முடியவில்லை"
+      },
+      "text": {
+        "preview_not_available_for": "இந்தக் கோப்பு வகைக்கு முன்னோட்டம் கிடைக்கவில்லை",
+        "there_was_an_error": "இந்தக் கோப்பை ஏற்றும்போது பிழை ஏற்பட்டது",
+        "your_browser_does_not": "உங்கள் உலாவி video குறிச்சொல்லை ஆதரிக்கவில்லை.",
+        "your_browser_does_not_2": "உங்கள் உலாவி audio குறிச்சொல்லை ஆதரிக்கவில்லை."
+      }
+    }
+  },
+  "Menu": {
+    "UnifiedMenubar": {
+      "text": {
+        "integrate_this_sheet": "இந்தத் தாளை ஒருங்கிணை"
+      }
+    }
+  },
+  "ShareCard": {
+    "button": {
+      "add_people_by_email": "மின்னஞ்சல் மூலம் நபர்களைச் சேர்"
+    },
+    "heading": {
+      "people_with_access": "அணுகல் உள்ளவர்கள்",
+      "share_with_others": "பிறருடன் பகிர்"
+    },
+    "text": {
+      "allow_editors_to_change": "அனுமதிகளை மாற்றவும் பகிரவும் திருத்துநர்களை அனுமதி",
+      "anyone_in_your_org": "உங்கள் நிறுவனத்தில் உள்ள எவரும் பார்க்கலாம்",
+      "anyone_in_your_org_2": "உங்கள் நிறுவனத்தில் உள்ள எவரும் திருத்தலாம்",
+      "anyone_on_the_internet": "இணையத்தில் எவரும் பார்க்கலாம்",
+      "anyone_on_the_internet_2": "இணையத்தில் எவரும் திருத்தலாம்",
+      "anyone_with_link_can": "இணைப்பு உள்ள எவரும் பார்க்கலாம்",
+      "anyone_with_link_can_2": "இணைப்பு உள்ள எவரும் திருத்தலாம்",
+      "anyone_with_the_link": "இணைப்பு உள்ள எவரும் பார்க்கலாம்",
+      "anyone_with_the_link_2": "இணைப்பு உள்ள எவரும் திருத்தலாம்",
+      "commenters_and_viewers": "கருத்திடுபவர்களும் பார்வையாளர்களும்",
+      "only_people_with_access": "அணுகல் உள்ளவர்கள் மட்டும்",
+      "public_and_editable": "பொது மற்றும் திருத்தக்கூடியது",
+      "public_on_the_web": "இணையத்தில் பொது"
+    }
+  },
+  "components": {
+    "FileUploader": {
+      "components": {
+        "fileuploader": {
+          "text": {
+            "status_uploading": "பதிவேற்றப்படுகிறது..."
+          }
+        }
+      },
+      "text": {
+        "description_all": "கோப்புகள் அல்லது கோப்புறைகளை இங்கே இழுத்து விடவும் அல்லது தேர்ந்தெடுக்கக் கிளிக் செய்யவும்",
+        "description_documents": "ஆவணக் கோப்புகள் (PDF, Word, உரை போன்றவை)",
+        "description_media": "ஊடகக் கோப்புகள் (படங்கள், காணொளி, ஒலி)",
+        "description_spreadsheets": "விரிதாள் கோப்புகள் (Excel, CSV போன்றவை)",
+        "files_rejected": "நிராகரிக்கப்பட்ட கோப்புகள்:",
+        "instructions_all": "கோப்புகள் அல்லது கோப்புறைகளை இங்கே இழுத்து விடவும் அல்லது தேர்ந்தெடுக்கக் கிளிக் செய்யவும்",
+        "instructions_media": "ஊடகக் கோப்புகளை இங்கே இழுத்து விடவும் அல்லது தேர்ந்தெடுக்கக் கிளிக் செய்யவும்"
+      }
+    },
+    "LanguageSwitcher": {
+      "aria_label": {
+        "change_language": "மொழியை மாற்று"
+      },
+      "text": {
+        "francais": "பிரெஞ்சு"
+      }
+    },
+    "forms": {
+      "commons": {
+        "button": {
+          "open_new_tab": "புதிய தாவலில் திற"
+        },
+        "error": {
+          "failed_to_copy": "இணைப்பை நகலெடுக்க முடியவில்லை."
+        }
+      },
+      "components": {
+        "forms": {
+          "components": {
+            "forms": {
+              "docstoolbar": {
+                "heading": {
+                  "import_file": "கோப்பை இறக்குமதி செய்"
+                },
+                "text": {
+                  "import_file_description": "ஆவணத்தில் உள்ளடக்கத்தைச் சேர்க்க PDF/DOCX/HTML கோப்பை இறக்குமதி செய்யவும்.",
+                  "select_file_to_import": "இறக்குமதி செய்ய ஒரு கோப்பைத் தேர்ந்தெடுக்கவும்."
+                }
+              }
+            }
+          }
+        }
+      },
+      "views": {
+        "forms": {
+          "text": {
+            "link_copied": "இணைப்பு நகலெடுக்கப்பட்டது!",
+            "link_copied_description": "இணைப்பு கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது.",
+            "manual_copy_required": "இணைப்பைக் கைமுறையாக நகலெடுக்கவும்."
+          }
+        }
+      }
+    }
+  }
+}

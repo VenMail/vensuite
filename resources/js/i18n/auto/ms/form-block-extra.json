@@ -1,0 +1,11 @@
+{
+  "FormBlockExtra": {
+    "drag": "Seret untuk menyusun semula",
+    "add_below": "Tambah di bawah",
+    "question_placeholder": "Taip soalan anda di sini…",
+    "short_answer": "Teks jawapan ringkas",
+    "long_answer": "Teks jawapan panjang…",
+    "your_answer": "Jawapan anda",
+    "option": "Pilihan {number}"
+  }
+}

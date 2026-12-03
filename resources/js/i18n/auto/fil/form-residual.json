@@ -1,0 +1,18 @@
+{
+  "FormResidual": {
+    "use_logo": "Gamitin ang logo",
+    "use_image": "Gamitin ang larawan",
+    "private_visibility": "Mga tao lamang sa iyong organisasyon at mga inimbitahang collaborator ang makaka-access sa form na ito.",
+    "responses_load_failed": "Hindi ma-load ang mga tugon. Subukan muli.",
+    "exporting_responses": "Ini-export ang mga tugon…",
+    "csv_exported": "Matagumpay na na-export ang CSV",
+    "csv_failed": "Hindi ma-export ang CSV",
+    "preparing_sheet": "Inihahanda ang spreadsheet…",
+    "sheet_updated": "Matagumpay na na-update ang spreadsheet",
+    "sheet_failed": "Hindi ma-export sa spreadsheet",
+    "response_detail_failed": "Hindi ma-load ang mga detalye ng tugon.",
+    "sheet_title": "Mga tugon: {title}",
+    "full_header": "Kumpleto",
+    "full_header_description": "Header na may logo, pamagat, at paglalarawan"
+  }
+}

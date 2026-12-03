@@ -1,0 +1,32 @@
+{
+  "DocsMeetingTemplate": {
+    "meeting": "ملاحظات الاجتماع",
+    "meeting_title": "[عنوان الاجتماع]",
+    "meeting_goal": "[اختياري: هدف الاجتماع]",
+    "date_time": "التاريخ / الوقت",
+    "facilitator": "الميسر",
+    "name": "[الاسم]",
+    "attendees": "الحاضرون",
+    "attendee_names": "[الاسم 1]، [الاسم 2]، [الاسم 3]",
+    "location": "المكان",
+    "location_example": "[Zoom / غرفة / رابط]",
+    "agenda": "1. جدول الأعمال",
+    "topic_1": "[الموضوع 1]",
+    "topic_2": "[الموضوع 2]",
+    "discussion": "2. ملاحظات النقاش",
+    "topic": "[الموضوع]:",
+    "points": "[النقاط الرئيسية والسياق والخلاصات]",
+    "decisions": "3. القرارات",
+    "decision": "القرار",
+    "owner": "المسؤول",
+    "rationale": "المبرر",
+    "decision_value": "[القرار]",
+    "decision_reason": "[سبب اتخاذ القرار]",
+    "actions": "4. المهام",
+    "action": "[المهمة]",
+    "action_details": "المسؤول: [الاسم] • الموعد: [YYYY-MM-DD] • الأولوية: [عالية/متوسطة/منخفضة]",
+    "next_meeting": "5. الاجتماع القادم",
+    "next_details": "[التاريخ/الوقت] • [نظرة على جدول الأعمال]",
+    "footer": "ملاحظات [الاسم] • [YYYY-MM-DD] • التواصل: [email@example.com]"
+  }
+}

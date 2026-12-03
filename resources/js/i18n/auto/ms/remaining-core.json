@@ -1,0 +1,290 @@
+{
+  "Buttons": {
+    "AddFieldButton": {
+      "text": {
+        "no_field_types_found": "Tiada jenis medan ditemui."
+      }
+    }
+  },
+  "Components": {
+    "Editor": {
+      "ChartConfigurator": {
+        "text": {
+          "no_labels_yet_add": "Belum ada label. Tambah label untuk paksi X carta anda."
+        }
+      }
+    },
+    "Forms": {
+      "DocsTitleBar": {
+        "text": {
+          "loading_versions": "Memuatkan versi..."
+        }
+      },
+      "DocsToolbar": {
+        "text": {
+          "resume_cv": "Resume/CV"
+        }
+      },
+      "Editors": {
+        "FileEditor": {
+          "label": {
+            "max_file_size_mb": "Saiz fail maksimum (MB):"
+          }
+        }
+      },
+      "FormConfigWizardSimple": {
+        "text": {
+          "use_device_s_default": "Gunakan fon lalai peranti"
+        }
+      },
+      "FormWizard": {
+        "text": {
+          "you_can_edit_any": "Anda boleh mengedit mana-mana medan dalam pembina borang selepas penciptaan. Klik “Cipta borang” untuk meneruskan."
+        }
+      },
+      "IntegrationDialog": {
+        "button": {
+          "copy_embed_code": "Salin kod benam",
+          "copy_public_url": "Salin URL awam"
+        },
+        "text": {
+          "enable_api_to_use": "Aktifkan API untuk menggunakan contoh integrasi",
+          "response_submitted_successfully": "Respons berjaya dihantar",
+          "submit_a_new_response": "Hantar respons baharu ke borang"
+        }
+      },
+      "text": {
+        "pick_a_template_or": "Pilih templat atau mulakan dengan borang kosong"
+      }
+    },
+    "Home": {
+      "text": {
+        "loading_more": "Memuatkan lagi...",
+        "refreshing": "Memuat semula..."
+      }
+    },
+    "ImagePicker": {
+      "text": {
+        "loading_images": "Memuatkan imej..."
+      }
+    },
+    "Media": {
+      "MediaGrid": {
+        "text": {
+          "loading_media_files": "Memuatkan fail media...",
+          "upload_your_first_media": "Muat naik fail media pertama anda untuk bermula. Format yang disokong termasuk imej, video dan fail audio."
+        }
+      },
+      "MediaViewer": {
+        "text": {
+          "loading_media": "Memuatkan media..."
+        }
+      }
+    },
+    "Menu": {
+      "SheetMenu": {
+        "text": {
+          "export_as": "Eksport sebagai..."
+        }
+      },
+      "SlideMenu": {
+        "text": {
+          "export_as": "Eksport sebagai..."
+        }
+      },
+      "UnifiedMenubar": {
+        "text": {
+          "export_as": "Eksport sebagai..."
+        }
+      }
+    },
+    "ShareCard": {
+      "heading": {
+        "add_a_note_optional": "Tambah nota (pilihan)"
+      }
+    },
+    "Slides": {
+      "button": {
+        "add_footer": "📝 Tambah pengaki",
+        "add_header": "📋 Tambah pengepala",
+        "remove_column": "➖ Buang lajur",
+        "remove_row": "➖ Buang baris",
+        "row_above": "➕ Baris di atas",
+        "row_below": "➕ Baris di bawah",
+        "sort_column": "📊 Isih lajur"
+      },
+      "heading": {
+        "choose_from_professionally_designed": "Pilih daripada templat infografik yang direka secara profesional. Klik untuk pratonton, kemudian sisipkan ke dalam slaid anda.",
+        "replace_with_emoji": "Gantikan dengan emoji"
+      },
+      "label": {
+        "shape_style": "Bentuk dan gaya",
+        "smart_font_sizing": "Saiz fon pintar"
+      },
+      "text": {
+        "add_entrance_emphasis_or": "Tambah animasi masuk, penekanan atau keluar kepada elemen ini",
+        "decision_based_process_flow": "Aliran proses berasaskan keputusan dengan cabang",
+        "detailed_timeline_with_descriptions": "Garis masa terperinci dengan penerangan berselang sisi",
+        "ease_in_out": "Pelonggaran masuk dan keluar",
+        "end_of_presentation": "Penghujung pembentangan",
+        "export_as_pdf": "Eksport sebagai PDF",
+        "export_as_powerpoint": "Eksport sebagai PowerPoint",
+        "export_as_pptx": "Eksport sebagai PPTX",
+        "export_for_web": "Eksport untuk web",
+        "help_documentation": "Bantuan dan dokumentasi",
+        "no_emojis_found": "Tiada emoji ditemui",
+        "no_image_loaded": "Tiada imej dimuatkan",
+        "select_an_element_in": "Pilih elemen dalam slaid untuk mengkonfigurasikan animasi",
+        "show_a_linear_process": "Tunjukkan proses linear dengan langkah bernombor",
+        "show_events_or_milestones": "Tunjukkan acara atau pencapaian mengikut kronologi",
+        "slide_in_down": "Luncur masuk ke bawah",
+        "slide_in_left": "Luncur masuk ke kiri",
+        "slide_in_right": "Luncur masuk ke kanan",
+        "slide_in_up": "Luncur masuk ke atas",
+        "slide_out_down": "Luncur keluar ke bawah",
+        "slide_out_left": "Luncur keluar ke kiri",
+        "slide_out_right": "Luncur keluar ke kanan",
+        "slide_out_up": "Luncur keluar ke atas",
+        "tip_after_inserting_you": "Petua: Selepas menyisipkan, anda boleh mengedit teks terus dalam editor markdown"
+      }
+    }
+  },
+  "Editor": {
+    "ChartConfigurator": {
+      "button": {
+        "add_first_dataset": "Tambah set data pertama"
+      },
+      "text": {
+        "no_datasets_yet": "Belum ada set data",
+        "polar_area_chart": "Carta kawasan kutub"
+      }
+    },
+    "ChartNode": {
+      "text": {
+        "no_data_to_display": "Tiada data untuk dipaparkan"
+      }
+    }
+  },
+  "Forms": {
+    "DocsToolbar": {
+      "heading": {
+        "create_new_document": "Cipta dokumen baharu"
+      },
+      "label": {
+        "include_header_row": "Sertakan baris pengepala",
+        "page_number_position": "Kedudukan nombor halaman",
+        "show_page_border": "Tunjukkan sempadan halaman",
+        "show_page_numbers": "Tunjukkan nombor halaman",
+        "show_page_numbers_when": "Tunjukkan nombor halaman semasa mencetak",
+        "show_page_shadow": "Tunjukkan bayang halaman"
+      },
+      "text": {
+        "choose_a_template_to": "Pilih templat untuk bermula dengan cepat",
+        "failed_to_convert_file": "Gagal menukar fail.",
+        "failed_to_import_file": "Gagal mengimport fail.",
+        "failed_to_insert_content": "Gagal menyisipkan kandungan ke dalam dokumen.",
+        "file_imported_successfully": "Fail berjaya diimport.",
+        "pdf_docx_html_supported": "PDF, DOCX dan HTML disokong.",
+        "professional_correspondence": "Surat-menyurat profesional",
+        "unsupported_file_type": "Jenis fail tidak disokong. Sila muat naik fail PDF, DOCX atau HTML."
+      }
+    },
+    "FormWizard": {
+      "text": {
+        "ai_generated_form_ready": "Borang yang dijana AI sedia!"
+      }
+    },
+    "Player": {
+      "ClassicPlayer": {
+        "text": {
+          "complete_required_fields": "Lengkapkan medan wajib",
+          "please_complete_required_fields": "Sila lengkapkan medan wajib",
+          "ready_to_submit": "Sedia untuk dihantar",
+          "required_fields_are_marked": "Medan wajib ditandakan dengan *",
+          "review_your_responses_before": "Semak respons anda sebelum menghantar."
+        }
+      }
+    }
+  },
+  "Menu": {
+    "UnifiedMenubar": {
+      "text": {
+        "integrate_this_sheet": "Integrasikan hamparan ini"
+      }
+    }
+  },
+  "components": {
+    "FileUploader": {
+      "components": {
+        "fileuploader": {
+          "text": {
+            "status_uploading": "Memuat naik..."
+          }
+        }
+      },
+      "text": {
+        "description_all": "Seret dan lepaskan fail atau folder di sini, atau klik untuk menyemak imbas",
+        "description_documents": "Fail dokumen (PDF, Word, teks dan sebagainya)",
+        "description_media": "Fail media (imej, video, audio)",
+        "description_spreadsheets": "Fail hamparan (Excel, CSV dan sebagainya)",
+        "files_rejected": "fail ditolak:",
+        "instructions_all": "Seret dan lepaskan fail atau folder di sini, atau klik untuk menyemak imbas",
+        "instructions_media": "Seret dan lepaskan fail media di sini, atau klik untuk menyemak imbas"
+      }
+    },
+    "LanguageSwitcher": {
+      "aria_label": {
+        "change_language": "Tukar bahasa"
+      },
+      "text": {
+        "francais": "Bahasa Perancis"
+      }
+    },
+    "forms": {
+      "components": {
+        "forms": {
+          "components": {
+            "forms": {
+              "docstoolbar": {
+                "heading": {
+                  "import_file": "Import fail"
+                },
+                "text": {
+                  "import_file_description": "Import fail PDF/DOCX/HTML untuk menambah kandungan ke dokumen anda.",
+                  "select_file_to_import": "Pilih fail untuk diimport."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Services": {
+    "SlidevService": {
+      "text": {
+        "brick_wall_background_theme": "Tema latar dinding bata",
+        "compact_presentation_theme": "Tema pembentangan padat",
+        "dark_carbon_fiber_theme": "Tema gentian karbon gelap",
+        "default_slidev_theme": "Tema Slidev lalai",
+        "gradient_background_theme": "Tema latar kecerunan",
+        "linux_penguin_theme": "Tema penguin Linux",
+        "purple_gradient_theme": "Tema kecerunan ungu",
+        "scientific_presentation_theme": "Tema pembentangan saintifik",
+        "serif_typography_theme": "Tema tipografi serif",
+        "tech_circuit_board_theme": "Tema papan litar teknologi",
+        "vibrant_colors_theme": "Tema warna terang"
+      },
+      "toast": {
+        "opening_print_dialog_for": "Membuka dialog cetak untuk eksport PDF..."
+      }
+    }
+  },
+  "Utils": {
+    "Helpers": {
+      "text": {
+        "target_position_is_invalid": "Kedudukan sasaran tidak sah, anda tidak boleh memindahkan {type} {originIndex} ke {targetIndex}, sasaran tidak boleh dipisahkan. Anda boleh menggunakan pilihan tryToFit."
+      }
+    }
+  }
+}

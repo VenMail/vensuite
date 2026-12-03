@@ -1,0 +1,22 @@
+{
+  "DocsNotices": {
+    "add_content": "Add some content before saving.",
+    "saved": "Document saved",
+    "saved_local": "Changes saved locally and queued to sync.",
+    "save_failed": "Failed to save document",
+    "prepare_pdf": "Preparing print-ready PDF…",
+    "print_opened": "Print dialog opened. Choose “Save as PDF” to download.",
+    "no_export": "No content to export",
+    "pdf_failed": "Failed to export PDF",
+    "docx_exporting": "Exporting DOCX…",
+    "docx_failed": "Failed to export DOCX",
+    "export_failed": "Export failed",
+    "created": "Document created",
+    "create_failed": "Failed to create document",
+    "load_failed": "Failed to load document",
+    "invited": "Member invited",
+    "version_failed": "Failed to load version content",
+    "exported": "Exported {format}",
+    "version_loaded": "Loaded version {version}"
+  }
+}

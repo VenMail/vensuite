@@ -1,0 +1,48 @@
+{
+  "Views": {
+    "FormBuilder": {
+      "button": {
+        "add_first_question": "Tambah soalan pertama",
+        "back_to_share_link": "Kembali ke pautan perkongsian",
+        "copy_editor_link": "Salin pautan editor",
+        "generate_with_ai": "Jana dengan AI",
+        "set_up_webhooks": "Sediakan webhook",
+        "skip_for_now": "Langkau buat masa ini"
+      },
+      "heading": {
+        "choose_a_footer_image": "Pilih imej pengaki",
+        "choose_a_logo": "Pilih logo",
+        "choose_who_in_your": "Pilih siapa dalam ruang kerja anda yang boleh membuka atau mengedit borang ini.",
+        "configure_webhook_endpoints": "Konfigurasikan titik akhir webhook",
+        "embed_your_form_or": "Benamkan borang anda atau hantar entri melalui API sisipan awam.",
+        "generate_with_ai": "Jana dengan AI",
+        "how_it_works": "Cara ia berfungsi",
+        "send_the_live_form": "Hantar pautan borang langsung dan kawal siapa yang boleh memberi respons.",
+        "start_building_your_form": "Mulakan pembinaan borang anda",
+        "when_do_webhooks_fire": "Bilakah webhook dicetuskan?"
+      },
+      "label": {
+        "amount_to_charge": "Jumlah yang akan dikenakan",
+        "stripe_account_id": "ID akaun Stripe",
+        "stripe_publishable_key": "Kunci boleh terbit Stripe"
+      },
+      "text": {
+        "add_a_question": "Tambah soalan",
+        "add_questions_customize_fields": "Tambah soalan, sesuaikan medan dan cipta borang yang sesuai dengan keperluan anda.",
+        "any_custom_events_you": "Sebarang acara tersuai yang anda tentukan",
+        "anyone_with_the_link": "Sesiapa yang mempunyai pautan boleh memberi respons.",
+        "collaborators_workspace_access": "Rakan usaha dan akses ruang kerja",
+        "failed_to_publish_form_2": "Borang gagal diterbitkan",
+        "manage_who_in_your": "Urus siapa dalam ruang kerja anda yang boleh membuka dan mengedit borang ini.",
+        "payment_succeeded_or_failed": "Pembayaran berjaya atau gagal",
+        "payments_can_be_configured": "Pembayaran boleh dikonfigurasikan antara $1 hingga $100.",
+        "provide_a_secure_https": "Berikan titik akhir HTTPS selamat dan kami akan menghantar payload bertandatangan melalui POST setiap kali acara dipilih berlaku. Anda boleh menjeda penghantaran pada bila-bila masa.",
+        "publishing_form_to_generate": "Menerbitkan borang untuk menjana pautan perkongsian…",
+        "send_form_responses_and": "Hantar respons borang dan acara pembayaran ke sistem anda secara masa nyata.",
+        "use_my_own_stripe": "Gunakan akaun Stripe saya sendiri",
+        "use_platform_account": "Gunakan akaun platform",
+        "why_webhooks": "Mengapa webhook?"
+      }
+    }
+  }
+}

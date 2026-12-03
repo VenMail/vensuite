@@ -1,0 +1,27 @@
+{
+  "WorkspaceAccount": {
+    "account": "账户",
+    "external": "外部",
+    "shared_named": "共享收件箱 - {name}",
+    "shared_inbox": "共享收件箱",
+    "venmail_account": "Venmail 账户",
+    "mail": "邮件",
+    "calendar": "日历",
+    "contacts": "联系人",
+    "light_mode": "切换到浅色模式",
+    "dark_mode": "切换到深色模式",
+    "open_menu": "打开账户菜单",
+    "primary_accounts": "主要账户",
+    "shared_inboxes": "共享收件箱",
+    "external_accounts": "外部账户",
+    "add_account": "添加账户",
+    "connect_account": "连接另一个 Venmail 账户",
+    "cut": "剪切",
+    "format": "格式",
+    "feedback": "反馈",
+    "about": "关于",
+    "new_file_name": "输入新文件名",
+    "close_navigation": "关闭导航",
+    "primary_navigation": "主导航"
+  }
+}

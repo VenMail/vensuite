@@ -1,0 +1,11 @@
+{
+  "DocsEditorExtra": {
+    "message_optional": "消息（可选）",
+    "request_placeholder": "我希望查看此文档。",
+    "is_editing": "{name} 正在编辑",
+    "contents": "目录",
+    "comments_chat": "评论与聊天",
+    "bytes": "{count} 字节",
+    "difference": "差异：{count} 字节"
+  }
+}

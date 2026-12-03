@@ -11,9 +11,9 @@
             <Card>
               <CardHeader>
                 <CardTitle>
-                  <Input v-model="field.question" placeholder="Enter question" />
+                  <Input v-model="field.question" :placeholder="$t('FormEditorLegacy.enter_question')" />
                 </CardTitle>
-                <CardDescription>Type: {{ typeToLabelMap[field.type] }}</CardDescription>
+                <CardDescription>{{ $t('Commons.heading.type') }}: {{ getTypeLabel(field.type) }}</CardDescription>
               </CardHeader>
               <CardContent>
                 <component :is="getPropertyEditor(field.type)" v-if="getPropertyEditor(field.type)" :modelValue="field"
@@ -31,21 +31,21 @@
                     <div v-if="field.logic.conditions[0] && 'operator' in field.logic.conditions[0]" class="mb-2">
                       <Select v-model="field.logic.conditions[0].operator" class="mb-2">
                         <SelectTrigger>
-                          <SelectValue placeholder="Select operator" />
+                          <SelectValue :placeholder="$t('FormEditorLegacy.select_operator')" />
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem v-for="op in logicOperators" :key="op" :value="op">
-                            {{ op }}
+                            {{ getOperatorLabel(op) }}
                           </SelectItem>
                         </SelectContent>
                       </Select>
-                      <Input v-model="(field.logic.conditions[0].value as any)" placeholder="Enter value" class="mb-2" />
+                      <Input v-model="(field.logic.conditions[0].value as any)" :placeholder="$t('SheetDialogs.enter_value')" class="mb-2" />
                     </div>
                     
                     <div>
                       <Select v-model="field.logic.actions[0].target_id">
                         <SelectTrigger>
-                          <SelectValue placeholder="Select jump to field" />
+                          <SelectValue :placeholder="$t('FormEditorLegacy.select_destination')" />
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem v-for="option in getFieldOptions(index + 1)" :key="option.value" :value="option.value">
@@ -62,7 +62,7 @@
 
                   <Checkbox v-model="field.required" :id="'required-' + field.id" />
                   <Label :for="'required-' + field.id">
-                    Required
+                    {{$t('FormPlayer.required')}}
                   </Label>
                 </div>
                 <Button variant="destructive" @click="deleteField(index)">{{$t('Commons.button.delete')}}</Button>
@@ -81,6 +81,7 @@
 
 <script setup lang="ts">
 import { ref, watch, computed, onMounted, onUnmounted } from "vue";
+import { t } from "@/i18n";
 
 import { useRoute } from "vue-router";
 import { useFormStore } from "@/store/forms";
@@ -195,7 +196,7 @@ onMounted(() => {
       .catch((err) => {
         console.error("Error fetching form:", err);
         form.value = {
-          title: "New Form",
+          title: t('Commons.button.new_form'),
           form: createEmptyFormData(),
         } as AppForm;
         formData.value = createEmptyFormData();
@@ -246,8 +247,8 @@ const createNewField = (type: FormQuestionType): FormQuestion => {
       break;
     case "yesno":
       base.options = [
-        { value: "yes", label: "Yes" },
-        { value: "no", label: "No" },
+        { value: "yes", label: t('FormPlayer.yes') },
+        { value: "no", label: t('FormPlayer.no') },
       ] as Option[];
       break;
     case "slider":
@@ -334,6 +335,20 @@ const getPropertyEditor = (type: FormQuestionType) => {
   return propertyEditorComponents.value[category] || null;
 };
 
+// Known question types share the same labels as the current question picker.
+const translatedTypes = new Set(['radio', 'select', 'slider', 'checkbox', 'short', 'long', 'email', 'date', 'time', 'phone', 'number', 'calculated', 'file', 'rating', 'yesno']);
+const getTypeLabel = (type: FormQuestionType) => translatedTypes.has(type)
+  ? t(`FormQuestionPicker.${type}`)
+  : typeToLabelMap[type];
+const operatorKeys: Record<string, string> = {
+  equals: 'is', not_equals: 'is_not', contains: 'contains', not_contains: 'not_contains',
+  greater_than: 'greater_than', less_than: 'less_than', greater_or_equal: 'at_least',
+  less_or_equal: 'at_most', matches_regex: 'regex',
+};
+const getOperatorLabel = (operator: string) => operator === 'matches_regex'
+  ? t('Commons.text.regex')
+  : t(`FormLogic.${operatorKeys[operator]}`);
+
 // Logic editor related functions and data
 const logicOperators = [
   'equals',
@@ -381,7 +396,7 @@ const getFieldOptions = (currentFieldIndex: number) => {
     .filter((_, index) => index < currentFieldIndex)
     .map(field => ({
       value: field.id,
-      label: field.question || `Field ${field.id}`,
+      label: field.question || t('FormResponseExtra.question_id', { id: field.id }),
     }));
 };
 </script>

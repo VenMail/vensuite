@@ -1,0 +1,18 @@
+{
+  "FormResidual": {
+    "use_logo": "Gunakan logo",
+    "use_image": "Gunakan gambar",
+    "private_visibility": "Hanya anggota organisasi dan kolaborator yang diundang yang dapat mengakses formulir ini.",
+    "responses_load_failed": "Respons tidak dapat dimuat. Coba lagi.",
+    "exporting_responses": "Mengekspor respons…",
+    "csv_exported": "CSV berhasil diekspor",
+    "csv_failed": "CSV tidak dapat diekspor",
+    "preparing_sheet": "Menyiapkan spreadsheet…",
+    "sheet_updated": "Spreadsheet berhasil diperbarui",
+    "sheet_failed": "Tidak dapat mengekspor ke spreadsheet",
+    "response_detail_failed": "Detail respons tidak dapat dimuat.",
+    "sheet_title": "Respons: {title}",
+    "full_header": "Lengkap",
+    "full_header_description": "Header dengan logo, judul, dan deskripsi"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "OAuthRecovery": {
+    "authentication_failed": "L’authentification a échoué. Veuillez réessayer.",
+    "connection_failed": "Impossible de contacter le service d’authentification. Veuillez réessayer.",
+    "missing_credentials": "Aucun code d’authentification ni session n’a été trouvé. Veuillez vous reconnecter."
+  }
+}

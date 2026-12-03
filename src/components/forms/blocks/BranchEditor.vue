@@ -32,10 +32,10 @@ const addRule = () => saveRules([...rules.value, {
       :rule="rule"
       :questions="[block, ...previous]"
       :following="following"
-      :label="index === 0 ? 'If' : 'Otherwise, if'"
+      :label="$t(index === 0 ? 'FormLogic.if' : 'FormLogic.otherwise_if')"
       @update="updateRule(index, $event)"
       @remove="removeRule(index)"
     />
-    <button type="button" class="logic-action" aria-label="Add branch" @click="addRule"><Plus :size="15" aria-hidden="true" /> Branch</button>
+    <button type="button" class="logic-action" :aria-label="$t('FormLogic.add_branch')" @click="addRule"><Plus :size="15" aria-hidden="true" /> {{ $t('FormLogic.branch') }}</button>
   </div>
 </template>

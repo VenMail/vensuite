@@ -1,6 +1,6 @@
 <template>
-  <div class="flex h-full w-full flex-col gap-6 overflow-hidden bg-background text-foreground">
-    <div class="relative overflow-hidden border-b border-border/80 bg-gradient-to-br from-background via-background to-background dark:from-background dark:via-background">
+  <div class="flex h-full w-full flex-col gap-6 overflow-y-auto bg-background text-foreground">
+    <div class="relative shrink-0 overflow-hidden border-b border-border/80 bg-gradient-to-br from-background via-background to-background dark:from-background dark:via-background">
       <div class="pointer-events-none absolute inset-y-0 right-0 hidden w-2/5 -z-10 rounded-l-full bg-primary/10 blur-3xl dark:bg-primary/15 lg:block" aria-hidden="true" />
       <div class="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-10">
         <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -30,7 +30,7 @@
               </div>
               <div class="flex items-center gap-2">
                 <span class="inline-flex h-2 w-2 rounded-full bg-amber-500"></span>
-                Incomplete: <span class="font-semibold text-foreground">{{ responseMeta.incomplete_responses }}</span>
+                {{ $t('Commons.text.incomplete') }}: <span class="font-semibold text-foreground">{{ responseMeta.incomplete_responses }}</span>
               </div>
               <Separator orientation="vertical" class="hidden h-5 lg:block" />
               <div class="flex items-center gap-2">
@@ -53,7 +53,7 @@
               {{$t('Views.FormResponses.button.export_to_sheet')}}
             </Button>
             <div class="flex items-center gap-3 rounded-full border border-border/60 bg-muted/40 px-3 py-2">
-              <Label for="auto-sync-switch" class="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Auto-sync</Label>
+              <Label for="auto-sync-switch" class="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{{ $t('FormResponseExtra.auto_sync') }}</Label>
               <Switch id="auto-sync-switch" :checked="sheetSettings.autoSync" @update:checked="toggleAutoSync" />
               <div class="hidden h-4 w-px bg-border/60 sm:block" />
               <Button size="sm" variant="ghost" class="px-2 text-sm" :disabled="!sheetSettings.sheetId" @click="openSheet">
@@ -80,7 +80,7 @@
             <Card class="border-none bg-gradient-to-br from-primary/10 via-primary/5 to-background shadow-sm ring-1 ring-primary/20 dark:via-primary/10 dark:to-background">
               <CardContent class="flex items-center justify-between gap-4 p-5">
                 <div>
-                  <span class="text-xs font-medium uppercase tracking-wide text-muted-foreground">{{$t('Commons.text.total_expenses')}}</span>
+                  <span class="text-xs font-medium uppercase tracking-wide text-muted-foreground">{{$t('FormResponseExtra.total_responses')}}</span>
                   <p class="mt-2 text-3xl font-semibold text-foreground">
                     {{ responseMeta.total_responses.toLocaleString() }}
                   </p>
@@ -133,7 +133,32 @@
       </div>
     </div>
 
-    <div class="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-6 pb-10">
+    <div class="mx-auto flex w-full max-w-6xl shrink-0 flex-col gap-6 px-4 pb-10 sm:px-6">
+      <section class="space-y-4" aria-labelledby="response-analysis-title">
+        <div class="space-y-1">
+          <h2 id="response-analysis-title" class="text-xl font-semibold">{{ $t('FormAnalytics.title') }}</h2>
+          <p class="text-sm text-muted-foreground">{{ $t('FormAnalytics.description') }}</p>
+        </div>
+        <div v-if="analyticsLoading" class="rounded-xl border border-border p-6 text-sm text-muted-foreground" role="status">{{ $t('FormAnalytics.loading') }}</div>
+        <div v-else-if="analyticsError" class="flex flex-wrap items-center gap-3 rounded-xl border border-destructive/30 p-6 text-sm" role="alert">
+          <span>{{ $t('FormAnalytics.failed') }}</span><Button size="sm" variant="outline" @click="loadAnalytics">{{ $t('Commons.button.retry') }}</Button>
+        </div>
+        <div v-else-if="!analysisCharts.length" class="rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground">{{ $t('FormAnalytics.empty') }}</div>
+        <div v-else class="grid gap-4 md:grid-cols-2">
+          <article v-for="chart in analysisCharts" :key="chart.id" class="min-w-0 rounded-xl border border-border bg-card p-5 shadow-sm">
+            <h3 class="break-words font-semibold">{{ chart.title }}</h3>
+            <p class="mt-1 text-xs text-muted-foreground">{{ $t('FormAnalytics.answered', { count: chart.answered }) }}</p>
+            <ul class="mt-5 space-y-3" :aria-label="$t('FormAnalytics.chart_label', { question: chart.title })">
+              <li v-for="(bucket, index) in chart.buckets" :key="index" class="space-y-1">
+                <div class="flex items-baseline justify-between gap-3 text-sm"><span class="min-w-0 break-words">{{ bucket.label }}</span><span class="shrink-0 tabular-nums">{{ bucket.count }} <span class="text-muted-foreground">({{ bucket.percent }}%)</span></span></div>
+                <div class="h-2 overflow-hidden rounded-full bg-muted" aria-hidden="true"><div class="h-full rounded-full bg-primary" :style="{ width: `${bucket.percent}%` }" /></div>
+              </li>
+            </ul>
+            <p v-if="chart.other" class="mt-4 text-xs text-muted-foreground">{{ $t('FormAnalytics.additional', { count: chart.other }) }}</p>
+          </article>
+        </div>
+      </section>
+
       <Card class="flex-1 overflow-hidden border-none bg-card/95 shadow-lg shadow-primary/5 ring-1 ring-border/60">
         <CardHeader class="flex flex-col gap-6 border-b border-border/60 pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div class="space-y-1.5">
@@ -149,7 +174,7 @@
               </Label>
               <Select :model-value="filters.status || 'all'" @update:model-value="handleStatusChange">
                 <SelectTrigger id="status-filter" class="w-44 border-none bg-background/60 text-sm shadow-none">
-                  <SelectValue placeholder="All responses" />
+                  <SelectValue :placeholder="$t('Commons.placeholder.all_responses')" />
                 </SelectTrigger>
                 <SelectContent class="rounded-lg border border-border bg-card shadow-md">
                   <SelectItem value="all">{{$t('Commons.placeholder.all_responses')}}</SelectItem>
@@ -161,11 +186,7 @@
             </div>
             <div class="hidden h-10 w-px bg-border/70 sm:block" />
             <div class="flex items-center gap-2 text-xs text-muted-foreground">
-              <span>{{$t('Commons.text.showing')}}</span>
-              <span class="rounded-full bg-muted px-2 py-1 font-medium text-foreground">{{ responseRows.length }}</span>
-              <span>of</span>
-              <span class="font-semibold text-foreground">{{ responseMeta.total_responses }}</span>
-              <span>responses</span>
+              <span>{{ $t('FormResponseExtra.showing_count', { shown: responseRows.length, total: responseMeta.total_responses }) }}</span>
             </div>
           </div>
         </CardHeader>
@@ -193,7 +214,7 @@
                       <th scope="col" class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide">ID</th>
                       <th scope="col" class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide">{{$t('Commons.text.status')}}</th>
                       <th scope="col" class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide">{{$t('Commons.text.submitted')}}</th>
-                      <th scope="col" class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide">Payment</th>
+                      <th scope="col" class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide">{{ $t('FormBuilderControls.payment') }}</th>
                       <th scope="col" class="px-6 py-4 text-right text-xs font-semibold uppercase tracking-wide"></th>
                     </tr>
                   </thead>
@@ -222,7 +243,7 @@
               </div>
 
               <div v-if="hasPagination" class="flex flex-col gap-3 border-t border-border/70 bg-muted/30 px-6 py-4 text-sm sm:flex-row sm:items-center sm:justify-between">
-                <span class="text-muted-foreground">Page {{ pagination.page }} of {{ totalPages }}</span>
+                <span class="text-muted-foreground">{{ $t('FormResponseExtra.page_count', { page: pagination.page, total: totalPages }) }}</span>
                 <div class="flex items-center gap-3">
                   <Button variant="outline" size="sm" class="min-w-[90px]" :disabled="pagination.page === 1" @click="changePage(pagination.page - 1)">
                     {{$t('Commons.button.previous')}}
@@ -242,7 +263,7 @@
       <DialogContent class="max-w-3xl border-none bg-card/95 p-0 shadow-xl shadow-primary/10 ring-1 ring-border/60">
         <DialogHeader class="space-y-1 rounded-t-xl border-b border-border/60 bg-muted/30 px-6 py-5">
           <DialogTitle class="text-lg font-semibold">
-            Response #{{ detailState.response?.id ?? activeResponseId ?? '' }}
+            {{ $t('FormResponseExtra.response_id', { id: detailState.response?.id ?? activeResponseId ?? '' }) }}
           </DialogTitle>
           <DialogDescription class="text-sm text-muted-foreground">
             {{$t('Views.FormResponses.heading.review_submission_metadata_and')}}
@@ -275,7 +296,7 @@
                 </p>
               </div>
               <div class="space-y-1">
-                <span class="text-xs font-medium uppercase tracking-wide text-muted-foreground">Payment</span>
+                <span class="text-xs font-medium uppercase tracking-wide text-muted-foreground">{{ $t('FormBuilderControls.payment') }}</span>
                 <p class="text-sm text-foreground">{{ formatPaymentStatus(detailState.response.payment_status ?? null) }}</p>
               </div>
             </div>
@@ -332,6 +353,7 @@
 
 <script setup lang="ts">
 import { computed, inject, onMounted, reactive, ref, watch } from 'vue';
+import { t, getLocale } from '@/i18n';
 import {
   useRoute,
   useRouter,
@@ -341,7 +363,7 @@ import {
 import { useFormStore } from '@/store/forms';
 import { useFileStore } from '@/store/files';
 import { useAuthStore } from '@/store/auth';
-import { fetchResponseDetail } from '@/services/forms';
+import { fetchResponseAnalytics, fetchResponseDetail, type FormResponseAnalytics } from '@/services/forms';
 import { getChoiceLabels } from '@/utils/formOptions.js';
 import type {
   AppFormResponseDetail,
@@ -428,7 +450,8 @@ const formId = computed(() => route.params.id as string);
 const isLoading = ref(false);
 const isExporting = ref(false);
 const loadError = ref<string | null>(null);
-const formTitle = ref('Form Responses');
+const rawFormTitle = ref('');
+const formTitle = computed(() => rawFormTitle.value || t('Commons.heading.form_responses'));
 const formDescription = ref<string>('');
 const formSettings = ref<any>(null);
 const sheetSettings = reactive<{ sheetId: string | null; autoSync: boolean }>({ sheetId: null, autoSync: false });
@@ -458,6 +481,45 @@ const toggleTheme = () => {
 };
 
 const SHEET_MAP_PREFIX = 'VENX_FORM_RESP_SHEET_';
+
+const analytics = ref<FormResponseAnalytics | null>(null);
+const analyticsLoading = ref(false);
+const analyticsError = ref(false);
+let analyticsRequest = 0;
+const loadAnalytics = async () => {
+  if (!formId.value) return;
+  const request = ++analyticsRequest;
+  analyticsLoading.value = true;
+  analyticsError.value = false;
+  try {
+    const token = authStore.getToken();
+    const result = await fetchResponseAnalytics(formId.value, { auth: token ? { token } : undefined });
+    if (request === analyticsRequest) analytics.value = result;
+  } catch {
+    if (request === analyticsRequest) { analytics.value = null; analyticsError.value = true; }
+  } finally {
+    if (request === analyticsRequest) analyticsLoading.value = false;
+  }
+};
+const analysisCharts = computed(() => {
+  const questions = analytics.value?.questions ?? {};
+  return questionOrder.value.flatMap((id) => {
+    const data = questions[id];
+    const question = questionDefinitions.value[id];
+    if (!data?.answered || !question || !Array.isArray(data.buckets)) return [];
+    const buckets = data.buckets.map((bucket) => {
+      let label: string;
+      if (question.type === 'yesno') {
+        label = ['true', '1'].includes(bucket.value) ? t('Commons.button.yes') : ['false', '0'].includes(bucket.value) ? t('Commons.button.no') : bucket.value;
+      } else {
+        const result = getChoiceLabels(bucket.value, 'options' in question ? question.options : undefined, false);
+        label = typeof result === 'string' ? result : bucket.value;
+      }
+      return { label, count: bucket.count, percent: Math.min(100, Math.round(bucket.count / data.answered * 100)) };
+    }).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+    return [{ id, title: questionLookup.value[id], answered: data.answered, buckets, other: data.other }];
+  });
+});
 
 const responsesPage = ref<FormResponsesPage | null>(null);
 const summary = reactive<ResponsesMeta>({
@@ -512,7 +574,7 @@ const doughnutData = computed(() => {
   const completed = summary.completed_responses || 0;
   const incomplete = Math.max((summary.total_responses || 0) - completed, 0);
   return {
-    labels: ['Completed', 'Incomplete'],
+    labels: [t('Commons.text.completed'), t('Commons.text.incomplete')],
     datasets: [
       {
         data: [completed, incomplete],
@@ -593,13 +655,13 @@ const mapResponseRow = (response: FormResponseSummary): ResponseRow => {
 const formatStatus = (status: string) => {
   switch (status) {
     case 'submitted':
-      return 'Submitted';
+      return t('Commons.text.submitted');
     case 'pending_payment':
-      return 'Pending Payment';
+      return t('Commons.text.pending_payment');
     case 'draft':
-      return 'Draft';
+      return t('Commons.text.draft');
     default:
-      return status ?? 'Unknown';
+      return status || t('FileActionFeedback.unknown');
   }
 };
 
@@ -619,7 +681,7 @@ function statusBadgeClasses(status: string): string {
 const formatDate = (value: string) => {
   try {
     const date = new Date(value);
-    return date.toLocaleString();
+    return date.toLocaleString(getLocale());
   } catch (error) {
     return value;
   }
@@ -628,13 +690,13 @@ const formatDate = (value: string) => {
 const formatPaymentStatus = (status: string | null) => {
   switch (status) {
     case 'paid':
-      return 'Paid';
+      return t('FormResponseExtra.paid');
     case 'requires_action':
-      return 'Requires Action';
+      return t('FormResponseExtra.requires_action');
     case 'pending':
-      return 'Pending';
+      return t('FormResponseExtra.pending');
     case 'canceled':
-      return 'Cancelled';
+      return t('FormResponseExtra.cancelled');
     default:
       return status ? status.replace(/_/g, ' ') : '—';
   }
@@ -644,7 +706,7 @@ const responseAttachments = (answer: AppFormResponseAnswer): DetailAnswerItem['a
   const value = answer.meta?.attachments;
   const candidates = Array.isArray(value)
     ? value
-    : [{ name: answer.file_path?.split('/').pop() || 'Download file', url: answer.file_url }];
+    : [{ name: answer.file_path?.split('/').pop() || t('FormResponseExtra.download_file'), url: answer.file_url }];
   return candidates.filter((file) => {
     if (!file || typeof file.name !== 'string' || typeof file.url !== 'string') return false;
     try {
@@ -658,7 +720,7 @@ const responseAttachments = (answer: AppFormResponseAnswer): DetailAnswerItem['a
 const formatAnswerValue = (answer: AppFormResponseAnswer): string => {
   if (answer.file_url) {
     const fileName = answer.file_path?.split('/').pop();
-    return fileName ?? 'Download file';
+    return fileName ?? t('FormResponseExtra.download_file');
   }
 
   const attachments = answer.meta?.attachments;
@@ -674,8 +736,8 @@ const formatAnswerValue = (answer: AppFormResponseAnswer): string => {
 
   const question = answer.question ?? questionDefinitions.value[String(answer.question_id)];
   if (question?.type === 'yesno') {
-    if ([true, 'true', 1, '1'].includes(answer.value as string | number | boolean)) return 'Yes';
-    if ([false, 'false', 0, '0'].includes(answer.value as string | number | boolean)) return 'No';
+    if ([true, 'true', 1, '1'].includes(answer.value as string | number | boolean)) return t('Commons.button.yes');
+    if ([false, 'false', 0, '0'].includes(answer.value as string | number | boolean)) return t('Commons.button.no');
   }
   if (question && 'options' in question) {
     const labels = getChoiceLabels(answer.value, question.options, question.type === 'checkbox' || question.type === 'tags');
@@ -685,7 +747,7 @@ const formatAnswerValue = (answer: AppFormResponseAnswer): string => {
 };
 
 const registerQuestion = (id: string, title?: string | null) => {
-  const normalizedTitle = title?.trim() || `Question ${id}`;
+  const normalizedTitle = title?.trim() || t('FormResponseExtra.question_id', { id });
   if (questionLookup.value[id] !== normalizedTitle) {
     questionLookup.value = { ...questionLookup.value, [id]: normalizedTitle };
   }
@@ -703,7 +765,7 @@ const getQuestionTitle = (questionId: number | string | undefined, fallback?: st
     registerQuestion(idString, fallback ?? undefined);
     return questionLookup.value[idString];
   }
-  return fallback ?? 'Untitled Question';
+  return fallback ?? t('FormResponseExtra.untitled_question');
 };
 
 const buildQuestionLookup = (definition: FormDefinition | null | undefined) => {
@@ -716,7 +778,7 @@ const buildQuestionLookup = (definition: FormDefinition | null | undefined) => {
     if (!question?.id) return;
     const id = String(question.id);
     if (!map[id]) {
-      map[id] = question.question ?? `Question ${id}`;
+      map[id] = question.question ?? t('FormResponseExtra.question_id', { id });
       definitions[id] = question;
       order.push(id);
     }
@@ -741,7 +803,7 @@ const buildQuestionLookup = (definition: FormDefinition | null | undefined) => {
 
 const formatBasicValue = (value: unknown): string => {
   if (value === null || value === undefined || value === '') return '—';
-  if (typeof value === 'boolean') return value ? 'Yes' : 'No';
+  if (typeof value === 'boolean') return value ? t('Commons.button.yes') : t('Commons.button.no');
   if (Array.isArray(value)) {
     return value.length ? value.map((item) => formatBasicValue(item)).join(', ') : '—';
   }
@@ -758,8 +820,10 @@ const humanizeKey = (key: string) =>
     .replace(/_/g, ' ')
     .replace(/\b\w/g, (char) => char.toUpperCase());
 
+let responseRequest = 0;
 const loadResponses = async (): Promise<void> => {
   if (!formId.value) return;
+  const request = ++responseRequest;
   isLoading.value = true;
   loadError.value = null;
 
@@ -770,10 +834,11 @@ const loadResponses = async (): Promise<void> => {
       status: filters.status || undefined,
     });
 
+    if (request !== responseRequest) return;
     if (!page) {
       responsesPage.value = null;
       pagination.total = 0;
-      const errorMessage = formStore.error || 'Failed to load responses';
+      const errorMessage = formStore.error || t('FormResidual.responses_load_failed');
       loadError.value = errorMessage;
       throw new Error(errorMessage);
     }
@@ -790,10 +855,12 @@ const loadResponses = async (): Promise<void> => {
       await loadResponses();
     }
   } catch (error: any) {
-    const message = error?.data?.message ?? error?.message ?? 'Failed to load responses.';
-    loadError.value = message;
+    if (request === responseRequest) {
+      const message = error?.data?.message ?? error?.message ?? t('FormResidual.responses_load_failed');
+      loadError.value = message;
+    }
   } finally {
-    isLoading.value = false;
+    if (request === responseRequest) isLoading.value = false;
   }
 };
 
@@ -821,7 +888,7 @@ const loadFormInfo = async () => {
   try {
     const form = await formStore.fetchForm(formId.value);
     if (form) {
-      formTitle.value = form.title ?? 'Form Responses';
+      rawFormTitle.value = form.title ?? '';
       formDescription.value = form.description ?? '';
       formSettings.value = (form as any).settings || null;
       const sheetsCfg = (formSettings.value?.integrations?.sheets) || {};
@@ -841,7 +908,7 @@ const changePage = (page: number) => {
 
 const refresh = () => {
   pagination.page = 1;
-  Promise.all([loadResponses(), loadSummary()]).then(() => {
+  Promise.all([loadResponses(), loadSummary(), loadAnalytics()]).then(() => {
     if (sheetSettings.autoSync && !isExporting.value) {
       exportToSheet();
     }
@@ -912,10 +979,10 @@ const exportCsv = async () => {
 
     const header = [
       'ID',
-      'Status',
-      'Submitted At',
-      'Payment Status',
-      ...orderedQuestionIds.map((id) => questionLookup.value[id] ?? `Question ${id}`),
+      t('Commons.text.status'),
+      t('FormResponseExtra.submitted_at'),
+      t('FormResponseExtra.payment_status'),
+      ...orderedQuestionIds.map((id) => questionLookup.value[id] ?? t('FormResponseExtra.question_id', { id })),
     ];
 
     const csvRows = [
@@ -940,9 +1007,9 @@ const exportCsv = async () => {
     })();
 
     await toast.promise(promise, {
-      loading: 'Exporting responses…',
-      success: 'CSV exported successfully',
-      error: (e: any) => e?.message || 'Failed to export CSV',
+      loading: t('FormResidual.exporting_responses'),
+      success: t('FormResidual.csv_exported'),
+      error: (e: any) => e?.message || t('FormResidual.csv_failed'),
     });
   } finally {
     isExporting.value = false;
@@ -989,10 +1056,10 @@ const exportToSheet = async () => {
 
       const header = [
         'ID',
-        'Status',
-        'Submitted At',
-        'Payment Status',
-        ...orderedQuestionIds.map((id) => questionLookup.value[id] ?? `Question ${id}`),
+        t('Commons.text.status'),
+        t('FormResponseExtra.submitted_at'),
+        t('FormResponseExtra.payment_status'),
+        ...orderedQuestionIds.map((id) => questionLookup.value[id] ?? t('FormResponseExtra.question_id', { id })),
       ];
 
       const matrix: string[][] = [
@@ -1012,7 +1079,7 @@ const exportToSheet = async () => {
       // Build VTable workbook from DEFAULT_WORKBOOK_DATA
       const workbook: any = JSON.parse(JSON.stringify(DEFAULT_WORKBOOK_DATA));
       workbook.id = workbook.id || 'ven-wkbook-strt-01';
-      workbook.name = formTitle.value || 'Responses';
+      workbook.name = formTitle.value || t('Commons.text.responses');
       if (!Array.isArray(workbook.sheets) || !workbook.sheets[0]) {
         workbook.sheets = [{
           sheetKey: 'sheet-01',
@@ -1056,7 +1123,7 @@ const exportToSheet = async () => {
       }
 
       if (!targetId) {
-        const title = `${formTitle.value || 'Form'} Responses`;
+        const title = t('FormResidual.sheet_title', { title: formTitle.value });
         const newDoc = await fileStore.createNewDocument('xlsx', title);
         const savedNew = await fileStore.saveDocument({ ...newDoc, content: JSON.stringify(workbook) } as any);
         const tid = (savedNew?.document?.id as string | undefined)
@@ -1092,9 +1159,9 @@ const exportToSheet = async () => {
     })();
 
     await toast.promise(promise, {
-      loading: 'Preparing spreadsheet…',
-      success: 'Sheet updated successfully',
-      error: (e: any) => e?.message || 'Failed to export to sheet',
+      loading: t('FormResidual.preparing_sheet'),
+      success: t('FormResidual.sheet_updated'),
+      error: (e: any) => e?.message || t('FormResidual.sheet_failed'),
     });
   } finally {
     isExporting.value = false;
@@ -1156,7 +1223,7 @@ const loadResponseDetail = async (responseId: string) => {
   } catch (error: any) {
     // Only update if this is still the latest request
     if (detailRequestId.value === requestId) {
-      const message = error?.data?.message ?? error?.message ?? 'Failed to load response detail.';
+      const message = error?.data?.message ?? error?.message ?? t('FormResidual.response_detail_failed');
       detailState.error = message;
       detailState.response = null;
     }
@@ -1190,7 +1257,7 @@ const retryDetail = () => {
 };
 
 onMounted(async () => {
-  await Promise.all([loadFormInfo(), loadResponses(), loadSummary()]);
+  await Promise.all([loadFormInfo(), loadResponses(), loadSummary(), loadAnalytics()]);
   if (sheetSettings.autoSync && !hasAutoSynced.value && !isExporting.value && responseRows.value.length) {
     hasAutoSynced.value = true;
     exportToSheet();

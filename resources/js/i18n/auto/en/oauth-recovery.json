@@ -1,0 +1,7 @@
+{
+  "OAuthRecovery": {
+    "authentication_failed": "Authentication failed. Please try again.",
+    "connection_failed": "Could not connect to the authentication service. Please try again.",
+    "missing_credentials": "No authentication code or session was found. Please try signing in again."
+  }
+}

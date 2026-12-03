@@ -1,0 +1,23 @@
+{
+  "LandingExtra": {
+    "office": "办公套件",
+    "workspace": "工作区",
+    "suite": "套件",
+    "trust": "信任",
+    "open": "打开套件",
+    "hero_label": "面向私密团队的办公套件",
+    "hero_title": "您的私密办公套件。",
+    "hero_copy": "为团队提供表单、演示文稿、签署和电子表格。",
+    "start": "开始使用 Venmail",
+    "self_host": "自托管",
+    "one_suite": "一套工具",
+    "tools": "团队所需的工具。",
+    "trust_model": "信任模式",
+    "trust_title": "办公套件应由您掌控。",
+    "trust_copy": "Venmail Office 将工作与工作区权限和部署方式相结合，让团队高效工作并掌控工具。",
+    "private": "默认私密，适用于日常工作",
+    "best": "为出色工作腾出空间。",
+    "deploy": "按您的方式部署",
+    "source": "开源"
+  }
+}

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { t } from '@/i18n';
 import { onBeforeRouteLeave, useRoute } from 'vue-router';
 import { useSigningEditorStore } from '@/store/signingEditor';
 import { usePdfRenderer } from '@/composables/usePdfRenderer';
@@ -12,6 +13,7 @@ import SignerList from '@/components/signing/SignerList.vue';
 import type { SigningFieldType } from '@/types/signing';
 import { toast } from '@/composables/useToast';
 import { sendSigningCompletion } from '@/utils/signingCompletion.js';
+import { suggestSigningFields } from '@/utils/signingFieldSuggestions.js';
 
 const route = useRoute();
 const store = useSigningEditorStore();
@@ -22,6 +24,7 @@ const signingRequestId = computed(() => route.params.signingRequestId as string)
 const token = computed(() => (route.query.token as string) || undefined);
 const isSaving = ref(false);
 const isDetecting = ref(false);
+const suggestionNotice = ref<string | null>(null);
 const saveError = ref<string | null>(null);
 const containerWidth = ref(700);
 const containerRef = ref<HTMLElement | null>(null);
@@ -47,7 +50,7 @@ function handleBeforeUnload(event: BeforeUnloadEvent) {
 
 onBeforeRouteLeave(() => {
   if (!hasUnsavedEditorChanges()) return true;
-  return window.confirm('You have unsaved signing fields. Leave without saving?');
+  return window.confirm(t('SigningEditorControls.unsaved'));
 });
 
 // Field counts per signer for the signer list
@@ -66,7 +69,7 @@ const activeSigner = computed(() =>
 
 const activeSignerLabel = computed(() => {
   if (!activeSigner.value) {
-    return 'No signer selected';
+    return t('SigningEditorControls.no_signer');
   }
 
   return `${activeSigner.value.name} - ${activeSigner.value.email}`;
@@ -99,16 +102,27 @@ onMounted(async () => {
     }
     if (pdf.error.value) {
       saveError.value = pdf.error.value;
+    } else if (route.query.suggest_fields === '1' && !store.fields.length && store.signers.length) {
+      try {
+        const items = await pdf.getPositionedText();
+        // The user may have begun editing while text extraction was in progress.
+        if (!store.fields.length && !store.isDirty) {
+          const added = store.addSuggestedFields(suggestSigningFields(items, store.signers));
+          suggestionNotice.value = added ? t('SigningSuggestions.review', { count: added }) : t('SigningSuggestions.none');
+        }
+      } catch {
+        suggestionNotice.value = t('SigningSuggestions.none');
+      }
     }
   } catch (e: any) {
     if (isAuthFailure(e)) {
       saveError.value = getApiErrorMessage(
         e,
-        'This signing editor link is invalid or has expired.'
+        t('SigningEditorControls.invalid_link')
       );
       return;
     }
-    saveError.value = getApiErrorMessage(e, 'Failed to load document');
+    saveError.value = getApiErrorMessage(e, t('SigningGuest.unable_load'));
   }
 
   // Measure container width
@@ -150,7 +164,7 @@ function handleAddImage(assigned: boolean) {
   }
 
   if (!store.activeSignerEmail) {
-    toast.error('Select a signer before placing an image field.');
+    toast.error(t('SigningEditorControls.select_signer'));
     return;
   }
 
@@ -179,9 +193,9 @@ async function handleStampSelected(e: Event) {
       src: uploaded.url,
       path: uploaded.path,
     });
-    toast.success('Image placed on the document.');
+    toast.success(t('SigningEditorControls.image_placed'));
   } catch (e: unknown) {
-    toast.error(getApiErrorMessage(e, 'Failed to upload the image.'));
+    toast.error(getApiErrorMessage(e, t('SigningGuest.upload_failed')));
   } finally {
     isUploadingStamp.value = false;
   }
@@ -215,9 +229,9 @@ async function handleDetectFormFields() {
       });
       const added = store.addFieldsFromAnnotations(annotations);
       if (added > 0) {
-        toast.success(`Detected and added ${added} form field${added > 1 ? 's' : ''} from the PDF.`);
+        toast.success(t('SigningEditorControls.detected', { count: added }));
       } else {
-        toast.info('All detected form fields have already been added.');
+        toast.info(t('SigningEditorControls.already_added'));
       }
       return;
     }
@@ -225,17 +239,17 @@ async function handleDetectFormFields() {
     // Fallback to pdfjs detection if LibPDF found nothing
     const pdfjsAnnotations = await pdf.detectFormFields();
     if (pdfjsAnnotations.length === 0) {
-      toast.info('No form fields detected in this PDF.');
+      toast.info(t('SigningEditorControls.none_detected'));
       return;
     }
     const added = store.addFieldsFromAnnotations(pdfjsAnnotations);
     if (added > 0) {
-      toast.success(`Detected and added ${added} form field${added > 1 ? 's' : ''} from the PDF.`);
+      toast.success(t('SigningEditorControls.detected', { count: added }));
     } else {
-      toast.info('All detected form fields have already been added.');
+      toast.info(t('SigningEditorControls.already_added'));
     }
   } catch (e: any) {
-    saveError.value = e?.message || 'Failed to detect form fields';
+    saveError.value = e?.message || t('SigningEditorControls.failed_detect');
   } finally {
     isDetecting.value = false;
   }
@@ -248,15 +262,15 @@ function handlePageDragOver(e: DragEvent) {
 
 async function handleSave() {
   if (isUploadingStamp.value) {
-    toast.info('Wait for the image upload to finish.');
+    toast.info(t('SigningEditorControls.wait_upload'));
     return;
   }
   if (store.fields.length === 0) {
-    saveError.value = 'Please add at least one signature field';
+    saveError.value = t('SigningEditorControls.add_signature');
     return;
   }
   if (store.signers.length === 0) {
-    saveError.value = 'Please add at least one signer';
+    saveError.value = t('SigningEditorControls.add_signer');
     return;
   }
 
@@ -298,17 +312,17 @@ async function handleSave() {
       window.close();
     } else {
       saveError.value = null;
-      toast.success('Template saved successfully. You can close this tab.');
+      toast.success(t('SigningEditorControls.saved'));
     }
   } catch (e: any) {
     if (isAuthFailure(e)) {
       saveError.value = getApiErrorMessage(
         e,
-        'This signing editor link is invalid or has expired.'
+        t('SigningEditorControls.invalid_link')
       );
       return;
     }
-    saveError.value = getApiErrorMessage(e, 'Failed to save template');
+    saveError.value = getApiErrorMessage(e, t('SigningEditorControls.failed_save'));
   } finally {
     isSaving.value = false;
   }
@@ -322,14 +336,14 @@ async function handleSave() {
       <div class="min-w-0">
         <div class="flex items-center gap-3">
           <h1 class="truncate text-base font-semibold text-slate-900">
-          {{ store.documentName || 'Prepare Document' }}
+          {{ store.documentName || t('SigningEditorControls.prepare') }}
           </h1>
           <span class="rounded-full bg-stone-100 px-2 py-1 text-xs font-medium text-stone-600">
             {{ store.fields.length }} field(s)
           </span>
         </div>
         <p class="mt-1 text-xs text-stone-500">
-          Place fields for each signer, then finish to send signing invitations.
+          {{ t('SigningEditorControls.place_fields') }}
         </p>
       </div>
 
@@ -342,7 +356,7 @@ async function handleSave() {
         <button
           type="button"
           class="flex h-9 w-9 items-center justify-center rounded-lg border border-stone-300 bg-white text-lg font-semibold leading-none text-slate-700 transition hover:border-stone-400 hover:bg-stone-50"
-          aria-label="Zoom out"
+          :aria-label="t('Avnac.zoom_out')"
           @click="store.setZoom(store.zoom - 0.1)"
         >
           -
@@ -351,7 +365,7 @@ async function handleSave() {
         <button
           type="button"
           class="flex h-9 w-9 items-center justify-center rounded-lg border border-stone-300 bg-white text-lg font-semibold leading-none text-slate-700 transition hover:border-stone-400 hover:bg-stone-50"
-          aria-label="Zoom in"
+          :aria-label="t('Avnac.zoom_in')"
           @click="store.setZoom(store.zoom + 0.1)"
         >
           +
@@ -365,7 +379,7 @@ async function handleSave() {
           :disabled="isSaving || isUploadingStamp || store.fields.length === 0"
           @click="handleSave"
         >
-          {{ isSaving ? 'Saving...' : 'Done' }}
+          {{ isSaving ? t('Commons.text.saving') : t('Avnac.done') }}
         </button>
       </div>
     </header>
@@ -381,6 +395,17 @@ async function handleSave() {
           @add-signer="store.addSigner"
           @remove-signer="store.removeSigner"
         />
+
+        <label v-if="store.selectedField && store.selectedField.signerEmail" class="block space-y-1 text-sm font-medium text-stone-700">
+          <span>{{ t('SigningSuggestions.assign') }}</span>
+          <select
+            class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2"
+            :value="store.selectedField.signerEmail"
+            @change="store.assignFieldSigner(store.selectedField.id, ($event.target as HTMLSelectElement).value)"
+          >
+            <option v-for="signer in store.signers" :key="signer.email" :value="signer.email">{{ signer.name || signer.email }}</option>
+          </select>
+        </label>
 
         <input
           ref="stampInputRef"
@@ -410,16 +435,19 @@ async function handleSave() {
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
               <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/>
             </svg>
-            <span>{{ isDetecting ? 'Detecting...' : 'Detect Form Fields' }}</span>
+            <span>{{ isDetecting ? t('SigningEditorControls.detecting') : t('SigningEditorControls.detect') }}</span>
           </button>
           <p class="px-1 text-xs leading-5 text-stone-500">
-            Automatically detect existing PDF form fields and add them to the document.
+            {{ t('SigningEditorControls.detect_help') }}
           </p>
         </div>
       </aside>
 
       <!-- PDF area -->
       <main ref="containerRef" class="flex-1 overflow-auto p-6">
+        <div v-if="suggestionNotice" role="status" class="mb-4 rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
+          {{ suggestionNotice }}
+        </div>
         <!-- Error -->
         <div v-if="saveError" class="mb-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700 shadow-sm">
           {{ saveError }}
@@ -429,7 +457,7 @@ async function handleSave() {
         <div v-if="pdf.isLoading.value" class="flex items-center justify-center h-64">
           <div class="text-center">
             <div class="mx-auto mb-3 h-10 w-10 rounded-full border-2 border-[#2d6a4f] border-t-transparent animate-spin" />
-            <p class="text-sm font-medium text-stone-600">Loading document...</p>
+            <p class="text-sm font-medium text-stone-600">{{ t('SigningGuest.loading_document') }}</p>
           </div>
         </div>
 
@@ -469,15 +497,15 @@ async function handleSave() {
 
             <!-- Page number -->
             <div class="mt-2 text-center text-xs font-medium text-stone-500">
-              Page {{ page.pageIndex + 1 }} of {{ pdf.pageCount.value }}
+              {{ t('FormResponseExtra.page_count', { page: page.pageIndex + 1, total: pdf.pageCount.value }) }}
             </div>
           </div>
         </div>
 
         <div v-else class="mx-auto mt-10 max-w-xl rounded-3xl border border-stone-200 bg-white/80 p-8 text-center shadow-sm">
-          <p class="text-lg font-semibold text-slate-900">Your document is ready for field placement</p>
+          <p class="text-lg font-semibold text-slate-900">{{ t('SigningEditorControls.ready') }}</p>
           <p class="mt-2 text-sm leading-6 text-stone-600">
-            If the PDF preview does not appear, confirm your Venmail session is active and reload the editor.
+            {{ t('SigningEditorControls.preview_help') }}
           </p>
         </div>
       </main>

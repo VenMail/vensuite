@@ -1,0 +1,28 @@
+{
+  "LandingDemo": {
+    "docs": "Documentos",
+    "sheets": "Hojas",
+    "slides": "Presentaciones",
+    "forms": "Formularios",
+    "docs_desc": "Crea y edita documentos con formato, comentarios y almacenamiento Venmail.",
+    "sheets_desc": "Trabaja con hojas, fórmulas, gráficos y archivos CSV y XLSX.",
+    "slides_desc": "Crea presentaciones con temas, notas, diseños reutilizables y opciones para compartir.",
+    "forms_desc": "Crea formularios, recopila respuestas, configura pagos y comparte.",
+    "open_source": "Base de código abierto",
+    "hosted": "Alojamiento propio o nube administrada",
+    "permissions": "Permisos por espacio de trabajo",
+    "sample": "Espacio de ejemplo",
+    "forms_head": "Mejores preguntas, mejores respuestas.",
+    "sheets_head": "Convierte números en decisiones.",
+    "docs_head": "Haz avanzar las ideas en equipo.",
+    "forms_sub": "Adapta cada respuesta con preguntas condicionales y campos calculados.",
+    "sheets_sub": "Añade fórmulas y gráficos a tus datos.",
+    "docs_sub": "Escribe, da formato y comparte con tu equipo.",
+    "branching": "Ramificaciones",
+    "calculations": "Cálculos",
+    "formulas": "Fórmulas",
+    "charts": "Gráficos",
+    "rich": "Formato avanzado",
+    "comments": "Comentarios"
+  }
+}

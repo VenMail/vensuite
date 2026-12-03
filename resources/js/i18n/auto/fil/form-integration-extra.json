@@ -1,0 +1,19 @@
+{
+  "FormIntegrationExtra": {
+    "allow_external": "Payagan ang mga panlabas na application na magsumite ng data.",
+    "key_warning": "Panatilihing ligtas ang key na ito. Sinumang may nito ay maaaring magsumite ng data.",
+    "url_copied": "Nakopya ang URL",
+    "embed_copied": "Nakopya ang embed code",
+    "endpoint_copied": "Nakopya ang endpoint",
+    "code_copied": "Nakopya ang code",
+    "openapi_copied": "Nakopya ang OpenAPI specification",
+    "curl_copied": "Nakopya ang cURL command",
+    "python_copied": "Nakopya ang Python code",
+    "key_copied": "Nakopya ang API key",
+    "postman_downloaded": "Na-download ang Postman collection",
+    "copy_failed": "Hindi makopya. Subukang kopyahin nang mano-mano.",
+    "copy_endpoint": "Kopyahin ang endpoint",
+    "copy_code": "Kopyahin ang code",
+    "copy_key": "Kopyahin ang API key"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "DocsToolbarExtra": {
+    "superscript": "மேலெழுத்து",
+    "subscript": "கீழெழுத்து",
+    "font_family": "எழுத்துரு குடும்பம்",
+    "increase_size": "எழுத்துரு அளவை அதிகரி",
+    "decrease_size": "எழுத்துரு அளவைக் குறை",
+    "highlight": "தனிப்படுத்தும் நிறம்",
+    "paragraph": "பத்தி",
+    "heading": "தலைப்பு {number}",
+    "ordered_list": "எண்ணிடப்பட்ட பட்டியல்",
+    "insert_link": "இணைப்பைச் செருகு",
+    "page_break": "பக்க முறிவைச் செருகு",
+    "separator": "பிரிப்பானைச் செருகு",
+    "find_shortcut": "தேடு (Ctrl+F)",
+    "save_pdf": "PDF ஆகச் சேமிக்க அச்சு உரையாடலைத் திற",
+    "export_word": "Word ஆக ஏற்றுமதி செய்",
+    "page_size": "பக்க அளவு",
+    "letter": "Letter",
+    "legal": "Legal",
+    "orientation": "கிடைமட்டம்/செங்குத்து மாற்று",
+    "view_options": "காட்சி விருப்பங்கள்",
+    "horizontal_ruler": "கிடைமட்ட அளவுகோல்",
+    "comments": "கருத்துகள்",
+    "paragraph_style": "பத்தி நடை",
+    "normal_text": "இயல்பான உரை",
+    "recent": "சமீபத்தியவை",
+    "custom": "தனிப்பயன்",
+    "none": "இல்லை",
+    "zoom": "பெரிதாக்கம்: {zoom}%",
+    "word_details": "{words} சொற்கள், {characters} எழுத்துகள்"
+  }
+}

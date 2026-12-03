@@ -1,0 +1,11 @@
+{
+  "FormBlockExtra": {
+    "drag": "Faire glisser pour réorganiser",
+    "add_below": "Ajouter en dessous",
+    "question_placeholder": "Saisissez votre question ici…",
+    "short_answer": "Texte de réponse courte",
+    "long_answer": "Texte de réponse longue…",
+    "your_answer": "Votre réponse",
+    "option": "Option {number}"
+  }
+}

@@ -269,8 +269,14 @@ export interface SigningRequestSummary {
   document_name: string;
   original_file_name: string | null;
   status: string;
+  signing_order?: string;
+  field_count?: number;
+  can_finalize?: boolean;
+  editor_url?: string | null;
+  download_url?: string | null;
   signers: Array<{ name: string; email: string; status?: string; signed_at?: string | null }>;
   message: string | null;
+  invitation_subject?: string | null;
   mail_id: string | null;
   signed_document_url: string | null;
   audit_trail_url: string | null;
@@ -282,6 +288,37 @@ export interface SigningRequestSummary {
 export interface SigningRequestListResponse {
   data: SigningRequestSummary[];
   meta: { current_page: number; per_page: number; total: number; last_page: number };
+  stats: { total: number; draft: number; pending: number; completed: number };
+}
+
+export interface SigningEvidence {
+  events: Array<{ event_type: string; actor_email: string; occurred_at: string }>;
+  artifact: null | { source_sha256: string; final_sha256: string; manifest_json: string; proof_json: string | null };
+  stored_file_matches_record: boolean | null;
+}
+
+async function getSigningEvidence(id: string, signal?: AbortSignal, signerToken?: string): Promise<SigningEvidence> {
+  const endpoint = signerToken
+    ? `${SIGNING_API_BASE}/api/signing/session/${encodeURIComponent(signerToken)}/evidence`
+    : `${SIGNING_API_BASE}/api/v1/suite/signing-requests/${encodeURIComponent(id)}/evidence`;
+  const response = await apiClient.get(endpoint, { signal });
+  return response.data;
+}
+
+async function getSigningEvidenceReport(id: string, signerToken?: string): Promise<Blob> {
+  const endpoint = signerToken
+    ? `${SIGNING_API_BASE}/api/signing/session/${encodeURIComponent(signerToken)}/evidence/report`
+    : `${SIGNING_API_BASE}/api/v1/suite/signing-requests/${encodeURIComponent(id)}/evidence/report`;
+  const response = await apiClient.get(endpoint, { responseType: 'blob' });
+  return response.data;
+}
+
+async function getSigningEvidencePrintable(id: string, signerToken?: string): Promise<Blob> {
+  const endpoint = signerToken
+    ? `${SIGNING_API_BASE}/api/signing/session/${encodeURIComponent(signerToken)}/evidence/print`
+    : `${SIGNING_API_BASE}/api/v1/suite/signing-requests/${encodeURIComponent(id)}/evidence/print`;
+  const response = await apiClient.get(endpoint, { responseType: 'blob' });
+  return response.data;
 }
 
 export interface PrepareSigningRequestParams {
@@ -304,10 +341,10 @@ export interface PrepareSigningRequestResponse {
   created_at: string;
 }
 
-async function listSigningRequests(page = 1, perPage = 20): Promise<SigningRequestListResponse> {
+async function listSigningRequests(page = 1, perPage = 20, filter = 'all'): Promise<SigningRequestListResponse> {
   const response = await apiClient.get(
-    `${SIGNING_API_BASE}/api/v1/signing-requests`,
-    { params: { page, per_page: perPage } }
+    `${SIGNING_API_BASE}/api/v1/suite/signing-requests`,
+    { params: { page, per_page: perPage, filter } }
   );
   return response.data;
 }
@@ -324,11 +361,12 @@ async function prepareSigningRequest(params: PrepareSigningRequestParams): Promi
   }
   if (params.message) formData.append('message', params.message);
   if (params.mail_id) formData.append('mail_id', params.mail_id);
-  if (params.send_email !== undefined) formData.append('send_email', String(params.send_email));
+  // Laravel's boolean validation accepts multipart "0" and "1", not the strings "false"/"true".
+  if (params.send_email !== undefined) formData.append('send_email', params.send_email ? '1' : '0');
 
   // The shared JSON Content-Type would stringify FormData and discard the document.
   const response = await postFormData<{ data: PrepareSigningRequestResponse }>(
-    `${SIGNING_API_BASE}/api/v1/signing-requests/prepare`,
+    `${SIGNING_API_BASE}/api/v1/suite/signing-requests/prepare`,
     formData
   );
   return response.data;
@@ -337,7 +375,8 @@ async function prepareSigningRequest(params: PrepareSigningRequestParams): Promi
 async function sendSigningRequest(
   id: string,
   signers?: Array<{ name: string; email: string }>,
-  sendEmail?: boolean
+  sendEmail?: boolean,
+  invitation?: { subject: string | null; message: string | null }
 ): Promise<SigningRequestSummary> {
   const payload: Record<string, unknown> = {};
   if (signers && signers.length > 0) {
@@ -346,8 +385,12 @@ async function sendSigningRequest(
   if (sendEmail !== undefined) {
     payload.send_email = sendEmail;
   }
+  if (invitation) {
+    payload.invitation_subject = invitation.subject;
+    payload.message = invitation.message;
+  }
   const response = await apiClient.post(
-    `${SIGNING_API_BASE}/api/v1/signing-requests/${id}/send`,
+    `${SIGNING_API_BASE}/api/v1/suite/signing-requests/${id}/send`,
     payload
   );
   return response.data.data;
@@ -355,20 +398,20 @@ async function sendSigningRequest(
 
 async function getSigningRequestStatus(id: string): Promise<SigningRequestSummary> {
   const response = await apiClient.get(
-    `${SIGNING_API_BASE}/api/v1/signing-requests/${id}/status`
+    `${SIGNING_API_BASE}/api/v1/suite/signing-requests/${id}/status`
   );
   return response.data.data;
 }
 
 async function deleteSigningRequest(id: string): Promise<void> {
-  await apiClient.delete(`${SIGNING_API_BASE}/api/v1/signing-requests/${id}`);
+  await apiClient.delete(`${SIGNING_API_BASE}/api/v1/suite/signing-requests/${id}`);
 }
 
 async function getSignerUrl(id: string, email?: string): Promise<{ signing_url: string; slug: string }> {
   const params: Record<string, string> = {};
   if (email) params.email = email;
   const response = await apiClient.get(
-    `${SIGNING_API_BASE}/api/v1/signing-requests/${id}/signer-url`,
+    `${SIGNING_API_BASE}/api/v1/suite/signing-requests/${id}/signer-url`,
     { params }
   );
   return response.data.data;
@@ -384,6 +427,9 @@ export const signingApi = {
   submitCompletion,
   fetchSignedDocumentStatus,
   listSigningRequests,
+  getSigningEvidence,
+  getSigningEvidenceReport,
+  getSigningEvidencePrintable,
   prepareSigningRequest,
   sendSigningRequest,
   getSigningRequestStatus,

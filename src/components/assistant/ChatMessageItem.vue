@@ -67,7 +67,7 @@
     >
       <AlertCircle class="h-4 w-4 flex-shrink-0 text-red-500" />
       <span class="flex-1 text-sm text-red-700 dark:text-red-300">
-        Something went wrong while generating this reply.
+        {{ $t('AssistantExtra.error') }}
       </span>
       <Button
         size="sm"
@@ -76,7 +76,7 @@
         @click="emit('retry')"
       >
         <RefreshCw class="mr-1.5 h-3.5 w-3.5" />
-        Retry
+        {{ $t('Commons.button.retry') }}
       </Button>
     </div>
   </div>

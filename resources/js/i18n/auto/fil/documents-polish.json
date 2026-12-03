@@ -1,0 +1,20 @@
+{
+  "DocumentsPolish": {
+    "word_documents": "Mga dokumentong Word",
+    "pdf_files": "Mga PDF file",
+    "text_documents": "Mga tekstong dokumento",
+    "other_documents": "Iba pang dokumento",
+    "all_documents": "Lahat ng dokumento",
+    "download_count": "I-download ({count})",
+    "delete_count": "Tanggalin ({count})",
+    "blank_subtitle": "Magsimula sa simula",
+    "notes_subtitle": "Agenda, mga desisyon, mga responsable",
+    "proposal_subtitle": "Buod para sa pamunuan at plano",
+    "report_subtitle": "Katayuan, panganib, susunod na hakbang",
+    "letter_subtitle": "Pormal na sulat",
+    "resume_subtitle": "Makabagong layout ng CV",
+    "case_subtitle": "Problema, solusyon, resulta",
+    "sop_subtitle": "Karaniwang pamamaraan",
+    "open_assistant": "Buksan ang AI Assistant"
+  }
+}

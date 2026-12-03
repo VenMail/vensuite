@@ -143,7 +143,7 @@ function createNewFile(type: string, template?: string) {
       v-if="isMobile && props.isVisible"
       type="button"
       class="fixed inset-0 z-30 bg-slate-950/20 backdrop-blur-[1px]"
-      aria-label="Close navigation"
+      :aria-label="t('WorkspaceAccount.close_navigation')"
       @click="closeSidebar"
     />
 

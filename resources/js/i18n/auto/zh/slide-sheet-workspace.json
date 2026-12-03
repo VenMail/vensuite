@@ -1,0 +1,12 @@
+{
+  "SlideWorkspace": {
+    "all_presentations": "所有演示文稿",
+    "presentations": "演示文稿",
+    "refresh": "刷新演示文稿",
+    "edit_selected": "编辑所选演示文稿",
+    "all_sheets": "所有电子表格",
+    "financial_sheets": "财务电子表格",
+    "project_sheets": "项目跟踪",
+    "other_sheets": "其他电子表格"
+  }
+}

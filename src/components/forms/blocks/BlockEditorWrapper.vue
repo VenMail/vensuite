@@ -13,6 +13,7 @@
 
 <script setup lang="ts">
 import { ref, watch } from "vue";
+import { t } from "@/i18n";
 import BlockEditor from "./BlockEditor.vue";
 import type { FormBlock } from "@/components/forms/blocks/types";
 import type { FormQuestion, FormQuestionType, Option } from "@/types";
@@ -126,8 +127,7 @@ const convertQuestionToBlock = (question: FormQuestion): FormBlock => {
   }
 
   if ("validation" in question && (question as any).validation) {
-    const { min, max, pattern } = (question as any).validation as Record<string, number | string | undefined>;
-    block.validation = { min: min as number | undefined, max: max as number | undefined, pattern: pattern as string | undefined };
+    block.validation = { ...(question as any).validation };
   }
 
   if (question.type === "rating") {
@@ -176,12 +176,7 @@ const convertBlockToQuestion = (block: FormBlock): FormQuestion => {
   }
 
   if (block.validation) {
-    (question as any).validation = {
-      min: block.validation.min,
-      max: block.validation.max,
-      pattern: block.validation.pattern,
-      inputType: "text",
-    };
+    (question as any).validation = { ...block.validation, inputType: block.validation.inputType ?? 'text' };
   }
 
   if (block.type === "rating") {
@@ -206,8 +201,8 @@ const convertBlockToQuestion = (block: FormBlock): FormQuestion => {
 
   if (block.type === "yesno") {
     const yesNoOptions: Option[] = block.optionValues ?? [
-      { label: "Yes", value: "yes" },
-      { label: "No", value: "no" },
+      { label: t('FormPlayer.yes'), value: "yes" },
+      { label: t('FormPlayer.no'), value: "no" },
     ];
     (question as any).options = yesNoOptions;
   }

@@ -32,12 +32,12 @@
         <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">{{ $t('Views.DocsEditor.text.you_dont_have_access') }}</p>
         <div class="space-y-3">
           <div>
-            <label class="block text-sm text-gray-700 dark:text-gray-300 mb-1">Email</label>
+            <label class="block text-sm text-gray-700 dark:text-gray-300 mb-1">{{ $t('FormWizardPolish.email') }}</label>
             <input v-model="requestEmail" type="email" class="w-full border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100" placeholder="you@example.com" />
           </div>
           <div>
-            <label class="block text-sm text-gray-700 dark:text-gray-300 mb-1">Message (optional)</label>
-            <textarea v-model="requestMessage" rows="3" class="w-full border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100" placeholder="I'd like to view this document." />
+            <label class="block text-sm text-gray-700 dark:text-gray-300 mb-1">{{ $t('DocsEditorExtra.message_optional') }}</label>
+            <textarea v-model="requestMessage" rows="3" class="w-full border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100" :placeholder="$t('DocsEditorExtra.request_placeholder')" />
           </div>
           <div>
             <label class="block text-sm text-gray-700 dark:text-gray-300 mb-1">{{ $t('Commons.label.requested_access') }}</label>
@@ -96,7 +96,7 @@
           type="button"
           class="inline-flex items-center gap-1 rounded-full border border-gray-200 dark:border-gray-700 bg-white/90 dark:bg-gray-900/90 px-2 py-0.5 shadow-sm hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer"
           @click="isChatOpen = true"
-          :title="`${c.name} is editing`"
+          :title="$t('DocsEditorExtra.is_editing', { name: c.name })"
         >
           <span class="w-4 h-4 rounded-full text-[10px] flex items-center justify-center text-white" :style="{ backgroundColor: colorForUser(c.id) }">
             {{ (c.name || '?').charAt(0).toUpperCase() }}
@@ -110,7 +110,7 @@
         v-if="!isViewMode"
         @click="isTocOpen = !isTocOpen"
         class="toc-toggle fixed left-4 top-[140px] z-40 p-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg hover:shadow-xl transition-all hover:scale-105"
-        title="Table of Contents"
+        :title="$t('DocsEditorExtra.contents')" :aria-label="$t('DocsEditorExtra.contents')"
       >
         <svg class="h-5 w-5 text-gray-700 dark:text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" />
@@ -120,7 +120,7 @@
       <!-- TOC panel -->
       <div v-if="isTocOpen" class="print-none fixed left-4 top-[200px] z-40 w-64 max-h-96 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl overflow-hidden flex flex-col">
         <div class="flex justify-between items-center p-3 border-b border-gray-200 dark:border-gray-700">
-          <h3 class="font-semibold text-sm text-gray-900 dark:text-gray-100">Table of Contents</h3>
+          <h3 class="font-semibold text-sm text-gray-900 dark:text-gray-100">{{ $t('DocsEditorExtra.contents') }}</h3>
           <button @click="isTocOpen = false" class="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
             <svg class="h-4 w-4 text-gray-600 dark:text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -192,7 +192,7 @@
       class="fixed right-4 bottom-4 w-[calc(100vw-2rem)] max-w-sm h-[70vh] max-h-96 z-50 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl shadow-xl flex flex-col"
     >
       <div class="flex justify-between items-center px-3 py-2 border-b border-gray-200 dark:border-gray-700">
-        <h3 class="font-semibold text-sm text-gray-900 dark:text-gray-100">Comments &amp; Chat</h3>
+        <h3 class="font-semibold text-sm text-gray-900 dark:text-gray-100">{{ $t('DocsEditorExtra.comments_chat') }}</h3>
         <button @click="isChatOpen = false" class="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800">
           <svg class="h-4 w-4 text-gray-600 dark:text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -225,7 +225,7 @@
           <div class="flex">
             <textarea
               v-model="newChatMessage"
-              placeholder="Type a message..."
+              :placeholder="$t('SlidesExperience.message_placeholder')"
               class="flex-grow border border-gray-300 dark:border-gray-700 rounded-l-md px-3 py-2 text-sm bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:outline-none resize-none"
               :style="{ height: textareaHeight }"
               @input="adjustChatTextareaHeight"
@@ -270,9 +270,9 @@
           <DialogDescription>{{ conflictDialogMessage }}</DialogDescription>
         </DialogHeader>
         <div class="space-y-4 text-sm text-gray-600 dark:text-gray-300">
-          <p><span class="font-medium">{{ $t('Commons.text.local_copy') }}</span> {{ conflictLocalLength }} bytes</p>
-          <p><span class="font-medium">{{ $t('Commons.text.online_copy') }}</span> {{ conflictRemoteLength }} bytes</p>
-          <p v-if="conflictDeltaLength > 0" class="text-xs text-gray-500">Difference: {{ conflictDeltaLength }} bytes</p>
+          <p><span class="font-medium">{{ $t('Commons.text.local_copy') }}</span> {{ $t('DocsEditorExtra.bytes', { count: conflictLocalLength }) }}</p>
+          <p><span class="font-medium">{{ $t('Commons.text.online_copy') }}</span> {{ $t('DocsEditorExtra.bytes', { count: conflictRemoteLength }) }}</p>
+          <p v-if="conflictDeltaLength > 0" class="text-xs text-gray-500">{{ $t('DocsEditorExtra.difference', { count: conflictDeltaLength }) }}</p>
         </div>
         <DialogFooter>
           <Button variant="secondary" @click="keepLocalVersion">{{ $t('Views.DocsEditor.button.keep_local_version') }}</Button>
@@ -308,7 +308,7 @@
     >
       <EyeOff v-if="editorMode === 'editing'" class="h-4 w-4" />
       <Eye v-else class="h-4 w-4" />
-      <span>{{ editorMode === 'editing' ? 'Read mode' : 'Edit mode' }}</span>
+      <span>{{ editorMode === 'editing' ? $t('SurfaceCopy.read_mode') : $t('SurfaceCopy.edit_mode') }}</span>
     </button>
 
   </div>
@@ -350,6 +350,8 @@ import {
   parseDocContentForCanvas,
 } from '@/composables/useCanvasDocsEditor';
 import { normalizeHtmlForCanvas } from '@/lib/normalizeHtmlForCanvas';
+import { localizeProposalTemplate } from '@/utils/localizeProposalTemplate';
+import { localizeMeetingTemplate, localizeLetterTemplate, localizeResumeTemplate, localizeReportTemplate, localizeComplexTemplate, localizeSopProse, localizeCaseStudyProse } from '@/utils/localizeMeetingTemplate';
 import { apiClient } from '@/services/apiClient';
 import { IWebsocketService, Message, useWebSocket } from '@/lib/wsService';
 import {
@@ -370,14 +372,14 @@ const fileStore = useFileStore();
 const authStore = useAuthStore();
 
 const documentTemplateMap: Record<string, { title: string; content: string }> = {
-  blank: { title: 'Untitled Document', content: blankTemplateHtml },
-  notes: { title: 'Meeting Notes', content: notesTemplateHtml },
-  proposal: { title: 'Project Proposal', content: proposalTemplateHtml },
-  report: { title: 'Progress Report', content: reportTemplateHtml },
-  letter: { title: 'Business Letter', content: letterTemplateHtml },
-  resume: { title: 'Resume', content: resumeTemplateHtml },
-  'case-study': { title: 'Case Study', content: caseStudyTemplateHtml },
-  sop: { title: 'SOP', content: sopTemplateHtml },
+  blank: { title: 'untitled', content: blankTemplateHtml },
+  notes: { title: 'notes', content: notesTemplateHtml },
+  proposal: { title: 'proposal', content: proposalTemplateHtml },
+  report: { title: 'report', content: reportTemplateHtml },
+  letter: { title: 'letter', content: letterTemplateHtml },
+  resume: { title: 'resume', content: resumeTemplateHtml },
+  'case-study': { title: 'case_study', content: caseStudyTemplateHtml },
+  sop: { title: 'sop', content: sopTemplateHtml },
 };
 
 const documentTemplateAliases: Record<string, string> = {
@@ -397,7 +399,9 @@ function resolveDocumentTemplate(value?: string) {
     .replace(/[^a-z0-9-]/g, '')
     .replace(/-+/g, '-')
     .replace(/^-|-$/g, '');
-  return documentTemplateMap[documentTemplateAliases[key] || key] || documentTemplateMap.blank;
+  const templateKey = documentTemplateAliases[key] || key;
+  const template = documentTemplateMap[templateKey] || documentTemplateMap.blank;
+  return { ...template, title: t(`DocsTemplateTitles.${template.title}`), content: templateKey === 'notes' ? localizeMeetingTemplate(template.content, t) : templateKey === 'letter' ? localizeLetterTemplate(template.content, t) : templateKey === 'resume' ? localizeResumeTemplate(template.content, t) : templateKey === 'report' ? localizeReportTemplate(template.content, t) : templateKey === 'proposal' ? localizeProposalTemplate(template.content, t) : templateKey === 'sop' ? localizeSopProse(localizeComplexTemplate(template.content, t), t) : templateKey === 'case-study' ? localizeCaseStudyProse(localizeComplexTemplate(template.content, t), t) : template.content };
 }
 
 // ── Canvas editor state ─────────────────────────────────────────────────────
@@ -464,7 +468,7 @@ function onEditorSaved(_value: any) {
 
 // ── Document state ──────────────────────────────────────────────────────────
 const currentDoc         = ref<FileData | null>(null);
-const documentTitle      = ref('Untitled Document');
+const documentTitle      = ref(t('DocsTemplateTitles.untitled'));
 const isSaving           = ref(false);
 const lastSavedAt        = ref<Date | null>(null);
 const hasUnsavedChanges  = ref(false);
@@ -804,13 +808,13 @@ async function saveDocument(isManual = false) {
       }
 
       if (!contentStr) {
-        if (isManual) toast.info('Add some content before saving.');
+        if (isManual) toast.info(t('DocsNotices.add_content'));
         return;
       }
 
       const updatedDoc: FileData = {
         ...currentDoc.value,
-        title:   currentDoc.value?.title || 'Untitled Document',
+        title:   currentDoc.value?.title || t('DocsTemplateTitles.untitled'),
         content: contentStr,
         metadata: {
           ...currentDoc.value?.metadata,
@@ -828,14 +832,14 @@ async function saveDocument(isManual = false) {
         hasUnsavedChanges.value = false;
         if (result.syncStatus === 'synced') {
           lastSavedAt.value = new Date();
-          if (isManual) toast.success('Document saved');
+          if (isManual) toast.success(t('DocsNotices.saved'));
         } else if (isManual) {
-          toast.error('Changes saved locally and queued to sync.');
+          toast.error(t('DocsNotices.saved_local'));
         }
       }
     } catch (err) {
       console.error('[docs] save failed', err);
-      toast.error('Failed to save document');
+      toast.error(t('DocsNotices.save_failed'));
     } finally {
       isSaving.value = false;
       const nextReason = pendingSaveReason;
@@ -891,7 +895,7 @@ async function handleExport(format: string) {
 
   if (format === 'pdf') {
     try {
-      toast.info('Preparing print-ready PDF...');
+      toast.info(t('DocsNotices.prepare_pdf'));
 
       // ── Page size map (mm) for html2canvas/print ──────────────────────────
       const PAGE_MM: Record<string, [number, number]> = {
@@ -1034,7 +1038,7 @@ async function handleExport(format: string) {
 
         // Clean up after the dialog closes (browsers keep it open during print)
         setTimeout(() => { try { document.body.removeChild(iframe); } catch {} }, 3000);
-        toast.success('Print dialog opened. Choose "Save as PDF" to download.');
+        toast.success(t('DocsNotices.print_opened'));
 
       } else {
         // ── Fallback: image-based PDF (no text selection but always works) ──
@@ -1048,7 +1052,7 @@ async function handleExport(format: string) {
         if (isLandscape) [ptw, pth] = [pth, ptw];
 
         const images: string[] = await canvasInstance.command.getImage({ pixelRatio: 1.5 });
-        if (!images?.length) { toast.error('No content to export'); return; }
+        if (!images?.length) { toast.error(t('DocsNotices.no_export')); return; }
 
         const JsPDF = (await import('jspdf')).default;
         const pdf = new JsPDF({ orientation: isLandscape ? 'landscape' : 'portrait', unit: 'pt', format: [ptw, pth], compress: true });
@@ -1057,21 +1061,21 @@ async function handleExport(format: string) {
           pdf.addImage(b64, 'JPEG', 0, 0, pdf.internal.pageSize.getWidth(), pdf.internal.pageSize.getHeight(), undefined, 'FAST');
         });
         pdf.save(`${title}.pdf`);
-        toast.success('PDF exported');
+        toast.success(t('DocsNotices.exported', { format: 'PDF' }));
       }
     } catch (err) {
       console.error('[docs] PDF export error', err);
-      toast.error('Failed to export PDF');
+      toast.error(t('DocsNotices.pdf_failed'));
     }
     return;
   }
 
   if (format === 'docx') {
     try {
-      toast.info('Exporting DOCX...');
+      toast.info(t('DocsNotices.docx_exporting'));
       const html = canvasInstance.command.getHTML?.()?.main ?? '';
       if (!html.trim()) {
-        toast.error('No content to export');
+        toast.error(t('DocsNotices.no_export'));
         return;
       }
 
@@ -1113,7 +1117,7 @@ async function handleExport(format: string) {
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        toast.success('DOCX exported (LibreOffice)');
+        toast.success(t('DocsNotices.exported', { format: 'DOCX' }));
         return;
       } catch (serverErr) {
         console.warn('[docs] Server-side DOCX export failed, falling back to client-side', serverErr);
@@ -1150,10 +1154,10 @@ async function handleExport(format: string) {
         },
         orientation: pageSettings.pageOrientation,
       });
-      toast.success('DOCX exported (client-side fallback)');
+      toast.success(t('DocsNotices.exported', { format: 'DOCX' }));
     } catch (err) {
       console.error('[docs] DOCX export error', err);
-      toast.error('Failed to export DOCX');
+      toast.error(t('DocsNotices.docx_failed'));
     }
     return;
   }
@@ -1165,8 +1169,8 @@ async function handleExport(format: string) {
       const url  = URL.createObjectURL(blob);
       const a    = document.createElement('a'); a.href = url; a.download = `${title}.html`; a.click();
       URL.revokeObjectURL(url);
-      toast.success('HTML exported');
-    } catch { toast.error('Export failed'); }
+      toast.success(t('DocsNotices.exported', { format: 'HTML' }));
+    } catch { toast.error(t('DocsNotices.export_failed')); }
   }
 }
 
@@ -1314,8 +1318,8 @@ async function initializeDocument() {
       rawDocContent.value = newDoc.content || docTemplate.content;
       lastSavedAt.value = new Date();
       await router.replace(`/docs/${newDoc.id}`);
-      toast.success('Document created');
-    } catch { toast.error('Failed to create document'); }
+      toast.success(t('DocsNotices.created'));
+    } catch { toast.error(t('DocsNotices.create_failed')); }
     setTimeout(() => { isJustLoaded.value = false; }, 500);
     return;
   }
@@ -1325,7 +1329,7 @@ async function initializeDocument() {
       const doc = await fileStore.loadDocument(docId, 'docx');
       if (doc) {
         currentDoc.value    = doc;
-        documentTitle.value = doc.title || 'Untitled Document';
+        documentTitle.value = doc.title || t('DocsTemplateTitles.untitled');
         document.title      = documentTitle.value;
 
         const priv = Number((doc as any)?.privacy_type ?? (doc as any)?.privacyType);
@@ -1371,17 +1375,17 @@ async function initializeDocument() {
       }
     } catch (err) {
       console.error('[docs] load failed', err);
-      toast.error('Failed to load document');
+      toast.error(t('DocsNotices.load_failed'));
     }
   } else {
     try {
-      const newDoc = await fileStore.createNewDocument('docx', 'Untitled Document');
+      const newDoc = await fileStore.createNewDocument('docx', t('DocsTemplateTitles.untitled'));
       currentDoc.value    = newDoc;
-      documentTitle.value = newDoc.title || 'Untitled Document';
+      documentTitle.value = newDoc.title || t('DocsTemplateTitles.untitled');
       document.title      = documentTitle.value;
       await router.replace(`/docs/${newDoc.id}`);
       setTimeout(() => { isJustLoaded.value = false; }, 500);
-    } catch { toast.error('Failed to create document'); }
+    } catch { toast.error(t('DocsNotices.create_failed')); }
   }
 }
 
@@ -1402,7 +1406,7 @@ watch(rawDocContent, (content) => {
 
 // ── Title watch ────────────────────────────────────────────────────────────
 watch(documentTitle, (newTitle) => {
-  document.title = newTitle || 'Untitled Document';
+  document.title = newTitle || t('DocsTemplateTitles.untitled');
   if (!isJustLoaded.value) {
     hasUnsavedChanges.value = true;
     const docId = route.params.appFileId as string;
@@ -1429,14 +1433,14 @@ const {
     if (!currentDoc.value) return null;
     const appliedDoc = { ...currentDoc.value, ...localDoc, id: currentDoc.value.id } as FileData;
     currentDoc.value    = appliedDoc;
-    documentTitle.value = appliedDoc.title || 'Untitled Document';
+    documentTitle.value = appliedDoc.title || t('DocsTemplateTitles.untitled');
     rawDocContent.value = appliedDoc.content || '';
     hasUnsavedChanges.value = true;
     return appliedDoc;
   },
   applyRemoteVersion: async (remoteDoc) => {
     currentDoc.value    = { ...remoteDoc } as FileData;
-    documentTitle.value = remoteDoc.title || 'Untitled Document';
+    documentTitle.value = remoteDoc.title || t('DocsTemplateTitles.untitled');
     rawDocContent.value = remoteDoc.content || '';
     hasUnsavedChanges.value = false;
     lastSavedAt.value = remoteDoc.updated_at ? new Date(remoteDoc.updated_at as string) : new Date();
@@ -1467,7 +1471,7 @@ const shareLinkDoc = computed(() => {
 });
 
 function copyShareLink() {
-  try { navigator.clipboard.writeText(shareLinkDoc.value); toast.success('Link copied'); } catch {}
+  try { navigator.clipboard.writeText(shareLinkDoc.value); toast.success(t('SlidesExperience.link_copied')); } catch {}
 }
 
 async function fetchSharingInfo() {
@@ -1498,7 +1502,7 @@ async function handleInviteMember(payload: ShareCardPayload) {
     ];
     await axios.patch(`${FILES_ENDPOINT}/${id}`, { sharing_info: serializeSharingInfoString(newMembers) }, { headers: buildAuthHeaders({ 'Content-Type': 'application/json' }) });
     await fetchSharingInfo();
-    toast.success('Member invited');
+    toast.success(t('DocsNotices.invited'));
   } catch {}
 }
 
@@ -1511,7 +1515,7 @@ async function handleRemoveMember(payload: { email: string }) {
     const newMembers = shareMembers.value.filter((m) => m.email !== payload.email);
     await axios.patch(`${FILES_ENDPOINT}/${id}`, { sharing_info: serializeSharingInfoString(newMembers) }, { headers: buildAuthHeaders({ 'Content-Type': 'application/json' }) });
     await fetchSharingInfo();
-    toast.success('Member removed');
+    toast.success(t('SlidesExperience.member_removed'));
   } catch {}
 }
 
@@ -1534,11 +1538,11 @@ async function loadVersionContent(version: any) {
     const versionData = await fileStore.getVersion(currentDoc.value.id, version.version_number);
     if (versionData && typeof versionData.content === 'string') {
       rawDocContent.value = versionData.content;
-      toast.success(`Loaded version ${version.version_number}`);
+      toast.success(t('DocsNotices.version_loaded', { version: version.version_number }));
     } else {
-      toast.error('Failed to load version content');
+      toast.error(t('DocsNotices.version_failed'));
     }
-  } catch { toast.error('Failed to load version content'); }
+  } catch { toast.error(t('DocsNotices.version_failed')); }
 }
 
 // ── Navigation ──────────────────────────────────────────────────────────────

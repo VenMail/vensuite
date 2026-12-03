@@ -1,0 +1,26 @@
+{
+  "FormWebhookExtra": {
+    "configured": "خطافات الويب المُعدّة",
+    "send": "إرسال مثال",
+    "remove": "إزالة",
+    "add": "إضافة خطاف ويب",
+    "create": "إنشاء خطاف ويب",
+    "cancel": "إلغاء",
+    "completed": "اكتمل النموذج",
+    "success": "نجح الدفع",
+    "failed": "فشل الدفع",
+    "refunded": "تم رد المبلغ",
+    "custom": "مخصص",
+    "active": "نشط",
+    "disabled": "معطّل",
+    "load_failed": "تعذّر تحميل خطافات الويب",
+    "sample_sent": "تم إرسال الحدث التجريبي.",
+    "sample_failed": "تعذّر إرسال المثال.",
+    "search": "البحث في الكتل…",
+    "sort": "ترتيب",
+    "financial": "مالي",
+    "project": "مشروع",
+    "grid": "شبكة",
+    "list": "قائمة"
+  }
+}

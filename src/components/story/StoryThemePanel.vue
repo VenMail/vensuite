@@ -22,15 +22,20 @@ const showAdvanced = ref(false);
 
 // Color fields for the editor
 const colorFields: { key: keyof StoryTheme['colors']; label: string }[] = [
-  { key: 'primary', label: 'Primary' },
-  { key: 'secondary', label: 'Secondary' },
-  { key: 'accent', label: 'Accent' },
-  { key: 'background', label: 'Background' },
-  { key: 'surface', label: 'Surface' },
-  { key: 'text', label: 'Text' },
-  { key: 'textSecondary', label: 'Text 2nd' },
-  { key: 'border', label: 'Border' },
+  { key: 'primary', label: 'StoryEditor.primary' },
+  { key: 'secondary', label: 'StoryEditor.secondary' },
+  { key: 'accent', label: 'StoryEditor.accent' },
+  { key: 'background', label: 'Avnac.background' },
+  { key: 'surface', label: 'StoryEditor.surface' },
+  { key: 'text', label: 'Commons.text.text' },
+  { key: 'textSecondary', label: 'StoryEditor.secondary_text' },
+  { key: 'border', label: 'StoryEditor.border' },
 ];
+const presetLabels: Record<string, string> = {
+  default: 'Avnac.default', midnight: 'StoryEditor.midnight', 'warm-earth': 'StoryEditor.warm_earth',
+  'ocean-breeze': 'StoryEditor.ocean_breeze', corporate: 'Avnac.corporate',
+  'neon-noir': 'StoryEditor.neon_noir', 'minimal-serif': 'StoryEditor.minimal_serif',
+};
 </script>
 
 <template>
@@ -38,7 +43,7 @@ const colorFields: { key: keyof StoryTheme['colors']; label: string }[] = [
     <!-- Preset gallery -->
     <section>
       <h4 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">
-        Presets
+        {{ $t('StoryEditor.presets') }}
       </h4>
       <div class="grid grid-cols-2 gap-2">
         <button
@@ -89,7 +94,7 @@ const colorFields: { key: keyof StoryTheme['colors']; label: string }[] = [
             </div>
           </div>
           <span class="text-[11px] font-medium text-gray-700 dark:text-gray-300">
-            {{ preset.name }}
+            {{ presetLabels[preset.id] ? $t(presetLabels[preset.id]) : preset.name }}
           </span>
           <!-- Active check -->
           <Check
@@ -108,9 +113,9 @@ const colorFields: { key: keyof StoryTheme['colors']; label: string }[] = [
         @click="showAdvanced = !showAdvanced"
       >
         <Paintbrush class="w-3 h-3" />
-        Colors
+        {{ $t('Commons.text.colors') }}
         <span class="text-[10px] font-normal normal-case">
-          {{ showAdvanced ? '(collapse)' : '(expand)' }}
+          ({{ $t(showAdvanced ? 'StoryEditor.collapse' : 'StoryEditor.expand') }})
         </span>
       </button>
 
@@ -120,7 +125,7 @@ const colorFields: { key: keyof StoryTheme['colors']; label: string }[] = [
           :key="field.key"
           class="flex items-center gap-2"
         >
-          <span class="text-[10px] text-gray-400 w-12 truncate">{{ field.label }}</span>
+          <span class="text-[10px] text-gray-400 w-12 truncate">{{ $t(field.label) }}</span>
           <input
             type="color"
             :value="theme.colors[field.key]"
@@ -141,11 +146,11 @@ const colorFields: { key: keyof StoryTheme['colors']; label: string }[] = [
     <!-- Typography -->
     <section>
       <h4 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">
-        Typography
+        {{ $t('StoryEditor.typography') }}
       </h4>
 
       <label class="block mb-2">
-        <span class="text-[10px] text-gray-400 uppercase">Heading Font</span>
+        <span class="text-[10px] text-gray-400 uppercase">{{ $t('StoryEditor.heading_font') }}</span>
         <select
           :value="theme.typography.headingFont"
           class="w-full text-xs bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700
@@ -161,7 +166,7 @@ const colorFields: { key: keyof StoryTheme['colors']; label: string }[] = [
       </label>
 
       <label class="block mb-2">
-        <span class="text-[10px] text-gray-400 uppercase">Body Font</span>
+        <span class="text-[10px] text-gray-400 uppercase">{{ $t('StoryEditor.body_font') }}</span>
         <select
           :value="theme.typography.bodyFont"
           class="w-full text-xs bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700
@@ -176,7 +181,7 @@ const colorFields: { key: keyof StoryTheme['colors']; label: string }[] = [
       </label>
 
       <label class="flex items-center gap-2 mb-2">
-        <span class="text-[10px] text-gray-400 w-12">Base Size</span>
+        <span class="text-[10px] text-gray-400 w-12">{{ $t('StoryEditor.base_size') }}</span>
         <input
           type="number"
           :value="theme.typography.baseSize"
@@ -190,20 +195,20 @@ const colorFields: { key: keyof StoryTheme['colors']; label: string }[] = [
       </label>
 
       <label class="flex items-center gap-2">
-        <span class="text-[10px] text-gray-400 w-12">Scale</span>
+        <span class="text-[10px] text-gray-400 w-12">{{ $t('Commons.label.scale') }}</span>
         <select
           :value="String(theme.typography.scaleRatio)"
           class="flex-1 text-xs bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700
                  rounded px-2 py-1 text-gray-700 dark:text-gray-300"
           @change="storyTheme.updateTypography({ scaleRatio: Number(($event.target as HTMLSelectElement).value) })"
         >
-          <option value="1.125">Minor Second (1.125)</option>
-          <option value="1.2">Minor Third (1.2)</option>
-          <option value="1.25">Major Third (1.25)</option>
-          <option value="1.333">Perfect Fourth (1.333)</option>
-          <option value="1.414">Aug Fourth (1.414)</option>
-          <option value="1.5">Perfect Fifth (1.5)</option>
-          <option value="1.618">Golden Ratio (1.618)</option>
+          <option value="1.125">{{ $t('StoryEditor.minor_second') }} (1.125)</option>
+          <option value="1.2">{{ $t('StoryEditor.minor_third') }} (1.2)</option>
+          <option value="1.25">{{ $t('StoryEditor.major_third') }} (1.25)</option>
+          <option value="1.333">{{ $t('StoryEditor.perfect_fourth') }} (1.333)</option>
+          <option value="1.414">{{ $t('StoryEditor.augmented_fourth') }} (1.414)</option>
+          <option value="1.5">{{ $t('StoryEditor.perfect_fifth') }} (1.5)</option>
+          <option value="1.618">{{ $t('StoryEditor.golden_ratio') }} (1.618)</option>
         </select>
       </label>
     </section>
@@ -211,11 +216,11 @@ const colorFields: { key: keyof StoryTheme['colors']; label: string }[] = [
     <!-- Effects -->
     <section>
       <h4 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">
-        Effects
+        {{ $t('StoryEditor.effects') }}
       </h4>
 
       <label class="flex items-center gap-2 mb-2">
-        <span class="text-[10px] text-gray-400 w-12">Radius</span>
+        <span class="text-[10px] text-gray-400 w-12">{{ $t('Avnac.radius') }}</span>
         <input
           type="text"
           :value="theme.effects.borderRadius"
@@ -226,7 +231,7 @@ const colorFields: { key: keyof StoryTheme['colors']; label: string }[] = [
       </label>
 
       <label class="flex items-center justify-between mb-2">
-        <span class="text-[10px] text-gray-400">Glassmorphism</span>
+        <span class="text-[10px] text-gray-400">{{ $t('StoryEditor.glassmorphism') }}</span>
         <button
           :class="[
             'relative w-8 h-4 rounded-full transition-colors duration-200',
@@ -246,7 +251,7 @@ const colorFields: { key: keyof StoryTheme['colors']; label: string }[] = [
       </label>
 
       <label class="flex items-center justify-between">
-        <span class="text-[10px] text-gray-400">Dark Mode</span>
+        <span class="text-[10px] text-gray-400">{{ $t('StoryEditor.dark_mode') }}</span>
         <button
           :class="[
             'relative w-8 h-4 rounded-full transition-colors duration-200',

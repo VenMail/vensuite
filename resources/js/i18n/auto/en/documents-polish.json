@@ -1,0 +1,20 @@
+{
+  "DocumentsPolish": {
+    "word_documents": "Word documents",
+    "pdf_files": "PDF files",
+    "text_documents": "Text documents",
+    "other_documents": "Other documents",
+    "all_documents": "All documents",
+    "download_count": "Download ({count})",
+    "delete_count": "Delete ({count})",
+    "blank_subtitle": "Start from scratch",
+    "notes_subtitle": "Agenda, decisions, owners",
+    "proposal_subtitle": "Executive summary and plan",
+    "report_subtitle": "Status, risks, next steps",
+    "letter_subtitle": "Formal correspondence",
+    "resume_subtitle": "Modern CV layout",
+    "case_subtitle": "Problem, solution, results",
+    "sop_subtitle": "Standard procedure",
+    "open_assistant": "Open AI Assistant"
+  }
+}

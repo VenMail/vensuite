@@ -76,7 +76,7 @@
     },
     "Loader": {
       "text": {
-        "loading": "Loading..."
+        "loading": "正在加载..."
       }
     },
     "Media": {
@@ -495,7 +495,7 @@
       "components": {
         "fileuploader": {
           "text": {
-            "status_uploading": "Uploading..."
+            "status_uploading": "正在上传..."
           }
         }
       },

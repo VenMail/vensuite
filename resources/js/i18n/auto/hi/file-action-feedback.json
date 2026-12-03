@@ -1,0 +1,25 @@
+{
+  "FileActionFeedback": {
+    "uploaded": "अपलोड की गई फ़ाइलें: {count}",
+    "load_failed": "मीडिया फ़ाइलें लोड नहीं हो सकीं",
+    "trash_load_failed": "ट्रैश लोड नहीं हो सका",
+    "restored": "आइटम बहाल किया गया",
+    "restore_failed": "आइटम बहाल नहीं किए जा सके",
+    "permanently_deleted": "आइटम स्थायी रूप से हटाया गया",
+    "permanent_delete_failed": "आइटम स्थायी रूप से हटाए नहीं जा सके",
+    "cannot_download": "यह आइटम डाउनलोड नहीं किया जा सकता",
+    "trash_emptied": "ट्रैश से हटाए गए आइटम: {count}",
+    "partial_delete": "हटाए गए: {count}; विफल: {failed}",
+    "empty_failed": "ट्रैश खाली नहीं किया जा सका",
+    "none_selected": "कम से कम एक आइटम चुनें",
+    "restored_count": "बहाल किए गए आइटम: {count}",
+    "partial_restore": "बहाल: {count}; विफल: {failed}",
+    "deleted_count": "स्थायी रूप से हटाए गए आइटम: {count}",
+    "downloading_one": "{name} डाउनलोड हो रहा है",
+    "unknown": "अज्ञात",
+    "details": "विवरण: {name}",
+    "empty_confirm": "ट्रैश के सभी आइटम स्थायी रूप से हटा दिए जाएंगे: {count}। यह कार्रवाई पूर्ववत नहीं की जा सकती।",
+    "restore_confirm": "चुने गए आइटम अपने मूल स्थान पर बहाल किए जाएंगे: {count}।",
+    "delete_confirm": "चुने गए आइटम स्थायी रूप से हटा दिए जाएंगे: {count}। यह कार्रवाई पूर्ववत नहीं की जा सकती।"
+  }
+}

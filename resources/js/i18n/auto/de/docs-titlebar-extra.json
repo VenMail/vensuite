@@ -1,0 +1,21 @@
+{
+  "DocsTitleBarExtra": {
+    "back": "Zurück",
+    "untitled": "Unbenanntes Dokument",
+    "light_mode": "Zum hellen Modus wechseln",
+    "dark_mode": "Zum dunklen Modus wechseln",
+    "offline_sync": "Offline — Änderungen werden nach dem Verbinden synchronisiert",
+    "last_saved": "Zuletzt gespeichert",
+    "hide_history": "Versionsverlauf ausblenden",
+    "show_history": "Versionsverlauf anzeigen",
+    "version": "Version {number}",
+    "offline": "Offline",
+    "online": "Online",
+    "saved_now": "Gerade gespeichert",
+    "saved_seconds": "Vor {count} Sekunden gespeichert",
+    "saved_minutes": "Vor {count} Minuten gespeichert",
+    "saved_at": "Um {time} gespeichert",
+    "close": "Schließen",
+    "saved_minute": "Vor einer Minute gespeichert"
+  }
+}

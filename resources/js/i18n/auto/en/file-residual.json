@@ -1,0 +1,12 @@
+{
+  "FileResidual": {
+    "moved_count": "{count} files moved to trash",
+    "conversion_failed": "Conversion failed: {error}",
+    "empty_conversion": "Conversion produced empty content. The file may be corrupted or in an unsupported format.",
+    "save_conversion": "Failed to save the converted document to the server.",
+    "image_preview": "Image preview",
+    "video_thumbnail": "Video thumbnail",
+    "image_formats": "PNG, JPG or GIF, up to 10 MB",
+    "library": "Library"
+  }
+}

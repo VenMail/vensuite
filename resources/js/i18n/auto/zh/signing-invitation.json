@@ -1,0 +1,9 @@
+{
+  "SigningInvitation": {
+    "customize": "自定义邀请",
+    "help": "可选。您的消息将与安全签署链接一起发送。",
+    "subject": "邮件主题",
+    "message": "给签署人的消息",
+    "review": "查看邀请"
+  }
+}

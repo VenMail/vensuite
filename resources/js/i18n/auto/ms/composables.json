@@ -1,0 +1,70 @@
+{
+  "Composables": {
+    "UseFileManager": {
+      "toast": {
+        "failed_to_create_folder": "Folder gagal dicipta",
+        "failed_to_create_type": "{type} gagal dicipta",
+        "failed_to_delete_file": "Fail gagal dipadam",
+        "failed_to_delete_some": "Sesetengah fail gagal dipadam",
+        "failed_to_download_files": "Fail gagal dimuat turun",
+        "failed_to_rename_file": "Nama fail gagal ditukar",
+        "file_moved_to_trash": "Fail dipindahkan ke sampah",
+        "file_renamed_successfully": "Nama fail berjaya ditukar",
+        "folder_created_successfully": "Folder berjaya dicipta",
+        "type_created_successfully": "{type} berjaya dicipta"
+      }
+    },
+    "UseFileOperations": {
+      "toast": {
+        "cannot_open_this_file": "Jenis fail ini tidak boleh dibuka",
+        "failed_to_open_file": "Fail gagal dibuka",
+        "file_not_found": "Fail tidak ditemui",
+        "file_renamed_successfully": "Nama fail berjaya ditukar",
+        "link_copied_to_clipboard": "Pautan disalin ke papan klip",
+        "links_copied_to_clipboard": "Pautan-pautan disalin ke papan klip",
+        "opening_file_in_appropriate": "Membuka fail dalam editor yang sesuai...",
+        "select_a_file_to": "Pilih fail untuk dinamakan semula",
+        "select_a_file_to_2": "Pilih fail untuk dikongsi",
+        "select_files_to_share": "Pilih fail untuk dikongsi",
+        "selected_files_do_not": "Fail yang dipilih tidak mempunyai pautan boleh kongsi",
+        "share_sheet_opened": "Lembaran perkongsian dibuka",
+        "this_file_does_not": "Fail ini belum mempunyai pautan boleh kongsi"
+      }
+    },
+    "UseFormAutosave": {
+      "toast": {
+        "autosave_failed_retry_or": "Simpan automatik gagal. Cuba lagi atau semak sambungan.",
+        "this_form_was_updated": "Borang ini telah dikemas kini di tempat lain. Muat semula untuk terus mengedit."
+      }
+    },
+    "UseMobileFileManager": {
+      "toast": {
+        "failed_to_load_more": "Gagal memuatkan lebih banyak fail",
+        "failed_to_refresh_files": "Gagal memuat semula fail",
+        "failed_to_share_file": "Gagal berkongsi fail",
+        "file_not_found": "Fail tidak ditemui",
+        "file_shared_successfully": "Fail berjaya dikongsi",
+        "link_copied_to_clipboard": "Pautan disalin ke papan klip",
+        "this_file_does_not": "Fail ini belum mempunyai pautan boleh kongsi"
+      }
+    },
+    "UseSlidePersistence": {
+      "toast": {
+        "exporting_pdf": "Mengeksport PDF...",
+        "exporting_pptx": "Mengeksport PPTX...",
+        "failed_to_import_html": "Gagal mengimport HTML",
+        "failed_to_import_powerpoint": "Gagal mengimport fail PowerPoint",
+        "failed_to_load_presentation": "Gagal memuatkan pembentangan",
+        "failed_to_save_presentation": "Gagal menyimpan pembentangan",
+        "failed_to_update_visibility": "Gagal mengemas kini keterlihatan",
+        "html_imported_successfully": "HTML berjaya diimport",
+        "importing_powerpoint": "Mengimport PowerPoint...",
+        "pdf_export_failed_please": "Eksport PDF gagal. Sila cuba lagi.",
+        "pdf_exported_successfully": "PDF berjaya dieksport",
+        "pptx_export_failed_please": "Eksport PPTX gagal. Sila cuba lagi.",
+        "pptx_exported_successfully": "PPTX berjaya dieksport",
+        "save_the_presentation_first": "Simpan pembentangan dahulu"
+      }
+    }
+  }
+}

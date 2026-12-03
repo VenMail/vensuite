@@ -1,0 +1,26 @@
+{
+  "DocsRichToolbar": {
+    "collapse": "கருவிப்பட்டியைச் சுருக்கு",
+    "expand": "கருவிப்பட்டியை விரிவாக்கு",
+    "import_file": "கோப்பை இறக்குமதி செய் (PDF, DOCX, HTML)",
+    "export_pdf": "PDF ஏற்றுமதி செய்",
+    "export_html": "HTML ஏற்றுமதி செய்",
+    "inline_code": "உள்வரிக் குறியீடு",
+    "background_color": "பின்னணி நிறம்",
+    "increase_indent": "உள்தள்ளலை அதிகரி",
+    "decrease_indent": "உள்தள்ளலைக் குறை",
+    "spacing": "வரி மற்றும் பத்தி இடைவெளி",
+    "page": "பக்கம்",
+    "page_settings": "பக்க அமைப்புகள்",
+    "blockquote": "மேற்கோள் பகுதி",
+    "code_block": "குறியீட்டுத் தொகுதி",
+    "task_list": "பணிப் பட்டியல்",
+    "bordered": "எல்லையுடன்",
+    "rows": "வரிசைகள்",
+    "columns": "நெடுவரிசைகள்",
+    "card": "அட்டை",
+    "margins": "பக்க ஓரங்கள் (px)",
+    "article": "கட்டுரை / வலைப்பதிவு",
+    "importing": "இறக்குமதி செய்கிறது: {filename}"
+  }
+}

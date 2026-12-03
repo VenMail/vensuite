@@ -1,0 +1,21 @@
+{
+  "RemainingToast": {
+    "read": "Impossible de lire {name}",
+    "already": "Ce document est déjà joint",
+    "empty": "Ce document ne contient aucun contenu lisible",
+    "load": "Impossible de charger ce document",
+    "range": "Format de plage invalide. Utilisez un format comme A1:C10",
+    "help": "Saisissez la plage (par ex. A1:C10), ou utilisez clic droit → Visualiser la sélection pour créer un graphique.",
+    "config": "Corrigez les erreurs de configuration",
+    "imported": "Importé dans le document",
+    "import_fail": "Échec de l’importation du fichier",
+    "form_fail": "Impossible de créer le formulaire. Réessayez.",
+    "trashed": "Story déplacée dans la corbeille",
+    "delete_fail": "Impossible de supprimer la story",
+    "copied": "Lien de partage copié",
+    "share": "Lien de partage : {link}",
+    "save_first": "Enregistrez d’abord la story pour obtenir un lien de partage",
+    "generated": "« {title} » généré avec {count} scènes",
+    "about": "Venmail Sheets - éditeur de feuilles de calcul"
+  }
+}

@@ -2,11 +2,11 @@
   <div class="rating-editor">
     <h3>{{$t('Commons.heading.rating_properties')}}</h3>
     <label>
-      Min Rating:
+      {{$t('WorkspaceMicrocopy.min_rating')}}
       <input type="number" :value="min" min="0" @input="onMinInput" />
     </label>
     <label>
-      Max Rating:
+      {{$t('WorkspaceMicrocopy.max_rating')}}
       <input type="number" :value="max" min="1" @input="onMaxInput" />
     </label>
     <label>

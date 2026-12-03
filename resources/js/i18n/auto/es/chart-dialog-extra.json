@@ -1,0 +1,14 @@
+{
+  "ChartDialogExtra": {
+    "create": "Crear gráfico",
+    "update": "Actualizar gráfico",
+    "range": "Rango de datos",
+    "range_hint": "Selecciona o introduce un rango, por ejemplo A1:C10.",
+    "title": "Título del gráfico",
+    "title_placeholder": "Introduce el título del gráfico",
+    "x_axis": "Etiqueta del eje X",
+    "y_axis": "Etiqueta del eje Y",
+    "options": "Opciones del gráfico",
+    "show_grid": "Mostrar cuadrícula"
+  }
+}

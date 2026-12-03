@@ -1,0 +1,14 @@
+{
+  "ChartConfiguratorExtra": {
+    "categories_count": "Mga kategorya o punto ng datos ({count})",
+    "label_number": "Label {number}",
+    "remove_label": "Alisin ang label {number}",
+    "label_prompt": "Maglagay ng label at pindutin ang Enter (hal. Q1, Ene, Linggo 1)",
+    "remove_dataset": "Alisin ang set ng datos {number}",
+    "values_prompt": "Mga halaga: 10, 20, 30, 40",
+    "border_color": "Kulay ng border",
+    "border_width": "Lapad ng border",
+    "line_tension": "Kurba ng linya",
+    "series_number": "Serye {number}"
+  }
+}

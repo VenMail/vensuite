@@ -1,0 +1,14 @@
+{
+  "WorkspaceMicrocopy": {
+    "renaming": "جارٍ إعادة التسمية…",
+    "selected_count": "تم تحديد {count}",
+    "more_actions": "تتوفر {count} إجراءات إضافية",
+    "and_more": "…و{count} أخرى",
+    "will_convert": "سيتم التحويل إلى {format}",
+    "page_of": "الصفحة {current} من {total}",
+    "min_rating": "أدنى تقييم",
+    "max_rating": "أعلى تقييم",
+    "document": "مستند",
+    "spreadsheet": "جدول بيانات"
+  }
+}

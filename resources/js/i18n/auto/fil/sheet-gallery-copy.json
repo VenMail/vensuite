@@ -1,0 +1,44 @@
+{
+  "SheetGalleryCopy": {
+    "blank": {
+      "name": "Blankong spreadsheet",
+      "subtitle": "Magsimula sa simula"
+    },
+    "budget": {
+      "name": "Buwanang badyet",
+      "subtitle": "Kita, gastos, at ipon"
+    },
+    "expenses": {
+      "name": "Tagasubaybay ng gastos",
+      "subtitle": "Mga resibo at kategorya"
+    },
+    "timeline": {
+      "name": "Timeline ng proyekto",
+      "subtitle": "Mga milestone at may pananagutan"
+    },
+    "crm": {
+      "name": "CRM para sa benta",
+      "subtitle": "Pipeline at mga deal"
+    },
+    "inventory": {
+      "name": "Tagasubaybay ng imbentaryo",
+      "subtitle": "Stock at antas ng muling pag-order"
+    },
+    "calendar": {
+      "name": "Kalendaryo ng nilalaman",
+      "subtitle": "Mga kampanya at channel"
+    },
+    "invoice": {
+      "name": "Invoice",
+      "subtitle": "Mabilis na mag-invoice sa mga kliyente"
+    },
+    "okr": {
+      "name": "Tagasubaybay ng OKR",
+      "subtitle": "Mga layunin at pangunahing resulta"
+    },
+    "tasks": {
+      "name": "Tagasubaybay ng gawain",
+      "subtitle": "Mga gawain at may pananagutan"
+    }
+  }
+}

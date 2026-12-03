@@ -29,12 +29,12 @@
     <p v-if="submissionError" role="alert" class="focus-error">{{ submissionError }}</p>
     <div class="focus-actions">
       <button v-if="canGoBack" type="button" class="focus-button" :disabled="isSubmitting" @click="handleBack">
-        <ArrowLeft :size="17" aria-hidden="true" />
+        <ArrowLeft class="navigation-arrow" :size="17" aria-hidden="true" />
         {{ $t('Commons.button.back_2') }}
       </button>
       <button type="button" class="focus-button focus-button--primary" :disabled="isSubmitting" @click="handleNext">
         {{ isSubmitting ? t('FormPlayer.submitting') : showSkip ? $t('Commons.button.skip') : hasNextQuestion ? $t('Commons.button.next') : $t('Commons.button.submit_form') }}
-        <ArrowRight v-if="!isSubmitting" :size="17" aria-hidden="true" />
+        <ArrowRight v-if="!isSubmitting" class="navigation-arrow" :size="17" aria-hidden="true" />
       </button>
     </div>
   </section>
@@ -122,6 +122,8 @@ const handleBack = () => {
 </script>
 
 <style scoped>
+.navigation-arrow:dir(rtl) { transform: scaleX(-1); }
+
 .focus-player {
   display: grid;
   width: min(100%, 46rem);

@@ -1,0 +1,18 @@
+{
+  "FormResponseExtra": {
+    "auto_sync": "Awtomatikong pag-sync",
+    "total_responses": "Kabuuang mga tugon",
+    "showing_count": "Ipinapakita ang {shown} sa {total} na tugon",
+    "page_count": "Pahina {page} ng {total}",
+    "response_id": "Tugon #{id}",
+    "paid": "Bayad na",
+    "requires_action": "Kailangan ng aksyon",
+    "pending": "Nakabinbin",
+    "cancelled": "Kinansela",
+    "download_file": "I-download ang file",
+    "untitled_question": "Tanong na walang pamagat",
+    "submitted_at": "Isinumite noong",
+    "payment_status": "Katayuan ng bayad",
+    "question_id": "Tanong {id}"
+  }
+}

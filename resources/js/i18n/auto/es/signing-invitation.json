@@ -1,0 +1,9 @@
+{
+  "SigningInvitation": {
+    "customize": "Personalizar invitación",
+    "help": "Opcional. Su mensaje se incluirá con el enlace seguro de firma.",
+    "subject": "Asunto del correo",
+    "message": "Mensaje para firmantes",
+    "review": "Revisar invitación"
+  }
+}

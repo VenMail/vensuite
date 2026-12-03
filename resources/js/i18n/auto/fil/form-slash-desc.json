@@ -1,0 +1,20 @@
+{
+  "FormSlashDesc": {
+    "number": "Sagot na numero",
+    "calculated": "Kalkulahin ang halaga",
+    "short": "Tekstong isang linya",
+    "long": "Tekstong maraming linya",
+    "email": "Email address",
+    "phone": "Numero ng telepono",
+    "date": "Pumili ng petsa",
+    "time": "Pumili ng oras",
+    "radio": "Pumili ng isang opsyon",
+    "checkbox": "Pumili ng maraming opsyon",
+    "select": "Pumili sa dropdown",
+    "rating": "Rating na bituin o numero",
+    "slider": "Slider ng numero",
+    "file": "Mag-attach ng file",
+    "yesno": "Piling oo o hindi",
+    "add_description": "Magdagdag ng paglalarawan…"
+  }
+}

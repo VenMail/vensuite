@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
+import { t } from '@/i18n';
 import type { SigningSigner } from '@/types/signing';
 
 defineProps<{
@@ -36,9 +37,9 @@ function handleAdd() {
 <template>
   <div class="signer-list space-y-3">
     <div class="px-1">
-      <h3 class="text-xs font-semibold uppercase tracking-[0.22em] text-stone-500">Signers</h3>
+      <h3 class="text-xs font-semibold uppercase tracking-[0.22em] text-stone-500">{{ t('SigningEditorControls.signers') }}</h3>
       <p class="mt-1 text-xs leading-5 text-stone-500">
-        Select a signer before placing fields so colors and assignments stay aligned.
+        {{ t('SigningEditorControls.signers_help') }}
       </p>
     </div>
 
@@ -67,7 +68,7 @@ function handleAdd() {
       <button
         class="rounded-lg p-1 text-stone-400 transition hover:bg-red-50 hover:text-red-500"
         @click.stop="emit('removeSigner', signer.email)"
-        title="Remove signer"
+        :title="t('SigningEditorControls.remove_signer')"
       >
         x
       </button>
@@ -77,13 +78,13 @@ function handleAdd() {
       <input
         v-model="newName"
         type="text"
-        placeholder="Name"
+        :placeholder="t('Commons.button.name')"
         class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-[#2d6a4f] focus:ring-2 focus:ring-[#2d6a4f]/15"
       />
       <input
         v-model="newEmail"
         type="email"
-        placeholder="Email"
+        :placeholder="t('FormQuestionPicker.email')"
         class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-[#2d6a4f] focus:ring-2 focus:ring-[#2d6a4f]/15"
         @keydown.enter="handleAdd"
       />
@@ -92,13 +93,13 @@ function handleAdd() {
           class="flex-1 rounded-xl bg-[#2d6a4f] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#25563f]"
           @click="handleAdd"
         >
-          Add
+          {{ t('Avnac.add') }}
         </button>
         <button
           class="rounded-xl border border-stone-300 px-3 py-2 text-xs font-semibold text-stone-700 transition hover:bg-stone-50"
           @click="showAddForm = false"
         >
-          Cancel
+          {{ t('Avnac.cancel') }}
         </button>
       </div>
     </div>
@@ -108,7 +109,7 @@ function handleAdd() {
       class="w-full rounded-2xl border border-dashed border-[#7eb58f] bg-[#f4fbf6] px-3 py-3 text-xs font-semibold text-[#2d6a4f] transition hover:bg-[#edf7f0]"
       @click="showAddForm = true"
     >
-      + Add Signer
+      + {{ t('SigningEditorControls.add_signer') }}
     </button>
   </div>
 </template>

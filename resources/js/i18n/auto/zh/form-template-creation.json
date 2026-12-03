@@ -1,0 +1,9 @@
+{
+  "FormTemplateCreation": {
+    "preparing": "正在准备您的表单…",
+    "signup": "注册表单",
+    "survey": "调查表单",
+    "satisfied": "您的满意程度如何？",
+    "improve": "我们可以改进什么？"
+  }
+}

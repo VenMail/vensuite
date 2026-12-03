@@ -1,0 +1,21 @@
+{
+  "RemainingToast": {
+    "read": "Hindi mabasa ang {name}",
+    "already": "Naka-attach na ang dokumentong ito",
+    "empty": "Walang mababasang nilalaman ang dokumentong ito",
+    "load": "Hindi ma-load ang dokumento",
+    "range": "Hindi valid ang range. Gumamit ng format gaya ng A1:C10",
+    "help": "I-type ang range (hal. A1:C10), o mag-right-click → I-visualize ang pinili para sa mabilis na chart.",
+    "config": "Ayusin ang mga error sa configuration",
+    "imported": "Na-import sa dokumento",
+    "import_fail": "Hindi na-import ang file",
+    "form_fail": "Hindi nagawa ang form. Subukan muli.",
+    "trashed": "Inilipat ang kuwento sa basurahan",
+    "delete_fail": "Hindi nabura ang kuwento",
+    "copied": "Nakopya ang link sa pagbabahagi",
+    "share": "Link sa pagbabahagi: {link}",
+    "save_first": "I-save muna ang kuwento para makakuha ng link",
+    "generated": "Nagawa ang “{title}” na may {count} eksena",
+    "about": "Venmail Sheets - editor ng spreadsheet"
+  }
+}

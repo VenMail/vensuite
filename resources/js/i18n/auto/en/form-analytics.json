@@ -1,0 +1,12 @@
+{
+  "FormAnalytics": {
+    "title": "Response analysis",
+    "description": "Charts summarize all submitted responses, regardless of the table filter or page.",
+    "loading": "Loading response analysis…",
+    "failed": "Unable to load response analysis.",
+    "empty": "Charts will appear when submitted responses include choice, rating or scale answers.",
+    "answered": "{count} responses answered",
+    "chart_label": "Results for {question}",
+    "additional": "{count} additional selections are not shown."
+  }
+}

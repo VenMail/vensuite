@@ -1,0 +1,26 @@
+{
+  "FormWebhookExtra": {
+    "configured": "Webhooks configurados",
+    "send": "Enviar exemplo",
+    "remove": "Remover",
+    "add": "Adicionar webhook",
+    "create": "Criar webhook",
+    "cancel": "Cancelar",
+    "completed": "Formulário concluído",
+    "success": "Pagamento concluído",
+    "failed": "Pagamento falhou",
+    "refunded": "Cobrança reembolsada",
+    "custom": "Personalizado",
+    "active": "Ativo",
+    "disabled": "Desativado",
+    "load_failed": "Não foi possível carregar os webhooks",
+    "sample_sent": "Evento de exemplo enviado.",
+    "sample_failed": "Não foi possível enviar o exemplo.",
+    "search": "Buscar blocos…",
+    "sort": "Ordenar",
+    "financial": "Financeiro",
+    "project": "Projeto",
+    "grid": "Grade",
+    "list": "Lista"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "AssistantControls": {
+    "prompt_update": "根据新招标要求更新我的提案。",
+    "prompt_summary": "总结所附文档的要点。",
+    "prompt_draft": "根据以下笔记撰写完善的文档：",
+    "prompt_translate": "将所附文档翻译成",
+    "writing": "正在撰写…",
+    "ready": "已就绪",
+    "expand": "展开预览",
+    "collapse": "收起预览",
+    "open": "打开文档",
+    "editor": "在编辑器中打开",
+    "created": "文档已创建",
+    "create_failed": "无法创建文档",
+    "copied": "已复制到剪贴板",
+    "copy_failed": "无法复制文档",
+    "wait": "等待内容…",
+    "role": "{name}，角色 {role}。点击更改角色。",
+    "remove_file": "移除 {name}"
+  }
+}

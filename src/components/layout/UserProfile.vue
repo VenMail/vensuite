@@ -4,6 +4,7 @@ import { computed, inject, ref } from 'vue'
 import { cn } from '@/lib/utils'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/store/auth'
+import { t } from '@/i18n'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -38,7 +39,7 @@ const accountValue = (account: Account) => String(account.account_id ?? account.
 
 const displayName = computed(() => {
   const name = `${authStore.firstName} ${authStore.lastName}`.trim()
-  return name || authStore.email || 'Account'
+  return name || authStore.email || t('WorkspaceAccount.account')
 })
 
 const accounts = computed<Account[]>(() => {
@@ -89,13 +90,13 @@ const accountIcon = (account: Account) => {
 
 const accountSubtitle = (account: Account) => {
   if (account.is_external) {
-    const provider = account.provider ? account.provider.charAt(0).toUpperCase() + account.provider.slice(1) : 'External'
+    const provider = account.provider ? account.provider.charAt(0).toUpperCase() + account.provider.slice(1) : t('WorkspaceAccount.external')
     return `${provider} - ${account.name || account.email || ''}`.trim()
   }
 
-  if (account.is_shared) return account.name ? `Shared inbox - ${account.name}` : 'Shared inbox'
+  if (account.is_shared) return account.name ? t('WorkspaceAccount.shared_named', { name: account.name }) : t('WorkspaceAccount.shared_inbox')
 
-  return account.name || account.type || 'Venmail account'
+  return account.name || account.email || t('WorkspaceAccount.venmail_account')
 }
 
 const venmailOrigin = () => {
@@ -114,11 +115,11 @@ const navigateTo = (route: string) => {
   window.location.href = `${venmailOrigin()}${route}`
 }
 
-const menuItems = [
-  { icon: Mail, label: 'Mail', route: '/mail' },
-  { icon: Calendar, label: 'Calendar', route: '/calendar' },
-  { icon: UserPlus, label: 'Contacts', route: '/contacts' }
-]
+const menuItems = computed(() => [
+  { icon: Mail, label: t('WorkspaceAccount.mail'), route: '/mail' },
+  { icon: Calendar, label: t('WorkspaceAccount.calendar'), route: '/calendar' },
+  { icon: UserPlus, label: t('WorkspaceAccount.contacts'), route: '/contacts' }
+])
 
 const switchAccount = (account: Account) => {
   if (account.is_shared || account.is_external || isSwitchingAccount.value) return
@@ -156,8 +157,8 @@ const addAccount = () => {
     <button
       v-if="!props.isMobile"
       @click="theme.toggleTheme"
-      :aria-label="theme.isDark.value ? 'Switch to light mode' : 'Switch to dark mode'"
-      :title="theme.isDark.value ? 'Switch to light mode' : 'Switch to dark mode'"
+      :aria-label="theme.isDark.value ? t('WorkspaceAccount.light_mode') : t('WorkspaceAccount.dark_mode')"
+      :title="theme.isDark.value ? t('WorkspaceAccount.light_mode') : t('WorkspaceAccount.dark_mode')"
       :class="cn(
         'p-2 rounded-full',
         'hover:bg-gray-100 dark:hover:bg-gray-800',
@@ -174,7 +175,7 @@ const addAccount = () => {
     <!-- User Profile with Dropdown -->
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button class="focus:outline-none" aria-label="Open account menu" title="Open account menu">
+        <button class="focus:outline-none" :aria-label="t('WorkspaceAccount.open_menu')" :title="t('WorkspaceAccount.open_menu')">
           <div class="h-8 w-8 rounded-full bg-primary-600 text-white flex items-center justify-center cursor-pointer hover:bg-primary-700 transition-colors overflow-hidden">
             <img
               v-if="isImageUrl(accountImage(selectedAccount))"
@@ -194,9 +195,9 @@ const addAccount = () => {
 
         <template
           v-for="group in [
-            { key: 'primary', label: 'Primary accounts', accounts: accountGroups.primary },
-            { key: 'shared', label: 'Shared inboxes', accounts: accountGroups.shared },
-            { key: 'external', label: 'External accounts', accounts: accountGroups.external },
+            { key: 'primary', label: t('WorkspaceAccount.primary_accounts'), accounts: accountGroups.primary },
+            { key: 'shared', label: t('WorkspaceAccount.shared_inboxes'), accounts: accountGroups.shared },
+            { key: 'external', label: t('WorkspaceAccount.external_accounts'), accounts: accountGroups.external },
           ]"
           :key="group.key"
         >
@@ -254,8 +255,8 @@ const addAccount = () => {
             <PlusCircle class="h-4 w-4" />
           </div>
           <div>
-            <p class="text-sm font-medium">Add account</p>
-            <p class="text-xs text-gray-500 dark:text-gray-400">Connect another Venmail account</p>
+            <p class="text-sm font-medium">{{ t('WorkspaceAccount.add_account') }}</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400">{{ t('WorkspaceAccount.connect_account') }}</p>
           </div>
         </DropdownMenuItem>
 

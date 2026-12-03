@@ -7,6 +7,7 @@ import { ref, computed } from 'vue';
 import { Sparkles, Wand2, FileText, X, Loader2 } from 'lucide-vue-next';
 import { generateStory, type AIGenerateStoryResponse } from '@/services/ai';
 import { Button } from '@/components/ui/button';
+import { t } from '@/i18n';
 
 defineProps<{
   open: boolean;
@@ -25,12 +26,12 @@ const isGenerating = ref(false);
 const error = ref<string | null>(null);
 
 const styleOptions = [
-  { value: 'modern', label: 'Modern & Clean' },
-  { value: 'bold', label: 'Bold & Vibrant' },
-  { value: 'minimal', label: 'Minimal & Elegant' },
-  { value: 'dark', label: 'Dark & Dramatic' },
-  { value: 'playful', label: 'Playful & Creative' },
-  { value: 'corporate', label: 'Corporate & Professional' },
+  { value: 'modern', label: 'StoryEditor.modern_clean' },
+  { value: 'bold', label: 'StoryEditor.bold_vibrant' },
+  { value: 'minimal', label: 'StoryEditor.minimal_elegant' },
+  { value: 'dark', label: 'StoryEditor.dark_dramatic' },
+  { value: 'playful', label: 'StoryEditor.playful_creative' },
+  { value: 'corporate', label: 'StoryEditor.corporate_professional' },
 ];
 
 const canGenerate = computed(() => prompt.value.trim().length >= 5 && !isGenerating.value);
@@ -48,7 +49,7 @@ async function handleGenerate() {
     emit('generated', result);
     emit('update:open', false);
   } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Generation failed. Please try again.';
+    error.value = e instanceof Error ? e.message : t('StoryEditor.generation_failed');
   } finally {
     isGenerating.value = false;
   }
@@ -89,10 +90,10 @@ function handleKeydown(e: KeyboardEvent) {
               </div>
               <div>
                 <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100">
-                  Create with AI
+                  {{ $t('StoryEditor.create_ai') }}
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400">
-                  Describe your story and we'll generate it for you
+                  {{ $t('StoryEditor.ai_description') }}
                 </p>
               </div>
             </div>
@@ -110,7 +111,7 @@ function handleKeydown(e: KeyboardEvent) {
             <!-- Prompt textarea -->
             <div>
               <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
-                What story do you want to tell?
+                {{ $t('StoryEditor.story_prompt') }}
               </label>
               <textarea
                 v-model="prompt"
@@ -120,7 +121,7 @@ function handleKeydown(e: KeyboardEvent) {
                        placeholder-gray-400 dark:placeholder-gray-500
                        focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent
                        resize-none transition-shadow"
-                placeholder="e.g., A quarterly team update with goals, progress, blockers, and next steps..."
+                :placeholder="$t('StoryEditor.prompt_example')"
                 autofocus
               />
             </div>
@@ -130,24 +131,21 @@ function handleKeydown(e: KeyboardEvent) {
               <!-- Scene count -->
               <div class="flex-1">
                 <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">
-                  Scenes
+                  {{ $t('StoryEditor.scenes') }}
                 </label>
                 <select
                   v-model="sceneCount"
                   class="w-full px-3 py-2 text-sm rounded-lg border border-gray-200 dark:border-gray-700
                          bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300"
                 >
-                  <option :value="3">3 scenes</option>
-                  <option :value="5">5 scenes</option>
-                  <option :value="7">7 scenes</option>
-                  <option :value="10">10 scenes</option>
+                  <option v-for="count in [3, 5, 7, 10]" :key="count" :value="count">{{ $t('StoryEditor.scene_count', { count }) }}</option>
                 </select>
               </div>
 
               <!-- Style -->
               <div class="flex-1">
                 <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">
-                  Style
+                  {{ $t('Avnac.style') }}
                 </label>
                 <select
                   v-model="style"
@@ -159,7 +157,7 @@ function handleKeydown(e: KeyboardEvent) {
                     :key="opt.value"
                     :value="opt.value"
                   >
-                    {{ opt.label }}
+                    {{ $t(opt.label) }}
                   </option>
                 </select>
               </div>
@@ -184,7 +182,7 @@ function handleKeydown(e: KeyboardEvent) {
               @click="handleSkip"
             >
               <FileText class="w-4 h-4" />
-              Start from blank
+              {{ $t('StoryEditor.start_blank') }}
             </button>
 
             <Button
@@ -195,7 +193,7 @@ function handleKeydown(e: KeyboardEvent) {
             >
               <Loader2 v-if="isGenerating" class="w-4 h-4 animate-spin" />
               <Wand2 v-else class="w-4 h-4" />
-              {{ isGenerating ? 'Generating...' : 'Generate Story' }}
+              {{ $t(isGenerating ? 'StoryEditor.generating' : 'StoryEditor.generate_story') }}
             </Button>
           </div>
 
@@ -204,7 +202,7 @@ function handleKeydown(e: KeyboardEvent) {
             v-if="!isGenerating"
             class="text-center pb-3 text-[10px] text-gray-400 dark:text-gray-500"
           >
-            Press <kbd class="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 font-mono">Ctrl+Enter</kbd> to generate
+            {{ $t('StoryEditor.keyboard_hint', { shortcut: 'Ctrl+Enter' }) }}
           </div>
         </div>
       </div>

@@ -1,0 +1,31 @@
+{
+  "ShareAccessExtra": {
+    "share_title": "Partager « {title} »",
+    "owner": "Propriétaire",
+    "restricted": "Restreint",
+    "private": "Accès privé",
+    "document": "Document",
+    "sheet": "Feuille",
+    "restricted_desc": "Seules les personnes ajoutées peuvent accéder à cet élément.",
+    "org_desc": "Les membres de {organization} le verront dans les résultats de recherche.",
+    "link_desc": "Partagez le lien pour donner accès à une personne.",
+    "public_desc": "Cet élément peut apparaître dans les résultats de recherche et être visible par tous.",
+    "org_view": "{organization} peut consulter",
+    "org_edit": "{organization} peut modifier",
+    "link_view": "Toute personne disposant du lien peut consulter",
+    "link_edit": "Toute personne disposant du lien peut modifier",
+    "public_view": "Toute personne sur Internet peut consulter",
+    "public_edit": "Toute personne sur Internet peut modifier",
+    "editors_help": "Les éditeurs peuvent modifier les autorisations et partager cet élément.",
+    "download_heading": "Personnes pouvant télécharger, copier et imprimer",
+    "edit_download": "Les personnes autorisées à modifier peuvent télécharger, copier et imprimer.",
+    "comment_download": "Les personnes autorisées à commenter ou consulter peuvent télécharger, copier et imprimer.",
+    "email_placeholder": "Saisir une adresse e-mail",
+    "note_placeholder": "Écrivez un message à joindre à l’invitation…",
+    "accepted": "Accepté",
+    "pending": "En attente",
+    "declined": "Refusé",
+    "remove_invitee": "Supprimer l’invité",
+    "back": "Retour"
+  }
+}

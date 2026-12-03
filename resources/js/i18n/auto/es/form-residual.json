@@ -1,0 +1,18 @@
+{
+  "FormResidual": {
+    "use_logo": "Usar logotipo",
+    "use_image": "Usar imagen",
+    "private_visibility": "Solo las personas de tu organización y los colaboradores invitados pueden acceder a este formulario.",
+    "responses_load_failed": "No se pudieron cargar las respuestas. Inténtalo de nuevo.",
+    "exporting_responses": "Exportando respuestas…",
+    "csv_exported": "CSV exportado correctamente",
+    "csv_failed": "No se pudo exportar el CSV",
+    "preparing_sheet": "Preparando hoja de cálculo…",
+    "sheet_updated": "Hoja de cálculo actualizada",
+    "sheet_failed": "No se pudo exportar a la hoja de cálculo",
+    "response_detail_failed": "No se pudieron cargar los detalles de la respuesta.",
+    "sheet_title": "Respuestas: {title}",
+    "full_header": "Completo",
+    "full_header_description": "Encabezado con logotipo, título y descripción"
+  }
+}

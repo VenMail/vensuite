@@ -1,0 +1,94 @@
+{
+  "Services": {
+    "SlidevService": {
+      "text": {
+        "brick_wall_background_theme": "செங்கல் சுவர் பின்னணித் தீம்",
+        "compact_presentation_theme": "சுருக்கமான விளக்கக்காட்சித் தீம்",
+        "dark_carbon_fiber_theme": "அடர் கார்பன் ஃபைபர் தீம்",
+        "default_slidev_theme": "இயல்புநிலை Slidev தீம்",
+        "gradient_background_theme": "சாய்வு நிறப் பின்னணித் தீம்",
+        "linux_penguin_theme": "Linux பென்குயின் தீம்",
+        "purple_gradient_theme": "ஊதா சாய்வு நிறத் தீம்",
+        "scientific_presentation_theme": "அறிவியல் விளக்கக்காட்சித் தீம்",
+        "serif_typography_theme": "செரிஃப் எழுத்தமைப்புத் தீம்",
+        "tech_circuit_board_theme": "தொழில்நுட்ப சுற்றுப் பலகைத் தீம்",
+        "vibrant_colors_theme": "துடிப்பான நிறத் தீம்"
+      },
+      "toast": {
+        "opening_print_dialog_for": "PDF ஏற்றுமதிக்கான அச்சு உரையாடல் திறக்கப்படுகிறது..."
+      }
+    }
+  },
+  "Utils": {
+    "Helpers": {
+      "text": {
+        "target_position_is_invalid": "இலக்கு நிலை செல்லாது; இலக்கைப் பிரிக்க முடியாததால் {type} {originIndex} ஐ {targetIndex} க்கு நகர்த்த முடியாது. tryToFit விருப்பத்தை முயற்சிக்கவும்."
+      }
+    },
+    "SlidevMarkdown": {
+      "text": {
+        "bold_and_structured": "தடிமனான மற்றும் ஒழுங்கமைந்த",
+        "bold_statement_or_quote": "வலுவான கூற்று அல்லது மேற்கோள்",
+        "centered_content_for_emphasis": "முக்கியத்துவத்திற்காக நடுவில் வைக்கப்பட்ட உள்ளடக்கம்",
+        "clean_and_minimal": "தெளிவான மற்றும் எளிமையான",
+        "closing_with_next_steps": "அடுத்த படிகளுடன் நிறைவு",
+        "dark_blue_developer_theme": "அடர் நீல மேம்பாட்டாளர் தீம்",
+        "dark_purple_theme": "அடர் ஊதா தீம்",
+        "elegant_serif_typography": "நேர்த்தியான செரிஃப் எழுத்தமைப்பு",
+        "embedded_video_content": "உட்பொதிக்கப்பட்ட காணொளி உள்ளடக்கம்",
+        "four_equal_sections": "நான்கு சமமான பிரிவுகள்",
+        "header_spanning_both_columns": "இரு நெடுவரிசைகளிலும் விரியும் தலைப்பு",
+        "highlight_a_key_number": "முக்கிய எண் அல்லது தகவலை முன்னிலைப்படுத்து",
+        "image_as_main_content": "முதன்மை உள்ளடக்கமாகப் படம்",
+        "introduction_slide_with_speaker": "பேச்சாளர் தகவலுடன் அறிமுக ஸ்லைடு",
+        "mermaid_flowchart_diagram": "Mermaid ஓட்ட வரைபடம்",
+        "mermaid_pie_chart": "Mermaid வட்ட வரைபடம்",
+        "mermaid_sequence_diagram": "Mermaid வரிசை வரைபடம்",
+        "mermaid_timeline_diagram": "Mermaid காலவரிசை வரைபடம்",
+        "opening_slide_with_title": "தலைப்பு மற்றும் துணைத்தலைப்புடன் தொடக்க ஸ்லைடு",
+        "quotation_with_attribution": "மேற்கோள் வழங்கியவர் விவரத்துடன்",
+        "section_break_with_large": "பெரிய தலைப்புடன் பிரிவு இடைவெளி",
+        "soft_and_elegant_dark": "மென்மையான மற்றும் நேர்த்தியான இருண்ட தீம்",
+        "standard_content_slide_with": "புள்ளிகளுடன் வழக்கமான உள்ளடக்க ஸ்லைடு",
+        "syntax_highlighted_code": "தொடரியல் சிறப்பம்சமுள்ள குறியீடு",
+        "warm_and_friendly": "இனிமையான மற்றும் நட்பான"
+      }
+    }
+  },
+  "Views": {
+    "text": {
+      "100_open_source": "100% திறந்த மூலம்",
+      "a_blank_canvas_to": "புதிதாக விளக்கக்காட்சி உருவாக்க வெற்று கேன்வாஸ்",
+      "a_modern_theme_inspired": "Vue.js வடிவமைப்புக் கொள்கைகளால் ஈர்க்கப்பட்ட நவீன தீம்",
+      "a_modern_theme_with": "ஊதா சாய்வு நிறங்களும் தெளிவான வடிவமைப்பும் கொண்ட நவீன தீம்",
+      "a_personal_theme_for": "தனித்துவமான பாணியுடன் தனிப்பட்ட Slidev தீம்",
+      "an_education_academia_oriented": "கற்பனைத் தன்மை கொண்ட கல்வி சார்ந்த Slidev தீம்",
+      "an_official_theme_using": "தொழில்முறை விளக்கக்காட்சிகளுக்குச் செரிஃப் எழுத்துருக்களைப் பயன்படுத்தும் அதிகாரப்பூர்வ தீம்",
+      "build_surveys_and_collect": "கட்டண ஒருங்கிணைப்புடன் கணக்கெடுப்புகளை உருவாக்கி தரவுகளைச் சேகரிக்கவும்",
+      "create_presentations_with_templates": "வார்ப்புருக்களுடனும் நிகழ்நேர ஒத்துழைப்புடனும் விளக்கக்காட்சிகளை உருவாக்குங்கள்",
+      "deploy_on_your_own": "கூடுதல் கட்டுப்பாடு மற்றும் தனியுரிமைக்காக உங்கள் சொந்த உள்கட்டமைப்பில் நிறுவுங்கள்",
+      "get_started_by_creating": "உங்கள் முதல் விளக்கக்காட்சியை உருவாக்கித் தொடங்குங்கள்",
+      "inspired_by_the_basic": "Apple Keynote இன் அடிப்படை கருப்பு/வெள்ளை தீமால் ஈர்க்கப்பட்டது",
+      "join_thousands_of_users": "தனியுரிமைக்கு முன்னுரிமை தரும் உற்பத்தித் திறன் கருவிகளுக்கு மாறிய ஆயிரக்கணக்கான பயனர்களுடன் சேருங்கள்.",
+      "modern_slide_decks": "நவீன ஸ்லைடு விளக்கக்காட்சிகள்",
+      "modern_theme_for_digital": "டிஜிட்டல் நிறுவனங்கள் மற்றும் தொழில்நுட்ப விளக்கக்காட்சிகளுக்கான நவீன தீம்",
+      "modern_theme_with_brick": "செங்கல் வடிவமைப்பு கூறுகளுடன் கூடிய நவீன தீம்",
+      "open_source_productivity_suite": "நவீன குழுக்களுக்கான திறந்த மூல உற்பத்தித் திறன் தொகுப்பு.",
+      "playful_theme_inspired_by": "ஷிபா இனு நாய் இனத்தால் ஈர்க்கப்பட்ட விளையாட்டுத்தனமான தீம்",
+      "privacy_first_productivity_suite": "தனியுரிமைக்கு முன்னுரிமை தரும் உற்பத்தித் திறன் தொகுப்பு",
+      "professional_theme_for_nearform": "Nearform விளக்கக்காட்சிகள் மற்றும் பட்டறைகளுக்கான தொழில்முறை தீம்",
+      "rich_text_editor_with": "நிகழ்நேர ஒத்துழைப்பும் AI உதவியும் கொண்ட வள உரைத் திருத்தி",
+      "simplifies_creating_academic_presentations": "தேவையான கூறுகளும் அமைப்புகளும் கொண்டு கல்வி விளக்கக்காட்சிகளை உருவாக்குவதை எளிதாக்குகிறது",
+      "start_a_new_presentation": "புதிய விளக்கக்காட்சியைத் தொடங்கு",
+      "take_control_of_your": "உங்கள் தனியுரிமையை மதிக்கும் திறந்த மூல மாற்றின் மூலம் உங்கள் தரவு மற்றும் பணிப்பாய்வைக் கட்டுப்படுத்துங்கள்.",
+      "theme_designed_for_e": "மின்னணு வணிகம் மற்றும் வணிக விளக்கக்காட்சிகளுக்காக வடிவமைக்கப்பட்ட தீம்",
+      "theme_designed_for_scientific": "அறிவியல் மற்றும் ஆராய்ச்சி விளக்கக்காட்சிகளுக்காக வடிவமைக்கப்பட்ட தீம்"
+    }
+  },
+  "commons": {
+    "text": {
+      "loading_response": "பதில் ஏற்றப்படுகிறது…",
+      "loading_responses": "பதில்கள் ஏற்றப்படுகின்றன…"
+    }
+  }
+}

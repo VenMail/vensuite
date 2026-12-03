@@ -1,0 +1,18 @@
+{
+  "DocsLetterTemplate": {
+    "your_name": "[Nama Anda]",
+    "your_street": "Jalan Anda 123",
+    "city": "Kota, Provinsi 12345",
+    "contact": "email.anda@example.com • (555) 123-4567",
+    "date": "[Tanggal saat ini]",
+    "recipient": "Nama penerima",
+    "job_company": "Jabatan, nama perusahaan",
+    "company_street": "Jalan Perusahaan 123",
+    "greeting": "Yth. [Nama Penerima],",
+    "intro": "Saya menulis untuk menyampaikan minat saya pada [posisi/kesempatan]. Dengan pengalaman [X tahun] di [bidang] dan rekam jejak dalam [pencapaian utama], saya yakin dapat berkontribusi pada [organisasi/tujuan].",
+    "experience": "Di [perusahaan saat ini], saya telah mencapai [pencapaian spesifik dengan hasil terukur]. Pengalaman ini memperkuat keahlian saya dalam [keterampilan relevan] dan mempersiapkan saya untuk [peran/tujuan].",
+    "interest": "Saya tertarik pada [aspek tertentu] dan yakin [kualifikasi unik] saya sesuai dengan kebutuhan Anda. Saya ingin berdiskusi tentang kontribusi saya terhadap [tujuan tertentu].",
+    "thanks": "Terima kasih atas pertimbangan Anda. Saya berharap dapat segera berbicara dengan Anda.",
+    "closing": "Hormat saya,"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "SigningEvidenceUI": {
+    "title": "Bukti tandatangan",
+    "intro": "Semak peristiwa yang direkodkan dan maklumat integriti dokumen.",
+    "identity": "Pengesahan: pautan e-mel",
+    "loading": "Memuatkan bukti…",
+    "load_failed": "Bukti tidak dapat dimuatkan.",
+    "retry": "Cuba lagi",
+    "no_events": "Belum ada peristiwa direkodkan.",
+    "invitation_accepted": "Jemputan diterima untuk dihantar",
+    "link_opened": "Pautan tandatangan dibuka",
+    "signer_completed": "Tandatangan selesai",
+    "matches": "Hash PDF yang direkodkan sepadan dengan fail tersimpan.",
+    "mismatch": "PDF tersimpan tidak sepadan dengan hash yang direkodkan.",
+    "unchecked": "PDF tersimpan tidak dapat diperiksa.",
+    "proof_available": "Bukti ditandatangani tersedia · Sahkan dengan kunci awam yang dipercayai",
+    "proof_unavailable": "Bukti kriptografi tidak tersedia",
+    "download_report": "Muat turun laporan bukti",
+    "download_package": "Muat turun pakej pengesahan",
+    "close": "Tutup",
+    "unknown_signer": "Penandatangan tidak diketahui",
+    "events": "Peristiwa direkodkan",
+    "name": "Nama",
+    "email": "E-mel",
+    "time": "Masa",
+    "not_available": "Bukti belum tersedia.",
+    "hash": "SHA-256 PDF akhir",
+    "report_note": "Laporan: salinan yang boleh dibaca",
+    "print_report": "Buka laporan untuk dicetak"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "FormBlockExtra": {
+    "drag": "اسحب لإعادة الترتيب",
+    "add_below": "إضافة أدناه",
+    "question_placeholder": "اكتب سؤالك هنا…",
+    "short_answer": "نص إجابة قصيرة",
+    "long_answer": "نص إجابة طويلة…",
+    "your_answer": "إجابتك",
+    "option": "الخيار {number}"
+  }
+}

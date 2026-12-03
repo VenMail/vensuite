@@ -1,0 +1,27 @@
+{
+  "WorkspaceAccount": {
+    "account": "Compte",
+    "external": "Externe",
+    "shared_named": "Boîte partagée - {name}",
+    "shared_inbox": "Boîte partagée",
+    "venmail_account": "Compte Venmail",
+    "mail": "Courrier",
+    "calendar": "Calendrier",
+    "contacts": "Contacts",
+    "light_mode": "Activer le mode clair",
+    "dark_mode": "Activer le mode sombre",
+    "open_menu": "Ouvrir le menu du compte",
+    "primary_accounts": "Comptes principaux",
+    "shared_inboxes": "Boîtes partagées",
+    "external_accounts": "Comptes externes",
+    "add_account": "Ajouter un compte",
+    "connect_account": "Connecter un autre compte Venmail",
+    "cut": "Couper",
+    "format": "Format",
+    "feedback": "Commentaires",
+    "about": "À propos",
+    "new_file_name": "Saisissez le nouveau nom du fichier",
+    "close_navigation": "Fermer la navigation",
+    "primary_navigation": "Navigation principale"
+  }
+}

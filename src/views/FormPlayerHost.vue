@@ -12,7 +12,7 @@
           <span class="sr-only">{{ t('FormPlayer.language') }}</span>
           <Globe2 :size="16" aria-hidden="true" />
           <select :value="currentLocale" @change="setLocale(($event.target as HTMLSelectElement).value)">
-            <option value="en">English</option><option value="fr">Français</option><option value="zh">中文</option>
+            <option v-for="language in languages" :key="language.code" :value="language.code">{{ language.nativeLabel }}</option>
           </select>
         </label>
       </header>
@@ -149,6 +149,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { ArrowRight, Check, Globe2 } from 'lucide-vue-next';
 import { currentLocale, setLocale, t } from '@/i18n';
+import { languages } from '@/i18n/languages';
 import { useRoute, useRouter } from 'vue-router';
 import { storeToRefs } from 'pinia';
 import FocusPlayer from '@/components/forms/player/FocusPlayer.vue';
@@ -226,7 +227,7 @@ const completionHeading = ref<HTMLHeadingElement | null>(null);
 watch(stage, (nextStage) => {
   if (nextStage === 'completed') completionHeading.value?.focus();
 }, { flush: 'post' });
-const formTitle = computed(() => formDefinition.value?.title || 'Untitled form');
+const formTitle = computed(() => formDefinition.value?.title || t('Commons.heading.untitled_form'));
 const formDescription = computed(() => formDefinition.value?.description || '');
 const welcomeTitle = computed(() => {
   const title = welcomeScreen.value?.title?.trim();
@@ -624,6 +625,16 @@ const uploadAnswerFiles = async (slug: string, questionId: string, files: File[]
   return attachments;
 };
 
+const submissionErrorMessage = (error: any): string => {
+  const errors = error?.data?.errors;
+  if (errors && typeof errors === 'object') {
+    if ('form_pattern_invalid' in errors) return t('FormPattern.invalid');
+    if ('form_pattern_too_long' in errors) return t('FormPattern.too_long');
+    if ('form_pattern_mismatch' in errors) return t('FormPlayer.format_error');
+  }
+  return error?.data?.message ?? t('FormPlayer.submit_error');
+};
+
 const submitAnswers = async () => {
   if (!formDefinition.value || isSubmitting.value) return;
   isSubmitting.value = true;
@@ -699,7 +710,7 @@ const submitAnswers = async () => {
         captcha_token: playerState.value.captchaToken ?? undefined,
       });
     } catch (error: any) {
-      const message = error?.data?.message ?? t('FormPlayer.submit_error');
+      const message = submissionErrorMessage(error);
       loadError.value = message;
       stage.value = 'playing';
       return;
@@ -742,7 +753,7 @@ const submitAnswers = async () => {
     progressCache.stopWatching();
     stage.value = 'completed';
   } catch (error: any) {
-    const message = error?.data?.message ?? t('FormPlayer.submit_error');
+    const message = submissionErrorMessage(error);
     loadError.value = message;
     stage.value = 'playing';
   } finally {
@@ -928,7 +939,7 @@ watch(
   font-size: 0.8rem;
   font-weight: 600;
 }
-.player-host__language select { max-width: 6.8rem; background: transparent; cursor: pointer; }
+.player-host__language select { max-width: min(9.5rem, 40vw); background: transparent; cursor: pointer; }
 .player-host__language:focus-within { outline: 2px solid var(--player-accent); outline-offset: 3px; }
 
 .player-host__brand img {
@@ -938,6 +949,8 @@ watch(
 }
 .player-host__footer { width: min(100%, 46rem); margin: 0 auto; }
 .player-host__footer img { display: block; width: 100%; max-height: 14rem; object-fit: contain; border-radius: 1rem; }
+
+.player-host__brand { direction: ltr; }
 
 .player-host__brand--left {
   justify-content: flex-start;
@@ -1306,7 +1319,7 @@ watch(
   border: 1px solid var(--player-surface-border);
   border-radius: 0.55rem;
   font-weight: 650;
-  text-align: left;
+  text-align: start;
 }
 
 .completion-card__action:hover {

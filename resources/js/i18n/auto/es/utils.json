@@ -1,0 +1,38 @@
+{
+  "Utils": {
+    "Helpers": {
+      "text": {
+        "target_position_is_invalid": "La posición de destino no es válida; no puedes mover {type} de {originIndex} a {targetIndex} porque el destino no se puede dividir. Puedes usar la opción tryToFit."
+      }
+    },
+    "SlidevMarkdown": {
+      "text": {
+        "bold_and_structured": "Audaz y estructurado",
+        "bold_statement_or_quote": "Declaración o cita destacada",
+        "centered_content_for_emphasis": "Contenido centrado para enfatizar",
+        "clean_and_minimal": "Limpio y minimalista",
+        "closing_with_next_steps": "Cierre con próximos pasos",
+        "dark_blue_developer_theme": "Tema azul oscuro para desarrolladores",
+        "dark_purple_theme": "Tema morado oscuro",
+        "elegant_serif_typography": "Tipografía elegante con serifa",
+        "embedded_video_content": "Contenido de vídeo integrado",
+        "four_equal_sections": "Cuatro secciones iguales",
+        "header_spanning_both_columns": "Encabezado que abarca ambas columnas",
+        "highlight_a_key_number": "Destaca una cifra o dato clave",
+        "image_as_main_content": "Imagen como contenido principal",
+        "introduction_slide_with_speaker": "Diapositiva de introducción con información del presentador",
+        "mermaid_flowchart_diagram": "Diagrama de flujo Mermaid",
+        "mermaid_pie_chart": "Gráfico circular Mermaid",
+        "mermaid_sequence_diagram": "Diagrama de secuencia Mermaid",
+        "mermaid_timeline_diagram": "Línea de tiempo Mermaid",
+        "opening_slide_with_title": "Diapositiva inicial con título y subtítulo",
+        "quotation_with_attribution": "Cita con atribución",
+        "section_break_with_large": "Separador de sección con título grande",
+        "soft_and_elegant_dark": "Tema oscuro suave y elegante",
+        "standard_content_slide_with": "Diapositiva estándar con viñetas",
+        "syntax_highlighted_code": "Código con resaltado de sintaxis",
+        "warm_and_friendly": "Cálido y cercano"
+      }
+    }
+  }
+}

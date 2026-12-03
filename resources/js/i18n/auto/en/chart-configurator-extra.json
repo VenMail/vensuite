@@ -1,0 +1,14 @@
+{
+  "ChartConfiguratorExtra": {
+    "categories_count": "Categories or data points ({count})",
+    "label_number": "Label {number}",
+    "remove_label": "Remove label {number}",
+    "label_prompt": "Type a label and press Enter (e.g. Q1, Jan, Week 1)",
+    "remove_dataset": "Remove dataset {number}",
+    "values_prompt": "Values: 10, 20, 30, 40",
+    "border_color": "Border color",
+    "border_width": "Border width",
+    "line_tension": "Line tension",
+    "series_number": "Series {number}"
+  }
+}

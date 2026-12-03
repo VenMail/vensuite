@@ -1,0 +1,7 @@
+{
+  "OAuthRecovery": {
+    "authentication_failed": "Pengesahan gagal. Sila cuba lagi.",
+    "connection_failed": "Tidak dapat menyambung ke perkhidmatan pengesahan. Sila cuba lagi.",
+    "missing_credentials": "Kod pengesahan atau sesi tidak ditemui. Sila log masuk semula."
+  }
+}

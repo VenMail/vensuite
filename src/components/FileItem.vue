@@ -51,10 +51,10 @@
 
       <!-- File Type Badge -->
       <div
-        v-if="!file.is_folder && file.file_type"
+        v-if="!file.is_folder"
         class="absolute top-3 right-3 z-10 px-2 py-1 rounded-md text-xs font-medium backdrop-blur-sm bg-black/20 text-white"
       >
-        {{ file.file_type.toUpperCase() }}
+        {{ fileType ? fileType.toUpperCase() : $t('Commons.text.file') }}
       </div>
 
       <!-- Menu Button (Bottom Right) -->
@@ -146,7 +146,7 @@
           <span
             class="flex-shrink-0 text-xs font-semibold text-amber-600 dark:text-amber-400"
           >
-            Renaming...
+            {{$t('WorkspaceMicrocopy.renaming')}}
           </span>
           <Loader v-if="isLoading" class="w-3 h-3 animate-spin text-amber-500" />
         </div>
@@ -191,7 +191,7 @@
         <span
           v-if="!isLoading"
           class="ml-2 rounded border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-700"
-          >Renaming...</span
+          >{{$t('WorkspaceMicrocopy.renaming')}}</span
         >
         <Loader
           v-if="isLoading"
@@ -228,7 +228,7 @@
         v-if="!file.is_folder"
         class="absolute right-2 top-2 rounded-full bg-slate-900/75 px-2 py-0.5 text-[10px] font-bold text-white shadow-sm dark:bg-slate-200/15"
       >
-        {{ file.file_type?.toUpperCase() }}
+        {{ fileType ? fileType.toUpperCase() : $t('Commons.text.file') }}
       </div>
     </div>
 
@@ -270,7 +270,7 @@
           <span
             v-if="!isLoading"
             class="ml-3 whitespace-nowrap rounded-md border border-amber-200 bg-amber-50 px-2 py-1 text-xs font-semibold text-amber-700"
-            >Renaming...</span
+            >{{$t('WorkspaceMicrocopy.renaming')}}</span
           >
           <Loader
             v-if="isLoading"
@@ -291,16 +291,16 @@
           <!-- File Type Badge - 2 columns -->
           <div class="col-span-2 flex justify-center">
             <span
-              v-if="!file.is_folder && file.file_type"
+              v-if="!file.is_folder"
               class="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300"
             >
-              {{ file.file_type.toUpperCase() }}
+              {{ fileType ? fileType.toUpperCase() : $t('Commons.text.file') }}
             </span>
             <span
               v-else-if="file.is_folder"
               class="inline-flex items-center rounded-full bg-cyan-50 px-3 py-1 text-xs font-bold text-cyan-800 dark:bg-cyan-400/10 dark:text-cyan-200"
             >
-              FOLDER
+              {{$t('Commons.text.folder')}}
             </span>
           </div>
 
@@ -343,6 +343,7 @@ import { Settings, Loader, CheckIcon } from "lucide-vue-next";
 import { fileSelectionCheckboxClass } from "@/lib/fileItemLayout";
 import { Button } from "@/components/ui/button";
 import FileIcon from "./FileIcon.vue";
+import { displayFileType } from '@/utils/fileTypeDisplay.mjs';
 import MobileFileItem from "./home/MobileFileItem.vue";
 import { Input } from "@/components/ui/input";
 import {
@@ -390,7 +391,7 @@ const fileItemRef = ref<HTMLDivElement | null>(null);
 const renameInput = ref<HTMLInputElement | null>(null);
 
 const fileType = computed(() =>
-  props.file.is_folder ? "folder" : props.file.file_type || ""
+  displayFileType(props.file)
 );
 
 // File size formatting
@@ -422,14 +423,14 @@ const formattedFileSize = computed(() => {
 // Media detection computed properties - using only known FileData properties
 const isImageFile = computed(() => {
   const imageTypes = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg', 'bmp', 'ico'];
-  const fileExt = props.file.file_type?.toLowerCase();
+  const fileExt = fileType.value;
   
   return imageTypes.includes(fileExt || '');
 });
 
 const isVideoFile = computed(() => {
   const videoTypes = ['mp4', 'avi', 'mov', 'wmv', 'flv', 'webm', 'mkv'];
-  const fileExt = props.file.file_type?.toLowerCase();
+  const fileExt = fileType.value;
   
   return videoTypes.includes(fileExt || '');
 });

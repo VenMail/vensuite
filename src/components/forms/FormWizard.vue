@@ -210,7 +210,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, nextTick } from "vue";
+import { computed, ref, onMounted, nextTick } from "vue";
 import {
   X,
   Sparkles,
@@ -263,7 +263,7 @@ const makeBlock = (block: Omit<FormBlock, "id">): FormBlock => ({
   ...block,
 });
 
-const quickTemplates = [
+const quickTemplates = computed(() => [
   {
     name: t('FormWizardPolish.contact'),
     description: t('FormWizardPolish.contact_summary'),
@@ -327,7 +327,7 @@ const quickTemplates = [
       ],
     },
   },
-];
+]);
 
 const iconMap: Record<string, any> = {
   short: Type,
@@ -368,7 +368,7 @@ const getBlockTypeLabel = (type: string): string => {
   return labels[type] || type;
 };
 
-const useTemplate = (template: typeof quickTemplates[0]) => {
+const useTemplate = (template: typeof quickTemplates.value[number]) => {
   generatedForm.value = {
     title: template.form.title,
     description: template.form.description,

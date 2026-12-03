@@ -1,0 +1,21 @@
+{
+  "DocsAIExtra": {
+    "writer": "Escritor con IA",
+    "custom_instruction": "Instrucción personalizada…",
+    "prompt_placeholder": "Indica a la IA qué escribir o cómo transformar el texto seleccionado…",
+    "generate_shortcut": "Generar (Ctrl+Intro)",
+    "improve": "Mejorar redacción",
+    "grammar": "Corregir gramática",
+    "longer": "Alargar",
+    "shorter": "Acortar",
+    "rewrite": "Reescribir",
+    "tone": "Cambiar tono",
+    "summarize": "Resumir",
+    "translate": "Traducir",
+    "write": "Escribir contenido",
+    "continue": "Continuar escribiendo",
+    "brainstorm": "Generar ideas",
+    "add_list": "Añadir una lista",
+    "discard": "Descartar"
+  }
+}

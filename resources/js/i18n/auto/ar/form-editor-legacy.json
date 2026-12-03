@@ -1,0 +1,24 @@
+{
+  "FormEditorLegacy": {
+    "enter_question": "أدخل السؤال",
+    "select_operator": "اختر عامل المقارنة",
+    "select_destination": "اختر حقل الوجهة",
+    "step": "الخطوة",
+    "left_label": "التسمية اليسرى",
+    "right_label": "التسمية اليمنى",
+    "question_id": "معرّف السؤال",
+    "expected_value": "القيمة المتوقعة",
+    "match_type": "نوع المطابقة",
+    "destination_id": "معرّف سؤال الوجهة",
+    "validation_type": "نوع التحقق",
+    "regex": "التعبير النمطي",
+    "regex_placeholder": "أدخل تعبيرًا نمطيًا مخصصًا (اختياري)",
+    "min_length": "الحد الأدنى للطول",
+    "min_length_placeholder": "الحد الأدنى للطول (اختياري)",
+    "max_length": "الحد الأقصى للطول",
+    "max_length_placeholder": "الحد الأقصى للطول (اختياري)",
+    "address": "العنوان",
+    "website": "الموقع الإلكتروني",
+    "text": "نص"
+  }
+}

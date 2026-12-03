@@ -1,0 +1,12 @@
+{
+  "FormAnalytics": {
+    "title": "Analisis respons",
+    "description": "Carta merumuskan semua respons yang dihantar tanpa mengira penapis atau halaman jadual.",
+    "loading": "Memuatkan analisis respons…",
+    "failed": "Analisis respons tidak dapat dimuatkan.",
+    "empty": "Carta akan dipaparkan apabila respons yang dihantar mengandungi jawapan pilihan, penilaian atau skala.",
+    "answered": "{count} respons menjawab soalan ini",
+    "chart_label": "Keputusan untuk {question}",
+    "additional": "{count} pilihan tambahan tidak dipaparkan."
+  }
+}

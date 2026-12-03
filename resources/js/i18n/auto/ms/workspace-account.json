@@ -1,0 +1,27 @@
+{
+  "WorkspaceAccount": {
+    "account": "Akaun",
+    "external": "Luaran",
+    "shared_named": "Peti masuk dikongsi - {name}",
+    "shared_inbox": "Peti masuk dikongsi",
+    "venmail_account": "Akaun Venmail",
+    "mail": "Mel",
+    "calendar": "Kalendar",
+    "contacts": "Kenalan",
+    "light_mode": "Tukar kepada mod cerah",
+    "dark_mode": "Tukar kepada mod gelap",
+    "open_menu": "Buka menu akaun",
+    "primary_accounts": "Akaun utama",
+    "shared_inboxes": "Peti masuk dikongsi",
+    "external_accounts": "Akaun luaran",
+    "add_account": "Tambah akaun",
+    "connect_account": "Sambungkan akaun Venmail yang lain",
+    "cut": "Potong",
+    "format": "Format",
+    "feedback": "Maklum balas",
+    "about": "Perihal",
+    "new_file_name": "Masukkan nama fail baharu",
+    "close_navigation": "Tutup navigasi",
+    "primary_navigation": "Navigasi utama"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "FormQuestionPicker": {
+    "question_type": "प्रश्न का प्रकार",
+    "add_question": "प्रश्न जोड़ें",
+    "search_types": "प्रश्न प्रकार खोजें",
+    "current_type": "मौजूदा प्रकार",
+    "no_matches": "कोई मेल खाता प्रश्न प्रकार नहीं है।",
+    "text_contact": "टेक्स्ट और संपर्क",
+    "choice": "विकल्प",
+    "numbers_dates": "संख्याएँ और तारीखें",
+    "attachments": "अटैचमेंट",
+    "number": "संख्या",
+    "calculated": "गणना",
+    "short": "छोटा टेक्स्ट",
+    "long": "लंबा टेक्स्ट",
+    "email": "ईमेल",
+    "phone": "फ़ोन",
+    "date": "तारीख",
+    "time": "समय",
+    "radio": "बहुविकल्पीय",
+    "checkbox": "चेकबॉक्स",
+    "select": "ड्रॉपडाउन",
+    "rating": "रेटिंग",
+    "slider": "स्लाइडर",
+    "file": "फ़ाइल अपलोड",
+    "yesno": "हाँ/नहीं"
+  }
+}

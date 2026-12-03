@@ -9,7 +9,7 @@
         ref="searchInput"
         v-model="searchQuery"
         type="text"
-        placeholder="Search blocks..."
+        :placeholder="$t('FormWebhookExtra.search')" :aria-label="$t('FormWebhookExtra.search')"
         class="w-full px-2 py-1 text-sm bg-transparent border-none outline-none text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
         @keydown="handleKeyDown"
       />
@@ -32,10 +32,10 @@
           </div>
           <div class="flex-1 min-w-0">
             <div class="text-sm font-medium text-gray-900 dark:text-gray-100">
-              {{ item.label }}
+              {{ $t(`FormQuestionPicker.${item.id}`) }}
             </div>
             <div class="text-xs text-gray-500 dark:text-gray-400 truncate">
-              {{ item.description }}
+              {{ $t(`FormSlashDesc.${item.id}`) }}
             </div>
           </div>
         </div>
@@ -70,6 +70,7 @@ import {
   Hash,
 } from "lucide-vue-next";
 import { slashMenuItems, type BlockType } from "./types";
+import { t } from "@/i18n";
 
 const props = defineProps<{
   filter: string;
@@ -114,7 +115,9 @@ const filteredItems = computed(() => {
 
   return slashMenuItems.filter((item) => {
     return (
+      t(`FormQuestionPicker.${item.id}`).toLowerCase().includes(query) ||
       item.label.toLowerCase().includes(query) ||
+      t(`FormSlashDesc.${item.id}`).toLowerCase().includes(query) ||
       item.description.toLowerCase().includes(query) ||
       item.keywords.some((keyword) => keyword.toLowerCase().includes(query))
     );

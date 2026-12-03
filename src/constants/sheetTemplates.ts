@@ -1,5 +1,7 @@
 import * as defaultIcons from "@iconify-prerendered/vue-file-icons";
 import type { IVTableSheetOptions } from "@visactor/vtable-sheet";
+import { localizeSpreadsheetTemplate } from "@/utils/localizeSpreadsheetTemplate";
+import { getLocale, t } from "@/i18n";
 import {
   DEFAULT_WORKBOOK_DATA,
   BUDGET_TEMPLATE_DATA,
@@ -184,5 +186,12 @@ export function resolveSpreadsheetTemplateSlug(value?: string | null): Spreadshe
 }
 
 export function resolveSpreadsheetTemplateDefinition(value?: string | null): SpreadsheetTemplateDefinition {
-  return spreadsheetTemplateMap[resolveSpreadsheetTemplateSlug(value)];
+  const template = spreadsheetTemplateMap[resolveSpreadsheetTemplateSlug(value)];
+  const titleKey = `SheetGalleryCopy.${template.slug}.name`;
+  const translatedTitle = t(titleKey);
+  return {
+    ...template,
+    workbookTitle: template.slug !== "blank" && getLocale().split('-')[0] !== "en" && translatedTitle !== titleKey ? translatedTitle : template.workbookTitle,
+    workbookData: localizeSpreadsheetTemplate(template.workbookData),
+  };
 }

@@ -1,0 +1,14 @@
+{
+  "ChartConfiguratorExtra": {
+    "categories_count": "श्रेणियाँ या डेटा बिंदु ({count})",
+    "label_number": "लेबल {number}",
+    "remove_label": "लेबल {number} हटाएँ",
+    "label_prompt": "लेबल लिखें और Enter दबाएँ (जैसे Q1, जनवरी, सप्ताह 1)",
+    "remove_dataset": "डेटासेट {number} हटाएँ",
+    "values_prompt": "मान: 10, 20, 30, 40",
+    "border_color": "बॉर्डर का रंग",
+    "border_width": "बॉर्डर की चौड़ाई",
+    "line_tension": "रेखा का घुमाव",
+    "series_number": "शृंखला {number}"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "WorkspaceAccount": {
+    "account": "Account",
+    "external": "External",
+    "shared_named": "Shared inbox - {name}",
+    "shared_inbox": "Shared inbox",
+    "venmail_account": "Venmail account",
+    "mail": "Mail",
+    "calendar": "Calendar",
+    "contacts": "Contacts",
+    "light_mode": "Switch to light mode",
+    "dark_mode": "Switch to dark mode",
+    "open_menu": "Open account menu",
+    "primary_accounts": "Primary accounts",
+    "shared_inboxes": "Shared inboxes",
+    "external_accounts": "External accounts",
+    "add_account": "Add account",
+    "connect_account": "Connect another Venmail account",
+    "cut": "Cut",
+    "format": "Format",
+    "feedback": "Feedback",
+    "about": "About",
+    "new_file_name": "Enter new file name",
+    "close_navigation": "Close navigation",
+    "primary_navigation": "Main navigation"
+  }
+}

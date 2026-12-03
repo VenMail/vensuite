@@ -1,0 +1,19 @@
+{
+  "FormIntegrationExtra": {
+    "allow_external": "बाहरी ऐप्लिकेशन को डेटा भेजने दें।",
+    "key_warning": "इस कुंजी को सुरक्षित रखें। इसके साथ कोई भी डेटा भेज सकता है।",
+    "url_copied": "URL कॉपी किया गया",
+    "embed_copied": "एम्बेड कोड कॉपी किया गया",
+    "endpoint_copied": "एंडपॉइंट कॉपी किया गया",
+    "code_copied": "कोड कॉपी किया गया",
+    "openapi_copied": "OpenAPI विनिर्देश कॉपी किया गया",
+    "curl_copied": "cURL कमांड कॉपी किया गया",
+    "python_copied": "Python कोड कॉपी किया गया",
+    "key_copied": "API कुंजी कॉपी की गई",
+    "postman_downloaded": "Postman संग्रह डाउनलोड किया गया",
+    "copy_failed": "कॉपी नहीं हो सका। मैन्युअल रूप से कॉपी करें।",
+    "copy_endpoint": "एंडपॉइंट कॉपी करें",
+    "copy_code": "कोड कॉपी करें",
+    "copy_key": "API कुंजी कॉपी करें"
+  }
+}

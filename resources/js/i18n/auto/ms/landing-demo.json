@@ -1,0 +1,28 @@
+{
+  "LandingDemo": {
+    "docs": "Dokumen",
+    "sheets": "Helaian",
+    "slides": "Slaid",
+    "forms": "Borang",
+    "docs_desc": "Cipta dan edit dokumen dengan pemformatan, komen dan storan Venmail.",
+    "sheets_desc": "Gunakan hamparan, formula, carta, CSV dan XLSX.",
+    "slides_desc": "Bina pembentangan dengan tema, nota, reka letak dan perkongsian.",
+    "forms_desc": "Bina borang, kumpulkan respons, tetapkan pembayaran dan perkongsian.",
+    "open_source": "Asas sumber terbuka",
+    "hosted": "Hos sendiri atau awan terurus",
+    "permissions": "Kebenaran mengikut ruang kerja",
+    "sample": "Ruang kerja contoh",
+    "forms_head": "Soalan lebih baik, jawapan lebih baik.",
+    "sheets_head": "Tukar nombor menjadi keputusan.",
+    "docs_head": "Majukan idea bersama.",
+    "forms_sub": "Bentuk respons dengan soalan bersyarat dan medan dikira.",
+    "sheets_sub": "Gunakan formula dan carta pada data anda.",
+    "docs_sub": "Tulis, format dan kongsi bersama pasukan.",
+    "branching": "Cabang",
+    "calculations": "Pengiraan",
+    "formulas": "Formula",
+    "charts": "Carta",
+    "rich": "Pemformatan",
+    "comments": "Komen"
+  }
+}

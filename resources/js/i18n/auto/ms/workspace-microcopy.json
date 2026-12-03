@@ -1,0 +1,14 @@
+{
+  "WorkspaceMicrocopy": {
+    "renaming": "Menamakan semula…",
+    "selected_count": "{count} dipilih",
+    "more_actions": "{count} tindakan lain tersedia",
+    "and_more": "…dan {count} lagi",
+    "will_convert": "Akan ditukar kepada {format}",
+    "page_of": "Halaman {current} daripada {total}",
+    "min_rating": "Penilaian minimum",
+    "max_rating": "Penilaian maksimum",
+    "document": "dokumen",
+    "spreadsheet": "hamparan"
+  }
+}

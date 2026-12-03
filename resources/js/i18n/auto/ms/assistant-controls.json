@@ -1,0 +1,21 @@
+{
+  "AssistantControls": {
+    "prompt_update": "Kemas kini cadangan saya mengikut keperluan permintaan baharu.",
+    "prompt_summary": "Ringkaskan isi penting dokumen yang dilampirkan.",
+    "prompt_draft": "Sediakan dokumen lengkap daripada nota ini: ",
+    "prompt_translate": "Terjemahkan dokumen yang dilampirkan ke ",
+    "writing": "Sedang menulis…",
+    "ready": "Sedia",
+    "expand": "Kembangkan pratonton",
+    "collapse": "Kecilkan pratonton",
+    "open": "Buka dokumen",
+    "editor": "Buka dalam editor",
+    "created": "Dokumen dicipta",
+    "create_failed": "Dokumen tidak dapat dicipta",
+    "copied": "Disalin ke papan keratan",
+    "copy_failed": "Dokumen tidak dapat disalin",
+    "wait": "Menunggu kandungan…",
+    "role": "{name}, peranan {role}. Klik untuk menukar peranan.",
+    "remove_file": "Buang {name}"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "Forms": {
+    "FormConfigWizard": {
+      "label": {
+        "allow_multiple_submissions": "कई बार जवाब देने की अनुमति दें",
+        "collect_email_addresses": "ईमेल पते इकट्ठा करें",
+        "default_response_view": "जवाबों का डिफ़ॉल्ट दृश्य",
+        "notify_on_new_response": "नया जवाब आने पर सूचना दें",
+        "show_confirmation_page": "पुष्टिकरण पृष्ठ दिखाएँ",
+        "show_progress_bar": "प्रगति पट्टी दिखाएँ"
+      },
+      "text": {
+        "all_questions_on_one": "सभी प्रश्न एक स्क्रॉल करने योग्य पृष्ठ पर",
+        "choose_how_you_want": "चुनें कि आप जवाब कैसे पाना और देखना चाहते हैं",
+        "clean_header_with_just": "केवल शीर्षक वाला सरल हेडर",
+        "control_how_responses_are": "जवाब इकट्ठा और संसाधित करने का तरीका नियंत्रित करें",
+        "customize_how_your_form": "जवाब देने वालों के लिए फ़ॉर्म का रूप अनुकूलित करें",
+        "display_a_thank_you": "जवाब भेजने के बाद धन्यवाद संदेश दिखाएँ",
+        "display_completion_progress_to": "जवाब देने वालों को प्रगति दिखाएँ",
+        "get_an_email_for": "हर नए जवाब पर ईमेल पाएँ",
+        "one_question_at_a": "अगला/पिछला बटन के साथ एक बार में एक प्रश्न",
+        "require_respondents_to_provide": "जवाब देने वालों से ईमेल देना अनिवार्य करें",
+        "review_responses_one_at": "एक बार में एक जवाब की समीक्षा करें",
+        "see_aggregated_statistics_and": "समेकित आँकड़े और चार्ट देखें",
+        "users_can_submit_the": "उपयोगकर्ता फ़ॉर्म कई बार भेज सकते हैं",
+        "view_all_responses_in": "सभी जवाब स्प्रेडशीट जैसी तालिका में देखें"
+      }
+    },
+    "FormConfigWizardSimple": {
+      "text": {
+        "accept_payments_via_stripe": "Stripe से भुगतान स्वीकार करें",
+        "aggregated_statistics_and_charts": "समेकित आँकड़े और चार्ट",
+        "all_questions_on_one": "सभी प्रश्न एक स्क्रॉल करने योग्य पृष्ठ पर",
+        "choose_how_labels_should": "चुनें कि इनपुट के साथ लेबल कैसे दिखें।",
+        "choose_the_best_experience": "जवाब देने वालों के लिए सबसे अच्छा अनुभव चुनें",
+        "choose_your_preferred_response": "जवाब देखने का पसंदीदा प्रारूप चुनें",
+        "clean_and_bright_interface": "साफ़ और उजला इंटरफ़ेस",
+        "control_how_much_breathing": "हर फ़ील्ड के आसपास की जगह नियंत्रित करें।",
+        "display_your_brand_logo": "फ़ॉर्म के शीर्ष पर अपना ब्रांड लोगो दिखाएँ",
+        "easy_on_the_eyes": "आँखों को आरामदायक",
+        "enable_payment_processing_for": "अपने फ़ॉर्म में भुगतान चालू करें",
+        "friendly_and_approachable": "सहज और मैत्रीपूर्ण",
+        "how_should_your_form": "जवाब देने वालों को आपका फ़ॉर्म कैसा दिखना चाहिए?",
+        "integrate_with_other_tools": "दूसरे उपकरणों से जोड़ें",
+        "just_store_responses": "केवल जवाब सहेजें",
+        "keep_it_simple": "सरल रखें",
+        "labels_sit_above_each": "स्पष्टता के लिए लेबल हर फ़ील्ड के ऊपर दिखते हैं।",
+        "match_system_preference": "सिस्टम की पसंद के अनुसार",
+        "modern_and_clean": "आधुनिक और साफ़",
+        "one_question_at_a": "अगला/पिछला बटन के साथ एक बार में एक प्रश्न",
+        "place_labels_beside_inputs": "कम जगह के लिए लेबल इनपुट के बगल में रखें।",
+        "professional_and_readable": "पेशेवर और पढ़ने में आसान",
+        "reduce_spacing_to_fit": "स्क्रीन पर अधिक फ़ील्ड दिखाने के लिए अंतर कम करें।",
+        "review_responses_one_at": "एक बार में एक जवाब की समीक्षा करें",
+        "select_the_typography_for": "अपने फ़ॉर्म की टाइपोग्राफ़ी चुनें",
+        "send_form_submissions_to": "फ़ॉर्म के जवाब अपने वेबहुक एंडपॉइंट पर भेजें",
+        "show_logo_in_form": "फ़ॉर्म हेडर में लोगो दिखाएँ",
+        "spreadsheet_like_view_of": "सभी जवाबों का स्प्रेडशीट जैसा दृश्य",
+        "standard_spacing_that_balances": "पढ़ने में आसानी और जगह का संतुलन रखने वाला सामान्य अंतर।",
+        "this_is_a_free": "यह एक मुफ़्त फ़ॉर्म है"
+      }
+    }
+  }
+}

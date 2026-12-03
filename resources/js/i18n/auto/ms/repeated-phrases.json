@@ -1,0 +1,74 @@
+{
+  "Commons": {
+    "heading": {
+      "blank_form": "Borang kosong",
+      "request_access": "Minta akses"
+    },
+    "label": {
+      "background": "Latar belakang"
+    },
+    "text": {
+      "line_height": "Jarak baris",
+      "order_form": "Borang pesanan"
+    },
+    "toast": {
+      "failed_to_update": "Gagal mengemas kini keterlihatan"
+    }
+  },
+  "Components": {
+    "Loader": {
+      "text": {
+        "loading": "Memuatkan…"
+      }
+    }
+  },
+  "Forms": {
+    "DocsToolbar": {
+      "label": {
+        "open_in_new_tab": "Buka dalam tab baharu"
+      },
+      "text": {
+        "start_from_scratch": "Mulakan dari awal"
+      }
+    }
+  },
+  "Store": {
+    "FormSettings": {
+      "heading": {
+        "thank_you": "Terima kasih!"
+      }
+    }
+  },
+  "Views": {
+    "Bin": {
+      "button": {
+        "login_with_venmail": "Log masuk dengan Venmail"
+      }
+    },
+    "FormBuilder": {
+      "heading": {
+        "generate_with_ai": "Jana dengan AI",
+        "start_building_your_form": "Mulakan pembinaan borang anda"
+      },
+      "text": {
+        "add_a_question": "Tambah soalan"
+      }
+    },
+    "Forms": {
+      "text": {
+        "publishing_form_to_generate": "Menerbitkan borang untuk menjana pautan perkongsian…"
+      }
+    },
+    "OauthCallback": {
+      "link": {
+        "cookie_ccpa_preferences": "Keutamaan kuki dan CCPA",
+        "privacy_terms": "Privasi dan terma"
+      }
+    }
+  },
+  "commons": {
+    "text": {
+      "loading_form": "Memuatkan borang…"
+    }
+  }
+}

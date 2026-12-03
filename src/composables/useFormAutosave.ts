@@ -70,9 +70,9 @@ export const useFormAutosave = (options: AutosaveOptions = {}) => {
       settingsStore.hydrateFromDefinition(response);
       editorStore.markSaved(new Date().toISOString());
       isApplyingServerState.value = false;
-      toast.success("Changes saved");
+      toast.success(t('SurfaceCopy.changes_saved'));
     } catch (error: any) {
-      editorStore.markError(error?.data?.message ?? "Failed to autosave");
+      editorStore.markError(error?.data?.message ?? t('SurfaceCopy.autosave_failed'));
       if (error?.status === 409) {
         toast.error(t('Composables.UseFormAutosave.toast.this_form_was_updated'));
         isEnabled.value = false;

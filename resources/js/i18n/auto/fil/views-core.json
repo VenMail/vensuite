@@ -1,0 +1,25 @@
+{
+  "Views": {
+    "Login": {
+      "button": {
+        "login_with_venmail": "Mag-login gamit ang Venmail"
+      },
+      "heading": {
+        "welcome_to_venmail_files": "Venmail Drive"
+      },
+      "link": {
+        "cookie_ccpa_preferences": "Mga kagustuhan sa cookie at CCPA",
+        "privacy_terms": "Privacy at mga tuntunin"
+      },
+      "text": {
+        "login_to_manage_your": "Mag-login upang pamahalaan ang iyong mga file at folder sa Venmail."
+      }
+    },
+    "FormPlayerHost": {
+      "text": {
+        "we_will_ask_for": "Hihingin namin ang iyong email address upang maipadala ang mga kumpirmasyon at resibo.",
+        "you_have_unsaved_progress": "May hindi naka-save na progreso ka sa form na ito. Gusto mo bang magpatuloy kung saan ka huminto?"
+      }
+    }
+  }
+}

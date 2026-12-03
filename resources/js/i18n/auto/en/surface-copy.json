@@ -1,0 +1,25 @@
+{
+  "SurfaceCopy": {
+    "changes_saved": "Changes saved",
+    "autosave_failed": "Failed to autosave",
+    "session_expired": "Session expired. Please sign in again to continue.",
+    "authentication_failed": "Failed to authenticate. Please try again.",
+    "logging_in": "Signing in…",
+    "search": "Search",
+    "search_email": "Search email",
+    "read_mode": "Read mode",
+    "edit_mode": "Edit mode",
+    "item_count": "{count} items",
+    "sort_by": "Sort: {value}",
+    "name": "Name",
+    "date": "Date",
+    "all": "All",
+    "text": "Text",
+    "other": "Other",
+    "minimum_length": "Minimum length is {count} characters",
+    "maximum_length": "Maximum length is {count} characters",
+    "invalid_format": "Invalid format",
+    "invalid_email": "Invalid email format",
+    "invalid_url": "Invalid URL format"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "DocsMeetingTemplate": {
+    "meeting": "会议记录",
+    "meeting_title": "[会议标题]",
+    "meeting_goal": "[可选：会议目标]",
+    "date_time": "日期 / 时间",
+    "facilitator": "主持人",
+    "name": "[姓名]",
+    "attendees": "与会者",
+    "attendee_names": "[姓名 1]、[姓名 2]、[姓名 3]",
+    "location": "地点",
+    "location_example": "[Zoom / 会议室 / 链接]",
+    "agenda": "1. 议程",
+    "topic_1": "[议题 1]",
+    "topic_2": "[议题 2]",
+    "discussion": "2. 讨论记录",
+    "topic": "[议题]：",
+    "points": "[要点、背景和结论]",
+    "decisions": "3. 决议",
+    "decision": "决议",
+    "owner": "负责人",
+    "rationale": "理由",
+    "decision_value": "[决议]",
+    "decision_reason": "[作出此决定的原因]",
+    "actions": "4. 行动事项",
+    "action": "[行动]",
+    "action_details": "负责人：[姓名] • 截止日期：[YYYY-MM-DD] • 优先级：[高/中/低]",
+    "next_meeting": "5. 下次会议",
+    "next_details": "[日期/时间] • [议程预览]",
+    "footer": "记录人：[姓名] • [YYYY-MM-DD] • 联系方式：[email@example.com]"
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "Views": {
+    "Forms": {
+      "text": {
+        "loading": "Memuat...",
+        "anyone_with_this_link": "Siapa pun yang memiliki tautan ini dapat mengakses formulir sesuai pengaturan publikasinya.",
+        "loading_more_forms": "Memuat formulir lainnya...",
+        "publishing_form_to_generate": "Memublikasikan formulir untuk membuat tautan berbagi…"
+      },
+      "heading": {
+        "share_this_form_with": "Bagikan formulir ini kepada peserta atau kolaborator menggunakan tautan di bawah."
+      }
+    },
+    "Login": {
+      "link": {
+        "cookie_ccpa_preferences": "Preferensi cookie dan CCPA",
+        "privacy_terms": "Privasi dan ketentuan"
+      },
+      "button": {
+        "login_with_venmail": "Masuk dengan Venmail"
+      },
+      "heading": {
+        "welcome_to_venmail_files": "Venmail Drive"
+      },
+      "text": {
+        "login_to_manage_your": "Masuk untuk mengelola berkas dan folder Anda di Venmail."
+      }
+    },
+    "OauthCallback": {
+      "link": {
+        "cookie_ccpa_preferences": "Preferensi cookie dan CCPA",
+        "privacy_terms": "Privasi dan ketentuan"
+      },
+      "button": {
+        "return_to_login": "Kembali ke halaman masuk"
+      },
+      "heading": {
+        "completing_authentication": "Menyelesaikan autentikasi",
+        "oops_login_failed": "Maaf! Gagal masuk"
+      },
+      "text": {
+        "securely_connecting_to_venmail": "Menghubungkan ke layanan Venmail secara aman...",
+        "we_re_sorry_an": "Maaf, terjadi kesalahan dan kami tidak dapat memasukkan Anda. Silakan coba lagi."
+      }
+    },
+    "Bin": {
+      "button": {
+        "login_with_venmail": "Masuk dengan Venmail"
+      },
+      "heading": {
+        "delete_selected_items_permanently": "Hapus item yang dipilih secara permanen?",
+        "empty_bin": "Kosongkan sampah?",
+        "no_items_found": "Tidak ada item ditemukan",
+        "no_matching_items_found": "Tidak ada item yang cocok",
+        "restore_selected_items": "Pulihkan item yang dipilih?",
+        "trash_is_empty": "Sampah kosong",
+        "welcome_to_venmail_file": "Selamat datang di Pengelola Berkas Venmail"
+      },
+      "text": {
+        "deleted_files_will_appear": "Berkas yang dihapus akan muncul di sini dan dapat dipulihkan atau dihapus permanen.",
+        "login_to_access_your": "Masuk untuk mengakses sampah dan mengelola berkas yang dihapus.",
+        "preparing_your_deleted_items": "Menyiapkan item yang dihapus…",
+        "sort_by_date_newest": "Urutkan berdasarkan tanggal (terbaru)",
+        "sort_by_date_oldest": "Urutkan berdasarkan tanggal (terlama)",
+        "sort_by_name": "Urutkan berdasarkan nama",
+        "sort_by_size": "Urutkan berdasarkan ukuran",
+        "sort_by_type": "Urutkan berdasarkan jenis",
+        "try_adjusting_your_search": "Coba sesuaikan pencarian atau filter untuk menemukan item tertentu."
+      }
+    },
+    "DocsEditor": {
+      "button": {
+        "keep_local_version": "Pertahankan versi lokal",
+        "keep_online_version": "Pertahankan versi online"
+      },
+      "heading": {
+        "content_versions_differ": "Versi konten berbeda"
+      },
+      "link": {
+        "open_direct_link": "Buka tautan langsung"
+      },
+      "text": {
+        "add_headings_to_see": "Tambahkan judul untuk melihat kerangka",
+        "docx_exported_successfully": "DOCX berhasil diekspor.",
+        "failed_to_export_docx": "Gagal mengekspor DOCX.",
+        "no_headings_found": "Tidak ada judul ditemukan",
+        "no_messages_yet": "Belum ada pesan.",
+        "preview_local_version": "Pratinjau versi lokal",
+        "preview_online_version": "Pratinjau versi online",
+        "preview_unavailable": "Pratinjau tidak tersedia.",
+        "start_a_conversation_with": "Mulai percakapan dengan kolaborator Anda.",
+        "you_dont_have_access": "Anda tidak memiliki akses ke dokumen ini. Masukkan email Anda untuk meminta akses kepada pemilik."
+      }
+    },
+    "Documents": {
+      "heading": {
+        "create_new_document": "Buat dokumen baru",
+        "no_documents_found": "Tidak ada dokumen ditemukan",
+        "start_a_new_document": "Mulai dokumen baru"
+      },
+      "text": {
+        "choose_a_template_or_start_blank": "Pilih templat atau mulai dari dokumen kosong",
+        "get_started_by_creating": "Mulai dengan membuat dokumen baru atau mengunggah dokumen yang sudah ada."
+      }
+    },
+    "FilePicker": {
+      "heading": {
+        "no_files_found": "Tidak ada berkas ditemukan"
+      },
+      "text": {
+        "try_adjusting_your_search": "Coba sesuaikan pencarian atau kriteria filter."
+      }
+    },
+    "FormBuilder": {
+      "button": {
+        "add_first_question": "Tambahkan pertanyaan pertama",
+        "back_to_share_link": "Kembali ke tautan berbagi",
+        "copy_editor_link": "Salin tautan editor",
+        "generate_with_ai": "Buat dengan AI",
+        "set_up_webhooks": "Siapkan webhook",
+        "skip_for_now": "Lewati untuk sekarang"
+      },
+      "heading": {
+        "choose_a_footer_image": "Pilih gambar footer",
+        "choose_a_logo": "Pilih logo",
+        "choose_who_in_your": "Pilih siapa di ruang kerja Anda yang dapat membuka atau mengedit formulir ini.",
+        "configure_webhook_endpoints": "Konfigurasikan endpoint webhook",
+        "embed_your_form_or": "Sematkan formulir atau kirim entri melalui API insert publik.",
+        "generate_with_ai": "Buat dengan AI",
+        "how_it_works": "Cara kerjanya",
+        "send_the_live_form": "Kirim tautan formulir aktif dan atur siapa yang dapat menjawab.",
+        "start_building_your_form": "Mulai membuat formulir Anda",
+        "when_do_webhooks_fire": "Kapan webhook dipicu?"
+      },
+      "label": {
+        "amount_to_charge": "Jumlah yang ditagihkan",
+        "stripe_account_id": "ID akun Stripe",
+        "stripe_publishable_key": "Kunci publikasi Stripe"
+      },
+      "text": {
+        "add_a_question": "Tambahkan pertanyaan",
+        "add_questions_customize_fields": "Tambahkan pertanyaan, sesuaikan kolom, dan buat formulir yang sesuai dengan kebutuhan Anda.",
+        "any_custom_events_you": "Setiap peristiwa khusus yang Anda tentukan",
+        "anyone_with_the_link": "Siapa pun yang memiliki tautan dapat menjawab.",
+        "collaborators_workspace_access": "Kolaborator dan akses ruang kerja",
+        "failed_to_publish_form_2": "Gagal memublikasikan formulir",
+        "manage_who_in_your": "Kelola siapa di ruang kerja Anda yang dapat membuka dan mengedit formulir ini.",
+        "payment_succeeded_or_failed": "Pembayaran berhasil atau gagal",
+        "payments_can_be_configured": "Pembayaran dapat diatur antara $1 dan $100.",
+        "provide_a_secure_https": "Berikan endpoint HTTPS yang aman dan kami akan mengirim payload bertanda tangan melalui POST saat peristiwa yang dipilih terjadi. Anda dapat menjeda pengiriman kapan saja.",
+        "publishing_form_to_generate": "Memublikasikan formulir untuk membuat tautan berbagi…",
+        "send_form_responses_and": "Kirim jawaban formulir dan peristiwa pembayaran ke sistem lanjutan Anda secara real time.",
+        "use_my_own_stripe": "Gunakan akun Stripe saya sendiri",
+        "use_platform_account": "Gunakan akun platform",
+        "why_webhooks": "Mengapa webhook?"
+      }
+    },
+    "FormPaymentSuccess": {
+      "button": {
+        "view_form_again": "Lihat formulir lagi"
+      }
+    },
+    "FormPlayerHost": {
+      "text": {
+        "we_will_ask_for": "Kami akan meminta alamat email Anda untuk mengirim konfirmasi dan tanda terima.",
+        "you_have_unsaved_progress": "Ada kemajuan yang belum disimpan pada formulir ini. Apakah Anda ingin melanjutkan dari bagian terakhir?"
+      }
+    },
+    "FormResponses": {
+      "button": {
+        "back_to_forms": "Kembali ke formulir",
+        "export_to_sheet": "Ekspor ke lembar kerja"
+      },
+      "heading": {
+        "review_submission_metadata_and": "Tinjau metadata pengiriman dan jawaban."
+      },
+      "text": {
+        "manage_submissions_monitor_payment": "Kelola pengiriman, pantau status pembayaran, dan lihat jawaban satu per satu.",
+        "monitor_how_respondents_engage": "Pantau cara responden menggunakan formulir Anda dan temukan tren penyelesaian.",
+        "no_answers_captured_for": "Tidak ada jawaban yang tercatat untuk respons ini.",
+        "no_responses_yet_share": "Belum ada jawaban. Bagikan formulir untuk mulai mengumpulkan kiriman.",
+        "visualize_completion_ratio_at": "Lihat rasio penyelesaian secara sekilas"
+      }
+    },
+    "FormTemplateHandler": {
+      "text": {
+        "collect_user_signups": "Kumpulkan pendaftaran pengguna",
+        "quick_feedback_survey": "Survei umpan balik singkat"
+      }
+    },
+    "Home": {
+      "heading": {
+        "choose_a_template": "Pilih templat",
+        "create_in_workspace": "Buat di ruang kerja",
+        "no_files_found": "Tidak ada berkas ditemukan",
+        "no_matching_files_found": "Tidak ada berkas yang cocok"
+      },
+      "link": {
+        "back_to_venmail": "Kembali ke Venmail"
+      },
+      "text": {
+        "attachment_import_failed": "Gagal mengimpor lampiran",
+        "attachment_import_importing": "Mengimpor lampiran...",
+        "attachment_import_opening_document": "Membuka dokumen...",
+        "attachment_import_preparing_document": "Menyiapkan dokumen...",
+        "get_started_by_creating": "Mulai dengan membuat berkas baru atau mengunggah berkas yang sudah ada.",
+        "loading_your_files": "Memuat berkas Anda...",
+        "no_items_available_in": "Tidak ada item dalam kategori ini.",
+        "try_adjusting_your_search": "Coba sesuaikan pencarian atau filter Anda."
+      }
+    },
+    "MediaViewer": {
+      "heading": {
+        "request_access_to_this": "Minta akses ke berkas ini"
+      },
+      "link": {
+        "download_open_original": "Unduh / buka asli"
+      },
+      "text": {
+        "cannot_preview_this_file": "Jenis berkas ini tidak dapat dipratinjau.",
+        "sending": "Mengirim...",
+        "this_file_is_private": "Berkas ini bersifat pribadi. Masukkan email Anda untuk meminta akses kepada pemilik."
+      }
+    },
+    "SheetEditor": {
+      "heading": {
+        "request_access_to_this": "Minta akses ke lembar kerja ini",
+        "this_spreadsheet_is_large": "Lembar kerja ini berukuran besar"
+      },
+      "text": {
+        "sending": "Mengirim...",
+        "the_file_is_too": "Berkas terlalu besar untuk dipratinjau secara online. Anda dapat mengunduhnya untuk melihat secara lokal.",
+        "this_sheet_is_private": "Lembar kerja ini bersifat pribadi. Masukkan email Anda untuk meminta akses kepada pemilik."
+      }
+    },
+    "Sheets": {
+      "heading": {
+        "create_new_spreadsheet": "Buat lembar kerja baru",
+        "no_spreadsheets_found": "Tidak ada lembar kerja ditemukan",
+        "start_a_new_spreadsheet": "Mulai lembar kerja baru"
+      },
+      "text": {
+        "get_started_by_creating": "Mulai dengan membuat",
+        "pick_a_template_or_start_blank": "Pilih templat atau mulai dari lembar kosong"
+      }
+    },
+    "Sidebar": {
+      "heading": {
+        "choose_a_template": "Pilih templat"
+      }
+    },
+    "button": {
+      "try_it_on_venmail": "Coba di Venmail"
+    },
+    "heading": {
+      "choose_your_path": "Pilih cara Anda",
+      "create_new_presentation": "Buat presentasi baru",
+      "everything_you_need_to": "Semua yang Anda butuhkan untuk menyelesaikan pekerjaan",
+      "no_presentations_found": "Tidak ada presentasi ditemukan",
+      "ready_to_take_control": "Siap mengendalikan produktivitas Anda?",
+      "try_it_on_venmail": "Coba di Venmail",
+      "why_choose_venmail_drive": "Mengapa memilih Venmail Drive?"
+    },
+    "text": {
+      "100_open_source": "100% sumber terbuka",
+      "a_blank_canvas_to": "Kanvas kosong untuk membuat presentasi dari awal",
+      "a_modern_theme_inspired": "Tema modern yang terinspirasi prinsip desain Vue.js",
+      "a_modern_theme_with": "Tema modern dengan gradasi ungu dan desain bersih",
+      "a_personal_theme_for": "Tema pribadi untuk Slidev dengan gaya unik",
+      "an_education_academia_oriented": "Tema Slidev untuk pendidikan dan akademik dengan elemen yang menyenangkan",
+      "an_official_theme_using": "Tema resmi yang menggunakan font serif untuk presentasi profesional",
+      "build_surveys_and_collect": "Buat survei dan kumpulkan data dengan integrasi pembayaran",
+      "create_presentations_with_templates": "Buat presentasi dengan templat dan kolaborasi real time",
+      "deploy_on_your_own": "Terapkan di infrastruktur Anda sendiri untuk kendali dan privasi maksimal",
+      "get_started_by_creating": "Mulai dengan membuat presentasi pertama Anda",
+      "inspired_by_the_basic": "Terinspirasi tema Dasar Hitam/Putih pada Apple Keynote",
+      "join_thousands_of_users": "Bergabunglah dengan ribuan pengguna yang beralih ke alat produktivitas yang mengutamakan privasi.",
+      "modern_slide_decks": "Dek presentasi modern",
+      "modern_theme_for_digital": "Tema modern untuk agensi digital dan presentasi teknologi",
+      "modern_theme_with_brick": "Tema modern dengan elemen desain berbasis blok",
+      "open_source_productivity_suite": "Suite produktivitas sumber terbuka untuk tim modern.",
+      "playful_theme_inspired_by": "Tema ceria yang terinspirasi anjing ras Shiba Inu",
+      "privacy_first_productivity_suite": "Suite produktivitas yang mengutamakan privasi",
+      "professional_theme_for_nearform": "Tema profesional untuk presentasi dan lokakarya Nearform",
+      "rich_text_editor_with": "Editor teks kaya dengan kolaborasi real time dan bantuan AI",
+      "simplifies_creating_academic_presentations": "Memudahkan pembuatan presentasi akademik dengan komponen dan tata letak yang diperlukan",
+      "start_a_new_presentation": "Mulai presentasi baru",
+      "take_control_of_your": "Kendalikan data dan alur kerja Anda dengan alternatif sumber terbuka yang menghormati privasi Anda.",
+      "theme_designed_for_e": "Tema untuk presentasi e-commerce dan bisnis",
+      "theme_designed_for_scientific": "Tema untuk presentasi ilmiah dan penelitian"
+    }
+  },
+  "commons": {
+    "text": {
+      "loading_form": "Memuat formulir…",
+      "loading_response": "Memuat jawaban…",
+      "loading_responses": "Memuat jawaban…"
+    }
+  }
+}

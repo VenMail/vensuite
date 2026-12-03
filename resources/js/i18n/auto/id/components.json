@@ -1,0 +1,557 @@
+{
+  "Components": {
+    "Loader": {
+      "text": {
+        "loading": "Memuat..."
+      }
+    },
+    "Forms": {
+      "text": {
+        "pick_a_template_or": "Pilih templat atau mulai dari lembar kosong",
+        "get_started_by_creating": "Mulai dengan membuat formulir pertama Anda",
+        "start_a_new_form": "Pilih templat atau mulai dari formulir kosong"
+      },
+      "DocsTitleBar": {
+        "text": {
+          "loading_versions": "Memuat versi..."
+        }
+      },
+      "DocsToolbar": {
+        "text": {
+          "resume_cv": "Riwayat hidup/CV"
+        }
+      },
+      "Editors": {
+        "FileEditor": {
+          "label": {
+            "max_file_size_mb": "Ukuran berkas maksimum (MB):"
+          }
+        }
+      },
+      "FormConfigWizardSimple": {
+        "text": {
+          "use_device_s_default": "Gunakan font bawaan perangkat"
+        }
+      },
+      "FormWizard": {
+        "text": {
+          "you_can_edit_any": "Anda dapat mengedit setiap kolom di pembuat formulir setelah dibuat. Klik “Buat formulir” untuk melanjutkan."
+        }
+      },
+      "IntegrationDialog": {
+        "button": {
+          "copy_embed_code": "Salin kode sematan",
+          "copy_public_url": "Salin URL publik"
+        },
+        "text": {
+          "enable_api_to_use": "Aktifkan API untuk menggunakan contoh integrasi",
+          "response_submitted_successfully": "Jawaban berhasil dikirim",
+          "submit_a_new_response": "Kirim jawaban baru ke formulir"
+        }
+      },
+      "heading": {
+        "create_new_form": "Buat formulir baru",
+        "no_forms_found": "Tidak ada formulir ditemukan"
+      }
+    },
+    "Editor": {
+      "ChartConfigurator": {
+        "text": {
+          "no_labels_yet_add": "Belum ada label. Tambahkan label untuk sumbu X bagan Anda."
+        }
+      }
+    },
+    "Home": {
+      "text": {
+        "loading_more": "Mulai formulir baru",
+        "refreshing": "Memuat lainnya..."
+      }
+    },
+    "ImagePicker": {
+      "text": {
+        "loading_images": "Menyegarkan..."
+      }
+    },
+    "Media": {
+      "MediaGrid": {
+        "text": {
+          "loading_media_files": "Memuat gambar...",
+          "upload_your_first_media": "Memuat berkas media..."
+        }
+      },
+      "MediaViewer": {
+        "text": {
+          "loading_media": "Unggah berkas media pertama Anda untuk memulai. Format yang didukung mencakup gambar, video, dan audio."
+        }
+      }
+    },
+    "Menu": {
+      "SheetMenu": {
+        "text": {
+          "export_as": "Memuat media..."
+        }
+      },
+      "SlideMenu": {
+        "text": {
+          "export_as": "Ekspor sebagai..."
+        }
+      },
+      "UnifiedMenubar": {
+        "text": {
+          "export_as": "Ekspor sebagai..."
+        }
+      }
+    },
+    "ShareCard": {
+      "heading": {
+        "add_a_note_optional": "Ekspor sebagai..."
+      }
+    },
+    "Slides": {
+      "button": {
+        "add_footer": "Tambahkan catatan (opsional)",
+        "add_header": "📝 Tambahkan footer",
+        "remove_column": "📋 Tambahkan header",
+        "remove_row": "➖ Hapus kolom",
+        "row_above": "➖ Hapus baris",
+        "row_below": "➕ Baris di atas",
+        "sort_column": "➕ Baris di bawah"
+      },
+      "heading": {
+        "choose_from_professionally_designed": "📊 Urutkan kolom",
+        "replace_with_emoji": "Pilih dari templat infografis yang dirancang secara profesional. Klik untuk melihat pratinjau, lalu sisipkan ke slide."
+      },
+      "label": {
+        "shape_style": "Ganti dengan emoji",
+        "smart_font_sizing": "Bentuk dan gaya"
+      },
+      "text": {
+        "add_entrance_emphasis_or": "Ukuran font pintar",
+        "decision_based_process_flow": "Tambahkan animasi masuk, penekanan, atau keluar pada elemen ini",
+        "detailed_timeline_with_descriptions": "Alur proses berbasis keputusan dengan percabangan",
+        "ease_in_out": "Linimasa terperinci dengan deskripsi di sisi bergantian",
+        "end_of_presentation": "Perlahan masuk dan keluar",
+        "export_as_pdf": "Akhir presentasi",
+        "export_as_powerpoint": "Ekspor sebagai PDF",
+        "export_as_pptx": "Ekspor sebagai PowerPoint",
+        "export_for_web": "Ekspor sebagai PPTX",
+        "help_documentation": "Ekspor untuk web",
+        "no_emojis_found": "Bantuan dan dokumentasi",
+        "no_image_loaded": "Tidak ada emoji ditemukan",
+        "select_an_element_in": "Tidak ada gambar yang dimuat",
+        "show_a_linear_process": "Pilih elemen di slide untuk mengonfigurasi animasi",
+        "show_events_or_milestones": "Tampilkan proses linear dengan langkah bernomor",
+        "slide_in_down": "Tampilkan peristiwa atau tonggak secara kronologis",
+        "slide_in_left": "Masuk dari atas",
+        "slide_in_right": "Masuk dari kiri",
+        "slide_in_up": "Masuk dari kanan",
+        "slide_out_down": "Masuk dari bawah",
+        "slide_out_left": "Keluar ke bawah",
+        "slide_out_right": "Keluar ke kiri",
+        "slide_out_up": "Keluar ke kanan",
+        "tip_after_inserting_you": "Keluar ke atas"
+      }
+    }
+  },
+  "Forms": {
+    "DocsToolbar": {
+      "text": {
+        "start_from_scratch": "Mulai dari awal",
+        "choose_a_template_to": "Pilih templat untuk memulai dengan cepat",
+        "failed_to_convert_file": "Gagal mengonversi berkas.",
+        "failed_to_import_file": "Gagal mengimpor berkas.",
+        "failed_to_insert_content": "Gagal menyisipkan konten ke dokumen.",
+        "file_imported_successfully": "Berkas berhasil diimpor.",
+        "pdf_docx_html_supported": "PDF, DOCX, dan HTML didukung.",
+        "professional_correspondence": "Korespondensi profesional",
+        "unsupported_file_type": "Jenis berkas tidak didukung. Unggah berkas PDF, DOCX, atau HTML."
+      },
+      "heading": {
+        "create_new_document": "Buat dokumen baru"
+      },
+      "label": {
+        "include_header_row": "Satu pilihan dari beberapa opsi",
+        "open_in_new_tab": "Penilaian bintang atau angka",
+        "page_number_position": "Tidak ada versi sebelumnya",
+        "show_page_border": "Buat dokumen baru",
+        "show_page_numbers": "Sertakan baris header",
+        "show_page_numbers_when": "Buka di tab baru",
+        "show_page_shadow": "Tampilkan bayangan halaman"
+      }
+    },
+    "Blocks": {
+      "BlockEditor": {
+        "heading": {
+          "start_building_your_form": "Mulai membuat formulir Anda"
+        },
+        "text": {
+          "add_a_question": "Tambahkan pertanyaan",
+          "for_commands_or_click": "Gagal"
+        }
+      },
+      "BlockItem": {
+        "text": {
+          "click_or_drag_files": "Mulai membuat formulir Anda"
+        }
+      },
+      "BlockItemNew": {
+        "text": {
+          "click_or_drag_files": "Tambahkan pertanyaan"
+        }
+      },
+      "SlashMenu": {
+        "text": {
+          "no_blocks_found": "untuk perintah atau klik tombol di atas"
+        }
+      },
+      "Types": {
+        "text": {
+          "email_address_input": "Klik atau seret berkas ke sini",
+          "multi_line_text_area": "Klik atau seret berkas ke sini",
+          "multiple_selections_allowed": "Tidak ada blok ditemukan",
+          "numeric_slider_input": "Masukan alamat email",
+          "phone_number_input": "Area teks beberapa baris",
+          "single_line_text_input": "Beberapa pilihan diperbolehkan",
+          "single_selection_from_options": "Masukan penggeser numerik",
+          "star_or_number_rating": "Masukan nomor telepon"
+        }
+      }
+    },
+    "DocsTitleBar": {
+      "text": {
+        "no_previous_versions": "Masukan teks satu baris"
+      }
+    },
+    "Editor": {
+      "text": {
+        "edit_your_form_fields": "Edit kolom formulir Anda di bawah"
+      }
+    },
+    "Editors": {
+      "FileEditor": {
+        "heading": {
+          "file_upload_properties": "Properti unggah berkas"
+        },
+        "label": {
+          "allow_multiple_files": "Izinkan beberapa berkas:",
+          "allowed_file_types": "Jenis berkas yang diizinkan:"
+        }
+      },
+      "LogicEditor": {
+        "label": {
+          "if_question_id": "Jika ID pertanyaan:",
+          "jump_to_question_id": "Lompat ke ID pertanyaan:"
+        }
+      },
+      "RatingEditor": {
+        "label": {
+          "allow_half_ratings": "Izinkan setengah penilaian:"
+        }
+      },
+      "TextEditor": {
+        "heading": {
+          "current_validation_rules": "Aturan validasi saat ini:",
+          "text_field_properties": "Properti kolom teks"
+        }
+      }
+    },
+    "FormConfigWizard": {
+      "label": {
+        "allow_multiple_submissions": "Izinkan beberapa pengiriman",
+        "collect_email_addresses": "Kumpulkan alamat email",
+        "default_response_view": "Tampilan jawaban bawaan",
+        "notify_on_new_response": "Beri tahu saat ada jawaban baru",
+        "show_confirmation_page": "Tampilkan halaman konfirmasi",
+        "show_progress_bar": "Tampilkan bilah kemajuan"
+      },
+      "text": {
+        "all_questions_on_one": "Semua pertanyaan dalam satu halaman yang dapat digulir",
+        "choose_how_you_want": "Pilih cara Anda menerima dan melihat jawaban",
+        "clean_header_with_just": "Header bersih dengan judul saja",
+        "control_how_responses_are": "Atur cara jawaban dikumpulkan dan diproses",
+        "customize_how_your_form": "Sesuaikan tampilan formulir bagi responden",
+        "display_a_thank_you": "Tampilkan pesan terima kasih setelah pengiriman",
+        "display_completion_progress_to": "Tampilkan kemajuan penyelesaian kepada responden",
+        "get_an_email_for": "Terima email untuk setiap kiriman baru",
+        "one_question_at_a": "Satu pertanyaan pada satu waktu dengan tombol berikutnya/sebelumnya",
+        "require_respondents_to_provide": "Wajibkan responden memberikan alamat email",
+        "review_responses_one_at": "Tinjau jawaban satu per satu",
+        "see_aggregated_statistics_and": "Lihat statistik dan bagan gabungan",
+        "users_can_submit_the": "Pengguna dapat mengirim formulir beberapa kali",
+        "view_all_responses_in": "Lihat semua jawaban dalam tabel seperti lembar kerja"
+      }
+    },
+    "FormConfigWizardSimple": {
+      "text": {
+        "accept_payments_via_stripe": "Terima pembayaran melalui Stripe",
+        "aggregated_statistics_and_charts": "Statistik dan bagan gabungan",
+        "all_questions_on_one": "Semua pertanyaan dalam satu halaman yang dapat digulir",
+        "choose_how_labels_should": "Pilih cara label disejajarkan dengan masukan.",
+        "choose_the_best_experience": "Pilih pengalaman terbaik bagi responden Anda",
+        "choose_your_preferred_response": "Pilih format tampilan jawaban yang Anda inginkan",
+        "clean_and_bright_interface": "Antarmuka bersih dan cerah",
+        "control_how_much_breathing": "Atur ruang di sekitar setiap kolom.",
+        "display_your_brand_logo": "Tampilkan logo merek Anda di bagian atas formulir",
+        "easy_on_the_eyes": "Nyaman dilihat",
+        "enable_payment_processing_for": "Aktifkan pemrosesan pembayaran untuk formulir Anda",
+        "friendly_and_approachable": "Ramah dan mudah didekati",
+        "how_should_your_form": "Bagaimana tampilan formulir Anda bagi responden?",
+        "integrate_with_other_tools": "Integrasikan dengan alat lain",
+        "just_store_responses": "Simpan jawaban saja",
+        "keep_it_simple": "Tetap sederhana",
+        "labels_sit_above_each": "Label berada di atas setiap kolom agar lebih jelas.",
+        "match_system_preference": "Ikuti preferensi sistem",
+        "modern_and_clean": "Modern dan bersih",
+        "one_question_at_a": "Satu pertanyaan pada satu waktu dengan berikutnya/sebelumnya",
+        "place_labels_beside_inputs": "Letakkan label di samping masukan untuk tata letak yang lebih rapat.",
+        "professional_and_readable": "Profesional dan mudah dibaca",
+        "reduce_spacing_to_fit": "Kurangi jarak agar lebih banyak kolom muat di layar.",
+        "review_responses_one_at": "Tinjau jawaban satu per satu",
+        "select_the_typography_for": "Pilih tipografi untuk formulir Anda",
+        "send_form_submissions_to": "Kirim formulir yang diisi ke endpoint webhook Anda",
+        "show_logo_in_form": "Tampilkan logo di header formulir",
+        "spreadsheet_like_view_of": "Tampilan semua jawaban seperti lembar kerja",
+        "standard_spacing_that_balances": "Jarak standar yang menyeimbangkan keterbacaan dan ruang.",
+        "this_is_a_free": "Ini adalah formulir gratis"
+      }
+    },
+    "FormWizard": {
+      "button": {
+        "generate_form": "Buat formulir →",
+        "skip_create_blank": "Lewati dan buat formulir kosong"
+      },
+      "heading": {
+        "create_your_form": "Buat formulir Anda",
+        "review_your_form": "Tinjau formulir Anda"
+      },
+      "label": {
+        "what_kind_of_form": "Formulir seperti apa yang ingin Anda buat?"
+      },
+      "text": {
+        "ai_generated_form_ready": "Formulir buatan AI siap!",
+        "ai_is_analyzing_your": "AI sedang menganalisis deskripsi Anda dan membuat struktur formulir yang sesuai",
+        "ai_is_building_your": "AI sedang membuat struktur formulir Anda",
+        "create_your_account": "Buat akun Anda",
+        "describe_what_you_want": "Jelaskan apa yang ingin Anda buat dalam bahasa Inggris sederhana",
+        "get_in_touch_with": "Hubungi kami",
+        "help_us_improve_by": "Bantu kami berkembang dengan membagikan umpan balik Anda",
+        "or_choose_a_template": "Atau pilih templat:",
+        "product_and_shipping_info": "Informasi produk dan pengiriman",
+        "rating_and_comments": "Penilaian dan komentar",
+        "review_and_customize_your": "Tinjau dan sesuaikan formulir Anda",
+        "user_signup_details": "Detail pendaftaran pengguna"
+      }
+    },
+    "Player": {
+      "ClassicPlayer": {
+        "text": {
+          "complete_required_fields": "Isi kolom wajib",
+          "no_questions_available_in": "Tidak ada pertanyaan dalam formulir ini.",
+          "please_complete_required_fields": "Harap isi kolom wajib",
+          "ready_to_submit": "Siap dikirim",
+          "required_fields_are_marked": "Kolom wajib ditandai dengan *",
+          "review_your_responses_before": "Tinjau jawaban Anda sebelum mengirim."
+        }
+      },
+      "FocusPlayer": {
+        "text": {
+          "no_questions_available": "Tidak ada pertanyaan."
+        }
+      },
+      "PaymentStep": {
+        "button": {
+          "pay_submit": "Bayar dan kirim"
+        },
+        "text": {
+          "please_complete_the_payment": "Selesaikan pembayaran untuk mengirim jawaban Anda."
+        }
+      },
+      "QuestionRenderer": {
+        "text": {
+          "select_an_option": "Pilih opsi"
+        }
+      }
+    },
+    "WebhooksPanel": {
+      "text": {
+        "add_new_webhook": "Tambahkan webhook baru",
+        "connect_form_events_to": "Hubungkan peristiwa formulir ke layanan eksternal dengan validasi cepat.",
+        "no_webhooks_configured_yet": "Belum ada webhook yang dikonfigurasi."
+      }
+    }
+  },
+  "Buttons": {
+    "AddFieldButton": {
+      "text": {
+        "no_field_types_found": "Tidak ada jenis kolom ditemukan."
+      }
+    }
+  },
+  "Editor": {
+    "ChartConfigurator": {
+      "button": {
+        "add_first_dataset": "Tip: Setelah menyisipkan, Anda dapat mengedit teks langsung di editor Markdown"
+      },
+      "text": {
+        "no_datasets_yet": "Tambahkan kumpulan data pertama",
+        "polar_area_chart": "Belum ada kumpulan data"
+      }
+    },
+    "ChartNode": {
+      "text": {
+        "no_data_to_display": "Bagan area polar"
+      }
+    }
+  },
+  "FileUploader": {
+    "text": {
+      "allowed_file_types": "Tidak ada data untuk ditampilkan",
+      "file_already_selected": "Jenis berkas yang diizinkan:",
+      "file_type_not_allowed": "Berkas sudah dipilih",
+      "mime_type_not_allowed": "Jenis berkas tidak diizinkan",
+      "status_done": "Jenis MIME tidak diizinkan",
+      "status_failed": "Selesai"
+    }
+  },
+  "ImagePicker": {
+    "label": {
+      "select_from_library": "Pilih dari pustaka"
+    },
+    "text": {
+      "click_to_upload_or": "Klik untuk mengunggah atau seret dan lepas",
+      "no_images_found": "Tidak ada gambar ditemukan"
+    }
+  },
+  "LanguageSwitcher": {
+    "text": {
+      "chinese": "Bahasa Mandarin",
+      "english": "Bahasa Inggris",
+      "select_language": "Pilih bahasa"
+    }
+  },
+  "Layout": {
+    "SearchBar": {
+      "text": {
+        "filter_by_type": "Filter berdasarkan jenis"
+      }
+    }
+  },
+  "Media": {
+    "MediaGrid": {
+      "heading": {
+        "no_media_files": "Tidak ada berkas media"
+      }
+    },
+    "MediaPreview": {
+      "text": {
+        "failed_to_load": "Gagal memuat"
+      }
+    },
+    "MediaViewer": {
+      "heading": {
+        "failed_to_load_media": "Gagal memuat media"
+      },
+      "text": {
+        "preview_not_available_for": "Pratinjau tidak tersedia untuk jenis berkas ini",
+        "there_was_an_error": "Terjadi kesalahan saat memuat berkas ini",
+        "your_browser_does_not": "Browser Anda tidak mendukung tag video.",
+        "your_browser_does_not_2": "Browser Anda tidak mendukung tag audio."
+      }
+    }
+  },
+  "Menu": {
+    "UnifiedMenubar": {
+      "text": {
+        "integrate_this_sheet": "Integrasikan lembar kerja ini"
+      }
+    }
+  },
+  "ShareCard": {
+    "button": {
+      "add_people_by_email": "Tambahkan orang melalui email"
+    },
+    "heading": {
+      "people_with_access": "Orang yang memiliki akses",
+      "share_with_others": "Bagikan dengan orang lain"
+    },
+    "text": {
+      "allow_editors_to_change": "Izinkan editor mengubah izin dan berbagi",
+      "anyone_in_your_org": "Siapa pun dalam organisasi Anda dapat melihat",
+      "anyone_in_your_org_2": "Siapa pun dalam organisasi Anda dapat mengedit",
+      "anyone_on_the_internet": "Siapa pun di internet dapat melihat",
+      "anyone_on_the_internet_2": "Siapa pun di internet dapat mengedit",
+      "anyone_with_link_can": "Siapa pun dengan tautan dapat melihat",
+      "anyone_with_link_can_2": "Siapa pun dengan tautan dapat mengedit",
+      "anyone_with_the_link": "Siapa pun yang memiliki tautan dapat melihat",
+      "anyone_with_the_link_2": "Siapa pun yang memiliki tautan dapat mengedit",
+      "commenters_and_viewers": "Pemberi komentar dan penampil",
+      "only_people_with_access": "Hanya orang yang memiliki akses",
+      "public_and_editable": "Publik dan dapat diedit",
+      "public_on_the_web": "Publik di web"
+    }
+  },
+  "components": {
+    "FileUploader": {
+      "components": {
+        "fileuploader": {
+          "text": {
+            "status_uploading": "Mengunggah..."
+          }
+        }
+      },
+      "text": {
+        "description_all": "Seret dan lepas berkas atau folder ke sini, atau klik untuk memilih",
+        "description_documents": "Berkas dokumen (PDF, Word, teks, dll.)",
+        "description_media": "Berkas media (gambar, video, audio)",
+        "description_spreadsheets": "Berkas lembar kerja (Excel, CSV, dll.)",
+        "files_rejected": "berkas ditolak:",
+        "instructions_all": "Seret dan lepas berkas atau folder ke sini, atau klik untuk memilih",
+        "instructions_media": "Seret dan lepas berkas media ke sini, atau klik untuk memilih"
+      }
+    },
+    "LanguageSwitcher": {
+      "aria_label": {
+        "change_language": "Ubah bahasa"
+      },
+      "text": {
+        "francais": "Bahasa Prancis"
+      }
+    },
+    "forms": {
+      "commons": {
+        "button": {
+          "open_new_tab": "Penilaian bintang atau angka"
+        },
+        "error": {
+          "failed_to_copy": "Gagal menyalin tautan."
+        }
+      },
+      "components": {
+        "forms": {
+          "components": {
+            "forms": {
+              "docstoolbar": {
+                "heading": {
+                  "import_file": "Impor berkas"
+                },
+                "text": {
+                  "import_file_description": "Impor berkas PDF/DOCX/HTML untuk menambahkan konten ke dokumen Anda.",
+                  "select_file_to_import": "Pilih berkas untuk diimpor."
+                }
+              }
+            }
+          }
+        }
+      },
+      "views": {
+        "forms": {
+          "text": {
+            "link_copied": "Tautan disalin!",
+            "link_copied_description": "Tautan berhasil disalin ke papan klip Anda.",
+            "manual_copy_required": "Silakan salin tautan secara manual."
+          }
+        }
+      }
+    }
+  }
+}

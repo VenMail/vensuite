@@ -1,0 +1,26 @@
+{
+  "FormWebhookExtra": {
+    "configured": "Konfigurierte Webhooks",
+    "send": "Beispiel senden",
+    "remove": "Entfernen",
+    "add": "Webhook hinzufügen",
+    "create": "Webhook erstellen",
+    "cancel": "Abbrechen",
+    "completed": "Formular abgeschlossen",
+    "success": "Zahlung erfolgreich",
+    "failed": "Zahlung fehlgeschlagen",
+    "refunded": "Zahlung erstattet",
+    "custom": "Benutzerdefiniert",
+    "active": "Aktiv",
+    "disabled": "Deaktiviert",
+    "load_failed": "Webhooks konnten nicht geladen werden",
+    "sample_sent": "Beispielereignis gesendet.",
+    "sample_failed": "Beispiel konnte nicht gesendet werden.",
+    "search": "Blöcke suchen…",
+    "sort": "Sortieren",
+    "financial": "Finanzen",
+    "project": "Projekt",
+    "grid": "Raster",
+    "list": "Liste"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "SheetHistoryExtra": {
+    "close": "Fermer l’historique des versions",
+    "title": "Historique des versions",
+    "description": "Comparez une version enregistrée à votre feuille actuelle.",
+    "loading": "Chargement de l’historique…",
+    "empty": "Aucune version précédente disponible.",
+    "version": "Version {number}",
+    "loading_selected": "Chargement de la version sélectionnée…",
+    "current_sheet": "Feuille actuelle",
+    "live_workbook": "Classeur actif chargé dans l’éditeur",
+    "unavailable_summary": "Impossible de résumer cette version.",
+    "change_summary": "Résumé des modifications",
+    "comparison_description": "Comparaison structurelle de la version sélectionnée et du classeur actuel.",
+    "size_delta": "Différence de taille : {size}",
+    "added": "Ajoutées",
+    "changed": "Modifiées",
+    "removed": "Supprimées",
+    "unchanged": "Inchangées",
+    "no_added": "Aucune feuille ajoutée",
+    "no_changed": "Aucune feuille modifiée",
+    "no_removed": "Aucune feuille supprimée",
+    "no_unchanged": "Aucune feuille inchangée",
+    "unavailable_comparison": "Les données de comparaison ne sont pas disponibles.",
+    "change_note": "Note de modification",
+    "select_version": "Sélectionnez une version à comparer avec la feuille actuelle.",
+    "sheet_count": "Feuilles : {count}",
+    "filled_count": "Cellules remplies : {count}",
+    "summary_unavailable": "Résumé indisponible."
+  }
+}

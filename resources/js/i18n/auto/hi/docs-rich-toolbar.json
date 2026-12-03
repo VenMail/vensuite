@@ -1,0 +1,26 @@
+{
+  "DocsRichToolbar": {
+    "collapse": "टूलबार समेटें",
+    "expand": "टूलबार फैलाएँ",
+    "import_file": "फ़ाइल आयात करें (PDF, DOCX, HTML)",
+    "export_pdf": "PDF निर्यात करें",
+    "export_html": "HTML निर्यात करें",
+    "inline_code": "इनलाइन कोड",
+    "background_color": "पृष्ठभूमि का रंग",
+    "increase_indent": "इंडेंट बढ़ाएँ",
+    "decrease_indent": "इंडेंट घटाएँ",
+    "spacing": "पंक्ति और अनुच्छेद का अंतर",
+    "page": "पृष्ठ",
+    "page_settings": "पृष्ठ सेटिंग",
+    "blockquote": "ब्लॉक उद्धरण",
+    "code_block": "कोड ब्लॉक",
+    "task_list": "कार्य सूची",
+    "bordered": "बॉर्डर सहित",
+    "rows": "पंक्तियाँ",
+    "columns": "स्तंभ",
+    "card": "कार्ड",
+    "margins": "पृष्ठ हाशिए (px)",
+    "article": "लेख / ब्लॉग",
+    "importing": "आयात हो रहा है: {filename}"
+  }
+}

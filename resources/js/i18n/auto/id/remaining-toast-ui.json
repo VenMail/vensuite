@@ -1,0 +1,21 @@
+{
+  "RemainingToast": {
+    "read": "Tidak dapat membaca {name}",
+    "already": "Dokumen ini sudah dilampirkan",
+    "empty": "Dokumen ini tidak memiliki konten yang dapat dibaca",
+    "load": "Tidak dapat memuat dokumen",
+    "range": "Format rentang tidak valid. Gunakan format seperti A1:C10",
+    "help": "Ketik rentang secara manual (misalnya A1:C10), atau gunakan klik kanan → Visualisasikan pilihan untuk membuat grafik cepat.",
+    "config": "Perbaiki kesalahan konfigurasi",
+    "imported": "Diimpor ke dokumen",
+    "import_fail": "Gagal mengimpor file",
+    "form_fail": "Gagal membuat formulir. Coba lagi.",
+    "trashed": "Cerita dipindahkan ke sampah",
+    "delete_fail": "Gagal menghapus cerita",
+    "copied": "Tautan berbagi disalin",
+    "share": "Tautan berbagi: {link}",
+    "save_first": "Simpan cerita terlebih dahulu untuk mendapatkan tautan",
+    "generated": "“{title}” dibuat dengan {count} adegan",
+    "about": "Venmail Sheets - editor spreadsheet"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "ChartDialogExtra": {
+    "create": "Create chart",
+    "update": "Update chart",
+    "range": "Data range",
+    "range_hint": "Select or enter a range, for example A1:C10.",
+    "title": "Chart title",
+    "title_placeholder": "Enter chart title",
+    "x_axis": "X-axis label",
+    "y_axis": "Y-axis label",
+    "options": "Chart options",
+    "show_grid": "Show grid"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "Utils": {
+    "Helpers": {
+      "text": {
+        "target_position_is_invalid": "الموضع المستهدف غير صالح؛ لا يمكن نقل {type} من {originIndex} إلى {targetIndex} لأن الهدف لا يمكن تقسيمه. يمكنك استخدام خيار tryToFit."
+      }
+    },
+    "SlidevMarkdown": {
+      "text": {
+        "bold_and_structured": "عريض ومنظم",
+        "bold_statement_or_quote": "عبارة أو اقتباس بارز",
+        "centered_content_for_emphasis": "محتوى مركزي للتأكيد",
+        "clean_and_minimal": "بسيط وواضح",
+        "closing_with_next_steps": "ختام يتضمن الخطوات التالية",
+        "dark_blue_developer_theme": "سمة مطورين باللون الأزرق الداكن",
+        "dark_purple_theme": "سمة باللون البنفسجي الداكن",
+        "elegant_serif_typography": "خطوط أنيقة ذات نهايات",
+        "embedded_video_content": "محتوى فيديو مضمّن",
+        "four_equal_sections": "أربعة أقسام متساوية",
+        "header_spanning_both_columns": "عنوان يمتد عبر العمودين",
+        "highlight_a_key_number": "إبراز رقم أو حقيقة مهمة",
+        "image_as_main_content": "صورة كمحتوى رئيسي",
+        "introduction_slide_with_speaker": "شريحة مقدمة تتضمن معلومات المتحدث",
+        "mermaid_flowchart_diagram": "مخطط Mermaid الانسيابي",
+        "mermaid_pie_chart": "مخطط Mermaid الدائري",
+        "mermaid_sequence_diagram": "مخطط Mermaid التسلسلي",
+        "mermaid_timeline_diagram": "مخطط Mermaid الزمني",
+        "opening_slide_with_title": "شريحة افتتاحية بعنوان وعنوان فرعي",
+        "quotation_with_attribution": "اقتباس مع ذكر المصدر",
+        "section_break_with_large": "فاصل قسم بعنوان كبير",
+        "soft_and_elegant_dark": "سمة داكنة ناعمة وأنيقة",
+        "standard_content_slide_with": "شريحة محتوى عادية بنقاط",
+        "syntax_highlighted_code": "شيفرة برمجية مميزة حسب الصياغة",
+        "warm_and_friendly": "دافئ وودود"
+      }
+    }
+  }
+}

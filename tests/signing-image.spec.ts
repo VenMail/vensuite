@@ -1,5 +1,5 @@
 import { test, expect, type Page, type Request, type Route } from '@playwright/test';
-import { minimalPdfBytes, multiPagePdfBytes, onePixelPng } from './fixtures/pdfFixtures';
+import { labeledSigningPdfBytes, minimalPdfBytes, multiPagePdfBytes, onePixelPng } from './fixtures/pdfFixtures';
 
 const APP = process.env.TEST_BASE_URL || 'http://localhost:5173';
 const SIGNING_ORIGIN = (process.env.VITE_SIGNING_API_BASE_URL || 'http://localhost:8000').replace(
@@ -220,6 +220,60 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem('venAuthToken', 'playwright-test-token');
   });
+});
+
+test('progress counts required answers only when optional fields are filled', async ({ page }) => {
+  await mockDocument(page);
+  await mockSignerSession(page, [
+    { id: 'required-text', type: 'text', pageIndex: 0, x: 10, y: 10, width: 35, height: 6, signerEmail: 'alice@example.com', label: 'Required name', required: true },
+    { id: 'optional-text', type: 'text', pageIndex: 0, x: 10, y: 25, width: 35, height: 6, signerEmail: 'alice@example.com', label: 'Optional title', required: false },
+    { id: 'optional-date', type: 'date', pageIndex: 0, x: 10, y: 40, width: 35, height: 6, signerEmail: 'alice@example.com', label: 'Optional date', required: false },
+    { id: 'optional-check', type: 'checkbox', pageIndex: 0, x: 10, y: 55, width: 5, height: 5, signerEmail: 'alice@example.com', required: false },
+  ]);
+  await page.goto(`${APP}/signing/sign/${SIGNER_TOKEN}`);
+  const progress = page.locator('header').getByText('0/1', { exact: true });
+  await expect(progress).toBeVisible();
+  await page.locator('[data-signing-field-id="optional-text"] input').fill('Director');
+  await page.locator('[data-signing-field-id="optional-check"] input').check();
+  await expect(progress).toBeVisible();
+  await page.locator('[data-signing-field-id="required-text"] input').fill('Alice');
+  await expect(page.locator('header').getByText('1/1', { exact: true })).toBeVisible();
+  await expect(page.locator('header').getByRole('button', { name: 'Complete Signing' })).toBeEnabled();
+});
+
+test('prefilled signers with duplicate or missing colors receive distinct colors', async ({ page }) => {
+  await mockDocument(page);
+  await mockEditorSession(page, [], [
+    { name: 'Alice', email: 'alice@example.com', color: '#3B82F6' },
+    { name: 'Bob', email: 'bob@example.com', color: '#3B82F6' },
+    { name: 'Carol', email: 'carol@example.com' },
+    { name: 'Dara', email: 'dara@example.com', color: '#10B981' },
+  ]);
+  await page.goto(`${APP}/signing/editor/${REQUEST_ID}?token=${EDITOR_TOKEN}`);
+  const signers = page.locator('.signer-list > div.cursor-pointer');
+  await expect(signers).toHaveCount(4);
+  const colors = await signers.locator('div.rounded-xl').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).backgroundColor));
+  expect(new Set(colors).size).toBe(4);
+  await signers.first().getByTitle('Remove signer').click();
+  await page.locator('.signer-list > button').click();
+  await page.locator('.signer-list input[type="text"]').fill('Erin');
+  await page.locator('.signer-list input[type="email"]').fill('erin@example.com');
+  await page.locator('.signer-list').getByRole('button', { name: 'Add', exact: true }).click();
+  await expect(signers).toHaveCount(4);
+  const updated = await signers.locator('div.rounded-xl').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).backgroundColor));
+  expect(new Set(updated).size).toBe(4);
+});
+
+test('renders the guest signing flow in Arabic with right-to-left direction', async ({ page }) => {
+  await mockDocument(page);
+  await mockSignerSession(page, [signatureField('sig-1')]);
+  await page.evaluate(() => localStorage.setItem('app-locale', 'ar'));
+
+  await page.goto(`${APP}/signing/sign/${SIGNER_TOKEN}`);
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await page.getByRole('button', { name: 'انقر للتوقيع' }).click();
+  await expect(page.getByRole('heading', { name: 'إضافة توقيع' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'رسم', exact: true })).toBeVisible();
 });
 
 test('later signer sees a completed signature without being able to edit it', async ({ page }) => {
@@ -613,7 +667,7 @@ test('prepares signing requests as real multipart form data', async ({ page }) =
   };
   const prepare = await captureMultipartRequest(
     page,
-    '**/api/v1/signing-requests/prepare',
+    '**/api/v1/suite/signing-requests/prepare',
     { data: preparedSigningRequest }
   );
 
@@ -637,7 +691,26 @@ test('prepares signing requests as real multipart form data', async ({ page }) =
     [0x25, 0x50, 0x44, 0x46],
     '"document":{}'
   );
+  expect(prepare.request!.postDataBuffer()!.toString('latin1')).toMatch(/name="send_email"\r\n\r\n0\r\n/);
   expect(result).toMatchObject({ id: REQUEST_ID, editor_token: EDITOR_TOKEN });
+});
+
+test('sends the customized invitation subject and message with the signing request', async ({ page }) => {
+  let payload: Record<string, unknown> | null = null;
+  await page.route(`**/api/v1/suite/signing-requests/${REQUEST_ID}/send`, async (route) => {
+    if (route.request().method() === 'OPTIONS') return fulfillPreflight(route);
+    payload = route.request().postDataJSON();
+    return fulfillJson(route, { data: { id: REQUEST_ID, status: 'pending' } });
+  });
+  await page.evaluate(async ({ id }) => {
+    const { signingApi } = await import('/src/services/signing.ts');
+    return signingApi.sendSigningRequest(id, [{ name: 'Alice', email: 'alice@example.com' }], true,
+      { subject: 'Please review', message: 'Thank you' });
+  }, { id: REQUEST_ID });
+  await expect.poll(() => payload).toMatchObject({
+    signers: [{ name: 'Alice', email: 'alice@example.com' }],
+    send_email: true, invitation_subject: 'Please review', message: 'Thank you',
+  });
 });
 
 test('lets a signer upload their passport image and submits the stored path', async ({ page }) => {
@@ -1558,4 +1631,55 @@ test('hides the banner with no saved signatures, no empty signature field, or a 
   await page.goto(signingUrl);
   await expect(page.getByText('Already Signed')).toBeVisible();
   await expect(page.getByText(/Use your saved signature/)).toHaveCount(0);
+});
+
+
+test('suggests reviewable fields from an ordinary two-signer PDF only for a new Meza draft', async ({ page }) => {
+  await mockDocument(page, labeledSigningPdfBytes());
+  await mockEditorSession(page, [], [
+    { email: 'alice@example.com', name: 'Alice', color: '#3B82F6' },
+    { email: 'bob@example.com', name: 'Bob', color: '#10B981' },
+  ]);
+  const saved = await captureSavedTemplate(page);
+  await page.goto(`${APP}/signing/editor/${REQUEST_ID}?token=${EDITOR_TOKEN}&suggest_fields=1`);
+  await expect(page.getByRole('status')).toContainText('Suggested 8 fields');
+  await expect(page.locator('.signing-field-overlay')).toHaveCount(8);
+  expect(saved.value).toBeNull(); // suggestions never send or save a draft automatically
+  await page.locator('.signing-field-overlay').first().click();
+  await page.getByLabel('Assign selected field to').selectOption('bob@example.com');
+  await page.getByRole('button', { name: 'Done' }).click();
+  await expect.poll(() => saved.value?.signing_fields.length).toBe(8);
+  expect(saved.value!.signing_fields[0].signerEmail).toBe('bob@example.com');
+});
+
+
+test('never replaces existing signing fields when Meza suggestions are requested', async ({ page }) => {
+  await mockDocument(page, labeledSigningPdfBytes());
+  await mockEditorSession(page, [signatureField('existing')], [
+    { email: 'alice@example.com', name: 'Alice', color: '#3B82F6' },
+    { email: 'bob@example.com', name: 'Bob', color: '#10B981' },
+  ]);
+  await page.goto(`${APP}/signing/editor/${REQUEST_ID}?token=${EDITOR_TOKEN}&suggest_fields=1`);
+  await expect(page.locator('.pdf-page')).toHaveCount(1);
+  await expect(page.locator('.signing-field-overlay')).toHaveCount(1);
+  const ids = await page.evaluate(async () => (await import('/src/store/signingEditor.ts')).useSigningEditorStore().fields.map(field => field.id));
+  expect(ids).toEqual(['existing']);
+});
+
+test('allows a completed signer to revisit the finished document and evidence', async ({ page }) => {
+  await page.route(`**/api/signing/session/${SIGNER_TOKEN}`, route => fulfillJson(route, {
+    token: SIGNER_TOKEN, signerEmail: 'alice@example.com', signerName: 'Alice Example', signingRequestId: REQUEST_ID,
+    documentUrl: DOCUMENT_URL, documentName: 'Agreement.pdf', pageCount: 1, fields: [],
+    signerStatus: 'completed', signedDocumentReady: true, downloadUrl: 'https://example.test/signed.pdf',
+  }));
+  await page.route(`**/api/signing/session/${SIGNER_TOKEN}/evidence`, route => fulfillJson(route, {
+    events: [{event_type: 'signer_completed', actor_email: 'alice@example.com', occurred_at: '2026-11-01T12:00:00Z'}],
+    artifact: {source_sha256: 'a'.repeat(64), final_sha256: 'b'.repeat(64), manifest_json: JSON.stringify({signers: [{declared_name: 'Alice Example', email: 'alice@example.com'}]}), proof_json: null},
+    stored_file_matches_record: true,
+  }));
+  await page.goto(`${APP}/signing/sign/${SIGNER_TOKEN}`);
+  await expect(page.getByText('Already Signed')).toBeVisible();
+  await expect(page.getByRole('link', {name: 'Download Signed Document'})).toHaveAttribute('href', 'https://example.test/signed.pdf');
+  await page.getByRole('button', {name: 'Signing evidence'}).click();
+  await expect(page.getByRole('dialog').getByText('Alice Example · alice@example.com')).toBeVisible();
 });

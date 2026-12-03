@@ -1,0 +1,26 @@
+{
+  "UnifiedMenuExtra": {
+    "import_file": "Importar (XLSX/CSV)",
+    "current_sheet": "XLSX (planilha atual)",
+    "all_sheets": "XLSX (todas as planilhas)",
+    "freeze_panes": "Congelar painéis",
+    "freeze_top": "Congelar primeira linha",
+    "freeze_first": "Congelar primeira coluna",
+    "unfreeze": "Descongelar painéis",
+    "alignment": "Alinhamento",
+    "middle": "Meio",
+    "borders": "Bordas",
+    "all_borders": "Todas as bordas",
+    "no_border": "Sem borda",
+    "wrap": "Quebrar texto",
+    "row_above": "Linha acima",
+    "row_below": "Linha abaixo",
+    "column_left": "Coluna à esquerda",
+    "column_right": "Coluna à direita",
+    "chart": "Gráfico",
+    "quick_sort": "Ordenação rápida",
+    "formatting_marks": "Marcas de formatação",
+    "collaborator": "Ir para a posição de {name}",
+    "cell": "Célula {cell}"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "Utils": {
+    "Helpers": {
+      "text": {
+        "target_position_is_invalid": "Die Zielposition ist ungültig. {type} {originIndex} kann nicht nach {targetIndex} verschoben werden, da das Ziel nicht geteilt werden kann. Verwenden Sie gegebenenfalls die Option tryToFit."
+      }
+    },
+    "SlidevMarkdown": {
+      "text": {
+        "bold_and_structured": "Fett und strukturiert",
+        "bold_statement_or_quote": "Markante Aussage oder Zitat",
+        "centered_content_for_emphasis": "Zentrierter Inhalt zur Hervorhebung",
+        "clean_and_minimal": "Klar und minimalistisch",
+        "closing_with_next_steps": "Abschluss mit nächsten Schritten",
+        "dark_blue_developer_theme": "Dunkelblaues Entwicklerdesign",
+        "dark_purple_theme": "Dunkelviolettes Design",
+        "elegant_serif_typography": "Elegante Serifenschrift",
+        "embedded_video_content": "Eingebetteter Videoinhalt",
+        "four_equal_sections": "Vier gleich große Abschnitte",
+        "header_spanning_both_columns": "Überschrift über beide Spalten",
+        "highlight_a_key_number": "Eine wichtige Zahl oder Tatsache hervorheben",
+        "image_as_main_content": "Bild als Hauptinhalt",
+        "introduction_slide_with_speaker": "Einführungsfolie mit Vortragendeninfo",
+        "mermaid_flowchart_diagram": "Mermaid-Flussdiagramm",
+        "mermaid_pie_chart": "Mermaid-Kreisdiagramm",
+        "mermaid_sequence_diagram": "Mermaid-Sequenzdiagramm",
+        "mermaid_timeline_diagram": "Mermaid-Zeitleiste",
+        "opening_slide_with_title": "Titelfolie mit Titel und Untertitel",
+        "quotation_with_attribution": "Zitat mit Quellenangabe",
+        "section_break_with_large": "Abschnittstrenner mit großem Titel",
+        "soft_and_elegant_dark": "Sanftes und elegantes dunkles Design",
+        "standard_content_slide_with": "Standardinhaltsfolie mit Aufzählung",
+        "syntax_highlighted_code": "Code mit Syntaxhervorhebung",
+        "warm_and_friendly": "Warm und freundlich"
+      }
+    }
+  }
+}

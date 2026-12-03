@@ -1,0 +1,25 @@
+{
+  "Views": {
+    "Login": {
+      "button": {
+        "login_with_venmail": "Log masuk dengan Venmail"
+      },
+      "heading": {
+        "welcome_to_venmail_files": "Venmail Drive"
+      },
+      "link": {
+        "cookie_ccpa_preferences": "Keutamaan kuki dan CCPA",
+        "privacy_terms": "Privasi dan terma"
+      },
+      "text": {
+        "login_to_manage_your": "Log masuk untuk mengurus fail dan folder anda di Venmail."
+      }
+    },
+    "FormPlayerHost": {
+      "text": {
+        "we_will_ask_for": "Kami akan meminta alamat e-mel anda supaya kami dapat menghantar pengesahan dan resit.",
+        "you_have_unsaved_progress": "Anda mempunyai kemajuan yang belum disimpan dalam borang ini. Adakah anda mahu meneruskan dari tempat anda berhenti?"
+      }
+    }
+  }
+}

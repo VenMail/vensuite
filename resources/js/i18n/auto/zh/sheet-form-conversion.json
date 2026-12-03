@@ -1,0 +1,20 @@
+{
+  "SheetFormConversion": {
+    "more": "另有 {count} 项",
+    "options": "选项",
+    "form_title": "{title} - 表单",
+    "page": "第 {number} 页",
+    "email": "输入电子邮件地址",
+    "phone": "输入电话号码",
+    "date": "选择日期",
+    "time": "选择时间",
+    "address": "输入地址",
+    "age": "输入年龄",
+    "quantity": "输入数量",
+    "number": "输入数字",
+    "details": "输入详细信息",
+    "enter": "输入{field}",
+    "yes": "是",
+    "no": "否"
+  }
+}

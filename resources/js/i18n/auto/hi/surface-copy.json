@@ -1,0 +1,25 @@
+{
+  "SurfaceCopy": {
+    "changes_saved": "परिवर्तन सहेजे गए",
+    "autosave_failed": "अपने आप सहेजना विफल रहा",
+    "session_expired": "सत्र समाप्त हो गया। जारी रखने के लिए फिर से साइन इन करें।",
+    "authentication_failed": "प्रमाणीकरण विफल रहा। कृपया फिर से कोशिश करें।",
+    "logging_in": "साइन इन किया जा रहा है…",
+    "search": "खोजें",
+    "search_email": "ईमेल खोजें",
+    "read_mode": "पढ़ने का मोड",
+    "edit_mode": "संपादन मोड",
+    "item_count": "{count} आइटम",
+    "sort_by": "क्रम: {value}",
+    "name": "नाम",
+    "date": "तारीख",
+    "all": "सभी",
+    "text": "टेक्स्ट",
+    "other": "अन्य",
+    "minimum_length": "न्यूनतम लंबाई {count} अक्षर है",
+    "maximum_length": "अधिकतम लंबाई {count} अक्षर है",
+    "invalid_format": "अमान्य प्रारूप",
+    "invalid_email": "अमान्य ईमेल प्रारूप",
+    "invalid_url": "अमान्य URL प्रारूप"
+  }
+}

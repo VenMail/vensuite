@@ -1,0 +1,19 @@
+{
+  "FormIntegrationExtra": {
+    "allow_external": "允许外部应用提交数据。",
+    "key_warning": "请妥善保管此密钥。任何持有密钥的人都可以提交数据。",
+    "url_copied": "网址已复制",
+    "embed_copied": "嵌入代码已复制",
+    "endpoint_copied": "端点已复制",
+    "code_copied": "代码已复制",
+    "openapi_copied": "OpenAPI 规范已复制",
+    "curl_copied": "cURL 命令已复制",
+    "python_copied": "Python 代码已复制",
+    "key_copied": "API 密钥已复制",
+    "postman_downloaded": "Postman 集合已下载",
+    "copy_failed": "无法复制，请尝试手动复制。",
+    "copy_endpoint": "复制端点",
+    "copy_code": "复制代码",
+    "copy_key": "复制 API 密钥"
+  }
+}

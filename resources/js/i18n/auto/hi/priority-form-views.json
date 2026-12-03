@@ -1,0 +1,90 @@
+{
+  "Views": {
+    "FormBuilder": {
+      "button": {
+        "add_first_question": "पहला प्रश्न जोड़ें",
+        "back_to_share_link": "साझा लिंक पर वापस जाएँ",
+        "copy_editor_link": "संपादक लिंक कॉपी करें",
+        "generate_with_ai": "AI से बनाएँ",
+        "set_up_webhooks": "वेबहुक सेट करें",
+        "skip_for_now": "अभी के लिए छोड़ें"
+      },
+      "heading": {
+        "choose_a_footer_image": "फ़ुटर चित्र चुनें",
+        "choose_a_logo": "लोगो चुनें",
+        "choose_who_in_your": "चुनें कि आपके कार्यक्षेत्र में कौन यह फ़ॉर्म खोल या संपादित कर सकता है।",
+        "configure_webhook_endpoints": "वेबहुक एंडपॉइंट कॉन्फ़िगर करें",
+        "embed_your_form_or": "अपना फ़ॉर्म एम्बेड करें या सार्वजनिक इंसर्ट API से प्रविष्टियाँ भेजें।",
+        "generate_with_ai": "AI से बनाएँ",
+        "how_it_works": "यह कैसे काम करता है",
+        "send_the_live_form": "लाइव फ़ॉर्म का लिंक भेजें और तय करें कि कौन जवाब दे सकता है।",
+        "when_do_webhooks_fire": "वेबहुक कब चलते हैं?"
+      },
+      "label": {
+        "amount_to_charge": "वसूली जाने वाली राशि",
+        "stripe_account_id": "Stripe खाता ID",
+        "stripe_publishable_key": "Stripe प्रकाशित करने योग्य कुंजी"
+      },
+      "text": {
+        "add_questions_customize_fields": "प्रश्न जोड़ें, फ़ील्ड अनुकूलित करें और अपनी ज़रूरत का फ़ॉर्म बनाएँ।",
+        "any_custom_events_you": "आपके द्वारा तय किए गए कस्टम इवेंट",
+        "anyone_with_the_link": "लिंक रखने वाला कोई भी व्यक्ति जवाब दे सकता है।",
+        "collaborators_workspace_access": "सहयोगी और कार्यक्षेत्र की पहुँच",
+        "failed_to_publish_form_2": "फ़ॉर्म प्रकाशित नहीं हो सका",
+        "manage_who_in_your": "प्रबंधित करें कि आपके कार्यक्षेत्र में कौन यह फ़ॉर्म खोल और संपादित कर सकता है।",
+        "payment_succeeded_or_failed": "भुगतान सफल हुआ या विफल रहा",
+        "payments_can_be_configured": "भुगतान $1 से $100 के बीच सेट किया जा सकता है।",
+        "provide_a_secure_https": "सुरक्षित HTTPS एंडपॉइंट दें। चुने गए इवेंट होने पर हम हस्ताक्षरित डेटा POST करेंगे। आप डिलीवरी कभी भी रोक सकते हैं।",
+        "publishing_form_to_generate": "साझा लिंक बनाने के लिए फ़ॉर्म प्रकाशित किया जा रहा है…",
+        "send_form_responses_and": "फ़ॉर्म के जवाब और भुगतान इवेंट अपने अन्य सिस्टम को तुरंत भेजें।",
+        "use_my_own_stripe": "अपना Stripe खाता इस्तेमाल करें",
+        "use_platform_account": "प्लेटफ़ॉर्म खाता इस्तेमाल करें",
+        "why_webhooks": "वेबहुक क्यों?"
+      }
+    },
+    "FormPaymentSuccess": {
+      "button": {
+        "view_form_again": "फ़ॉर्म फिर देखें"
+      }
+    },
+    "FormPlayerHost": {
+      "text": {
+        "we_will_ask_for": "पुष्टि और रसीदें भेजने के लिए हम आपका ईमेल पता पूछेंगे।",
+        "you_have_unsaved_progress": "इस फ़ॉर्म पर आपकी प्रगति सहेजी नहीं गई है। क्या आप वहीं से जारी रखना चाहेंगे जहाँ छोड़ा था?"
+      }
+    },
+    "FormResponses": {
+      "button": {
+        "back_to_forms": "फ़ॉर्म पर वापस जाएँ",
+        "export_to_sheet": "शीट में निर्यात करें"
+      },
+      "heading": {
+        "review_submission_metadata_and": "प्रस्तुति की जानकारी और जवाबों की समीक्षा करें।"
+      },
+      "text": {
+        "manage_submissions_monitor_payment": "जवाब प्रबंधित करें, भुगतान की स्थिति देखें और अलग-अलग जवाबों का विवरण खोलें।",
+        "monitor_how_respondents_engage": "देखें कि लोग आपके फ़ॉर्म से कैसे जुड़ते हैं और पूर्णता के रुझान पहचानें।",
+        "no_answers_captured_for": "इस जवाब के लिए कोई उत्तर दर्ज नहीं हुआ।",
+        "no_responses_yet_share": "अभी कोई जवाब नहीं है। जवाब पाने के लिए अपना फ़ॉर्म साझा करें।",
+        "visualize_completion_ratio_at": "पूर्णता अनुपात एक नज़र में देखें"
+      }
+    },
+    "FormTemplateHandler": {
+      "text": {
+        "collect_user_signups": "उपयोगकर्ता पंजीकरण जुटाएँ",
+        "quick_feedback_survey": "त्वरित फ़ीडबैक सर्वेक्षण"
+      }
+    },
+    "Forms": {
+      "heading": {
+        "share_this_form_with": "नीचे दिए लिंक से प्रतिभागियों या सहयोगियों के साथ यह फ़ॉर्म साझा करें।"
+      },
+      "text": {
+        "anyone_with_this_link": "इस लिंक वाला कोई भी व्यक्ति प्रकाशन सेटिंग के अनुसार फ़ॉर्म खोल सकता है।",
+        "loading": "लोड हो रहा है...",
+        "loading_more_forms": "और फ़ॉर्म लोड हो रहे हैं...",
+        "publishing_form_to_generate": "साझा लिंक बनाने के लिए फ़ॉर्म प्रकाशित किया जा रहा है…"
+      }
+    }
+  }
+}

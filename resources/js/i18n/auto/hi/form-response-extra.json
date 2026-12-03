@@ -1,0 +1,18 @@
+{
+  "FormResponseExtra": {
+    "auto_sync": "स्वतः सिंक",
+    "total_responses": "कुल प्रतिक्रियाएँ",
+    "showing_count": "{total} में से {shown} प्रतिक्रियाएँ दिखाई जा रही हैं",
+    "page_count": "पृष्ठ {page} / {total}",
+    "response_id": "प्रतिक्रिया #{id}",
+    "paid": "भुगतान किया गया",
+    "requires_action": "कार्रवाई आवश्यक",
+    "pending": "लंबित",
+    "cancelled": "रद्द किया गया",
+    "download_file": "फ़ाइल डाउनलोड करें",
+    "untitled_question": "शीर्षक रहित प्रश्न",
+    "submitted_at": "सबमिट करने का समय",
+    "payment_status": "भुगतान की स्थिति",
+    "question_id": "प्रश्न {id}"
+  }
+}

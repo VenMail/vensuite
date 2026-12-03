@@ -1,0 +1,91 @@
+{
+  "FormTemplates": {
+    "project_inquiry": {
+      "name": "Pagtatanong tungkol sa proyekto",
+      "subtitle": "Suriin ang mga bagong proyekto",
+      "title": "Sabihin sa amin ang tungkol sa iyong proyekto",
+      "questions": {
+        "0": "Iyong pangalan",
+        "1": "Email address",
+        "2": "Ano ang kailangan mo?",
+        "3": "Sabihin sa amin ang tungkol sa iyong proyekto",
+        "4": "Tinatayang badyet"
+      },
+      "options": {
+        "2": {
+          "0": "Estratehiya",
+          "1": "Disenyo",
+          "2": "Pagbuo",
+          "3": "Iba pa"
+        },
+        "4": {
+          "0": "Mas mababa sa $5,000",
+          "1": "$5,000–$15,000",
+          "2": "$15,000–$50,000",
+          "3": "$50,000+"
+        }
+      }
+    },
+    "event_rsvp": {
+      "name": "RSVP sa event",
+      "subtitle": "Planuhin ang iyong listahan ng bisita",
+      "title": "Sumali sa amin",
+      "questions": {
+        "0": "Iyong pangalan",
+        "1": "Email address",
+        "2": "Dadalo ka ba?",
+        "3": "Mga pangangailangan sa pagkain"
+      },
+      "options": {
+        "2": {
+          "0": "Oo",
+          "1": "Hindi"
+        }
+      }
+    },
+    "customer_feedback": {
+      "name": "Feedback ng customer",
+      "subtitle": "Unawain ang karanasan",
+      "title": "Ibahagi ang iyong feedback",
+      "questions": {
+        "0": "Kumusta ang iyong karanasan?",
+        "1": "Ano ang naging maayos?",
+        "2": "Ano ang maaari pang pagbutihin?",
+        "3": "Email address"
+      },
+      "options": {}
+    },
+    "contact": {
+      "name": "Contact form",
+      "subtitle": "Mangolekta ng impormasyon sa pakikipag-ugnayan"
+    },
+    "feedback": {
+      "name": "Form ng feedback",
+      "subtitle": "Kumuha ng feedback ng user"
+    },
+    "registration": {
+      "name": "Form ng pagpaparehistro",
+      "subtitle": "Pagpaparehistro sa event o serbisyo"
+    },
+    "order": {
+      "name": "Form ng order",
+      "subtitle": "Mga order ng produkto o serbisyo"
+    },
+    "survey": {
+      "name": "Form ng survey",
+      "subtitle": "Pananaliksik at mga opinyon"
+    },
+    "event": {
+      "name": "Pagpaparehistro sa event",
+      "subtitle": "Pagpaparehistro sa kumperensya o pagtitipon"
+    },
+    "application": {
+      "name": "Form ng aplikasyon",
+      "subtitle": "Aplikasyon sa trabaho o programa"
+    },
+    "blank": {
+      "name": "Blangkong form",
+      "subtitle": "Magsimula mula sa simula"
+    }
+  }
+}

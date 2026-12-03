@@ -1,0 +1,28 @@
+{
+  "LandingDemo": {
+    "docs": "Dokumen",
+    "sheets": "Sheet",
+    "slides": "Slide",
+    "forms": "Formulir",
+    "docs_desc": "Buat dan edit dokumen dengan pemformatan, komentar, dan penyimpanan Venmail.",
+    "sheets_desc": "Gunakan spreadsheet, rumus, grafik, CSV, dan XLSX.",
+    "slides_desc": "Buat presentasi dengan tema, catatan, tata letak, dan berbagi.",
+    "forms_desc": "Buat formulir, kumpulkan respons, atur pembayaran, dan berbagi.",
+    "open_source": "Dasar sumber terbuka",
+    "hosted": "Host sendiri atau cloud terkelola",
+    "permissions": "Izin sesuai ruang kerja",
+    "sample": "Contoh ruang kerja",
+    "forms_head": "Pertanyaan lebih baik, jawaban lebih baik.",
+    "sheets_head": "Ubah angka menjadi keputusan.",
+    "docs_head": "Majukan ide bersama.",
+    "forms_sub": "Sesuaikan respons dengan pertanyaan bersyarat dan bidang terhitung.",
+    "sheets_sub": "Gunakan rumus dan grafik pada data Anda.",
+    "docs_sub": "Tulis, format, dan bagikan bersama tim.",
+    "branching": "Percabangan",
+    "calculations": "Perhitungan",
+    "formulas": "Rumus",
+    "charts": "Grafik",
+    "rich": "Pemformatan",
+    "comments": "Komentar"
+  }
+}

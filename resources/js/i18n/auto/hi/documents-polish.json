@@ -1,0 +1,20 @@
+{
+  "DocumentsPolish": {
+    "word_documents": "Word दस्तावेज़",
+    "pdf_files": "PDF फ़ाइलें",
+    "text_documents": "टेक्स्ट दस्तावेज़",
+    "other_documents": "अन्य दस्तावेज़",
+    "all_documents": "सभी दस्तावेज़",
+    "download_count": "डाउनलोड करें ({count})",
+    "delete_count": "हटाएँ ({count})",
+    "blank_subtitle": "शुरू से बनाएँ",
+    "notes_subtitle": "कार्यसूची, निर्णय, उत्तरदायी लोग",
+    "proposal_subtitle": "कार्यकारी सारांश और योजना",
+    "report_subtitle": "स्थिति, जोखिम, अगले कदम",
+    "letter_subtitle": "औपचारिक पत्राचार",
+    "resume_subtitle": "आधुनिक सीवी लेआउट",
+    "case_subtitle": "समस्या, समाधान, परिणाम",
+    "sop_subtitle": "मानक प्रक्रिया",
+    "open_assistant": "AI सहायक खोलें"
+  }
+}

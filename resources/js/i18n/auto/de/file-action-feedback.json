@@ -1,0 +1,25 @@
+{
+  "FileActionFeedback": {
+    "uploaded": "Hochgeladene Dateien: {count}",
+    "load_failed": "Mediendateien konnten nicht geladen werden",
+    "trash_load_failed": "Papierkorb konnte nicht geladen werden",
+    "restored": "Element wiederhergestellt",
+    "restore_failed": "Elemente konnten nicht wiederhergestellt werden",
+    "permanently_deleted": "Element dauerhaft gelöscht",
+    "permanent_delete_failed": "Elemente konnten nicht dauerhaft gelöscht werden",
+    "cannot_download": "Dieses Element kann nicht heruntergeladen werden",
+    "trash_emptied": "Aus dem Papierkorb gelöscht: {count}",
+    "partial_delete": "Gelöscht: {count}; fehlgeschlagen: {failed}",
+    "empty_failed": "Papierkorb konnte nicht geleert werden",
+    "none_selected": "Wählen Sie mindestens ein Element",
+    "restored_count": "Wiederhergestellte Elemente: {count}",
+    "partial_restore": "Wiederhergestellt: {count}; fehlgeschlagen: {failed}",
+    "deleted_count": "Dauerhaft gelöschte Elemente: {count}",
+    "downloading_one": "{name} wird heruntergeladen",
+    "unknown": "Unbekannt",
+    "details": "Details: {name}",
+    "empty_confirm": "Alle Elemente im Papierkorb werden dauerhaft gelöscht: {count}. Dies kann nicht rückgängig gemacht werden.",
+    "restore_confirm": "Die ausgewählten Elemente werden am ursprünglichen Speicherort wiederhergestellt: {count}.",
+    "delete_confirm": "Die ausgewählten Elemente werden dauerhaft gelöscht: {count}. Dies kann nicht rückgängig gemacht werden."
+  }
+}

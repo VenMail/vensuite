@@ -1,0 +1,22 @@
+{
+  "DocsNotices": {
+    "add_content": "Ajoutez du contenu avant d’enregistrer.",
+    "saved": "Document enregistré",
+    "saved_local": "Modifications enregistrées localement et en attente de synchronisation.",
+    "save_failed": "Impossible d’enregistrer le document",
+    "prepare_pdf": "Préparation du PDF pour l’impression…",
+    "print_opened": "Boîte d’impression ouverte. Choisissez « Enregistrer au format PDF ».",
+    "no_export": "Aucun contenu à exporter",
+    "pdf_failed": "Impossible d’exporter le PDF",
+    "docx_exporting": "Exportation du DOCX…",
+    "docx_failed": "Impossible d’exporter le DOCX",
+    "export_failed": "Échec de l’exportation",
+    "created": "Document créé",
+    "create_failed": "Impossible de créer le document",
+    "load_failed": "Impossible de charger le document",
+    "invited": "Membre invité",
+    "version_failed": "Impossible de charger cette version",
+    "exported": "{format} exporté",
+    "version_loaded": "Version {version} chargée"
+  }
+}

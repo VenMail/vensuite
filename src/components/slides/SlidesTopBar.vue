@@ -3,7 +3,7 @@
     <!-- Row 1: main bar -->
     <div class="stb-main">
       <div class="stb-main__left">
-        <button class="stb-icon-btn" title="Back" @click="$emit('back')">
+        <button class="stb-icon-btn" :title="t('SlidesToolbar.back')" :aria-label="t('SlidesToolbar.back')" @click="$emit('back')">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="15 18 9 12 15 6"/>
           </svg>
@@ -32,13 +32,13 @@
             <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
             <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
           </svg>
-          Share
+          {{ t('SlidesToolbar.share') }}
         </button>
         <button v-if="props.showChat" class="stb-btn stb-btn--outline relative" @click="$emit('toggle-chat')">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
           </svg>
-          Chat
+          {{ t('SlidesToolbar.chat') }}
           <span v-if="(props.unreadCount ?? 0) > 0" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center">
             {{ props.unreadCount }}
           </span>
@@ -49,13 +49,13 @@
             <polyline points="17 21 17 13 7 13 7 21"/>
             <polyline points="7 3 7 8 15 8"/>
           </svg>
-          Save
+          {{ t('SlidesToolbar.save') }}
         </button>
         <button class="stb-btn stb-btn--primary" @click="$emit('present')">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polygon points="5 3 19 12 5 21 5 3"/>
           </svg>
-          Present
+          {{ t('SlidesToolbar.present') }}
         </button>
       </div>
     </div>
@@ -104,6 +104,7 @@
 
 <script lang="ts" setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
+import { t } from '@/i18n'
 
 const props = defineProps<{
   title: string
@@ -155,7 +156,7 @@ watch(() => props.title, (v) => {
 
 function onTitleBlur() {
   if (props.readOnly) return
-  const v = titleEl.value?.innerText.trim() || 'Untitled Presentation'
+  const v = titleEl.value?.innerText.trim() || t('SlidesToolbar.untitled')
   emit('title-change', v)
 }
 
@@ -172,10 +173,10 @@ function focusTitle() {
 
 // ─── Status ─────────────────────────────────────────────────────────────────
 const statusText = computed(() => {
-  if (props.isOffline) return 'Offline'
-  if (props.isSaving) return 'Saving...'
-  if (props.hasUnsaved) return 'Unsaved'
-  return 'Saved'
+  if (props.isOffline) return t('SlidesToolbar.offline')
+  if (props.isSaving) return t('SlidesToolbar.saving')
+  if (props.hasUnsaved) return t('SlidesToolbar.unsaved')
+  return t('SlidesToolbar.saved')
 })
 
 const statusClass = computed(() => ({
@@ -190,32 +191,32 @@ type MenuSep = { sep: true }
 type MenuAction = { id: string; label: string; shortcut?: string }
 type MenuItem = MenuSep | MenuAction
 
-const MENUS: Array<{ id: string; label: string; items: MenuItem[] }> = [
+const MENUS = computed<Array<{ id: string; label: string; items: MenuItem[] }>>(() => [
   {
     id: 'file',
-    label: 'File',
+    label: t('SlidesToolbar.file'),
     items: [
-      { id: 'new-deck', label: 'New deck' },
+      { id: 'new-deck', label: t('SlidesToolbar.new_deck') },
       { sep: true },
-      { id: 'import-pptx', label: 'Import PPTX...' },
-      { id: 'export-pptx', label: 'Download PPTX' },
+      { id: 'import-pptx', label: t('SlidesToolbar.import_pptx') },
+      { id: 'export-pptx', label: t('SlidesToolbar.download_pptx') },
       { sep: true },
-      { id: 'rename', label: 'Rename' },
+      { id: 'rename', label: t('SlidesToolbar.rename') },
     ],
   },
   {
     id: 'edit',
-    label: 'Edit',
+    label: t('SlidesToolbar.edit'),
     items: [
-      { id: 'undo', label: 'Undo', shortcut: 'Ctrl+Z' },
-      { id: 'redo', label: 'Redo', shortcut: 'Ctrl+Y' },
+      { id: 'undo', label: t('SlidesToolbar.undo'), shortcut: 'Ctrl+Z' },
+      { id: 'redo', label: t('SlidesToolbar.redo'), shortcut: 'Ctrl+Y' },
       { sep: true },
-      { id: 'select-all', label: 'Select all', shortcut: 'Ctrl+A' },
+      { id: 'select-all', label: t('SlidesToolbar.select_all'), shortcut: 'Ctrl+A' },
     ],
   },
   {
     id: 'view',
-    label: 'View',
+    label: t('SlidesToolbar.view'),
     items: [
       { id: 'zoom-50', label: '50%' },
       { id: 'zoom-75', label: '75%' },
@@ -223,57 +224,57 @@ const MENUS: Array<{ id: string; label: string; items: MenuItem[] }> = [
       { id: 'zoom-125', label: '125%' },
       { id: 'zoom-150', label: '150%' },
       { sep: true },
-      { id: 'fit', label: 'Fit to window' },
+      { id: 'fit', label: t('SlidesToolbar.fit') },
       { sep: true },
-      { id: 'toggle-notes', label: 'Speaker notes', shortcut: 'Ctrl+Alt+N' },
+      { id: 'toggle-notes', label: t('SlidesToolbar.notes'), shortcut: 'Ctrl+Alt+N' },
     ],
   },
   {
     id: 'design',
-    label: 'Design',
+    label: t('SlidesToolbar.design'),
     items: [
-      { id: 'size-wide', label: 'Widescreen 16:9' },
-      { id: 'size-standard', label: 'Standard 4:3' },
-      { id: 'size-square', label: 'Square 1:1' },
-      { id: 'size-portrait', label: 'Portrait 9:16' },
-      { id: 'size-a4', label: 'A4 landscape' },
+      { id: 'size-wide', label: t('SlidesToolbar.wide') },
+      { id: 'size-standard', label: t('SlidesToolbar.standard') },
+      { id: 'size-square', label: t('SlidesToolbar.square') },
+      { id: 'size-portrait', label: t('SlidesToolbar.portrait') },
+      { id: 'size-a4', label: t('SlidesToolbar.a4') },
     ],
   },
   {
     id: 'insert',
-    label: 'Insert',
+    label: t('SlidesToolbar.insert'),
     items: [
-      { id: 'add-text', label: 'Text box' },
-      { id: 'add-image', label: 'Image' },
+      { id: 'add-text', label: t('SlidesToolbar.text_box') },
+      { id: 'add-image', label: t('SlidesToolbar.image') },
       { sep: true },
-      { id: 'add-rect', label: 'Rectangle' },
-      { id: 'add-ellipse', label: 'Ellipse' },
-      { id: 'add-polygon', label: 'Polygon' },
-      { id: 'add-star', label: 'Star' },
-      { id: 'add-line', label: 'Line' },
-      { id: 'add-arrow', label: 'Arrow' },
+      { id: 'add-rect', label: t('SlidesToolbar.rectangle') },
+      { id: 'add-ellipse', label: t('SlidesToolbar.ellipse') },
+      { id: 'add-polygon', label: t('SlidesToolbar.polygon') },
+      { id: 'add-star', label: t('SlidesToolbar.star') },
+      { id: 'add-line', label: t('SlidesToolbar.line') },
+      { id: 'add-arrow', label: t('SlidesToolbar.arrow') },
       { sep: true },
-      { id: 'smart-pyramid', label: 'Smart object: Pyramid' },
-      { id: 'smart-funnel', label: 'Smart object: Funnel' },
-      { id: 'smart-timeline-h', label: 'Smart object: Timeline' },
-      { id: 'smart-cycle', label: 'Smart object: Cycle' },
-      { id: 'smart-matrix-2x2', label: 'Smart object: 2x2 matrix' },
-      { id: 'smart-flowchart', label: 'Smart object: Flowchart' },
-      { id: 'smart-organogram', label: 'Smart object: Org chart' },
+      { id: 'smart-pyramid', label: t('SlidesToolbar.pyramid') },
+      { id: 'smart-funnel', label: t('SlidesToolbar.funnel') },
+      { id: 'smart-timeline-h', label: t('SlidesToolbar.timeline') },
+      { id: 'smart-cycle', label: t('SlidesToolbar.cycle') },
+      { id: 'smart-matrix-2x2', label: t('SlidesToolbar.matrix') },
+      { id: 'smart-flowchart', label: t('SlidesToolbar.flowchart') },
+      { id: 'smart-organogram', label: t('SlidesToolbar.org_chart') },
       { sep: true },
-      { id: 'add-slide', label: 'New slide' },
+      { id: 'add-slide', label: t('SlidesToolbar.new_slide') },
     ],
   },
   {
     id: 'slide',
-    label: 'Slide',
+    label: t('SlidesToolbar.slide'),
     items: [
-      { id: 'add-slide', label: 'New slide' },
-      { id: 'dup-slide', label: 'Duplicate slide' },
-      { id: 'del-slide', label: 'Delete slide' },
+      { id: 'add-slide', label: t('SlidesToolbar.new_slide') },
+      { id: 'dup-slide', label: t('SlidesToolbar.duplicate_slide') },
+      { id: 'del-slide', label: t('SlidesToolbar.delete_slide') },
     ],
   },
-]
+])
 
 // ─── Dropdown state ──────────────────────────────────────────────────────────
 const activeMenu = ref<string | null>(null)
@@ -284,7 +285,7 @@ const triggerEls: HTMLButtonElement[] = []
 
 const currentItems = computed<MenuItem[]>(() => {
   if (!activeMenu.value) return []
-  return MENUS.find(m => m.id === activeMenu.value)?.items ?? []
+  return MENUS.value.find(m => m.id === activeMenu.value)?.items ?? []
 })
 
 const mutatingActions = new Set([
@@ -370,11 +371,11 @@ function handleAction(id: string) {
     case 'zoom-125':    emit('zoom', 125); break
     case 'zoom-150':    emit('zoom', 150); break
     case 'fit':          emit('fit'); break
-    case 'size-wide':     emit('canvas-size', { width: 4000, height: 2250, label: 'Widescreen 16:9' }); break
-    case 'size-standard': emit('canvas-size', { width: 4000, height: 3000, label: 'Standard 4:3' }); break
-    case 'size-square':   emit('canvas-size', { width: 3000, height: 3000, label: 'Square 1:1' }); break
-    case 'size-portrait': emit('canvas-size', { width: 2250, height: 4000, label: 'Portrait 9:16' }); break
-    case 'size-a4':       emit('canvas-size', { width: 3508, height: 2480, label: 'A4 landscape' }); break
+    case 'size-wide':     emit('canvas-size', { width: 4000, height: 2250, label: t('SlidesToolbar.wide') }); break
+    case 'size-standard': emit('canvas-size', { width: 4000, height: 3000, label: t('SlidesToolbar.standard') }); break
+    case 'size-square':   emit('canvas-size', { width: 3000, height: 3000, label: t('SlidesToolbar.square') }); break
+    case 'size-portrait': emit('canvas-size', { width: 2250, height: 4000, label: t('SlidesToolbar.portrait') }); break
+    case 'size-a4':       emit('canvas-size', { width: 3508, height: 2480, label: t('SlidesToolbar.a4') }); break
     case 'toggle-notes': emit('toggle-notes'); break
     case 'add-text':    emit('add-text'); break
     case 'add-image':   emit('add-image'); break

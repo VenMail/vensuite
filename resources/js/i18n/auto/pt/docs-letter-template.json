@@ -1,0 +1,18 @@
+{
+  "DocsLetterTemplate": {
+    "your_name": "[Seu nome]",
+    "your_street": "Rua Exemplo, 123",
+    "city": "Cidade, Estado 12345",
+    "contact": "seu.email@example.com • (555) 123-4567",
+    "date": "[Data atual]",
+    "recipient": "Nome do destinatário",
+    "job_company": "Cargo, nome da empresa",
+    "company_street": "Rua da Empresa, 123",
+    "greeting": "Prezado(a) [Nome do destinatário],",
+    "intro": "Escrevo para expressar meu grande interesse em [cargo/oportunidade]. Com [X anos] de experiência em [área] e resultados comprovados em [conquista principal], acredito que posso contribuir para [organização/objetivo].",
+    "experience": "Na [empresa atual], alcancei [conquista específica com resultado quantificável]. Essa experiência fortaleceu minhas habilidades em [competências relevantes] e me preparou para atuar em [cargo/objetivo pretendido].",
+    "interest": "Tenho especial interesse em [aspecto específico] e acredito que minha [qualificação única] atende às suas necessidades. Gostaria de conversar sobre como posso contribuir para [objetivo específico].",
+    "thanks": "Agradeço sua consideração. Espero conversar com você em breve.",
+    "closing": "Atenciosamente,"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "FormIntegrationExtra": {
+    "allow_external": "Allow external applications to submit data.",
+    "key_warning": "Keep this key secure. Anyone with this key can submit data.",
+    "url_copied": "URL copied",
+    "embed_copied": "Embed code copied",
+    "endpoint_copied": "Endpoint copied",
+    "code_copied": "Code copied",
+    "openapi_copied": "OpenAPI specification copied",
+    "curl_copied": "cURL command copied",
+    "python_copied": "Python code copied",
+    "key_copied": "API key copied",
+    "postman_downloaded": "Postman collection downloaded",
+    "copy_failed": "Unable to copy. Try copying manually.",
+    "copy_endpoint": "Copy endpoint",
+    "copy_code": "Copy code",
+    "copy_key": "Copy API key"
+  }
+}

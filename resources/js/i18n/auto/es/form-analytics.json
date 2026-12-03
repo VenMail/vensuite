@@ -1,0 +1,12 @@
+{
+  "FormAnalytics": {
+    "title": "Análisis de respuestas",
+    "description": "Los gráficos resumen todas las respuestas enviadas, independientemente del filtro o la página de la tabla.",
+    "loading": "Cargando análisis de respuestas…",
+    "failed": "No se pudo cargar el análisis de respuestas.",
+    "empty": "Los gráficos aparecerán cuando las respuestas enviadas incluyan opciones, valoraciones o escalas.",
+    "answered": "{count} respuestas a esta pregunta",
+    "chart_label": "Resultados de {question}",
+    "additional": "No se muestran {count} selecciones adicionales."
+  }
+}

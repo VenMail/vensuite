@@ -1,0 +1,113 @@
+{
+  "Forms": {
+    "Blocks": {
+      "BlockEditor": {
+        "heading": {
+          "start_building_your_form": "Mulakan pembinaan borang anda"
+        },
+        "text": {
+          "add_a_question": "Tambah soalan",
+          "for_commands_or_click": "untuk arahan atau klik butang di atas"
+        }
+      },
+      "BlockItem": {
+        "text": {
+          "click_or_drag_files": "Klik atau seret fail ke sini"
+        }
+      },
+      "BlockItemNew": {
+        "text": {
+          "click_or_drag_files": "Klik atau seret fail ke sini"
+        }
+      },
+      "SlashMenu": {
+        "text": {
+          "no_blocks_found": "Tiada blok ditemui"
+        }
+      },
+      "Types": {
+        "text": {
+          "email_address_input": "Input alamat e-mel",
+          "multi_line_text_area": "Kawasan teks berbilang baris",
+          "multiple_selections_allowed": "Pilihan berganda dibenarkan",
+          "numeric_slider_input": "Input peluncur angka",
+          "phone_number_input": "Input nombor telefon",
+          "single_line_text_input": "Input teks satu baris",
+          "single_selection_from_options": "Satu pilihan daripada pilihan yang tersedia",
+          "star_or_number_rating": "Penilaian bintang atau nombor"
+        }
+      }
+    },
+    "DocsTitleBar": {
+      "text": {
+        "no_previous_versions": "Tiada versi terdahulu"
+      }
+    },
+    "Editor": {
+      "text": {
+        "edit_your_form_fields": "Edit medan borang anda di bawah"
+      }
+    },
+    "Editors": {
+      "FileEditor": {
+        "heading": {
+          "file_upload_properties": "Sifat muat naik fail"
+        },
+        "label": {
+          "allow_multiple_files": "Benarkan berbilang fail:",
+          "allowed_file_types": "Jenis fail yang dibenarkan:"
+        }
+      },
+      "LogicEditor": {
+        "label": {
+          "if_question_id": "Jika ID soalan:",
+          "jump_to_question_id": "Lompat ke ID soalan:"
+        }
+      },
+      "RatingEditor": {
+        "label": {
+          "allow_half_ratings": "Benarkan penilaian separuh:"
+        }
+      },
+      "TextEditor": {
+        "heading": {
+          "current_validation_rules": "Peraturan pengesahan semasa:",
+          "text_field_properties": "Sifat medan teks"
+        }
+      }
+    },
+    "FormConfigWizard": {
+      "label": {
+        "allow_multiple_submissions": "Benarkan berbilang penyerahan",
+        "collect_email_addresses": "Kumpulkan alamat e-mel",
+        "default_response_view": "Paparan respons lalai",
+        "notify_on_new_response": "Maklumkan apabila ada respons baharu",
+        "show_confirmation_page": "Tunjukkan halaman pengesahan",
+        "show_progress_bar": "Tunjukkan bar kemajuan"
+      },
+      "text": {
+        "all_questions_on_one": "Semua soalan pada satu halaman boleh tatal",
+        "choose_how_you_want": "Pilih cara anda mahu menerima dan melihat respons",
+        "clean_header_with_just": "Pengepala bersih dengan tajuk sahaja",
+        "control_how_responses_are": "Kawal cara respons dikumpulkan dan diproses",
+        "customize_how_your_form": "Sesuaikan penampilan borang kepada responden",
+        "display_a_thank_you": "Paparkan mesej terima kasih selepas penyerahan",
+        "display_completion_progress_to": "Paparkan kemajuan penyelesaian kepada responden",
+        "get_an_email_for": "Terima e-mel bagi setiap penyerahan baharu",
+        "one_question_at_a": "Satu soalan pada satu masa dengan butang seterusnya/sebelumnya",
+        "require_respondents_to_provide": "Wajibkan responden memberikan e-mel mereka",
+        "review_responses_one_at": "Semak respons satu demi satu",
+        "see_aggregated_statistics_and": "Lihat statistik dan carta terkumpul",
+        "users_can_submit_the": "Pengguna boleh menghantar borang beberapa kali",
+        "view_all_responses_in": "Lihat semua respons dalam jadual seperti hamparan"
+      }
+    },
+    "WebhooksPanel": {
+      "text": {
+        "add_new_webhook": "Tambah webhook baharu",
+        "connect_form_events_to": "Sambungkan acara borang kepada perkhidmatan luaran dengan pengesahan pantas.",
+        "no_webhooks_configured_yet": "Belum ada webhook dikonfigurasikan."
+      }
+    }
+  }
+}

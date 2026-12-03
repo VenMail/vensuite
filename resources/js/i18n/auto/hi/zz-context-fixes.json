@@ -1,0 +1,13 @@
+{
+  "Commons": {
+    "text": {
+      "bold": "बोल्ड",
+      "start": "शुरू करें"
+    }
+  },
+  "FileUploader": {
+    "text": {
+      "status_done": "पूरा हुआ"
+    }
+  }
+}

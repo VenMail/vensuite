@@ -116,7 +116,7 @@ onUnmounted(() => {
             )" />
             <input
               type="text"
-              :placeholder="isMobile ? 'Search' : 'Search email'"
+              :placeholder="isMobile ? $t('SurfaceCopy.search') : $t('SurfaceCopy.search_email')"
               :class="cn(
                 'flex-1 bg-transparent outline-none min-w-0',
                 'text-gray-900 dark:text-gray-100',

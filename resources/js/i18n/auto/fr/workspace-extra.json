@@ -1,0 +1,31 @@
+{
+  "WorkspaceExtra": {
+    "item_count": "Éléments : {count}",
+    "selected_count": "Sélectionnés : {count}",
+    "file_summary": "Résumé des fichiers",
+    "selected": "Sélectionnés",
+    "create_item": "Créer un élément",
+    "syncing": "Synchronisation",
+    "online": "En ligne",
+    "thumbnail": "Miniatures",
+    "create_folder": "Créer un dossier",
+    "upload_files": "Importer des fichiers",
+    "open_selected": "Ouvrir l’élément sélectionné",
+    "rename_selected": "Renommer l’élément sélectionné",
+    "download_selected": "Télécharger les éléments sélectionnés",
+    "trash_selected": "Placer les éléments sélectionnés dans la corbeille",
+    "clear_selection": "Effacer la sélection",
+    "folder_created": "Dossier créé",
+    "cannot_open": "Ce fichier ne peut pas encore être ouvert",
+    "moved_to_trash": "Éléments placés dans la corbeille",
+    "delete_failed": "Échec de suppression de certains éléments",
+    "download_failed": "Échec du téléchargement de {name}",
+    "downloading": "Téléchargement de {count} fichiers",
+    "downloaded": "{name} téléchargé",
+    "all_files": "Tous les fichiers",
+    "expand_header": "Développer les détails de l’en-tête",
+    "collapse_header": "Réduire les détails de l’en-tête",
+    "up_level": "Niveau supérieur",
+    "more_actions": "Plus d’actions"
+  }
+}

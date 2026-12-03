@@ -46,21 +46,21 @@
         <button
           class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
           @click="$emit('zoom-out')"
-          title="Zoom out (Ctrl+-)"
+          :title="$t('Avnac.zoom_out') + ' (Ctrl+-)'" :aria-label="$t('Avnac.zoom_out') + ' (Ctrl+-)'"
         >
           <Minus class="h-3 w-3" />
         </button>
         <button
           class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 min-w-[36px] text-center transition-colors"
           @click="$emit('reset-zoom')"
-          :title="`Zoom: ${zoom}%`"
+          :title="$t('DocsToolbarExtra.zoom', { zoom })" :aria-label="$t('DocsToolbarExtra.zoom', { zoom })"
         >
           {{ zoom }}%
         </button>
         <button
           class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
           @click="$emit('zoom-in')"
-          title="Zoom in (Ctrl+=)"
+          :title="$t('Avnac.zoom_in') + ' (Ctrl+=)'" :aria-label="$t('Avnac.zoom_in') + ' (Ctrl+=)'"
         >
           <Plus class="h-3 w-3" />
         </button>
@@ -118,7 +118,7 @@ defineEmits<{
 const showWordCountDetail = ref(false);
 
 const wordCountDetailText = computed(() =>
-  `${props.wordCount} words, ${props.charCount} characters`
+  $t('DocsToolbarExtra.word_details', { words: props.wordCount, characters: props.charCount })
 );
 
 const statusBarClasses = computed(() => [

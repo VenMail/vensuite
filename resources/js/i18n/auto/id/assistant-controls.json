@@ -1,0 +1,21 @@
+{
+  "AssistantControls": {
+    "prompt_update": "Perbarui proposal saya sesuai persyaratan permintaan baru.",
+    "prompt_summary": "Ringkas poin utama dokumen terlampir.",
+    "prompt_draft": "Buat dokumen yang rapi dari catatan ini: ",
+    "prompt_translate": "Terjemahkan dokumen terlampir ke ",
+    "writing": "Menulis…",
+    "ready": "Siap",
+    "expand": "Perluas pratinjau",
+    "collapse": "Ciutkan pratinjau",
+    "open": "Buka dokumen",
+    "editor": "Buka di editor",
+    "created": "Dokumen dibuat",
+    "create_failed": "Dokumen tidak dapat dibuat",
+    "copied": "Disalin ke papan klip",
+    "copy_failed": "Dokumen tidak dapat disalin",
+    "wait": "Menunggu konten…",
+    "role": "{name}, peran {role}. Klik untuk mengubah peran.",
+    "remove_file": "Hapus {name}"
+  }
+}

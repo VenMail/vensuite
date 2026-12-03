@@ -1,0 +1,557 @@
+{
+  "Buttons": {
+    "AddFieldButton": {
+      "text": {
+        "no_field_types_found": "No se encontraron tipos de campo."
+      }
+    }
+  },
+  "Components": {
+    "Editor": {
+      "ChartConfigurator": {
+        "text": {
+          "no_labels_yet_add": "Aún no hay etiquetas. Añade etiquetas al eje X del gráfico."
+        }
+      }
+    },
+    "Forms": {
+      "DocsTitleBar": {
+        "text": {
+          "loading_versions": "Cargando versiones..."
+        }
+      },
+      "DocsToolbar": {
+        "text": {
+          "resume_cv": "Currículum"
+        }
+      },
+      "Editors": {
+        "FileEditor": {
+          "label": {
+            "max_file_size_mb": "Tamaño máximo del archivo (MB):"
+          }
+        }
+      },
+      "FormConfigWizardSimple": {
+        "text": {
+          "use_device_s_default": "Usar la fuente predeterminada del dispositivo"
+        }
+      },
+      "FormWizard": {
+        "text": {
+          "you_can_edit_any": "Puedes editar cualquier campo en el creador de formularios después de crearlo. Haz clic en \"Crear formulario\" para continuar."
+        }
+      },
+      "IntegrationDialog": {
+        "button": {
+          "copy_embed_code": "Copiar código de inserción",
+          "copy_public_url": "Copiar URL pública"
+        },
+        "text": {
+          "enable_api_to_use": "Activa la API para usar ejemplos de integración",
+          "response_submitted_successfully": "Respuesta enviada correctamente",
+          "submit_a_new_response": "Enviar una nueva respuesta al formulario"
+        }
+      },
+      "heading": {
+        "create_new_form": "Crear formulario",
+        "no_forms_found": "No se encontraron formularios"
+      },
+      "text": {
+        "get_started_by_creating": "Crea tu primer formulario para empezar",
+        "pick_a_template_or": "Elige una plantilla o empieza en blanco",
+        "start_a_new_form": "Crear un formulario"
+      }
+    },
+    "Home": {
+      "text": {
+        "loading_more": "Cargando más...",
+        "refreshing": "Actualizando..."
+      }
+    },
+    "ImagePicker": {
+      "text": {
+        "loading_images": "Cargando imágenes..."
+      }
+    },
+    "Loader": {
+      "text": {
+        "loading": "Cargando..."
+      }
+    },
+    "Media": {
+      "MediaGrid": {
+        "text": {
+          "loading_media_files": "Cargando archivos multimedia...",
+          "upload_your_first_media": "Sube tus primeros archivos multimedia para empezar. Se admiten imágenes, vídeos y audio."
+        }
+      },
+      "MediaViewer": {
+        "text": {
+          "loading_media": "Cargando contenido multimedia..."
+        }
+      }
+    },
+    "Menu": {
+      "SheetMenu": {
+        "text": {
+          "export_as": "Exportar como..."
+        }
+      },
+      "SlideMenu": {
+        "text": {
+          "export_as": "Exportar como..."
+        }
+      },
+      "UnifiedMenubar": {
+        "text": {
+          "export_as": "Exportar como..."
+        }
+      }
+    },
+    "ShareCard": {
+      "heading": {
+        "add_a_note_optional": "Añadir una nota (opcional)"
+      }
+    },
+    "Slides": {
+      "button": {
+        "add_footer": "📝 Añadir pie de página",
+        "add_header": "📋 Añadir encabezado",
+        "remove_column": "➖ Quitar columna",
+        "remove_row": "➖ Quitar fila",
+        "row_above": "➕ Fila arriba",
+        "row_below": "➕ Fila abajo",
+        "sort_column": "📊 Ordenar columna"
+      },
+      "heading": {
+        "choose_from_professionally_designed": "Elige plantillas de infografía diseñadas por profesionales. Haz clic para previsualizarlas e insértalas en la diapositiva.",
+        "replace_with_emoji": "Reemplazar por emoji"
+      },
+      "label": {
+        "shape_style": "Forma y estilo",
+        "smart_font_sizing": "Tamaño de fuente inteligente"
+      },
+      "text": {
+        "add_entrance_emphasis_or": "Añade animaciones de entrada, énfasis o salida a este elemento",
+        "decision_based_process_flow": "Flujo de proceso con ramificaciones según las decisiones",
+        "detailed_timeline_with_descriptions": "Línea de tiempo detallada con descripciones en lados alternos",
+        "ease_in_out": "Suavizar entrada y salida",
+        "end_of_presentation": "Fin de la presentación",
+        "export_as_pdf": "Exportar como PDF",
+        "export_as_powerpoint": "Exportar como PowerPoint",
+        "export_as_pptx": "Exportar como PPTX",
+        "export_for_web": "Exportar para la web",
+        "help_documentation": "Ayuda y documentación",
+        "no_emojis_found": "No se encontraron emojis",
+        "no_image_loaded": "No hay imágenes cargadas",
+        "select_an_element_in": "Selecciona un elemento de la diapositiva para configurar animaciones",
+        "show_a_linear_process": "Muestra un proceso lineal con pasos numerados",
+        "show_events_or_milestones": "Muestra eventos o hitos en orden cronológico",
+        "slide_in_down": "Entrada deslizante hacia abajo",
+        "slide_in_left": "Entrada deslizante hacia la izquierda",
+        "slide_in_right": "Entrada deslizante hacia la derecha",
+        "slide_in_up": "Entrada deslizante hacia arriba",
+        "slide_out_down": "Salida deslizante hacia abajo",
+        "slide_out_left": "Salida deslizante hacia la izquierda",
+        "slide_out_right": "Salida deslizante hacia la derecha",
+        "slide_out_up": "Salida deslizante hacia arriba",
+        "tip_after_inserting_you": "Consejo: después de insertar, puedes editar el texto directamente en el editor Markdown"
+      }
+    }
+  },
+  "Editor": {
+    "ChartConfigurator": {
+      "button": {
+        "add_first_dataset": "Añadir primer conjunto de datos"
+      },
+      "text": {
+        "no_datasets_yet": "Aún no hay conjuntos de datos",
+        "polar_area_chart": "Gráfico de área polar"
+      }
+    },
+    "ChartNode": {
+      "text": {
+        "no_data_to_display": "No hay datos para mostrar"
+      }
+    }
+  },
+  "FileUploader": {
+    "text": {
+      "allowed_file_types": "Tipos de archivo permitidos:",
+      "file_already_selected": "Archivo ya seleccionado",
+      "file_type_not_allowed": "Tipo de archivo no permitido",
+      "mime_type_not_allowed": "Tipo MIME no permitido",
+      "status_done": "Listo",
+      "status_failed": "Falló"
+    }
+  },
+  "Forms": {
+    "Blocks": {
+      "BlockEditor": {
+        "heading": {
+          "start_building_your_form": "Empieza a crear tu formulario"
+        },
+        "text": {
+          "add_a_question": "Añadir pregunta",
+          "for_commands_or_click": "para comandos o haz clic en el botón de arriba"
+        }
+      },
+      "BlockItem": {
+        "text": {
+          "click_or_drag_files": "Haz clic o arrastra archivos aquí"
+        }
+      },
+      "BlockItemNew": {
+        "text": {
+          "click_or_drag_files": "Haz clic o arrastra archivos aquí"
+        }
+      },
+      "SlashMenu": {
+        "text": {
+          "no_blocks_found": "No se encontraron bloques"
+        }
+      },
+      "Types": {
+        "text": {
+          "email_address_input": "Campo de correo electrónico",
+          "multi_line_text_area": "Área de texto de varias líneas",
+          "multiple_selections_allowed": "Se permiten varias selecciones",
+          "numeric_slider_input": "Control deslizante numérico",
+          "phone_number_input": "Campo de número de teléfono",
+          "single_line_text_input": "Campo de texto de una línea",
+          "single_selection_from_options": "Selección única entre opciones",
+          "star_or_number_rating": "Valoración con estrellas o números"
+        }
+      }
+    },
+    "DocsTitleBar": {
+      "text": {
+        "no_previous_versions": "No hay versiones anteriores"
+      }
+    },
+    "DocsToolbar": {
+      "heading": {
+        "create_new_document": "Crear documento"
+      },
+      "label": {
+        "include_header_row": "Incluir fila de encabezado",
+        "open_in_new_tab": "Abrir en una nueva pestaña",
+        "page_number_position": "Posición del número de página",
+        "show_page_border": "Mostrar borde de página",
+        "show_page_numbers": "Mostrar números de página",
+        "show_page_numbers_when": "Mostrar números de página al imprimir",
+        "show_page_shadow": "Mostrar sombra de página"
+      },
+      "text": {
+        "choose_a_template_to": "Elige una plantilla para empezar rápidamente",
+        "failed_to_convert_file": "No se pudo convertir el archivo.",
+        "failed_to_import_file": "No se pudo importar el archivo.",
+        "failed_to_insert_content": "No se pudo insertar contenido en el documento.",
+        "file_imported_successfully": "Archivo importado correctamente.",
+        "pdf_docx_html_supported": "Se admiten archivos PDF, DOCX y HTML.",
+        "professional_correspondence": "Correspondencia profesional",
+        "start_from_scratch": "Empezar desde cero",
+        "unsupported_file_type": "Tipo de archivo no compatible. Sube archivos PDF, DOCX o HTML."
+      }
+    },
+    "Editor": {
+      "text": {
+        "edit_your_form_fields": "Edita los campos del formulario a continuación"
+      }
+    },
+    "Editors": {
+      "FileEditor": {
+        "heading": {
+          "file_upload_properties": "Propiedades de subida de archivos"
+        },
+        "label": {
+          "allow_multiple_files": "Permitir varios archivos:",
+          "allowed_file_types": "Tipos de archivo permitidos:"
+        }
+      },
+      "LogicEditor": {
+        "label": {
+          "if_question_id": "Si el ID de la pregunta es:",
+          "jump_to_question_id": "Ir al ID de la pregunta:"
+        }
+      },
+      "RatingEditor": {
+        "label": {
+          "allow_half_ratings": "Permitir medias valoraciones:"
+        }
+      },
+      "TextEditor": {
+        "heading": {
+          "current_validation_rules": "Reglas de validación actuales:",
+          "text_field_properties": "Propiedades del campo de texto"
+        }
+      }
+    },
+    "FormConfigWizard": {
+      "label": {
+        "allow_multiple_submissions": "Permitir varios envíos",
+        "collect_email_addresses": "Recopilar direcciones de correo",
+        "default_response_view": "Vista predeterminada de respuestas",
+        "notify_on_new_response": "Notificar nuevas respuestas",
+        "show_confirmation_page": "Mostrar página de confirmación",
+        "show_progress_bar": "Mostrar barra de progreso"
+      },
+      "text": {
+        "all_questions_on_one": "Todas las preguntas en una página desplazable",
+        "choose_how_you_want": "Elige cómo quieres recibir y ver las respuestas",
+        "clean_header_with_just": "Encabezado sencillo solo con el título",
+        "control_how_responses_are": "Controla cómo se recopilan y procesan las respuestas",
+        "customize_how_your_form": "Personaliza el aspecto del formulario para los participantes",
+        "display_a_thank_you": "Muestra un mensaje de agradecimiento después del envío",
+        "display_completion_progress_to": "Muestra el progreso de finalización a los participantes",
+        "get_an_email_for": "Recibe un correo por cada nuevo envío",
+        "one_question_at_a": "Una pregunta a la vez con botones de siguiente y anterior",
+        "require_respondents_to_provide": "Exige a los participantes que proporcionen su correo",
+        "review_responses_one_at": "Revisa las respuestas una por una",
+        "see_aggregated_statistics_and": "Consulta estadísticas y gráficos agregados",
+        "users_can_submit_the": "Los usuarios pueden enviar el formulario varias veces",
+        "view_all_responses_in": "Consulta todas las respuestas en una tabla similar a una hoja de cálculo"
+      }
+    },
+    "FormConfigWizardSimple": {
+      "text": {
+        "accept_payments_via_stripe": "Acepta pagos con Stripe",
+        "aggregated_statistics_and_charts": "Estadísticas y gráficos agregados",
+        "all_questions_on_one": "Todas las preguntas en una página desplazable",
+        "choose_how_labels_should": "Elige cómo deben alinearse las etiquetas con los campos.",
+        "choose_the_best_experience": "Elige la mejor experiencia para los participantes",
+        "choose_your_preferred_response": "Elige el formato preferido para ver las respuestas",
+        "clean_and_bright_interface": "Interfaz clara y luminosa",
+        "control_how_much_breathing": "Controla el espacio que usa cada campo.",
+        "display_your_brand_logo": "Muestra el logotipo de tu marca en la parte superior del formulario",
+        "easy_on_the_eyes": "Cómodo para la vista",
+        "enable_payment_processing_for": "Activa el procesamiento de pagos para tu formulario",
+        "friendly_and_approachable": "Amigable y cercano",
+        "how_should_your_form": "¿Cómo debe verse el formulario para los participantes?",
+        "integrate_with_other_tools": "Integra con otras herramientas",
+        "just_store_responses": "Solo guardar respuestas",
+        "keep_it_simple": "Mantenlo sencillo",
+        "labels_sit_above_each": "Las etiquetas aparecen encima de cada campo para mayor claridad.",
+        "match_system_preference": "Usar la preferencia del sistema",
+        "modern_and_clean": "Moderno y limpio",
+        "one_question_at_a": "Una pregunta a la vez con siguiente/anterior",
+        "place_labels_beside_inputs": "Coloca las etiquetas junto a los campos para un diseño más compacto.",
+        "professional_and_readable": "Profesional y legible",
+        "reduce_spacing_to_fit": "Reduce el espaciado para mostrar más campos en pantalla.",
+        "review_responses_one_at": "Revisa las respuestas una por una",
+        "select_the_typography_for": "Selecciona la tipografía del formulario",
+        "send_form_submissions_to": "Envía las respuestas del formulario a tu punto de conexión de webhook",
+        "show_logo_in_form": "Mostrar logotipo en el encabezado del formulario",
+        "spreadsheet_like_view_of": "Vista de todas las respuestas similar a una hoja de cálculo",
+        "standard_spacing_that_balances": "Espaciado estándar que equilibra legibilidad y espacio.",
+        "this_is_a_free": "Este es un formulario gratuito"
+      }
+    },
+    "FormWizard": {
+      "button": {
+        "generate_form": "Generar formulario →",
+        "skip_create_blank": "Omitir y crear en blanco"
+      },
+      "heading": {
+        "create_your_form": "Crea tu formulario",
+        "review_your_form": "Revisa tu formulario"
+      },
+      "label": {
+        "what_kind_of_form": "¿Qué tipo de formulario quieres crear?"
+      },
+      "text": {
+        "ai_generated_form_ready": "¡Formulario generado por IA listo!",
+        "ai_is_analyzing_your": "La IA está analizando tu descripción y creando la estructura del formulario",
+        "ai_is_building_your": "La IA está creando la estructura del formulario",
+        "create_your_account": "Crea tu cuenta",
+        "describe_what_you_want": "Describe lo que quieres crear con palabras sencillas",
+        "get_in_touch_with": "Ponte en contacto con nosotros",
+        "help_us_improve_by": "Ayúdanos a mejorar compartiendo tu opinión",
+        "or_choose_a_template": "O elige una plantilla:",
+        "product_and_shipping_info": "Información del producto y envío",
+        "rating_and_comments": "Valoración y comentarios",
+        "review_and_customize_your": "Revisa y personaliza tu formulario",
+        "user_signup_details": "Datos de inscripción del usuario"
+      }
+    },
+    "Player": {
+      "ClassicPlayer": {
+        "text": {
+          "complete_required_fields": "Completa los campos obligatorios",
+          "no_questions_available_in": "No hay preguntas disponibles en este formulario.",
+          "please_complete_required_fields": "Completa los campos obligatorios",
+          "ready_to_submit": "Listo para enviar",
+          "required_fields_are_marked": "Los campos obligatorios se marcan con *",
+          "review_your_responses_before": "Revisa tus respuestas antes de enviar."
+        }
+      },
+      "FocusPlayer": {
+        "text": {
+          "no_questions_available": "No hay preguntas disponibles."
+        }
+      },
+      "PaymentStep": {
+        "button": {
+          "pay_submit": "Pagar y enviar"
+        },
+        "text": {
+          "please_complete_the_payment": "Completa el pago para enviar tu respuesta."
+        }
+      },
+      "QuestionRenderer": {
+        "text": {
+          "select_an_option": "Selecciona una opción"
+        }
+      }
+    },
+    "WebhooksPanel": {
+      "text": {
+        "add_new_webhook": "Añadir webhook",
+        "connect_form_events_to": "Conecta eventos del formulario a servicios externos con validación rápida.",
+        "no_webhooks_configured_yet": "Aún no hay webhooks configurados."
+      }
+    }
+  },
+  "ImagePicker": {
+    "label": {
+      "select_from_library": "Seleccionar de la biblioteca"
+    },
+    "text": {
+      "click_to_upload_or": "Haz clic para subir o arrastra y suelta",
+      "no_images_found": "No se encontraron imágenes"
+    }
+  },
+  "LanguageSwitcher": {
+    "text": {
+      "chinese": "Chino",
+      "english": "Inglés",
+      "select_language": "Seleccionar idioma"
+    }
+  },
+  "Layout": {
+    "SearchBar": {
+      "text": {
+        "filter_by_type": "Filtrar por tipo"
+      }
+    }
+  },
+  "Media": {
+    "MediaGrid": {
+      "heading": {
+        "no_media_files": "No hay archivos multimedia"
+      }
+    },
+    "MediaPreview": {
+      "text": {
+        "failed_to_load": "No se pudo cargar"
+      }
+    },
+    "MediaViewer": {
+      "heading": {
+        "failed_to_load_media": "No se pudo cargar el contenido multimedia"
+      },
+      "text": {
+        "preview_not_available_for": "Vista previa no disponible para este tipo de archivo",
+        "there_was_an_error": "Se produjo un error al cargar este archivo",
+        "your_browser_does_not": "Tu navegador no admite la etiqueta de vídeo.",
+        "your_browser_does_not_2": "Tu navegador no admite la etiqueta de audio."
+      }
+    }
+  },
+  "Menu": {
+    "UnifiedMenubar": {
+      "text": {
+        "integrate_this_sheet": "Integrar esta hoja de cálculo"
+      }
+    }
+  },
+  "ShareCard": {
+    "button": {
+      "add_people_by_email": "Añadir personas por correo"
+    },
+    "heading": {
+      "people_with_access": "Personas con acceso",
+      "share_with_others": "Compartir con otras personas"
+    },
+    "text": {
+      "allow_editors_to_change": "Permitir que los editores cambien permisos y compartan",
+      "anyone_in_your_org": "Cualquier persona de tu organización puede ver",
+      "anyone_in_your_org_2": "Cualquier persona de tu organización puede editar",
+      "anyone_on_the_internet": "Cualquier persona en Internet puede ver",
+      "anyone_on_the_internet_2": "Cualquier persona en Internet puede editar",
+      "anyone_with_link_can": "Cualquier persona con el enlace puede ver",
+      "anyone_with_link_can_2": "Cualquier persona con el enlace puede editar",
+      "anyone_with_the_link": "Cualquier persona con el enlace puede ver",
+      "anyone_with_the_link_2": "Cualquier persona con el enlace puede editar",
+      "commenters_and_viewers": "Personas que comentan y ven",
+      "only_people_with_access": "Solo personas con acceso",
+      "public_and_editable": "Público y editable",
+      "public_on_the_web": "Público en la web"
+    }
+  },
+  "components": {
+    "FileUploader": {
+      "components": {
+        "fileuploader": {
+          "text": {
+            "status_uploading": "Subiendo..."
+          }
+        }
+      },
+      "text": {
+        "description_all": "Arrastra archivos o carpetas aquí o haz clic para buscarlos",
+        "description_documents": "Archivos de documentos (PDF, Word, texto, etc.)",
+        "description_media": "Archivos multimedia (imágenes, vídeos, audio)",
+        "description_spreadsheets": "Archivos de hoja de cálculo (Excel, CSV, etc.)",
+        "files_rejected": "archivo(s) rechazado(s):",
+        "instructions_all": "Arrastra archivos o carpetas aquí o haz clic para buscarlos",
+        "instructions_media": "Arrastra archivos multimedia aquí o haz clic para buscarlos"
+      }
+    },
+    "LanguageSwitcher": {
+      "aria_label": {
+        "change_language": "Cambiar idioma"
+      },
+      "text": {
+        "francais": "Francés"
+      }
+    },
+    "forms": {
+      "commons": {
+        "button": {
+          "open_new_tab": "Abrir en una nueva pestaña"
+        },
+        "error": {
+          "failed_to_copy": "No se pudo copiar el enlace."
+        }
+      },
+      "components": {
+        "forms": {
+          "components": {
+            "forms": {
+              "docstoolbar": {
+                "heading": {
+                  "import_file": "Importar archivo"
+                },
+                "text": {
+                  "import_file_description": "Importa un archivo PDF/DOCX/HTML para añadir contenido al documento.",
+                  "select_file_to_import": "Selecciona un archivo para importar."
+                }
+              }
+            }
+          }
+        }
+      },
+      "views": {
+        "forms": {
+          "text": {
+            "link_copied": "¡Enlace copiado!",
+            "link_copied_description": "El enlace se ha copiado al portapapeles.",
+            "manual_copy_required": "Copia el enlace manualmente."
+          }
+        }
+      }
+    }
+  }
+}

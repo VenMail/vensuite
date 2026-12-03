@@ -1,0 +1,25 @@
+{
+  "SurfaceCopy": {
+    "changes_saved": "Änderungen gespeichert",
+    "autosave_failed": "Automatisches Speichern fehlgeschlagen",
+    "session_expired": "Sitzung abgelaufen. Bitte melden Sie sich erneut an.",
+    "authentication_failed": "Anmeldung fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "logging_in": "Anmeldung läuft…",
+    "search": "Suchen",
+    "search_email": "E-Mails suchen",
+    "read_mode": "Lesemodus",
+    "edit_mode": "Bearbeitungsmodus",
+    "item_count": "{count} Elemente",
+    "sort_by": "Sortieren: {value}",
+    "name": "Name",
+    "date": "Datum",
+    "all": "Alle",
+    "text": "Text",
+    "other": "Andere",
+    "minimum_length": "Die Mindestlänge beträgt {count} Zeichen",
+    "maximum_length": "Die Höchstlänge beträgt {count} Zeichen",
+    "invalid_format": "Ungültiges Format",
+    "invalid_email": "Ungültiges E-Mail-Format",
+    "invalid_url": "Ungültiges URL-Format"
+  }
+}

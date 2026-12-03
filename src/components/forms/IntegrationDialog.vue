@@ -8,7 +8,7 @@
           <span class="text-sm font-medium text-blue-900 dark:text-blue-100">{{$t('Commons.heading.api_configuration')}}</span>
         </div>
         <div class="text-xs text-blue-700 dark:text-blue-300 mt-1">
-          Allow external applications to submit data to this {{ type }}
+          {{$t('FormIntegrationExtra.allow_external')}}
         </div>
       </div>
       <div class="flex items-center gap-2">
@@ -31,11 +31,11 @@
 
     <!-- Quick Actions -->
     <div class="grid grid-cols-2 gap-2">
-      <Button size="sm" variant="outline" @click="copyToClipboard(publicUrl, 'URL copied')" class="justify-start">
+      <Button size="sm" variant="outline" @click="copyToClipboard(publicUrl, $t('FormIntegrationExtra.url_copied'))" class="justify-start">
         <Share class="w-3 h-3 mr-2" />
         {{$t('Components.Forms.IntegrationDialog.button.copy_public_url')}}
       </Button>
-      <Button size="sm" variant="outline" @click="copyToClipboard(embedSnippet, 'Embed code copied')" class="justify-start">
+      <Button size="sm" variant="outline" @click="copyToClipboard(embedSnippet, $t('FormIntegrationExtra.embed_copied'))" class="justify-start">
         <Code class="w-3 h-3 mr-2" />
         {{$t('Components.Forms.IntegrationDialog.button.copy_embed_code')}}
       </Button>
@@ -63,7 +63,7 @@
             target?.select?.();
           }"
         />
-        <Button size="sm" variant="outline" :disabled="!endpoint" @click="copyToClipboard(endpoint, 'Endpoint copied')">
+        <Button size="sm" variant="outline" :disabled="!endpoint" :aria-label="$t('FormIntegrationExtra.copy_endpoint')" @click="copyToClipboard(endpoint, $t('FormIntegrationExtra.endpoint_copied'))">
           <Copy class="w-3 h-3" />
         </Button>
       </div>
@@ -107,7 +107,7 @@
               </div>
               <div class="relative group">
                 <div class="absolute top-2 right-2 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <Button size="sm" variant="outline" @click="copyToClipboard(javascriptExample, 'Code copied')">
+                  <Button size="sm" variant="outline" :aria-label="$t('FormIntegrationExtra.copy_code')" @click="copyToClipboard(javascriptExample, $t('FormIntegrationExtra.code_copied'))">
                     <Copy class="w-3 h-3" />
                   </Button>
                 </div>
@@ -134,7 +134,7 @@
               <div class="text-xs font-medium text-gray-700 dark:text-gray-300">{{$t('Commons.text.openapi_specification')}}</div>
               <div class="relative group">
                 <div class="absolute top-2 right-2 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <Button size="sm" variant="outline" @click="copyToClipboard(openApiSpec, 'OpenAPI spec copied')">
+                  <Button size="sm" variant="outline" :aria-label="$t('FormIntegrationExtra.copy_code')" @click="copyToClipboard(openApiSpec, $t('FormIntegrationExtra.openapi_copied'))">
                     <Copy class="w-3 h-3" />
                   </Button>
                 </div>
@@ -147,7 +147,7 @@
               <div class="text-xs font-medium text-gray-700 dark:text-gray-300">{{$t('Commons.text.curl_command')}}</div>
               <div class="relative group">
                 <div class="absolute top-2 right-2 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <Button size="sm" variant="outline" @click="copyToClipboard(curlCommand, 'cURL command copied')">
+                  <Button size="sm" variant="outline" :aria-label="$t('FormIntegrationExtra.copy_code')" @click="copyToClipboard(curlCommand, $t('FormIntegrationExtra.curl_copied'))">
                     <Copy class="w-3 h-3" />
                   </Button>
                 </div>
@@ -166,7 +166,7 @@
               </div>
               <div class="relative group">
                 <div class="absolute top-2 right-2 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <Button size="sm" variant="outline" @click="copyToClipboard(pythonExample, 'Python code copied')">
+                  <Button size="sm" variant="outline" :aria-label="$t('FormIntegrationExtra.copy_code')" @click="copyToClipboard(pythonExample, $t('FormIntegrationExtra.python_copied'))">
                     <Copy class="w-3 h-3" />
                   </Button>
                 </div>
@@ -195,12 +195,12 @@
               target?.select?.();
             }"
           />
-          <Button size="sm" variant="outline" :disabled="!apiKey" @click="copyToClipboard(apiKey, 'API key copied')">
+          <Button size="sm" variant="outline" :disabled="!apiKey" :aria-label="$t('FormIntegrationExtra.copy_key')" @click="copyToClipboard(apiKey, $t('FormIntegrationExtra.key_copied'))">
             <Copy class="w-3 h-3" />
           </Button>
         </div>
         <div class="mt-2 text-xs text-amber-600">
-          Keep this key secure. Anyone with this key can submit data to your {{ type }}.
+          {{$t('FormIntegrationExtra.key_warning')}}
         </div>
       </CollapsibleContent>
     </Collapsible>
@@ -600,7 +600,7 @@ const downloadPostmanCollection = () => {
   a.click()
   document.body.removeChild(a)
   URL.revokeObjectURL(url)
-  toast.success('Postman collection downloaded')
+  toast.success(t('FormIntegrationExtra.postman_downloaded'))
 }
 
 const copyToClipboard = async (value: string, successMessage: string) => {
@@ -609,7 +609,7 @@ const copyToClipboard = async (value: string, successMessage: string) => {
     await navigator.clipboard.writeText(value)
     toast.success(successMessage)
   } catch {
-    toast.error('Unable to copy. Try copying manually.')
+    toast.error(t('FormIntegrationExtra.copy_failed'))
   }
 }
 

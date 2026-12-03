@@ -1,0 +1,26 @@
+{
+  "DocsRichToolbar": {
+    "collapse": "Contraer barra de herramientas",
+    "expand": "Expandir barra de herramientas",
+    "import_file": "Importar archivo (PDF, DOCX, HTML)",
+    "export_pdf": "Exportar PDF",
+    "export_html": "Exportar HTML",
+    "inline_code": "Código en línea",
+    "background_color": "Color de fondo",
+    "increase_indent": "Aumentar sangría",
+    "decrease_indent": "Reducir sangría",
+    "spacing": "Espaciado entre líneas y párrafos",
+    "page": "Página",
+    "page_settings": "Configuración de página",
+    "blockquote": "Cita en bloque",
+    "code_block": "Bloque de código",
+    "task_list": "Lista de tareas",
+    "bordered": "Con bordes",
+    "rows": "Filas",
+    "columns": "Columnas",
+    "card": "Tarjeta",
+    "margins": "Márgenes de página (px)",
+    "article": "Artículo / blog",
+    "importing": "Importando: {filename}"
+  }
+}

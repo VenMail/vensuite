@@ -28,8 +28,8 @@
           <div
             class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-200"
           >
-            <span>{{ sortedSpreadsheets.length }} items</span>
-            <span v-if="selectedFiles.size > 0">&middot; {{ selectedFiles.size }} selected</span>
+            <span>{{ $t('WorkspaceExtra.item_count', { count: sortedSpreadsheets.length }) }}</span>
+            <span v-if="selectedFiles.size > 0">&middot; {{ $t('WorkspaceExtra.selected_count', { count: selectedFiles.size }) }}</span>
           </div>
         </template>
 
@@ -42,7 +42,7 @@
                   class="border-gray-300 dark:border-gray-600 dark:text-gray-100"
                 >
                   <ArrowUpDown class="h-4 w-4 mr-2" />
-                  Sort: {{ sortLabel }}
+                  {{ $t('FormWebhookExtra.sort') }}: {{ sortLabel }}
                   <ChevronDown class="h-4 w-4 ml-2" />
                 </Button>
               </DropdownMenuTrigger>
@@ -88,6 +88,7 @@
                 variant="ghost"
                 size="sm"
                 :class="option.active ? 'bg-white dark:bg-gray-700 shadow-sm' : ''"
+                :aria-label="option.label" :title="option.label"
                 @click="handleViewChange(option.value)"
               >
                 <component v-if="option.icon" :is="option.icon" class="h-4 w-4" />
@@ -104,8 +105,8 @@
                 variant="ghost"
                 size="icon"
                 :class="actionIconClass"
-                title="Create spreadsheet"
-                aria-label="Create spreadsheet"
+                :title="$t('Views.Sheets.heading.create_new_spreadsheet')"
+                :aria-label="$t('Views.Sheets.heading.create_new_spreadsheet')"
               >
                 <Plus class="h-5 w-5 text-primary-600" />
               </Button>
@@ -177,9 +178,6 @@
                 :style="template.previewStyle"
               >
                 <div class="absolute inset-0 mix-blend-overlay opacity-70"></div>
-                <div class="absolute top-3 left-3 text-xs text-white/90 font-semibold bg-black/20 px-2 py-1 rounded">
-                  {{ template.badge }}
-                </div>
               </div>
               <div class="px-3 py-3 space-y-1">
                 <p class="text-sm font-semibold text-gray-900 dark:text-gray-100 truncate">{{ template.name }}</p>
@@ -331,6 +329,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, watch } from "vue";
+import { currentLocale, t } from "@/i18n";
 import { useRouter } from "vue-router";
 import { useExplorerNavigation } from "@/composables/useExplorerNavigation";
 import axios from "axios";
@@ -433,20 +432,25 @@ const {
   refresh,
   initialize,
 } = useExplorerNavigation({
-  rootTitle: 'Sheets',
+  rootTitle: t('Commons.text.sheets'),
   onNavigate: () => clearSelection(),
+});
+
+// Keep the root breadcrumb in sync when the workspace language changes.
+watch(currentLocale, () => {
+  if (breadcrumbs.value[0]) breadcrumbs.value[0].title = t('Commons.text.sheets');
 });
 
 const sheetsSubtitle = computed(() => {
   switch (currentFilter.value) {
     case "financial":
-      return "Financial spreadsheets";
+      return t("SlideWorkspace.financial_sheets");
     case "project":
-      return "Project tracking";
+      return t("SlideWorkspace.project_sheets");
     case "other":
-      return "Other spreadsheets";
+      return t("SlideWorkspace.other_sheets");
     default:
-      return "All spreadsheets";
+      return t("SlideWorkspace.all_sheets");
   }
 });
 
@@ -465,7 +469,7 @@ function buildContextMenuActions({
   if (numSelected === 1) {
     actions.push(
       {
-        label: "Open",
+        label: t("Commons.button.open"),
         icon: FolderOpen,
         action: () => {
           const id = selectedIds[0];
@@ -476,7 +480,7 @@ function buildContextMenuActions({
         },
       },
       {
-        label: "Rename",
+        label: t("Commons.button.rename"),
         icon: Edit,
         action: () => {
           handleRename();
@@ -488,7 +492,7 @@ function buildContextMenuActions({
 
   if (hasFiles) {
     actions.push({
-      label: `Download ${numSelected > 1 ? `(${numSelected})` : ""}`.trim(),
+      label: `${t("Commons.button.download")} ${numSelected > 1 ? `(${numSelected})` : ""}`.trim(),
       icon: Download,
       action: () => {
         handleBulkDownload();
@@ -498,7 +502,7 @@ function buildContextMenuActions({
   }
 
   actions.push({
-    label: `Delete ${numSelected > 1 ? `(${numSelected})` : ""}`.trim(),
+    label: `${t("Commons.button.delete")} ${numSelected > 1 ? `(${numSelected})` : ""}`.trim(),
     icon: Trash2,
     action: () => {
       handleBulkDelete();
@@ -529,19 +533,17 @@ type SpreadsheetTemplate = {
   name: string;
   slug: string;
   subtitle: string;
-  badge: string;
   icon: any;
   previewStyle: string;
 };
 
-const spreadsheetTemplates: SpreadsheetTemplate[] = spreadsheetTemplateDefinitions.map((template) => ({
-  name: template.name,
+const spreadsheetTemplates = computed<SpreadsheetTemplate[]>(() => spreadsheetTemplateDefinitions.map((template) => ({
+  name: t(`SheetGalleryCopy.${template.slug}.name`),
   slug: template.slug,
-  subtitle: template.subtitle,
-  badge: template.badge,
+  subtitle: t(`SheetGalleryCopy.${template.slug}.subtitle`),
   icon: template.icon,
   previewStyle: template.previewStyle,
-}));
+})));
 
 // Filter spreadsheets (xlsx, xls, csv, etc.)
 const spreadsheetTypeGroups: Record<Exclude<SheetFilter, "all">, string[]> = {
@@ -623,28 +625,28 @@ const sortedSpreadsheetFiles = computed(() => {
 
 const sortedSpreadsheets = computed(() => [...folderItems.value, ...sortedSpreadsheetFiles.value]);
 
-const sortOptions: SortOption[] = [
-  { value: "name", label: "Name" },
-  { value: "date", label: "Date" },
-];
+const sortOptions = computed<SortOption[]>(() => [
+  { value: "name", label: t("Commons.button.name") },
+  { value: "date", label: t("Commons.button.date") },
+]);
 
-const sortLabel = computed(() => (sortBy.value === "date" ? "Date" : "Name"));
+const sortLabel = computed(() => (sortBy.value === "date" ? t("Commons.button.date") : t("Commons.button.name")));
 
 const filterOptions = computed<FilterOption[]>(() => [
-  { key: "all", label: "All", value: "all", icon: TableIcon, active: currentFilter.value === "all" },
-  { key: "financial", label: "Financial", value: "financial", icon: FileSpreadsheet, active: currentFilter.value === "financial" },
-  { key: "project", label: "Project", value: "project", icon: FileSpreadsheet, active: currentFilter.value === "project" },
-  { key: "other", label: "Other", value: "other", icon: TableIcon, active: currentFilter.value === "other" },
+  { key: "all", label: t("Commons.heading.all"), value: "all", icon: TableIcon, active: currentFilter.value === "all" },
+  { key: "financial", label: t("FormWebhookExtra.financial"), value: "financial", icon: FileSpreadsheet, active: currentFilter.value === "financial" },
+  { key: "project", label: t("FormWebhookExtra.project"), value: "project", icon: FileSpreadsheet, active: currentFilter.value === "project" },
+  { key: "other", label: t("Commons.text.other"), value: "other", icon: TableIcon, active: currentFilter.value === "other" },
 ]);
 
 const activeFilterLabel = computed(() => {
-  return filterOptions.value.find((option) => option.value === currentFilter.value)?.label || "All";
+  return filterOptions.value.find((option) => option.value === currentFilter.value)?.label || t("Commons.heading.all");
 });
 
 const viewControls = computed<ViewModeOption[]>(() => [
-  { value: "grid", icon: Grid, label: "Grid", active: viewMode.value === "grid" },
-  { value: "list", icon: List, label: "List", active: viewMode.value === "list" },
-  { value: "thumbnail", icon: LayoutGrid, label: "Thumbnail", active: viewMode.value === "thumbnail" },
+  { value: "grid", icon: Grid, label: t("FormWebhookExtra.grid"), active: viewMode.value === "grid" },
+  { value: "list", icon: List, label: t("FormWebhookExtra.list"), active: viewMode.value === "list" },
+  { value: "thumbnail", icon: LayoutGrid, label: t("WorkspaceExtra.thumbnail"), active: viewMode.value === "thumbnail" },
 ]);
 
 const actionIconClass = computed(
@@ -672,7 +674,7 @@ const topBarActions = computed(() => {
       key: "create-folder",
       icon: FolderPlusIcon,
       component: Button,
-      props: iconActionProps("Create folder"),
+      props: iconActionProps(t("WorkspaceExtra.create_folder")),
       onClick: createNewFolder,
       requiresSelection: false,
     },
@@ -680,7 +682,7 @@ const topBarActions = computed(() => {
       key: "upload",
       icon: Upload,
       component: Button,
-      props: iconActionProps("Upload spreadsheets"),
+      props: iconActionProps(t("WorkspaceExtra.upload_files")),
       onClick: openUploadDialog,
       requiresSelection: false,
     },
@@ -699,7 +701,7 @@ const topBarActions = computed(() => {
           key: "open",
           icon: FolderOpen,
           component: Button,
-          props: iconActionProps("Open selected spreadsheet"),
+          props: iconActionProps(t("WorkspaceExtra.open_selected")),
           onClick: () => openFile(firstSelectedId.value as string),
           requiresSelection: true,
         },
@@ -707,7 +709,7 @@ const topBarActions = computed(() => {
           key: "rename",
           icon: Edit,
           component: Button,
-          props: iconActionProps("Rename selected spreadsheet"),
+          props: iconActionProps(t("WorkspaceExtra.rename_selected")),
           onClick: handleRename,
           requiresSelection: true,
         },
@@ -719,7 +721,7 @@ const topBarActions = computed(() => {
         key: "download",
         icon: Download,
         component: Button,
-        props: iconActionProps("Download selected spreadsheets"),
+        props: iconActionProps(t("WorkspaceExtra.download_selected")),
         onClick: handleBulkDownload,
         requiresSelection: true,
       },
@@ -727,7 +729,7 @@ const topBarActions = computed(() => {
         key: "delete",
         icon: Trash2,
         component: Button,
-        props: iconActionProps("Move selected spreadsheets to trash"),
+        props: iconActionProps(t("WorkspaceExtra.trash_selected")),
         onClick: handleBulkDelete,
         requiresSelection: true,
       },
@@ -735,7 +737,7 @@ const topBarActions = computed(() => {
         key: "clear",
         icon: X,
         component: Button,
-        props: iconActionProps("Clear selection"),
+        props: iconActionProps(t("WorkspaceExtra.clear_selection")),
         onClick: () => clearSelection(),
         requiresSelection: true,
       }
@@ -778,18 +780,18 @@ function createNewSpreadsheet(template: string) {
 async function createNewFolder() {
   try {
     const result = await fileStore.makeFolder({
-      title: "New Folder",
+      title: t("Commons.text.new_folder"),
       is_folder: true,
       folder_id: currentFolderId.value,
       file_type: "folder",
     } as FileData);
     if (result?.id) {
-      toast.success("Folder created");
+      toast.success(t("WorkspaceExtra.folder_created"));
       await refresh();
     }
   } catch (error) {
     console.error("Error creating spreadsheet folder:", error);
-    toast.error("Failed to create folder");
+    toast.error(t("Composables.UseFileManager.toast.failed_to_create_folder"));
   }
 }
 
@@ -798,9 +800,7 @@ function openUploadDialog() {
 }
 
 async function handleUploadComplete(files: any[]) {
-  toast.success(
-    `Successfully uploaded ${files.length} file${files.length !== 1 ? "s" : ""}`
-  );
+  toast.success(t("FileActionFeedback.uploaded", { count: files.length }));
   await refresh();
 }
 
@@ -822,14 +822,10 @@ async function handleBulkDelete() {
     if (results.some((success) => !success)) throw new Error("Failed to move one or more spreadsheets to trash");
     clearSelection();
     await refresh();
-    toast.success(
-      `Successfully deleted ${promises.length} spreadsheet${
-        promises.length > 1 ? "s" : ""
-      }`
-    );
+    toast.success(t("WorkspaceExtra.moved_to_trash"));
   } catch (error) {
     console.error("Error deleting spreadsheets:", error);
-    toast.error("Failed to delete some spreadsheets");
+    toast.error(t("WorkspaceExtra.delete_failed"));
   }
 }
 
@@ -863,7 +859,7 @@ function handleBulkDownload() {
           URL.revokeObjectURL(blobUrl)
         })
         .catch(() => {
-          toast.error(`Failed to download ${file.title}`)
+          toast.error(t("WorkspaceExtra.download_failed", { name: file.title }))
         })
       return
     }
@@ -877,7 +873,7 @@ function handleBulkDownload() {
   })
   
   if (files.length > 0) {
-    toast.success(`Downloading ${files.length} file(s)`)
+    toast.success(t("WorkspaceExtra.downloading", { count: files.length }))
   }
 }
 

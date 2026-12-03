@@ -1,0 +1,32 @@
+{
+  "DocsMeetingTemplate": {
+    "meeting": "Nota mesyuarat",
+    "meeting_title": "[Tajuk mesyuarat]",
+    "meeting_goal": "[Pilihan: matlamat mesyuarat]",
+    "date_time": "Tarikh / masa",
+    "facilitator": "Fasilitator",
+    "name": "[Nama]",
+    "attendees": "Peserta",
+    "attendee_names": "[Nama 1], [Nama 2], [Nama 3]",
+    "location": "Lokasi",
+    "location_example": "[Zoom / bilik / pautan]",
+    "agenda": "1. Agenda",
+    "topic_1": "[Topik 1]",
+    "topic_2": "[Topik 2]",
+    "discussion": "2. Nota perbincangan",
+    "topic": "[Topik]:",
+    "points": "[Perkara utama, konteks dan rumusan]",
+    "decisions": "3. Keputusan",
+    "decision": "Keputusan",
+    "owner": "Pemilik",
+    "rationale": "Rasional",
+    "decision_value": "[Keputusan]",
+    "decision_reason": "[Sebab keputusan]",
+    "actions": "4. Tindakan",
+    "action": "[Tindakan]",
+    "action_details": "Pemilik: [Nama] • Tarikh akhir: [YYYY-MM-DD] • Keutamaan: [Tinggi/Sederhana/Rendah]",
+    "next_meeting": "5. Mesyuarat seterusnya",
+    "next_details": "[Tarikh/masa] • [Pratonton agenda]",
+    "footer": "Nota oleh [Nama] • [YYYY-MM-DD] • Hubungi: [email@example.com]"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "ChartDialogExtra": {
+    "create": "Buat grafik",
+    "update": "Perbarui grafik",
+    "range": "Rentang data",
+    "range_hint": "Pilih atau masukkan rentang, misalnya A1:C10.",
+    "title": "Judul grafik",
+    "title_placeholder": "Masukkan judul grafik",
+    "x_axis": "Label sumbu X",
+    "y_axis": "Label sumbu Y",
+    "options": "Opsi grafik",
+    "show_grid": "Tampilkan kisi"
+  }
+}

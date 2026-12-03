@@ -1,0 +1,31 @@
+{
+  "SigningEvidenceUI": {
+    "title": "Evidências de assinatura",
+    "intro": "Revise os eventos registrados e as informações de integridade do documento.",
+    "identity": "Autenticação: link por email",
+    "loading": "Carregando evidências…",
+    "load_failed": "Não foi possível carregar as evidências.",
+    "retry": "Tentar novamente",
+    "no_events": "Nenhum evento foi registrado ainda.",
+    "invitation_accepted": "Convite aceito para envio",
+    "link_opened": "Link de assinatura aberto",
+    "signer_completed": "Assinatura concluída",
+    "matches": "O hash do PDF registrado corresponde ao arquivo armazenado.",
+    "mismatch": "O PDF armazenado não corresponde ao hash registrado.",
+    "unchecked": "Não foi possível verificar o PDF armazenado.",
+    "proof_available": "Prova assinada disponível · Verifique com uma chave pública confiável",
+    "proof_unavailable": "Prova criptográfica indisponível",
+    "download_report": "Baixar relatório de evidências",
+    "download_package": "Baixar pacote de verificação",
+    "close": "Fechar",
+    "unknown_signer": "Signatário desconhecido",
+    "events": "Eventos registrados",
+    "name": "Nome",
+    "email": "E-mail",
+    "time": "Data e hora",
+    "not_available": "As evidências ainda não estão disponíveis.",
+    "hash": "SHA-256 do PDF final",
+    "report_note": "Relatório: cópia legível",
+    "print_report": "Abrir relatório para impressão"
+  }
+}

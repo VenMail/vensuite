@@ -461,7 +461,7 @@ onBeforeUnmount(() => {
             'p-1.5 rounded-full transition-colors',
             p.isDrawingMode.value ? 'bg-red-500/30 text-red-400' : 'text-white/60 hover:text-white',
           ]"
-          title="Drawing (D)"
+          :title="$t('StoryEditor.drawing')"
           @click="p.toggleDrawing()"
         >
           <Pencil class="w-4 h-4" />
@@ -473,7 +473,7 @@ onBeforeUnmount(() => {
             'p-1.5 rounded-full transition-colors',
             p.isPointerMode.value ? 'bg-red-500/30 text-red-400' : 'text-white/60 hover:text-white',
           ]"
-          title="Pointer (P)"
+          :title="$t('StoryEditor.pointer')"
           @click="p.togglePointer()"
         >
           <Pointer class="w-4 h-4" />
@@ -507,7 +507,7 @@ onBeforeUnmount(() => {
         <!-- Overview -->
         <button
           class="p-1.5 rounded-full text-white/60 hover:text-white transition-colors"
-          title="Overview (O)"
+          :title="$t('StoryEditor.overview')"
           @click="p.showOverview.value = !p.showOverview.value"
         >
           <LayoutGrid class="w-4 h-4" />
@@ -516,7 +516,7 @@ onBeforeUnmount(() => {
         <!-- Fullscreen -->
         <button
           class="p-1.5 rounded-full text-white/60 hover:text-white transition-colors"
-          title="Toggle fullscreen"
+          :title="$t('StoryEditor.toggle_fullscreen')"
           @click="p.isFullscreen.value ? p.exitFullscreen() : p.enterFullscreen()"
         >
           <Minimize v-if="p.isFullscreen.value" class="w-4 h-4" />
@@ -526,7 +526,7 @@ onBeforeUnmount(() => {
         <!-- Exit -->
         <button
           class="p-1.5 rounded-full text-white/60 hover:text-white transition-colors"
-          title="Exit (Esc)"
+          :title="$t('Avnac.exit_present')"
           @click="p.stopPresentation()"
         >
           <X class="w-4 h-4" />
@@ -587,7 +587,7 @@ onBeforeUnmount(() => {
               </div>
             </div>
             <div class="text-white/60 text-[10px] text-center py-1 bg-black/50">
-              {{ scene.name || `Scene ${i + 1}` }}
+              {{ scene.name || $t('StoryEditor.scene_number', { number: i + 1 }) }}
             </div>
           </div>
         </div>

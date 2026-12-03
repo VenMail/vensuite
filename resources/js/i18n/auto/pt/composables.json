@@ -1,0 +1,70 @@
+{
+  "Composables": {
+    "UseFileManager": {
+      "toast": {
+        "failed_to_create_folder": "Não foi possível criar a pasta",
+        "failed_to_create_type": "Não foi possível criar {type}",
+        "failed_to_delete_file": "Não foi possível excluir o arquivo",
+        "failed_to_delete_some": "Não foi possível excluir alguns arquivos",
+        "failed_to_download_files": "Não foi possível baixar os arquivos",
+        "failed_to_rename_file": "Não foi possível renomear o arquivo",
+        "file_moved_to_trash": "Arquivo movido para a lixeira",
+        "file_renamed_successfully": "Arquivo renomeado com sucesso",
+        "folder_created_successfully": "Pasta criada com sucesso",
+        "type_created_successfully": "{type} criado com sucesso"
+      }
+    },
+    "UseFileOperations": {
+      "toast": {
+        "cannot_open_this_file": "Não é possível abrir este tipo de arquivo",
+        "failed_to_open_file": "Não foi possível abrir o arquivo",
+        "file_not_found": "Arquivo não encontrado",
+        "file_renamed_successfully": "Arquivo renomeado com sucesso",
+        "link_copied_to_clipboard": "Link copiado para a área de transferência",
+        "links_copied_to_clipboard": "Links copiados para a área de transferência",
+        "opening_file_in_appropriate": "Abrindo arquivo no editor apropriado...",
+        "select_a_file_to": "Selecione um arquivo para renomear",
+        "select_a_file_to_2": "Selecione um arquivo para compartilhar",
+        "select_files_to_share": "Selecione arquivos para compartilhar",
+        "selected_files_do_not": "Os arquivos selecionados não têm links de compartilhamento",
+        "share_sheet_opened": "Painel de compartilhamento aberto",
+        "this_file_does_not": "Este arquivo ainda não tem link de compartilhamento"
+      }
+    },
+    "UseFormAutosave": {
+      "toast": {
+        "autosave_failed_retry_or": "Falha ao salvar automaticamente. Tente novamente ou verifique a conexão.",
+        "this_form_was_updated": "Este formulário foi atualizado em outro lugar. Recarregue para continuar editando."
+      }
+    },
+    "UseMobileFileManager": {
+      "toast": {
+        "failed_to_load_more": "Não foi possível carregar mais arquivos",
+        "failed_to_refresh_files": "Não foi possível atualizar os arquivos",
+        "failed_to_share_file": "Não foi possível compartilhar o arquivo",
+        "file_not_found": "Arquivo não encontrado",
+        "file_shared_successfully": "Arquivo compartilhado com sucesso",
+        "link_copied_to_clipboard": "Link copiado para a área de transferência",
+        "this_file_does_not": "Este arquivo ainda não tem link de compartilhamento"
+      }
+    },
+    "UseSlidePersistence": {
+      "toast": {
+        "exporting_pdf": "Exportando PDF...",
+        "exporting_pptx": "Exportando PPTX...",
+        "failed_to_import_html": "Não foi possível importar o HTML",
+        "failed_to_import_powerpoint": "Não foi possível importar o arquivo PowerPoint",
+        "failed_to_load_presentation": "Não foi possível carregar a apresentação",
+        "failed_to_save_presentation": "Não foi possível salvar a apresentação",
+        "failed_to_update_visibility": "Não foi possível atualizar a visibilidade",
+        "html_imported_successfully": "HTML importado com sucesso",
+        "importing_powerpoint": "Importando PowerPoint...",
+        "pdf_export_failed_please": "Falha ao exportar PDF. Tente novamente.",
+        "pdf_exported_successfully": "PDF exportado com sucesso",
+        "pptx_export_failed_please": "Falha ao exportar PPTX. Tente novamente.",
+        "pptx_exported_successfully": "PPTX exportado com sucesso",
+        "save_the_presentation_first": "Salve a apresentação primeiro"
+      }
+    }
+  }
+}

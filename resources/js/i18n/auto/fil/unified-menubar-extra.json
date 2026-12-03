@@ -1,0 +1,26 @@
+{
+  "UnifiedMenuExtra": {
+    "import_file": "Mag-import (XLSX/CSV)",
+    "current_sheet": "XLSX (kasalukuyang sheet)",
+    "all_sheets": "XLSX (lahat ng sheet)",
+    "freeze_panes": "I-freeze ang mga pane",
+    "freeze_top": "I-freeze ang unang row",
+    "freeze_first": "I-freeze ang unang column",
+    "unfreeze": "Alisin ang freeze sa mga pane",
+    "alignment": "Pagkakahanay",
+    "middle": "Gitna",
+    "borders": "Mga border",
+    "all_borders": "Lahat ng border",
+    "no_border": "Walang border",
+    "wrap": "I-wrap ang teksto",
+    "row_above": "Row sa itaas",
+    "row_below": "Row sa ibaba",
+    "column_left": "Column sa kaliwa",
+    "column_right": "Column sa kanan",
+    "chart": "Tsart",
+    "quick_sort": "Mabilis na pag-uuri",
+    "formatting_marks": "Mga marka ng pag-format",
+    "collaborator": "Pumunta sa posisyon ni {name}",
+    "cell": "Cell {cell}"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "InterfaceLabels": {
+    "search_images": "Rechercher des images…",
+    "search_field_types": "Rechercher des types de champs…",
+    "collapse_categories": "Réduire le menu des catégories",
+    "expand_categories": "Développer le menu des catégories",
+    "search_trash": "Rechercher dans la corbeille…",
+    "breadcrumb": "Fil d’Ariane",
+    "open_navigation": "Ouvrir la navigation",
+    "clear_search": "Effacer la recherche",
+    "filter_search": "Filtrer les résultats de recherche",
+    "dataset_name": "Nom du jeu de données",
+    "chart": "Graphique",
+    "edit_chart": "Modifier le graphique",
+    "delete_chart": "Supprimer le graphique",
+    "search_media": "Rechercher des fichiers multimédias…"
+  }
+}

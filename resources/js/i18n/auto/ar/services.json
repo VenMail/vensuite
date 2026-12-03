@@ -1,0 +1,22 @@
+{
+  "Services": {
+    "SlidevService": {
+      "text": {
+        "brick_wall_background_theme": "سمة بخلفية جدار من الطوب",
+        "compact_presentation_theme": "سمة عرض تقديمي مضغوطة",
+        "dark_carbon_fiber_theme": "سمة داكنة بألياف الكربون",
+        "default_slidev_theme": "سمة Slidev الافتراضية",
+        "gradient_background_theme": "سمة بخلفية متدرجة",
+        "linux_penguin_theme": "سمة بطريق Linux",
+        "purple_gradient_theme": "سمة بتدرج بنفسجي",
+        "scientific_presentation_theme": "سمة عرض علمي",
+        "serif_typography_theme": "سمة بخطوط ذات نهايات",
+        "tech_circuit_board_theme": "سمة لوحة دوائر تقنية",
+        "vibrant_colors_theme": "سمة بألوان زاهية"
+      },
+      "toast": {
+        "opening_print_dialog_for": "جارٍ فتح نافذة الطباعة لتصدير PDF..."
+      }
+    }
+  }
+}

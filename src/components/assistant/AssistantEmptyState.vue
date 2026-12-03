@@ -6,10 +6,10 @@
       <Sparkles class="h-7 w-7 text-white" />
     </span>
     <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100">
-      What are we working on?
+      {{ $t('AssistantExtra.headline') }}
     </h2>
     <p class="mt-1.5 max-w-md text-center text-sm text-gray-500 dark:text-gray-400">
-      Create, update, summarize, or translate documents — attach files and ask in plain language.
+      {{ $t('AssistantExtra.intro') }}
     </p>
 
     <div class="mt-8 grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
@@ -37,7 +37,8 @@
 </template>
 
 <script setup lang="ts">
-import type { Component } from 'vue';
+import { computed, type Component } from 'vue';
+import { t } from '@/i18n';
 import { Sparkles, FileEdit, ScrollText, PenLine, Languages } from 'lucide-vue-next';
 import { toast } from '@/composables/useToast';
 
@@ -53,39 +54,39 @@ const emit = defineEmits<{
   (e: 'pick', prompt: string): void;
 }>();
 
-const workflows: Workflow[] = [
+const workflows = computed<Workflow[]>(() => [
   {
-    title: 'Update a proposal',
-    description: 'Revise an existing proposal to match a new RFP',
-    prompt: 'Update my proposal to address the requirements in the new RFP.',
+    title: t('AssistantExtra.update'),
+    description: t('AssistantExtra.update_desc'),
+    prompt: t('AssistantControls.prompt_update'),
     icon: FileEdit,
     needsAttachments: true,
   },
   {
-    title: 'Summarize a document',
-    description: 'Get key points from a long doc',
-    prompt: 'Summarize the attached document into its key points.',
+    title: t('AssistantExtra.summary'),
+    description: t('AssistantExtra.summary_desc'),
+    prompt: t('AssistantControls.prompt_summary'),
     icon: ScrollText,
     needsAttachments: true,
   },
   {
-    title: 'Draft from notes',
-    description: 'Turn rough notes into a polished document',
-    prompt: 'Draft a polished document from these notes: ',
+    title: t('AssistantExtra.draft'),
+    description: t('AssistantExtra.draft_desc'),
+    prompt: t('AssistantControls.prompt_draft'),
     icon: PenLine,
   },
   {
-    title: 'Translate a document',
-    description: 'Recreate a doc in another language',
-    prompt: 'Translate the attached document to ',
+    title: t('AssistantExtra.translate'),
+    description: t('AssistantExtra.translate_desc'),
+    prompt: t('AssistantControls.prompt_translate'),
     icon: Languages,
   },
-];
+]);
 
 function onPick(workflow: Workflow) {
   emit('pick', workflow.prompt);
   if (workflow.needsAttachments) {
-    toast.info('Attach the relevant documents below');
+    toast.info(t('AssistantExtra.attach_hint'));
   }
 }
 </script>

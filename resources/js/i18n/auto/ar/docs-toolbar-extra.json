@@ -1,0 +1,33 @@
+{
+  "DocsToolbarExtra": {
+    "superscript": "مرتفع",
+    "subscript": "منخفض",
+    "font_family": "نوع الخط",
+    "increase_size": "زيادة حجم الخط",
+    "decrease_size": "تقليل حجم الخط",
+    "highlight": "لون التمييز",
+    "paragraph": "فقرة",
+    "heading": "عنوان {number}",
+    "ordered_list": "قائمة مرقمة",
+    "insert_link": "إدراج رابط",
+    "page_break": "إدراج فاصل صفحة",
+    "separator": "إدراج فاصل",
+    "find_shortcut": "بحث (Ctrl+F)",
+    "save_pdf": "فتح نافذة الطباعة للحفظ بصيغة PDF",
+    "export_word": "تصدير إلى Word",
+    "page_size": "حجم الصفحة",
+    "letter": "Letter",
+    "legal": "Legal",
+    "orientation": "تبديل الاتجاه الأفقي/العمودي",
+    "view_options": "خيارات العرض",
+    "horizontal_ruler": "المسطرة الأفقية",
+    "comments": "التعليقات",
+    "paragraph_style": "نمط الفقرة",
+    "normal_text": "نص عادي",
+    "recent": "الأخيرة",
+    "custom": "مخصص",
+    "none": "بلا",
+    "zoom": "التكبير: {zoom}%",
+    "word_details": "{words} كلمة، {characters} حرف"
+  }
+}

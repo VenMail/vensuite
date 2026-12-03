@@ -1,0 +1,25 @@
+{
+  "FileActionFeedback": {
+    "uploaded": "Na-upload na file: {count}",
+    "load_failed": "Hindi ma-load ang mga media file",
+    "trash_load_failed": "Hindi ma-load ang basurahan",
+    "restored": "Naibalik ang item",
+    "restore_failed": "Hindi maibalik ang mga item",
+    "permanently_deleted": "Permanenteng na-delete ang item",
+    "permanent_delete_failed": "Hindi permanenteng ma-delete ang mga item",
+    "cannot_download": "Hindi ma-download ang item na ito",
+    "trash_emptied": "Na-delete mula sa basurahan: {count}",
+    "partial_delete": "Na-delete: {count}; nabigo: {failed}",
+    "empty_failed": "Hindi maubos ang basurahan",
+    "none_selected": "Pumili ng kahit isang item",
+    "restored_count": "Naibalik na item: {count}",
+    "partial_restore": "Naibalik: {count}; nabigo: {failed}",
+    "deleted_count": "Permanenteng na-delete: {count}",
+    "downloading_one": "Dina-download ang {name}",
+    "unknown": "Hindi alam",
+    "details": "Mga detalye: {name}",
+    "empty_confirm": "Permanenteng made-delete ang lahat ng nasa basurahan: {count}. Hindi na ito mababawi.",
+    "restore_confirm": "Ibabalik ang mga napiling item sa orihinal na lokasyon: {count}.",
+    "delete_confirm": "Permanenteng made-delete ang mga napiling item: {count}. Hindi na ito mababawi."
+  }
+}

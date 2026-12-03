@@ -1,0 +1,44 @@
+{
+  "SheetGalleryCopy": {
+    "blank": {
+      "name": "Blank spreadsheet",
+      "subtitle": "Start from scratch"
+    },
+    "budget": {
+      "name": "Monthly budget",
+      "subtitle": "Income, expenses, savings"
+    },
+    "expenses": {
+      "name": "Expense tracker",
+      "subtitle": "Receipts and categories"
+    },
+    "timeline": {
+      "name": "Project timeline",
+      "subtitle": "Milestones and owners"
+    },
+    "crm": {
+      "name": "Sales CRM",
+      "subtitle": "Pipeline and deals"
+    },
+    "inventory": {
+      "name": "Inventory tracker",
+      "subtitle": "Stock and reorder levels"
+    },
+    "calendar": {
+      "name": "Content calendar",
+      "subtitle": "Campaigns and channels"
+    },
+    "invoice": {
+      "name": "Invoice",
+      "subtitle": "Bill clients quickly"
+    },
+    "okr": {
+      "name": "OKR tracker",
+      "subtitle": "Objectives and key results"
+    },
+    "tasks": {
+      "name": "Task tracker",
+      "subtitle": "Tasks and owners"
+    }
+  }
+}

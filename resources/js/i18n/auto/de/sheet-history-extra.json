@@ -1,0 +1,31 @@
+{
+  "SheetHistoryExtra": {
+    "close": "Versionsverlauf schließen",
+    "title": "Versionsverlauf",
+    "description": "Vergleichen Sie eine gespeicherte Version mit der aktuellen Tabelle.",
+    "loading": "Versionsverlauf wird geladen…",
+    "empty": "Noch keine früheren Versionen vorhanden.",
+    "version": "Version {number}",
+    "loading_selected": "Ausgewählte Version wird geladen…",
+    "current_sheet": "Aktuelle Tabelle",
+    "live_workbook": "Im Editor geladene Arbeitsmappe",
+    "unavailable_summary": "Diese Version konnte nicht zusammengefasst werden.",
+    "change_summary": "Änderungsübersicht",
+    "comparison_description": "Strukturvergleich der ausgewählten Version mit der aktuellen Arbeitsmappe.",
+    "size_delta": "Größenunterschied: {size}",
+    "added": "Hinzugefügt",
+    "changed": "Geändert",
+    "removed": "Entfernt",
+    "unchanged": "Unverändert",
+    "no_added": "Keine hinzugefügten Tabellen",
+    "no_changed": "Keine geänderten Tabellen",
+    "no_removed": "Keine entfernten Tabellen",
+    "no_unchanged": "Keine unveränderten Tabellen",
+    "unavailable_comparison": "Vergleichsdaten sind für diese Version nicht verfügbar.",
+    "change_note": "Änderungsnotiz",
+    "select_version": "Wählen Sie eine Version zum Vergleich mit der aktuellen Tabelle.",
+    "sheet_count": "Tabellen: {count}",
+    "filled_count": "Gefüllte Zellen: {count}",
+    "summary_unavailable": "Zusammenfassung nicht verfügbar."
+  }
+}

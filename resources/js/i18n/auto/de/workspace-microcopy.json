@@ -1,0 +1,14 @@
+{
+  "WorkspaceMicrocopy": {
+    "renaming": "Wird umbenannt…",
+    "selected_count": "{count} ausgewählt",
+    "more_actions": "{count} weitere Aktionen verfügbar",
+    "and_more": "…und {count} weitere",
+    "will_convert": "Wird in {format} umgewandelt",
+    "page_of": "Seite {current} von {total}",
+    "min_rating": "Mindestbewertung",
+    "max_rating": "Höchstbewertung",
+    "document": "Dokument",
+    "spreadsheet": "Tabelle"
+  }
+}

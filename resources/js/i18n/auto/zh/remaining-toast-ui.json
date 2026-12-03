@@ -1,0 +1,21 @@
+{
+  "RemainingToast": {
+    "read": "无法读取 {name}",
+    "already": "该文档已添加",
+    "empty": "该文档没有可读取的内容",
+    "load": "无法加载该文档",
+    "range": "范围格式无效，请使用 A1:C10 之类的格式",
+    "help": "手动输入范围（如 A1:C10），或右键选择“可视化选区”快速创建图表。",
+    "config": "请修正配置错误",
+    "imported": "已导入文档",
+    "import_fail": "无法导入文件",
+    "form_fail": "无法创建表单，请重试。",
+    "trashed": "故事已移至回收站",
+    "delete_fail": "无法删除故事",
+    "copied": "分享链接已复制",
+    "share": "分享链接：{link}",
+    "save_first": "请先保存故事以获取分享链接",
+    "generated": "已生成包含 {count} 个场景的“{title}”",
+    "about": "Venmail Sheets - 电子表格编辑器"
+  }
+}

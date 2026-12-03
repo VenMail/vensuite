@@ -1,0 +1,557 @@
+{
+  "Buttons": {
+    "AddFieldButton": {
+      "text": {
+        "no_field_types_found": "لم يتم العثور على أنواع حقول."
+      }
+    }
+  },
+  "Components": {
+    "Editor": {
+      "ChartConfigurator": {
+        "text": {
+          "no_labels_yet_add": "لا توجد تسميات بعد. أضف تسميات للمحور الأفقي للرسم البياني."
+        }
+      }
+    },
+    "Forms": {
+      "DocsTitleBar": {
+        "text": {
+          "loading_versions": "جارٍ تحميل الإصدارات..."
+        }
+      },
+      "DocsToolbar": {
+        "text": {
+          "resume_cv": "السيرة الذاتية"
+        }
+      },
+      "Editors": {
+        "FileEditor": {
+          "label": {
+            "max_file_size_mb": "الحد الأقصى لحجم الملف (ميغابايت):"
+          }
+        }
+      },
+      "FormConfigWizardSimple": {
+        "text": {
+          "use_device_s_default": "استخدام الخط الافتراضي للجهاز"
+        }
+      },
+      "FormWizard": {
+        "text": {
+          "you_can_edit_any": "يمكنك تعديل أي حقل في محرر النماذج بعد الإنشاء. انقر على «إنشاء نموذج» للمتابعة."
+        }
+      },
+      "IntegrationDialog": {
+        "button": {
+          "copy_embed_code": "نسخ شيفرة التضمين",
+          "copy_public_url": "نسخ الرابط العام"
+        },
+        "text": {
+          "enable_api_to_use": "فعّل واجهة API لاستخدام أمثلة التكامل",
+          "response_submitted_successfully": "تم إرسال الإجابة بنجاح",
+          "submit_a_new_response": "إرسال إجابة جديدة إلى النموذج"
+        }
+      },
+      "heading": {
+        "create_new_form": "إنشاء نموذج جديد",
+        "no_forms_found": "لم يتم العثور على نماذج"
+      },
+      "text": {
+        "get_started_by_creating": "ابدأ بإنشاء نموذجك الأول",
+        "pick_a_template_or": "اختر قالبًا أو ابدأ بنموذج فارغ",
+        "start_a_new_form": "ابدأ نموذجًا جديدًا"
+      }
+    },
+    "Home": {
+      "text": {
+        "loading_more": "جارٍ تحميل المزيد...",
+        "refreshing": "جارٍ التحديث..."
+      }
+    },
+    "ImagePicker": {
+      "text": {
+        "loading_images": "جارٍ تحميل الصور..."
+      }
+    },
+    "Loader": {
+      "text": {
+        "loading": "جارٍ التحميل..."
+      }
+    },
+    "Media": {
+      "MediaGrid": {
+        "text": {
+          "loading_media_files": "جارٍ تحميل ملفات الوسائط...",
+          "upload_your_first_media": "ارفع أول ملفات الوسائط للبدء. تتضمن التنسيقات المدعومة الصور والفيديو والصوت."
+        }
+      },
+      "MediaViewer": {
+        "text": {
+          "loading_media": "جارٍ تحميل الوسائط..."
+        }
+      }
+    },
+    "Menu": {
+      "SheetMenu": {
+        "text": {
+          "export_as": "تصدير باسم..."
+        }
+      },
+      "SlideMenu": {
+        "text": {
+          "export_as": "تصدير باسم..."
+        }
+      },
+      "UnifiedMenubar": {
+        "text": {
+          "export_as": "تصدير باسم..."
+        }
+      }
+    },
+    "ShareCard": {
+      "heading": {
+        "add_a_note_optional": "إضافة ملاحظة (اختياري)"
+      }
+    },
+    "Slides": {
+      "button": {
+        "add_footer": "📝 إضافة تذييل",
+        "add_header": "📋 إضافة ترويسة",
+        "remove_column": "➖ إزالة عمود",
+        "remove_row": "➖ إزالة صف",
+        "row_above": "➕ صف أعلى",
+        "row_below": "➕ صف أسفل",
+        "sort_column": "📊 ترتيب العمود"
+      },
+      "heading": {
+        "choose_from_professionally_designed": "اختر من قوالب الرسوم المعلوماتية المصممة باحتراف. انقر للمعاينة ثم أدرجها في الشريحة.",
+        "replace_with_emoji": "الاستبدال برمز تعبيري"
+      },
+      "label": {
+        "shape_style": "الشكل والنمط",
+        "smart_font_sizing": "تحديد حجم الخط بذكاء"
+      },
+      "text": {
+        "add_entrance_emphasis_or": "أضف حركات دخول أو تأكيد أو خروج لهذا العنصر",
+        "decision_based_process_flow": "تدفق عملية قائم على القرارات ويتضمن تفرعات",
+        "detailed_timeline_with_descriptions": "مخطط زمني مفصل بأوصاف على جانبيه بالتناوب",
+        "ease_in_out": "تخفيف الدخول والخروج",
+        "end_of_presentation": "نهاية العرض التقديمي",
+        "export_as_pdf": "تصدير بصيغة PDF",
+        "export_as_powerpoint": "تصدير بصيغة PowerPoint",
+        "export_as_pptx": "تصدير بصيغة PPTX",
+        "export_for_web": "تصدير للويب",
+        "help_documentation": "المساعدة والوثائق",
+        "no_emojis_found": "لم يتم العثور على رموز تعبيرية",
+        "no_image_loaded": "لم تُحمّل أي صورة",
+        "select_an_element_in": "حدد عنصرًا في الشريحة لتهيئة الحركات",
+        "show_a_linear_process": "عرض عملية خطية بخطوات مرقمة",
+        "show_events_or_milestones": "عرض الأحداث أو المراحل بترتيب زمني",
+        "slide_in_down": "دخول بالانزلاق إلى الأسفل",
+        "slide_in_left": "دخول بالانزلاق إلى اليسار",
+        "slide_in_right": "دخول بالانزلاق إلى اليمين",
+        "slide_in_up": "دخول بالانزلاق إلى الأعلى",
+        "slide_out_down": "خروج بالانزلاق إلى الأسفل",
+        "slide_out_left": "خروج بالانزلاق إلى اليسار",
+        "slide_out_right": "خروج بالانزلاق إلى اليمين",
+        "slide_out_up": "خروج بالانزلاق إلى الأعلى",
+        "tip_after_inserting_you": "نصيحة: بعد الإدراج، يمكنك تعديل النص مباشرة في محرر Markdown"
+      }
+    }
+  },
+  "Editor": {
+    "ChartConfigurator": {
+      "button": {
+        "add_first_dataset": "إضافة أول مجموعة بيانات"
+      },
+      "text": {
+        "no_datasets_yet": "لا توجد مجموعات بيانات بعد",
+        "polar_area_chart": "مخطط مساحة قطبي"
+      }
+    },
+    "ChartNode": {
+      "text": {
+        "no_data_to_display": "لا توجد بيانات للعرض"
+      }
+    }
+  },
+  "FileUploader": {
+    "text": {
+      "allowed_file_types": "أنواع الملفات المسموح بها:",
+      "file_already_selected": "الملف محدد بالفعل",
+      "file_type_not_allowed": "نوع الملف غير مسموح",
+      "mime_type_not_allowed": "نوع MIME غير مسموح",
+      "status_done": "تم",
+      "status_failed": "فشل"
+    }
+  },
+  "Forms": {
+    "Blocks": {
+      "BlockEditor": {
+        "heading": {
+          "start_building_your_form": "ابدأ بإنشاء نموذجك"
+        },
+        "text": {
+          "add_a_question": "إضافة سؤال",
+          "for_commands_or_click": "للأوامر أو انقر على الزر أعلاه"
+        }
+      },
+      "BlockItem": {
+        "text": {
+          "click_or_drag_files": "انقر أو اسحب الملفات إلى هنا"
+        }
+      },
+      "BlockItemNew": {
+        "text": {
+          "click_or_drag_files": "انقر أو اسحب الملفات إلى هنا"
+        }
+      },
+      "SlashMenu": {
+        "text": {
+          "no_blocks_found": "لم يتم العثور على كتل"
+        }
+      },
+      "Types": {
+        "text": {
+          "email_address_input": "إدخال عنوان بريد إلكتروني",
+          "multi_line_text_area": "حقل نص متعدد الأسطر",
+          "multiple_selections_allowed": "يسمح باختيار عدة عناصر",
+          "numeric_slider_input": "إدخال منزلق رقمي",
+          "phone_number_input": "إدخال رقم هاتف",
+          "single_line_text_input": "حقل نص من سطر واحد",
+          "single_selection_from_options": "اختيار عنصر واحد من الخيارات",
+          "star_or_number_rating": "تقييم بالنجوم أو الأرقام"
+        }
+      }
+    },
+    "DocsTitleBar": {
+      "text": {
+        "no_previous_versions": "لا توجد إصدارات سابقة"
+      }
+    },
+    "DocsToolbar": {
+      "heading": {
+        "create_new_document": "إنشاء مستند جديد"
+      },
+      "label": {
+        "include_header_row": "تضمين صف الترويسة",
+        "open_in_new_tab": "الفتح في علامة تبويب جديدة",
+        "page_number_position": "موضع رقم الصفحة",
+        "show_page_border": "إظهار حدود الصفحة",
+        "show_page_numbers": "إظهار أرقام الصفحات",
+        "show_page_numbers_when": "إظهار أرقام الصفحات عند الطباعة",
+        "show_page_shadow": "إظهار ظل الصفحة"
+      },
+      "text": {
+        "choose_a_template_to": "اختر قالبًا للبدء بسرعة",
+        "failed_to_convert_file": "تعذر تحويل الملف.",
+        "failed_to_import_file": "تعذر استيراد الملف.",
+        "failed_to_insert_content": "تعذر إدراج المحتوى في المستند.",
+        "file_imported_successfully": "تم استيراد الملف بنجاح.",
+        "pdf_docx_html_supported": "يتم دعم PDF وDOCX وHTML.",
+        "professional_correspondence": "المراسلات المهنية",
+        "start_from_scratch": "ابدأ من البداية",
+        "unsupported_file_type": "نوع الملف غير مدعوم. يرجى رفع ملفات PDF أو DOCX أو HTML."
+      }
+    },
+    "Editor": {
+      "text": {
+        "edit_your_form_fields": "عدّل حقول النموذج أدناه"
+      }
+    },
+    "Editors": {
+      "FileEditor": {
+        "heading": {
+          "file_upload_properties": "خصائص رفع الملفات"
+        },
+        "label": {
+          "allow_multiple_files": "السماح بملفات متعددة:",
+          "allowed_file_types": "أنواع الملفات المسموح بها:"
+        }
+      },
+      "LogicEditor": {
+        "label": {
+          "if_question_id": "إذا كان معرّف السؤال:",
+          "jump_to_question_id": "الانتقال إلى معرّف السؤال:"
+        }
+      },
+      "RatingEditor": {
+        "label": {
+          "allow_half_ratings": "السماح بأنصاف التقييمات:"
+        }
+      },
+      "TextEditor": {
+        "heading": {
+          "current_validation_rules": "قواعد التحقق الحالية:",
+          "text_field_properties": "خصائص الحقل النصي"
+        }
+      }
+    },
+    "FormConfigWizard": {
+      "label": {
+        "allow_multiple_submissions": "السماح بإرسال إجابات متعددة",
+        "collect_email_addresses": "جمع عناوين البريد الإلكتروني",
+        "default_response_view": "عرض الإجابات الافتراضي",
+        "notify_on_new_response": "الإشعار عند ورود إجابة جديدة",
+        "show_confirmation_page": "إظهار صفحة التأكيد",
+        "show_progress_bar": "إظهار شريط التقدم"
+      },
+      "text": {
+        "all_questions_on_one": "كل الأسئلة في صفحة واحدة قابلة للتمرير",
+        "choose_how_you_want": "اختر كيفية استلام الإجابات وعرضها",
+        "clean_header_with_just": "ترويسة بسيطة تحتوي على العنوان فقط",
+        "control_how_responses_are": "تحكم في كيفية جمع الإجابات ومعالجتها",
+        "customize_how_your_form": "خصص مظهر النموذج للمشاركين",
+        "display_a_thank_you": "عرض رسالة شكر بعد الإرسال",
+        "display_completion_progress_to": "عرض تقدم الإكمال للمشاركين",
+        "get_an_email_for": "استلام بريد إلكتروني عند كل مشاركة جديدة",
+        "one_question_at_a": "سؤال واحد في كل مرة مع زري التالي والسابق",
+        "require_respondents_to_provide": "مطالبة المشاركين بإدخال بريدهم الإلكتروني",
+        "review_responses_one_at": "مراجعة الإجابات واحدة تلو الأخرى",
+        "see_aggregated_statistics_and": "عرض الإحصاءات والمخططات المجمعة",
+        "users_can_submit_the": "يمكن للمستخدمين إرسال النموذج عدة مرات",
+        "view_all_responses_in": "عرض جميع الإجابات في جدول يشبه جدول البيانات"
+      }
+    },
+    "FormConfigWizardSimple": {
+      "text": {
+        "accept_payments_via_stripe": "قبول المدفوعات عبر Stripe",
+        "aggregated_statistics_and_charts": "الإحصاءات والمخططات المجمعة",
+        "all_questions_on_one": "كل الأسئلة في صفحة واحدة قابلة للتمرير",
+        "choose_how_labels_should": "اختر كيفية محاذاة التسميات مع حقول الإدخال.",
+        "choose_the_best_experience": "اختر أفضل تجربة للمشاركين",
+        "choose_your_preferred_response": "اختر طريقة عرض الإجابات المفضلة",
+        "clean_and_bright_interface": "واجهة بسيطة ومشرقة",
+        "control_how_much_breathing": "تحكم في المساحة المحيطة بكل حقل.",
+        "display_your_brand_logo": "عرض شعار علامتك التجارية أعلى النموذج",
+        "easy_on_the_eyes": "مريح للعين",
+        "enable_payment_processing_for": "تفعيل معالجة الدفع لنموذجك",
+        "friendly_and_approachable": "ودود وسهل الاستخدام",
+        "how_should_your_form": "كيف تريد أن يظهر النموذج للمشاركين؟",
+        "integrate_with_other_tools": "التكامل مع أدوات أخرى",
+        "just_store_responses": "تخزين الإجابات فقط",
+        "keep_it_simple": "اجعل الأمر بسيطًا",
+        "labels_sit_above_each": "تظهر التسميات أعلى كل حقل لمزيد من الوضوح.",
+        "match_system_preference": "مطابقة تفضيلات النظام",
+        "modern_and_clean": "عصري وبسيط",
+        "one_question_at_a": "سؤال واحد في كل مرة مع زري التالي والسابق",
+        "place_labels_beside_inputs": "ضع التسميات بجانب حقول الإدخال لتخطيط أكثر إحكامًا.",
+        "professional_and_readable": "احترافي وسهل القراءة",
+        "reduce_spacing_to_fit": "قلل المسافات لعرض مزيد من الحقول على الشاشة.",
+        "review_responses_one_at": "مراجعة الإجابات واحدة تلو الأخرى",
+        "select_the_typography_for": "اختر خط النموذج",
+        "send_form_submissions_to": "إرسال مشاركات النموذج إلى نقطة استقبال إشعارات الويب",
+        "show_logo_in_form": "إظهار الشعار في ترويسة النموذج",
+        "spreadsheet_like_view_of": "عرض جميع الإجابات مثل جدول البيانات",
+        "standard_spacing_that_balances": "تباعد قياسي يوازن بين سهولة القراءة والمساحة.",
+        "this_is_a_free": "هذا نموذج مجاني"
+      }
+    },
+    "FormWizard": {
+      "button": {
+        "generate_form": "إنشاء النموذج ←",
+        "skip_create_blank": "التخطي وإنشاء نموذج فارغ"
+      },
+      "heading": {
+        "create_your_form": "أنشئ نموذجك",
+        "review_your_form": "راجع نموذجك"
+      },
+      "label": {
+        "what_kind_of_form": "ما نوع النموذج الذي تريد إنشاءه؟"
+      },
+      "text": {
+        "ai_generated_form_ready": "النموذج المُنشأ بالذكاء الاصطناعي جاهز!",
+        "ai_is_analyzing_your": "يحلل الذكاء الاصطناعي وصفك وينشئ بنية مناسبة للنموذج",
+        "ai_is_building_your": "ينشئ الذكاء الاصطناعي بنية نموذجك",
+        "create_your_account": "أنشئ حسابك",
+        "describe_what_you_want": "صِف ما تريد إنشاءه باللغة الإنجليزية البسيطة",
+        "get_in_touch_with": "تواصل معنا",
+        "help_us_improve_by": "ساعدنا على التحسين بمشاركة ملاحظاتك",
+        "or_choose_a_template": "أو اختر قالبًا:",
+        "product_and_shipping_info": "معلومات المنتج والشحن",
+        "rating_and_comments": "التقييم والتعليقات",
+        "review_and_customize_your": "راجع نموذجك وخصصه",
+        "user_signup_details": "بيانات تسجيل المستخدم"
+      }
+    },
+    "Player": {
+      "ClassicPlayer": {
+        "text": {
+          "complete_required_fields": "أكمل الحقول المطلوبة",
+          "no_questions_available_in": "لا توجد أسئلة متاحة في هذا النموذج.",
+          "please_complete_required_fields": "يرجى إكمال الحقول المطلوبة",
+          "ready_to_submit": "جاهز للإرسال",
+          "required_fields_are_marked": "الحقول المطلوبة مميزة بعلامة *",
+          "review_your_responses_before": "راجع إجاباتك قبل الإرسال."
+        }
+      },
+      "FocusPlayer": {
+        "text": {
+          "no_questions_available": "لا توجد أسئلة متاحة."
+        }
+      },
+      "PaymentStep": {
+        "button": {
+          "pay_submit": "الدفع والإرسال"
+        },
+        "text": {
+          "please_complete_the_payment": "يرجى إكمال الدفع لإرسال إجابتك."
+        }
+      },
+      "QuestionRenderer": {
+        "text": {
+          "select_an_option": "اختر خيارًا"
+        }
+      }
+    },
+    "WebhooksPanel": {
+      "text": {
+        "add_new_webhook": "إضافة إشعار ويب جديد",
+        "connect_form_events_to": "اربط أحداث النموذج بخدمات خارجية مع التحقق السريع.",
+        "no_webhooks_configured_yet": "لم تتم تهيئة أي إشعارات ويب بعد."
+      }
+    }
+  },
+  "ImagePicker": {
+    "label": {
+      "select_from_library": "اختيار من المكتبة"
+    },
+    "text": {
+      "click_to_upload_or": "انقر للرفع أو اسحب وأفلت",
+      "no_images_found": "لم يتم العثور على صور"
+    }
+  },
+  "LanguageSwitcher": {
+    "text": {
+      "chinese": "الصينية",
+      "english": "الإنجليزية",
+      "select_language": "اختر اللغة"
+    }
+  },
+  "Layout": {
+    "SearchBar": {
+      "text": {
+        "filter_by_type": "التصفية حسب النوع"
+      }
+    }
+  },
+  "Media": {
+    "MediaGrid": {
+      "heading": {
+        "no_media_files": "لا توجد ملفات وسائط"
+      }
+    },
+    "MediaPreview": {
+      "text": {
+        "failed_to_load": "تعذر التحميل"
+      }
+    },
+    "MediaViewer": {
+      "heading": {
+        "failed_to_load_media": "تعذر تحميل الوسائط"
+      },
+      "text": {
+        "preview_not_available_for": "المعاينة غير متاحة لهذا النوع من الملفات",
+        "there_was_an_error": "حدث خطأ أثناء تحميل الملف",
+        "your_browser_does_not": "متصفحك لا يدعم عنصر الفيديو.",
+        "your_browser_does_not_2": "متصفحك لا يدعم عنصر الصوت."
+      }
+    }
+  },
+  "Menu": {
+    "UnifiedMenubar": {
+      "text": {
+        "integrate_this_sheet": "تكامل جدول البيانات هذا"
+      }
+    }
+  },
+  "ShareCard": {
+    "button": {
+      "add_people_by_email": "إضافة أشخاص بالبريد الإلكتروني"
+    },
+    "heading": {
+      "people_with_access": "الأشخاص الذين لديهم وصول",
+      "share_with_others": "المشاركة مع الآخرين"
+    },
+    "text": {
+      "allow_editors_to_change": "السماح للمحررين بتغيير الأذونات والمشاركة",
+      "anyone_in_your_org": "يمكن لأي شخص في مؤسستك العرض",
+      "anyone_in_your_org_2": "يمكن لأي شخص في مؤسستك التعديل",
+      "anyone_on_the_internet": "يمكن لأي شخص على الإنترنت العرض",
+      "anyone_on_the_internet_2": "يمكن لأي شخص على الإنترنت التعديل",
+      "anyone_with_link_can": "يمكن لأي شخص لديه الرابط العرض",
+      "anyone_with_link_can_2": "يمكن لأي شخص لديه الرابط التعديل",
+      "anyone_with_the_link": "يمكن لأي شخص لديه الرابط العرض",
+      "anyone_with_the_link_2": "يمكن لأي شخص لديه الرابط التعديل",
+      "commenters_and_viewers": "المعلّقون والمشاهدون",
+      "only_people_with_access": "الأشخاص الذين لديهم وصول فقط",
+      "public_and_editable": "عام وقابل للتعديل",
+      "public_on_the_web": "عام على الويب"
+    }
+  },
+  "components": {
+    "FileUploader": {
+      "components": {
+        "fileuploader": {
+          "text": {
+            "status_uploading": "جارٍ الرفع..."
+          }
+        }
+      },
+      "text": {
+        "description_all": "اسحب الملفات أو المجلدات وأفلتها هنا، أو انقر للتصفح",
+        "description_documents": "ملفات المستندات (PDF وWord والنص وغيرها)",
+        "description_media": "ملفات الوسائط (الصور والفيديو والصوت)",
+        "description_spreadsheets": "ملفات جداول البيانات (Excel وCSV وغيرها)",
+        "files_rejected": "الملفات المرفوضة:",
+        "instructions_all": "اسحب الملفات أو المجلدات وأفلتها هنا، أو انقر للتصفح",
+        "instructions_media": "اسحب ملفات الوسائط وأفلتها هنا، أو انقر للتصفح"
+      }
+    },
+    "LanguageSwitcher": {
+      "aria_label": {
+        "change_language": "تغيير اللغة"
+      },
+      "text": {
+        "francais": "الفرنسية"
+      }
+    },
+    "forms": {
+      "commons": {
+        "button": {
+          "open_new_tab": "الفتح في علامة تبويب جديدة"
+        },
+        "error": {
+          "failed_to_copy": "تعذر نسخ الرابط."
+        }
+      },
+      "components": {
+        "forms": {
+          "components": {
+            "forms": {
+              "docstoolbar": {
+                "heading": {
+                  "import_file": "استيراد ملف"
+                },
+                "text": {
+                  "import_file_description": "استورد ملف PDF أو DOCX أو HTML لإضافة محتوى إلى مستندك.",
+                  "select_file_to_import": "حدد ملفًا لاستيراده."
+                }
+              }
+            }
+          }
+        }
+      },
+      "views": {
+        "forms": {
+          "text": {
+            "link_copied": "تم نسخ الرابط!",
+            "link_copied_description": "تم نسخ الرابط إلى الحافظة بنجاح.",
+            "manual_copy_required": "يرجى نسخ الرابط يدويًا."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "DocsRichToolbar": {
+    "collapse": "Collapse toolbar",
+    "expand": "Expand toolbar",
+    "import_file": "Import file (PDF, DOCX, HTML)",
+    "export_pdf": "Export PDF",
+    "export_html": "Export HTML",
+    "inline_code": "Inline code",
+    "background_color": "Background color",
+    "increase_indent": "Increase indent",
+    "decrease_indent": "Decrease indent",
+    "spacing": "Line and paragraph spacing",
+    "page": "Page",
+    "page_settings": "Page settings",
+    "blockquote": "Block quote",
+    "code_block": "Code block",
+    "task_list": "Task list",
+    "bordered": "Bordered",
+    "rows": "Rows",
+    "columns": "Columns",
+    "card": "Card",
+    "margins": "Page margins (px)",
+    "article": "Article / blog",
+    "importing": "Importing: {filename}"
+  }
+}

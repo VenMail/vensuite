@@ -1,0 +1,21 @@
+{
+  "RemainingToast": {
+    "read": "Tidak dapat membaca {name}",
+    "already": "Dokumen ini sudah dilampirkan",
+    "empty": "Dokumen ini tiada kandungan yang boleh dibaca",
+    "load": "Tidak dapat memuatkan dokumen",
+    "range": "Format julat tidak sah. Gunakan format seperti A1:C10",
+    "help": "Taip julat secara manual (contohnya A1:C10), atau klik kanan → Visualkan pilihan untuk carta pantas.",
+    "config": "Sila betulkan ralat konfigurasi",
+    "imported": "Diimport ke dokumen",
+    "import_fail": "Gagal mengimport fail",
+    "form_fail": "Gagal membuat borang. Sila cuba lagi.",
+    "trashed": "Cerita dipindahkan ke tong sampah",
+    "delete_fail": "Gagal memadam cerita",
+    "copied": "Pautan perkongsian disalin",
+    "share": "Pautan perkongsian: {link}",
+    "save_first": "Simpan cerita dahulu untuk mendapatkan pautan",
+    "generated": "“{title}” dijana dengan {count} adegan",
+    "about": "Venmail Sheets - editor hamparan"
+  }
+}

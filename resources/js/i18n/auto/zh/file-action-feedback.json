@@ -1,0 +1,25 @@
+{
+  "FileActionFeedback": {
+    "uploaded": "已上传文件：{count}",
+    "load_failed": "无法加载媒体文件",
+    "trash_load_failed": "无法加载回收站",
+    "restored": "项目已恢复",
+    "restore_failed": "无法恢复项目",
+    "permanently_deleted": "项目已永久删除",
+    "permanent_delete_failed": "无法永久删除项目",
+    "cannot_download": "无法下载此项目",
+    "trash_emptied": "已从回收站删除：{count}",
+    "partial_delete": "已删除：{count}；失败：{failed}",
+    "empty_failed": "无法清空回收站",
+    "none_selected": "请至少选择一项",
+    "restored_count": "已恢复项目：{count}",
+    "partial_restore": "已恢复：{count}；失败：{failed}",
+    "deleted_count": "已永久删除项目：{count}",
+    "downloading_one": "正在下载 {name}",
+    "unknown": "未知",
+    "details": "详情：{name}",
+    "empty_confirm": "将永久删除回收站中的全部项目：{count}。此操作无法撤销。",
+    "restore_confirm": "所选项目将恢复到原始位置：{count}。",
+    "delete_confirm": "将永久删除所选项目：{count}。此操作无法撤销。"
+  }
+}

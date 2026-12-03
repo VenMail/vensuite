@@ -1,0 +1,12 @@
+{
+  "FileResidual": {
+    "moved_count": "已将 {count} 个文件移至回收站",
+    "conversion_failed": "转换失败：{error}",
+    "empty_conversion": "转换结果为空。文件可能已损坏或格式不受支持。",
+    "save_conversion": "无法将转换后的文档保存到服务器。",
+    "image_preview": "图像预览",
+    "video_thumbnail": "视频缩略图",
+    "image_formats": "PNG、JPG 或 GIF，最大 10 MB",
+    "library": "素材库"
+  }
+}

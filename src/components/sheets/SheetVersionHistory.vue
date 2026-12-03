@@ -4,17 +4,17 @@
       type="button"
       class="flex-1 bg-black/30 backdrop-blur-[1px]"
       @click="$emit('close')"
-      aria-label="Close version history"
+      :aria-label="$t('SheetHistoryExtra.close')"
     />
 
     <aside class="relative h-full w-full max-w-5xl border-l border-gray-200 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-900">
       <div class="flex h-full flex-col">
         <div class="flex items-center justify-between border-b border-gray-200 px-6 py-4 dark:border-gray-700">
           <div>
-            <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Version history</h2>
-            <p class="text-sm text-gray-500 dark:text-gray-400">Compare any saved version with your current spreadsheet.</p>
+            <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100">{{ $t('SheetHistoryExtra.title') }}</h2>
+            <p class="text-sm text-gray-500 dark:text-gray-400">{{ $t('SheetHistoryExtra.description') }}</p>
           </div>
-          <Button variant="ghost" size="sm" @click="$emit('close')">
+          <Button variant="ghost" size="sm" :aria-label="$t('SheetHistoryExtra.close')" @click="$emit('close')">
             <XIcon class="h-4 w-4" />
           </Button>
         </div>
@@ -26,9 +26,9 @@
               <div class="rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-800/60">
                 <div class="flex items-center justify-between gap-4">
                   <div>
-                    <div class="text-sm font-medium text-gray-900 dark:text-gray-100">Current version</div>
+                    <div class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ $t('Commons.text.current_version') }}</div>
                     <div class="text-xs text-gray-500 dark:text-gray-400">
-                      {{ formatDate(currentVersion?.updated_at_human || currentVersion?.updated_at) }}
+                      {{ formatDate(currentVersion?.updated_at || currentVersion?.updated_at_human) }}
                     </div>
                   </div>
                   <div class="text-xs text-gray-500 dark:text-gray-400">
@@ -40,11 +40,11 @@
 
             <div class="min-h-0 overflow-y-auto lg:h-full">
               <div v-if="loading" class="p-6 text-sm text-gray-500 dark:text-gray-400">
-                Loading version history...
+                {{ $t('SheetHistoryExtra.loading') }}
               </div>
 
               <div v-else-if="versions.length === 0" class="p-6 text-sm text-gray-500 dark:text-gray-400">
-                No previous versions available yet.
+                {{ $t('SheetHistoryExtra.empty') }}
               </div>
 
               <div v-else class="divide-y divide-gray-200 dark:divide-gray-700">
@@ -58,10 +58,10 @@
                 >
                   <div class="min-w-0">
                     <div class="text-sm font-medium text-gray-900 dark:text-gray-100">
-                      Version {{ version.version_number }}
+                      {{ $t('SheetHistoryExtra.version', { number: version.version_number }) }}
                     </div>
                     <div class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                      {{ formatDate(version.created_at_human || version.created_at) }}
+                      {{ formatDate(version.created_at || version.created_at_human) }}
                     </div>
                     <div v-if="version.change_note" class="mt-2 line-clamp-2 text-xs text-gray-600 dark:text-gray-300">
                       {{ version.change_note }}
@@ -78,7 +78,7 @@
           <!-- Compare panel -->
           <div class="min-h-0 flex-1 overflow-y-auto p-6">
             <div v-if="loadingDetail" class="py-12 text-center text-sm text-gray-500 dark:text-gray-400">
-              Loading selected version...
+              {{ $t('SheetHistoryExtra.loading_selected') }}
             </div>
 
             <div v-else-if="detailError" class="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300">
@@ -89,50 +89,50 @@
               <!-- Side-by-side summaries -->
               <div class="grid gap-4 xl:grid-cols-2">
                 <WorkbookSummaryCard
-                  title="Current spreadsheet"
-                  subtitle="Live workbook loaded in the editor"
+                  :title="$t('SheetHistoryExtra.current_sheet')"
+                  :subtitle="$t('SheetHistoryExtra.live_workbook')"
                   :summary="currentSummary"
                 />
                 <WorkbookSummaryCard
-                  :title="`Version ${detail.version_number}`"
-                  :subtitle="formatDate(detail.created_at_human || detail.created_at)"
+                  :title="$t('SheetHistoryExtra.version', { number: detail.version_number })"
+                  :subtitle="formatDate(detail.created_at || detail.created_at_human)"
                   :summary="selectedSummary"
-                  fallback-text="This version could not be summarized."
+                  :fallback-text="$t('SheetHistoryExtra.unavailable_summary')"
                 />
               </div>
 
-              <!-- Change summary -->
+              <!-- {{ $t('SheetHistoryExtra.change_summary') }} -->
               <div class="rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-900">
                 <div class="mb-4 flex items-center justify-between gap-3">
                   <div>
-                    <div class="text-sm font-semibold text-gray-900 dark:text-gray-100">Change summary</div>
-                    <div class="text-xs text-gray-500 dark:text-gray-400">A quick structural comparison between the selected version and the current workbook.</div>
+                    <div class="text-sm font-semibold text-gray-900 dark:text-gray-100">{{ $t('SheetHistoryExtra.change_summary') }}</div>
+                    <div class="text-xs text-gray-500 dark:text-gray-400">{{ $t('SheetHistoryExtra.comparison_description') }}</div>
                   </div>
                   <div class="text-xs text-gray-500 dark:text-gray-400">
-                    Size delta {{ formatSize(Math.abs((currentVersion?.file_size ?? 0) - (detail.file_size ?? 0))) }}
+                    {{ $t('SheetHistoryExtra.size_delta', { size: formatSize(Math.abs((currentVersion?.file_size ?? 0) - (detail.file_size ?? 0))) }) }}
                   </div>
                 </div>
 
                 <div v-if="comparison" class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                  <ChangeBucket label="Added now" color="green" :sheets="comparison.addedSheets" empty-text="No added sheets" />
-                  <ChangeBucket label="Changed" color="amber" :sheets="comparison.changedSheets" empty-text="No changed sheets" />
-                  <ChangeBucket label="Removed now" color="rose" :sheets="comparison.removedSheets" empty-text="No removed sheets" />
-                  <ChangeBucket label="Unchanged" color="sky" :sheets="comparison.unchangedSheets.slice(0, 6)" empty-text="No unchanged sheets" />
+                  <ChangeBucket :label="$t('SheetHistoryExtra.added')" color="green" :sheets="comparison.addedSheets" :empty-text="$t('SheetHistoryExtra.no_added')" />
+                  <ChangeBucket :label="$t('SheetHistoryExtra.changed')" color="amber" :sheets="comparison.changedSheets" :empty-text="$t('SheetHistoryExtra.no_changed')" />
+                  <ChangeBucket :label="$t('SheetHistoryExtra.removed')" color="rose" :sheets="comparison.removedSheets" :empty-text="$t('SheetHistoryExtra.no_removed')" />
+                  <ChangeBucket :label="$t('SheetHistoryExtra.unchanged')" color="sky" :sheets="comparison.unchangedSheets.slice(0, 6)" :empty-text="$t('SheetHistoryExtra.no_unchanged')" />
                 </div>
 
                 <div v-else class="text-sm text-gray-500 dark:text-gray-400">
-                  Compare data is unavailable for this version.
+                  {{ $t('SheetHistoryExtra.unavailable_comparison') }}
                 </div>
 
                 <div v-if="detail.change_note" class="mt-4 rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm text-gray-700 dark:border-gray-700 dark:bg-gray-800/50 dark:text-gray-200">
-                  <div class="mb-1 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Change note</div>
+                  <div class="mb-1 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ $t('SheetHistoryExtra.change_note') }}</div>
                   {{ detail.change_note }}
                 </div>
               </div>
             </div>
 
             <div v-else class="py-12 text-center text-sm text-gray-500 dark:text-gray-400">
-              Select a version to compare it with the current spreadsheet.
+              {{ $t('SheetHistoryExtra.select_version') }}
             </div>
           </div>
         </div>
@@ -143,6 +143,7 @@
 
 <script setup lang="ts">
 import { XIcon } from 'lucide-vue-next'
+import { getLocale } from '@/i18n'
 import Button from '@/components/ui/button/Button.vue'
 import WorkbookSummaryCard from './WorkbookSummaryCard.vue'
 import ChangeBucket from './ChangeBucket.vue'
@@ -209,7 +210,7 @@ function formatDate(value?: string | null) {
   if (!value) return ''
   const parsed = Date.parse(value)
   if (Number.isNaN(parsed)) return value
-  return new Date(parsed).toLocaleString([], {
+  return new Date(parsed).toLocaleString(getLocale(), {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
@@ -219,8 +220,8 @@ function formatDate(value?: string | null) {
 }
 
 function formatSize(bytes?: number | null) {
-  if (!bytes || bytes <= 0) return '0 Bytes'
-  const units = ['Bytes', 'KB', 'MB', 'GB']
+  if (!bytes || bytes <= 0) return '0 B'
+  const units = ['B', 'KB', 'MB', 'GB']
   const exponent = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1)
   const value = bytes / Math.pow(1024, exponent)
   return `${value.toFixed(value >= 10 || exponent === 0 ? 0 : 1)} ${units[exponent]}`

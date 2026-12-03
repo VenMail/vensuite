@@ -1,0 +1,31 @@
+{
+  "SigningEvidenceUI": {
+    "title": "Preuves de signature",
+    "intro": "Consultez les événements enregistrés et les informations d’intégrité du document.",
+    "identity": "Authentification : lien par e-mail",
+    "loading": "Chargement des preuves…",
+    "load_failed": "Impossible de charger les preuves.",
+    "retry": "Réessayer",
+    "no_events": "Aucun événement n’a encore été enregistré.",
+    "invitation_accepted": "Invitation acceptée pour envoi",
+    "link_opened": "Lien de signature ouvert",
+    "signer_completed": "Signature terminée",
+    "matches": "L’empreinte PDF enregistrée correspond au fichier stocké.",
+    "mismatch": "Le PDF stocké ne correspond pas à l’empreinte enregistrée.",
+    "unchecked": "Le PDF stocké n’a pas pu être vérifié.",
+    "proof_available": "Preuve signée disponible · Vérifier avec une clé publique de confiance",
+    "proof_unavailable": "Preuve cryptographique indisponible",
+    "download_report": "Télécharger le rapport de preuve",
+    "download_package": "Télécharger le dossier de vérification",
+    "close": "Fermer",
+    "unknown_signer": "Signataire inconnu",
+    "events": "Événements enregistrés",
+    "name": "Nom",
+    "email": "E-mail",
+    "time": "Date et heure",
+    "not_available": "Les preuves ne sont pas encore disponibles.",
+    "hash": "SHA-256 du PDF final",
+    "report_note": "Rapport : copie lisible",
+    "print_report": "Ouvrir le rapport imprimable"
+  }
+}

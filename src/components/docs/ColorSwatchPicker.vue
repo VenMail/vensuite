@@ -17,7 +17,7 @@
 
     <!-- Recent colors -->
     <div v-if="recentColors.length > 0" class="px-2 pb-1">
-      <div class="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wide mb-1">Recent</div>
+      <div class="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wide mb-1">{{ $t('DocsToolbarExtra.recent') }}</div>
       <div class="flex gap-0.5">
         <button
           v-for="color in recentColors"
@@ -36,7 +36,7 @@
         <div class="w-5 h-5 rounded-sm border border-dashed border-gray-300 dark:border-gray-600 flex items-center justify-center overflow-hidden" :style="customPreviewStyle">
           <Plus v-if="!customColor" class="h-3 w-3 text-gray-400" />
         </div>
-        Custom
+        {{ $t('DocsToolbarExtra.custom') }}
         <input
           type="color"
           :value="customColor || modelValue || '#000000'"
@@ -52,7 +52,7 @@
         @click="$emit('update:modelValue', ''); $emit('remove')"
       >
         <Ban class="h-3 w-3" />
-        None
+        {{ $t('DocsToolbarExtra.none') }}
       </button>
     </div>
   </div>
@@ -61,6 +61,8 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 import { Check, Plus, Ban } from 'lucide-vue-next';
+import { useTranslation } from '@/composables/useTranslation';
+const { t: $t } = useTranslation();
 
 withDefaults(defineProps<{
   modelValue: string;

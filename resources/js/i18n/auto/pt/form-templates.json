@@ -1,0 +1,91 @@
+{
+  "FormTemplates": {
+    "project_inquiry": {
+      "name": "Consulta de projeto",
+      "subtitle": "Avalie novos projetos",
+      "title": "Conte-nos sobre seu projeto",
+      "questions": {
+        "0": "Seu nome",
+        "1": "Endereço de e-mail",
+        "2": "O que você precisa?",
+        "3": "Conte-nos sobre seu projeto",
+        "4": "Orçamento estimado"
+      },
+      "options": {
+        "2": {
+          "0": "Estratégia",
+          "1": "Design",
+          "2": "Desenvolvimento",
+          "3": "Outro"
+        },
+        "4": {
+          "0": "Menos de US$ 5.000",
+          "1": "US$ 5.000–15.000",
+          "2": "US$ 15.000–50.000",
+          "3": "US$ 50.000 ou mais"
+        }
+      }
+    },
+    "event_rsvp": {
+      "name": "Confirmação de presença",
+      "subtitle": "Planeje sua lista de convidados",
+      "title": "Participe",
+      "questions": {
+        "0": "Seu nome",
+        "1": "Endereço de e-mail",
+        "2": "Você comparecerá?",
+        "3": "Restrições alimentares"
+      },
+      "options": {
+        "2": {
+          "0": "Sim",
+          "1": "Não"
+        }
+      }
+    },
+    "customer_feedback": {
+      "name": "Feedback do cliente",
+      "subtitle": "Entenda a experiência",
+      "title": "Compartilhe sua opinião",
+      "questions": {
+        "0": "Como foi sua experiência?",
+        "1": "O que funcionou bem?",
+        "2": "O que poderia melhorar?",
+        "3": "Endereço de e-mail"
+      },
+      "options": {}
+    },
+    "contact": {
+      "name": "Formulário de contato",
+      "subtitle": "Colete informações de contato"
+    },
+    "feedback": {
+      "name": "Formulário de feedback",
+      "subtitle": "Receba opiniões dos usuários"
+    },
+    "registration": {
+      "name": "Formulário de inscrição",
+      "subtitle": "Inscrição em evento ou serviço"
+    },
+    "order": {
+      "name": "Formulário de pedido",
+      "subtitle": "Pedidos de produtos ou serviços"
+    },
+    "survey": {
+      "name": "Formulário de pesquisa",
+      "subtitle": "Pesquisas e opiniões"
+    },
+    "event": {
+      "name": "Inscrição em evento",
+      "subtitle": "Inscrição em conferência ou encontro"
+    },
+    "application": {
+      "name": "Formulário de candidatura",
+      "subtitle": "Candidaturas a vagas ou programas"
+    },
+    "blank": {
+      "name": "Formulário em branco",
+      "subtitle": "Comece do zero"
+    }
+  }
+}

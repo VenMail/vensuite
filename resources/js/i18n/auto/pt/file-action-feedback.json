@@ -1,0 +1,25 @@
+{
+  "FileActionFeedback": {
+    "uploaded": "Arquivos enviados: {count}",
+    "load_failed": "Não foi possível carregar os arquivos de mídia",
+    "trash_load_failed": "Não foi possível carregar a lixeira",
+    "restored": "Item restaurado",
+    "restore_failed": "Não foi possível restaurar os itens",
+    "permanently_deleted": "Item excluído permanentemente",
+    "permanent_delete_failed": "Não foi possível excluir os itens permanentemente",
+    "cannot_download": "Não é possível baixar este item",
+    "trash_emptied": "Itens excluídos da lixeira: {count}",
+    "partial_delete": "Excluídos: {count}; falhas: {failed}",
+    "empty_failed": "Não foi possível esvaziar a lixeira",
+    "none_selected": "Selecione pelo menos um item",
+    "restored_count": "Itens restaurados: {count}",
+    "partial_restore": "Restaurados: {count}; falhas: {failed}",
+    "deleted_count": "Itens excluídos permanentemente: {count}",
+    "downloading_one": "Baixando {name}",
+    "unknown": "Desconhecido",
+    "details": "Detalhes: {name}",
+    "empty_confirm": "Todos os itens da lixeira serão excluídos permanentemente: {count}. Esta ação não pode ser desfeita.",
+    "restore_confirm": "Os itens selecionados serão restaurados ao local original: {count}.",
+    "delete_confirm": "Os itens selecionados serão excluídos permanentemente: {count}. Esta ação não pode ser desfeita."
+  }
+}

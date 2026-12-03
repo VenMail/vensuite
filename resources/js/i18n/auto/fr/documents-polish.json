@@ -1,0 +1,20 @@
+{
+  "DocumentsPolish": {
+    "word_documents": "Documents Word",
+    "pdf_files": "Fichiers PDF",
+    "text_documents": "Documents texte",
+    "other_documents": "Autres documents",
+    "all_documents": "Tous les documents",
+    "download_count": "Télécharger ({count})",
+    "delete_count": "Supprimer ({count})",
+    "blank_subtitle": "Partir de zéro",
+    "notes_subtitle": "Ordre du jour, décisions, responsables",
+    "proposal_subtitle": "Synthèse et plan",
+    "report_subtitle": "État, risques, prochaines étapes",
+    "letter_subtitle": "Correspondance officielle",
+    "resume_subtitle": "Mise en page de CV moderne",
+    "case_subtitle": "Problème, solution, résultats",
+    "sop_subtitle": "Procédure standard",
+    "open_assistant": "Ouvrir l’assistant IA"
+  }
+}

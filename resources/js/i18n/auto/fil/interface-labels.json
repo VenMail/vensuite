@@ -1,0 +1,18 @@
+{
+  "InterfaceLabels": {
+    "search_images": "Maghanap ng mga larawan…",
+    "search_field_types": "Maghanap ng uri ng field…",
+    "collapse_categories": "Isara ang menu ng kategorya",
+    "expand_categories": "Buksan ang menu ng kategorya",
+    "search_trash": "Maghanap sa basurahan…",
+    "breadcrumb": "Landas ng nabigasyon",
+    "open_navigation": "Buksan ang nabigasyon",
+    "clear_search": "I-clear ang paghahanap",
+    "filter_search": "I-filter ang mga resulta",
+    "dataset_name": "Pangalan ng dataset",
+    "chart": "Tsart",
+    "edit_chart": "I-edit ang tsart",
+    "delete_chart": "Tanggalin ang tsart",
+    "search_media": "Maghanap ng mga media file…"
+  }
+}

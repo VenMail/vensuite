@@ -1,4 +1,5 @@
 import { defineStore } from "pinia";
+import { t } from "@/i18n";
 import {
   listForms,
   deleteForm as deleteFormApi,
@@ -108,7 +109,7 @@ export const useFormStore = defineStore("forms", {
 
         this.allForms = updatedForms;
       } catch (error: any) {
-        this.error = error?.data?.message ?? "Failed to load forms";
+        this.error = error?.data?.message ?? t('FormWorkspace.load_failed');
       } finally {
         this.loading = false;
       }
@@ -128,7 +129,7 @@ export const useFormStore = defineStore("forms", {
         );
         return form;
       } catch (error: any) {
-        this.error = error?.data?.message ?? "Failed to publish form.";
+        this.error = error?.data?.message ?? t('FormBuilderControls.publish_failed');
         return null;
       }
     },
@@ -142,7 +143,7 @@ export const useFormStore = defineStore("forms", {
           auth: token ? { token } : undefined,
         });
       } catch (error: any) {
-        this.error = error?.data?.message ?? "Unable to fetch form.";
+        this.error = error?.data?.message ?? t('FormPlayer.load_error');
         return null;
       }
     },
@@ -158,7 +159,7 @@ export const useFormStore = defineStore("forms", {
         this.updateRecentForms(form as unknown as AppForm);
         return form;
       } catch (error: any) {
-        this.error = error?.data?.message ?? "Failed to create form.";
+        this.error = error?.data?.message ?? t('FormBuilderControls.save_failed');
         return null;
       }
     },
@@ -177,7 +178,7 @@ export const useFormStore = defineStore("forms", {
         );
         return form;
       } catch (error: any) {
-        this.error = error?.data?.message ?? "Failed to update form.";
+        this.error = error?.data?.message ?? t('FormBuilderControls.save_failed');
         return null;
       }
     },
@@ -198,7 +199,7 @@ export const useFormStore = defineStore("forms", {
         );
         return true;
       } catch (error: any) {
-        this.error = error?.data?.message ?? "Failed to delete form.";
+        this.error = error?.data?.message ?? t('FormBuilderControls.delete_failed');
         return false;
       }
     },
@@ -212,7 +213,7 @@ export const useFormStore = defineStore("forms", {
           auth: token ? { token } : undefined,
         });
       } catch (error: any) {
-        this.error = error?.data?.message ?? "Failed to load responses.";
+        this.error = error?.data?.message ?? t('FormResidual.responses_load_failed');
         return null;
       }
     },
@@ -317,7 +318,7 @@ export const useFormStore = defineStore("forms", {
 
         return updated;
       } catch (error: any) {
-        this.error = error?.data?.message ?? "Failed to update sharing settings.";
+        this.error = error?.data?.message ?? t('FormBuilderControls.access_update_failed');
         return null;
       }
     },

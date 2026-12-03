@@ -1,0 +1,21 @@
+{
+  "AssistantControls": {
+    "prompt_update": "Update my proposal to address the requirements in the new RFP.",
+    "prompt_summary": "Summarize the attached document into its key points.",
+    "prompt_draft": "Draft a polished document from these notes: ",
+    "prompt_translate": "Translate the attached document to ",
+    "writing": "Writing…",
+    "ready": "Ready",
+    "expand": "Expand preview",
+    "collapse": "Collapse preview",
+    "open": "Open document",
+    "editor": "Open in editor",
+    "created": "Document created",
+    "create_failed": "Could not create document",
+    "copied": "Copied to clipboard",
+    "copy_failed": "Could not copy document",
+    "wait": "Waiting for content…",
+    "role": "{name}, role {role}. Click to change role.",
+    "remove_file": "Remove {name}"
+  }
+}

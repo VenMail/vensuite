@@ -1,0 +1,11 @@
+{
+  "DocsEditorExtra": {
+    "message_optional": "Pesan (opsional)",
+    "request_placeholder": "Saya ingin melihat dokumen ini.",
+    "is_editing": "{name} sedang mengedit",
+    "contents": "Daftar isi",
+    "comments_chat": "Komentar & obrolan",
+    "bytes": "{count} byte",
+    "difference": "Selisih: {count} byte"
+  }
+}

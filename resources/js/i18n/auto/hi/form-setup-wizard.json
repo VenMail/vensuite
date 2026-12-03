@@ -1,0 +1,13 @@
+{
+  "FormSetupWizard": {
+    "light": "लाइट मोड",
+    "dark": "डार्क मोड",
+    "navigation": "नेविगेशन",
+    "scroll": "स्क्रॉल",
+    "paginated": "पृष्ठों में",
+    "table": "तालिका दृश्य",
+    "individual": "व्यक्तिगत दृश्य",
+    "summary": "सारांश दृश्य",
+    "step": "चरण {current} / {total}"
+  }
+}

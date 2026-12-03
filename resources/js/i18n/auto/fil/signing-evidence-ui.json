@@ -1,0 +1,31 @@
+{
+  "SigningEvidenceUI": {
+    "title": "Katibayan ng paglagda",
+    "intro": "Suriin ang mga naitalang pangyayari at integridad ng dokumento.",
+    "identity": "Pagpapatunay: email link",
+    "loading": "Nilo-load ang katibayan…",
+    "load_failed": "Hindi ma-load ang katibayan.",
+    "retry": "Subukan muli",
+    "no_events": "Wala pang naitalang pangyayari.",
+    "invitation_accepted": "Tinanggap ang imbitasyon para ipadala",
+    "link_opened": "Binuksan ang link sa paglagda",
+    "signer_completed": "Nakumpleto ang paglagda",
+    "matches": "Tugma ang naitalang PDF hash sa nakaimbak na file.",
+    "mismatch": "Hindi tugma ang nakaimbak na PDF sa naitalang hash.",
+    "unchecked": "Hindi masuri ang nakaimbak na PDF.",
+    "proof_available": "May nilagdaang patunay · I-verify gamit ang pinagkakatiwalaang public key",
+    "proof_unavailable": "Walang cryptographic proof",
+    "download_report": "I-download ang ulat ng katibayan",
+    "download_package": "I-download ang verification package",
+    "close": "Isara",
+    "unknown_signer": "Hindi kilalang lumagda",
+    "events": "Mga naitalang pangyayari",
+    "name": "Pangalan",
+    "email": "Email",
+    "time": "Oras",
+    "not_available": "Hindi pa available ang katibayan.",
+    "hash": "SHA-256 ng natapos na PDF",
+    "report_note": "Ulat: nababasang kopya",
+    "print_report": "Buksan ang ulat na maaaring i-print"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "FormTemplateCreation": {
+    "preparing": "Préparation de votre formulaire…",
+    "signup": "Formulaire d’inscription",
+    "survey": "Formulaire de sondage",
+    "satisfied": "Quel est votre niveau de satisfaction ?",
+    "improve": "Que pouvons-nous améliorer ?"
+  }
+}

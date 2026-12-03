@@ -18,21 +18,21 @@ const setOperand = (side: 'left' | 'right', value: string) => save({ [side]: val
 <template>
   <div class="mt-2 flex flex-wrap items-end gap-2 rounded-lg border border-slate-200 bg-white p-3 text-sm dark:border-slate-700 dark:bg-slate-800">
     <template v-for="side in (['left', 'right'] as const)" :key="side">
-      <label class="flex min-w-36 flex-1 flex-col gap-1">{{ side === 'left' ? 'First value' : 'Second value' }}
-        <select :value="operandValue(formula[side])" class="rounded border border-slate-300 bg-transparent px-2 py-2" @change="setOperand(side, ($event.target as HTMLSelectElement).value)"><option value="constant">Number</option><option v-for="q in previous" :key="q.id" :value="`q:${q.id}`">{{ q.question || 'Untitled question' }}</option></select>
+      <label class="flex min-w-36 flex-1 flex-col gap-1">{{ $t(side === 'left' ? 'FormLogic.first_value' : 'FormLogic.second_value') }}
+        <select :value="operandValue(formula[side])" class="rounded border border-slate-300 bg-transparent px-2 py-2" @change="setOperand(side, ($event.target as HTMLSelectElement).value)"><option value="constant">{{ $t('FormLogic.number') }}</option><option v-for="q in previous" :key="q.id" :value="`q:${q.id}`">{{ q.question || $t('FormLogic.untitled_question') }}</option></select>
       </label>
       <label v-if="'value' in formula[side]" class="flex w-24 flex-col gap-1">
-        Number
+        {{ $t('FormLogic.number') }}
         <input
           type="number"
           step="any"
-          :aria-label="side === 'left' ? 'First number' : 'Second number'"
+          :aria-label="$t(side === 'left' ? 'FormLogic.first_number' : 'FormLogic.second_number')"
           :value="constantValue(formula[side])"
           class="min-h-11 rounded border border-slate-300 bg-transparent px-2 py-2"
           @input="setConstant(side, $event)"
         />
       </label>
-      <label v-if="side === 'left'" class="flex flex-col gap-1">Operation<select :value="formula.operator" class="rounded border border-slate-300 bg-transparent px-2 py-2" @change="setOperator"><option value="add">+</option><option value="subtract">−</option><option value="multiply">×</option><option value="divide">÷</option></select></label>
+      <label v-if="side === 'left'" class="flex flex-col gap-1">{{ $t('FormLogic.operation') }}<select :value="formula.operator" class="rounded border border-slate-300 bg-transparent px-2 py-2" @change="setOperator"><option value="add">+</option><option value="subtract">−</option><option value="multiply">×</option><option value="divide">÷</option></select></label>
     </template>
   </div>
 </template>

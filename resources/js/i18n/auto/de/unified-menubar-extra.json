@@ -1,0 +1,26 @@
+{
+  "UnifiedMenuExtra": {
+    "import_file": "Importieren (XLSX/CSV)",
+    "current_sheet": "XLSX (aktuelles Blatt)",
+    "all_sheets": "XLSX (alle Blätter)",
+    "freeze_panes": "Bereiche fixieren",
+    "freeze_top": "Oberste Zeile fixieren",
+    "freeze_first": "Erste Spalte fixieren",
+    "unfreeze": "Fixierung aufheben",
+    "alignment": "Ausrichtung",
+    "middle": "Mitte",
+    "borders": "Rahmen",
+    "all_borders": "Alle Rahmen",
+    "no_border": "Kein Rahmen",
+    "wrap": "Text umbrechen",
+    "row_above": "Zeile darüber",
+    "row_below": "Zeile darunter",
+    "column_left": "Spalte links",
+    "column_right": "Spalte rechts",
+    "chart": "Diagramm",
+    "quick_sort": "Schnell sortieren",
+    "formatting_marks": "Formatierungszeichen",
+    "collaborator": "Zur Position von {name} gehen",
+    "cell": "Zelle {cell}"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "FormWebhookExtra": {
+    "configured": "Webhook yang dikonfigurasi",
+    "send": "Kirim contoh",
+    "remove": "Hapus",
+    "add": "Tambah webhook",
+    "create": "Buat webhook",
+    "cancel": "Batal",
+    "completed": "Formulir selesai",
+    "success": "Pembayaran berhasil",
+    "failed": "Pembayaran gagal",
+    "refunded": "Tagihan dikembalikan",
+    "custom": "Kustom",
+    "active": "Aktif",
+    "disabled": "Dinonaktifkan",
+    "load_failed": "Webhook gagal dimuat",
+    "sample_sent": "Contoh peristiwa terkirim.",
+    "sample_failed": "Contoh gagal dikirim.",
+    "search": "Cari blok…",
+    "sort": "Urutkan",
+    "financial": "Keuangan",
+    "project": "Proyek",
+    "grid": "Kisi",
+    "list": "Daftar"
+  }
+}

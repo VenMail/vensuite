@@ -1,8 +1,8 @@
 <template>
   <div v-if="open" class="snp">
     <div class="snp__header">
-      <span class="snp__label">Speaker notes</span>
-      <button class="snp__close" title="Hide notes" @click="$emit('close')">
+      <span class="snp__label">{{ $t('Avnac.speaker_notes') }}</span>
+      <button class="snp__close" :title="$t('Avnac.hide_notes')" :aria-label="$t('Avnac.hide_notes')" @click="$emit('close')">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
           <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
         </svg>
@@ -12,7 +12,7 @@
       class="snp__textarea"
       :class="{ 'snp__textarea--readonly': readOnly }"
       :value="modelValue"
-      :placeholder="readOnly ? 'No speaker notes for this slide.' : 'Add speaker notes for this slide...'"
+      :placeholder="$t(readOnly ? 'Avnac.no_notes' : 'Avnac.add_notes')"
       :readonly="readOnly"
       @input="$emit('update:modelValue', ($event.target as HTMLTextAreaElement).value)"
     />

@@ -1,0 +1,16 @@
+{
+  "DocsFind": {
+    "find": "Cari…",
+    "find_document": "Cari di dokumen…",
+    "previous": "Sebelumnya",
+    "next": "Berikutnya",
+    "replace_with": "Ganti dengan…",
+    "replace": "Ganti",
+    "replace_all": "Ganti semua",
+    "close_escape": "Tutup (Esc)",
+    "previous_shift_enter": "Sebelumnya (Shift+Enter)",
+    "next_enter": "Berikutnya (Enter)",
+    "match_case": "Bedakan huruf besar dan kecil",
+    "toggle_replace": "Tampilkan atau sembunyikan penggantian"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "FileActionFeedback": {
+    "uploaded": "Archivos subidos: {count}",
+    "load_failed": "No se pudieron cargar los archivos multimedia",
+    "trash_load_failed": "No se pudo cargar la papelera",
+    "restored": "Elemento restaurado",
+    "restore_failed": "No se pudieron restaurar los elementos",
+    "permanently_deleted": "Elemento eliminado permanentemente",
+    "permanent_delete_failed": "No se pudieron eliminar los elementos permanentemente",
+    "cannot_download": "Este elemento no se puede descargar",
+    "trash_emptied": "Elementos eliminados de la papelera: {count}",
+    "partial_delete": "Eliminados: {count}; fallidos: {failed}",
+    "empty_failed": "No se pudo vaciar la papelera",
+    "none_selected": "Selecciona al menos un elemento",
+    "restored_count": "Elementos restaurados: {count}",
+    "partial_restore": "Restaurados: {count}; fallidos: {failed}",
+    "deleted_count": "Elementos eliminados permanentemente: {count}",
+    "downloading_one": "Descargando {name}",
+    "unknown": "Desconocido",
+    "details": "Detalles: {name}",
+    "empty_confirm": "Se eliminarán permanentemente todos los elementos de la papelera: {count}. Esta acción no se puede deshacer.",
+    "restore_confirm": "Los elementos seleccionados se restaurarán en su ubicación original: {count}.",
+    "delete_confirm": "Los elementos seleccionados se eliminarán permanentemente: {count}. Esta acción no se puede deshacer."
+  }
+}

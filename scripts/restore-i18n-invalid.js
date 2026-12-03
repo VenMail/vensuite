@@ -547,6 +547,13 @@ async function main() {
 
   const apply = process.argv.includes('--apply');
 
+  // Heuristics flag legitimate UI text and cannot reliably restore Vue, TSX,
+  // dynamic lookups, or usages when the parser is unavailable. Never delete
+  // catalog entries through the broad report; use the reviewed manifest tool.
+  if (apply) {
+    throw new Error('Automatic heuristic deletion is disabled. Review candidates and use scripts/remove-i18n-nonlanguage.mjs with a verified manifest.');
+  }
+
   const invalid = await collectInvalidBaseKeys();
   if (hadLocaleReadErrors) {
     console.error('[restore-i18n-invalid] Aborting: one or more locale JSON files could not be parsed. No locale files were modified.');

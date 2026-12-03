@@ -1,0 +1,26 @@
+{
+  "UnifiedMenuExtra": {
+    "import_file": "Import (XLSX/CSV)",
+    "current_sheet": "XLSX (helaian semasa)",
+    "all_sheets": "XLSX (semua helaian)",
+    "freeze_panes": "Bekukan anak tetingkap",
+    "freeze_top": "Bekukan baris atas",
+    "freeze_first": "Bekukan lajur pertama",
+    "unfreeze": "Nyahbeku anak tetingkap",
+    "alignment": "Penjajaran",
+    "middle": "Tengah",
+    "borders": "Sempadan",
+    "all_borders": "Semua sempadan",
+    "no_border": "Tiada sempadan",
+    "wrap": "Balut teks",
+    "row_above": "Baris di atas",
+    "row_below": "Baris di bawah",
+    "column_left": "Lajur di kiri",
+    "column_right": "Lajur di kanan",
+    "chart": "Carta",
+    "quick_sort": "Isihan pantas",
+    "formatting_marks": "Tanda pemformatan",
+    "collaborator": "Pergi ke kedudukan {name}",
+    "cell": "Sel {cell}"
+  }
+}

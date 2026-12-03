@@ -1,0 +1,82 @@
+{
+  "FileUploader": {
+    "text": {
+      "allowed_file_types": "Jenis fail yang dibenarkan:",
+      "file_already_selected": "Fail telah dipilih",
+      "file_type_not_allowed": "Jenis fail tidak dibenarkan",
+      "mime_type_not_allowed": "Jenis MIME tidak dibenarkan",
+      "status_done": "Selesai",
+      "status_failed": "Gagal"
+    }
+  },
+  "ImagePicker": {
+    "label": {
+      "select_from_library": "Pilih daripada pustaka"
+    },
+    "text": {
+      "click_to_upload_or": "Klik untuk muat naik atau seret dan lepaskan",
+      "no_images_found": "Tiada imej ditemui"
+    }
+  },
+  "LanguageSwitcher": {
+    "text": {
+      "chinese": "Bahasa Cina",
+      "english": "Bahasa Inggeris",
+      "select_language": "Pilih bahasa"
+    }
+  },
+  "Layout": {
+    "SearchBar": {
+      "text": {
+        "filter_by_type": "Tapis mengikut jenis"
+      }
+    }
+  },
+  "Media": {
+    "MediaGrid": {
+      "heading": {
+        "no_media_files": "Tiada fail media"
+      }
+    },
+    "MediaPreview": {
+      "text": {
+        "failed_to_load": "Gagal dimuatkan"
+      }
+    },
+    "MediaViewer": {
+      "heading": {
+        "failed_to_load_media": "Media gagal dimuatkan"
+      },
+      "text": {
+        "preview_not_available_for": "Pratonton tidak tersedia untuk jenis fail ini",
+        "there_was_an_error": "Ralat berlaku semasa memuatkan fail ini",
+        "your_browser_does_not": "Pelayar anda tidak menyokong tag video.",
+        "your_browser_does_not_2": "Pelayar anda tidak menyokong tag audio."
+      }
+    }
+  },
+  "ShareCard": {
+    "button": {
+      "add_people_by_email": "Tambah orang melalui e-mel"
+    },
+    "heading": {
+      "people_with_access": "Orang yang mempunyai akses",
+      "share_with_others": "Kongsi dengan orang lain"
+    },
+    "text": {
+      "allow_editors_to_change": "Benarkan editor menukar kebenaran dan berkongsi",
+      "anyone_in_your_org": "Sesiapa dalam organisasi anda boleh melihat",
+      "anyone_in_your_org_2": "Sesiapa dalam organisasi anda boleh mengedit",
+      "anyone_on_the_internet": "Sesiapa di internet boleh melihat",
+      "anyone_on_the_internet_2": "Sesiapa di internet boleh mengedit",
+      "anyone_with_link_can": "Sesiapa yang mempunyai pautan boleh melihat",
+      "anyone_with_link_can_2": "Sesiapa yang mempunyai pautan boleh mengedit",
+      "anyone_with_the_link": "Sesiapa yang mempunyai pautan boleh melihat",
+      "anyone_with_the_link_2": "Sesiapa yang mempunyai pautan boleh mengedit",
+      "commenters_and_viewers": "Pengulas dan pemerhati",
+      "only_people_with_access": "Hanya orang yang mempunyai akses",
+      "public_and_editable": "Awam dan boleh diedit",
+      "public_on_the_web": "Awam di web"
+    }
+  }
+}

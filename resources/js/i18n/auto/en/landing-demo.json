@@ -1,0 +1,28 @@
+{
+  "LandingDemo": {
+    "docs": "Docs",
+    "sheets": "Sheets",
+    "slides": "Slides",
+    "forms": "Forms",
+    "docs_desc": "Create and edit documents with rich formatting, comments, and Venmail file storage.",
+    "sheets_desc": "Work with spreadsheets, formulas, charts, CSV files, and XLSX workbooks.",
+    "slides_desc": "Build slide decks with themes, speaker notes, reusable layouts, and sharing.",
+    "forms_desc": "Build forms, collect responses, configure payments, and manage sharing.",
+    "open_source": "Open source foundation",
+    "hosted": "Self-host or managed cloud",
+    "permissions": "Workspace-aware permissions",
+    "sample": "Sample workspace",
+    "forms_head": "Better questions, better answers.",
+    "sheets_head": "Turn numbers into decisions.",
+    "docs_head": "Move ideas forward together.",
+    "forms_sub": "Shape each response with conditional questions and calculated fields.",
+    "sheets_sub": "Bring formulas and charts to your data.",
+    "docs_sub": "Write, format, and share work with your team.",
+    "branching": "Branching",
+    "calculations": "Calculations",
+    "formulas": "Formulas",
+    "charts": "Charts",
+    "rich": "Rich formatting",
+    "comments": "Comments"
+  }
+}

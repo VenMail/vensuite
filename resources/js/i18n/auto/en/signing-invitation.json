@@ -1,0 +1,9 @@
+{
+  "SigningInvitation": {
+    "customize": "Customize invitation",
+    "help": "Optional. Your message will be included with the secure signing link.",
+    "subject": "Email subject",
+    "message": "Message to signers",
+    "review": "Review invitation"
+  }
+}

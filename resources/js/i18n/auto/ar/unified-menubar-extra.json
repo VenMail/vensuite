@@ -1,0 +1,26 @@
+{
+  "UnifiedMenuExtra": {
+    "import_file": "استيراد (XLSX/CSV)",
+    "current_sheet": "XLSX (الورقة الحالية)",
+    "all_sheets": "XLSX (كل الأوراق)",
+    "freeze_panes": "تجميد الأجزاء",
+    "freeze_top": "تجميد الصف العلوي",
+    "freeze_first": "تجميد العمود الأول",
+    "unfreeze": "إلغاء تجميد الأجزاء",
+    "alignment": "المحاذاة",
+    "middle": "الوسط",
+    "borders": "الحدود",
+    "all_borders": "كل الحدود",
+    "no_border": "بلا حدود",
+    "wrap": "التفاف النص",
+    "row_above": "صف أعلاه",
+    "row_below": "صف أدناه",
+    "column_left": "عمود إلى اليسار",
+    "column_right": "عمود إلى اليمين",
+    "chart": "مخطط",
+    "quick_sort": "فرز سريع",
+    "formatting_marks": "علامات التنسيق",
+    "collaborator": "الانتقال إلى موضع {name}",
+    "cell": "الخلية {cell}"
+  }
+}

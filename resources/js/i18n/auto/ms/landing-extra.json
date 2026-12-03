@@ -1,0 +1,23 @@
+{
+  "LandingExtra": {
+    "office": "Suite pejabat",
+    "workspace": "Ruang kerja",
+    "suite": "Suite",
+    "trust": "Kepercayaan",
+    "open": "Buka suite",
+    "hero_label": "Suite pejabat untuk pasukan persendirian",
+    "hero_title": "Suite pejabat peribadi anda.",
+    "hero_copy": "Borang, pembentangan, tandatangan dan hamparan untuk pasukan anda.",
+    "start": "Mulakan dalam Venmail",
+    "self_host": "Hos sendiri",
+    "one_suite": "Satu suite",
+    "tools": "Alat yang diperlukan pasukan anda.",
+    "trust_model": "Model kepercayaan",
+    "trust_title": "Suite pejabat harus kekal dalam kawalan anda.",
+    "trust_copy": "Venmail Office menghubungkan kerja dengan akses ruang kerja dan pilihan penggunaan supaya pasukan kekal mengawal alat mereka.",
+    "private": "Privasi secara lalai, untuk kerja harian",
+    "best": "Beri ruang untuk hasil kerja terbaik anda.",
+    "deploy": "Gunakan mengikut cara anda",
+    "source": "Sumber terbuka"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "DocsToolbarExtra": {
+    "superscript": "Superskrip",
+    "subscript": "Subskrip",
+    "font_family": "Keluarga fon",
+    "increase_size": "Besarkan saiz fon",
+    "decrease_size": "Kecilkan saiz fon",
+    "highlight": "Warna sorotan",
+    "paragraph": "Perenggan",
+    "heading": "Tajuk {number}",
+    "ordered_list": "Senarai bernombor",
+    "insert_link": "Sisipkan hiperpautan",
+    "page_break": "Sisipkan pemisah halaman",
+    "separator": "Sisipkan pemisah",
+    "find_shortcut": "Cari (Ctrl+F)",
+    "save_pdf": "Buka dialog cetak untuk simpan sebagai PDF",
+    "export_word": "Eksport Word",
+    "page_size": "Saiz halaman",
+    "letter": "Letter",
+    "legal": "Legal",
+    "orientation": "Tukar landskap/potret",
+    "view_options": "Pilihan paparan",
+    "horizontal_ruler": "Pembaris mendatar",
+    "comments": "Komen",
+    "paragraph_style": "Gaya perenggan",
+    "normal_text": "Teks biasa",
+    "recent": "Terkini",
+    "custom": "Tersuai",
+    "none": "Tiada",
+    "zoom": "Zum: {zoom}%",
+    "word_details": "{words} perkataan, {characters} aksara"
+  }
+}

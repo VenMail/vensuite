@@ -19,8 +19,8 @@
       >
         <template #stats>
           <div class="flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300">
-            <span>{{ sortedItems.length }} items</span>
-            <span v-if="selectedFiles.size > 0">&middot; {{ selectedFiles.size }} selected</span>
+            <span>{{ $t('WorkspaceExtra.item_count', { count: sortedItems.length }) }}</span>
+            <span v-if="selectedFiles.size > 0">&middot; {{ $t('WorkspaceExtra.selected_count', { count: selectedFiles.size }) }}</span>
           </div>
         </template>
 
@@ -30,7 +30,7 @@
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" class="border-slate-200 bg-white/80 text-slate-700 shadow-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100 dark:hover:bg-slate-800">
                   <ArrowUpDown class="h-4 w-4 mr-2" />
-                  Sort: {{ sortLabel }}
+                  {{ $t('Commons.button.sort') }}: {{ sortLabel }}
                   <ChevronDown class="h-4 w-4 ml-2" />
                 </Button>
               </DropdownMenuTrigger>
@@ -65,7 +65,7 @@
         <template #insights>
           <section class="grid gap-4 rounded-xl border border-slate-200/80 bg-white/65 p-4 shadow-sm backdrop-blur-sm dark:border-slate-700/80 dark:bg-slate-950/45 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">File summary</span>
+              <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">{{ $t('WorkspaceExtra.file_summary') }}</span>
               <span
                 class="rounded-full px-2.5 py-1 text-xs font-bold"
                 :class="fileStore.isOnline ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-200' : 'bg-amber-100 text-amber-800 dark:bg-amber-400/15 dark:text-amber-200'"
@@ -81,7 +81,7 @@
               </div>
               <div class="min-w-20 rounded-lg border border-slate-200/80 bg-white/75 px-3 py-2.5 dark:border-slate-700/70 dark:bg-slate-900/70">
                 <span class="block text-lg font-extrabold text-slate-950 dark:text-white">{{ selectedFiles.size }}</span>
-                <span class="mt-0.5 block text-[11px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">Selected</span>
+                <span class="mt-0.5 block text-[11px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">{{ $t('WorkspaceExtra.selected') }}</span>
               </div>
             </div>
           </section>
@@ -90,7 +90,7 @@
         <template #action-new>
           <Dialog>
             <DialogTrigger asChild>
-              <Button variant="ghost" size="icon" :class="actionIconClass" title="Create item" aria-label="Create item">
+              <Button variant="ghost" size="icon" :class="actionIconClass" :title="$t('WorkspaceExtra.create_item')" :aria-label="$t('WorkspaceExtra.create_item')">
                 <Plus class="h-5 w-5 text-primary-600" />
               </Button>
             </DialogTrigger>
@@ -186,7 +186,7 @@
               </span>
             </Button>
             <span class="text-xs text-gray-500 dark:text-gray-400">
-              {{ sortedItems.length }} {{ sortedItems.length === 1 ? 'item' : 'items' }}
+              {{ $t('WorkspaceExtra.item_count', { count: sortedItems.length }) }}
             </span>
           </div>
 
@@ -267,6 +267,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
+import { currentLocale, t } from '@/i18n'
 import { useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import { useAuthStore } from '@/store/auth'
@@ -362,8 +363,12 @@ const {
   navigateUp,
   refresh
 } = useExplorerNavigation({
-  rootTitle: 'All Files',
+  rootTitle: t('WorkspaceExtra.all_files'),
   onNavigate: () => clearSelection()
+})
+
+watch(currentLocale, () => {
+  if (breadcrumbs.value[0]?.id === null) breadcrumbs.value[0].title = t('WorkspaceExtra.all_files')
 })
 
 const homeSubtitle = ''
@@ -436,14 +441,14 @@ const sortedItems = computed(() => {
 const workspaceSummary = computed(() => summarizeWorkspaceFiles(fileStore.allFiles))
 
 const workspaceStats = computed(() => [
-  { label: 'Files', value: workspaceSummary.value.files },
-  { label: 'Documents', value: workspaceSummary.value.documents },
-  { label: 'Sheets', value: workspaceSummary.value.sheets }
+  { label: t('Commons.text.files'), value: workspaceSummary.value.files },
+  { label: t('Commons.text.documents'), value: workspaceSummary.value.documents },
+  { label: t('Commons.text.sheets'), value: workspaceSummary.value.sheets }
 ])
 
 const workspaceStatusLabel = computed(() => {
-  if (fileStore.isSyncing) return 'Syncing'
-  return fileStore.isOnline ? 'Online' : 'Offline'
+  if (fileStore.isSyncing) return t('WorkspaceExtra.syncing')
+  return fileStore.isOnline ? t('WorkspaceExtra.online') : t('Commons.text.offline')
 })
 
 function buildContextMenuActions({
@@ -458,7 +463,7 @@ function buildContextMenuActions({
   if (selectedIds.length === 1) {
     actions.push(
       {
-        label: 'Open',
+        label: t('Commons.button.open'),
         icon: FolderOpen,
         action: () => {
           if (selectedIds[0]) openFile(selectedIds[0])
@@ -466,7 +471,7 @@ function buildContextMenuActions({
         }
       },
       {
-        label: 'Rename',
+        label: t('Commons.button.rename'),
         icon: Edit,
         action: () => {
           handleRename()
@@ -478,7 +483,7 @@ function buildContextMenuActions({
 
   if (hasFiles) {
     actions.push({
-      label: `Download ${selectedIds.length > 1 ? `(${selectedIds.length})` : ''}`.trim(),
+      label: `${t('Commons.button.download')} ${selectedIds.length > 1 ? `(${selectedIds.length})` : ''}`.trim(),
       icon: Download,
       action: () => {
         handleBulkDownload()
@@ -488,7 +493,7 @@ function buildContextMenuActions({
   }
 
   actions.push({
-    label: `Delete ${selectedIds.length > 1 ? `(${selectedIds.length})` : ''}`.trim(),
+    label: `${t('Commons.button.delete')} ${selectedIds.length > 1 ? `(${selectedIds.length})` : ''}`.trim(),
     icon: Trash2,
     action: () => {
       handleBulkDelete()
@@ -515,16 +520,16 @@ const {
   buildContextMenuActions
 })
 
-const sortOptions: SortOption[] = [
-  { value: 'name', label: 'Name' },
-  { value: 'date', label: 'Date' }
-]
-const sortLabel = computed(() => (sortBy.value === 'date' ? 'Date' : 'Name'))
+const sortOptions = computed<SortOption[]>(() => [
+  { value: 'name', label: t('Commons.button.name') },
+  { value: 'date', label: t('Commons.button.date') }
+])
+const sortLabel = computed(() => (sortBy.value === 'date' ? t('Commons.button.date') : t('Commons.button.name')))
 
 const viewControls = computed<ViewModeOption[]>(() => [
-  { value: 'grid', icon: Grid, label: 'Grid', active: viewMode.value === 'grid' },
-  { value: 'list', icon: List, label: 'List', active: viewMode.value === 'list' },
-  { value: 'thumbnail', icon: LayoutGrid, label: 'Thumbnail', active: viewMode.value === 'thumbnail' }
+  { value: 'grid', icon: Grid, label: t('FormWorkspace.grid'), active: viewMode.value === 'grid' },
+  { value: 'list', icon: List, label: t('FormWorkspace.list'), active: viewMode.value === 'list' },
+  { value: 'thumbnail', icon: LayoutGrid, label: t('WorkspaceExtra.thumbnail'), active: viewMode.value === 'thumbnail' }
 ])
 
 const actionIconClass =
@@ -550,7 +555,7 @@ const topBarActions = computed(() => {
       key: 'create-folder',
       icon: FolderPlusIcon,
       component: Button,
-      props: iconActionProps('Create folder'),
+      props: iconActionProps(t('WorkspaceExtra.create_folder')),
       onClick: createNewFolder,
       requiresSelection: false
     },
@@ -558,7 +563,7 @@ const topBarActions = computed(() => {
       key: 'upload',
       icon: Upload,
       component: Button,
-      props: iconActionProps('Upload files'),
+      props: iconActionProps(t('WorkspaceExtra.upload_files')),
       onClick: openUploadDialog,
       requiresSelection: false
     },
@@ -577,7 +582,7 @@ const topBarActions = computed(() => {
           key: 'open',
           icon: FolderOpen,
           component: Button,
-          props: iconActionProps('Open selected item'),
+          props: iconActionProps(t('WorkspaceExtra.open_selected')),
           onClick: () => openFile(firstSelectedId.value as string),
           requiresSelection: true
         },
@@ -585,7 +590,7 @@ const topBarActions = computed(() => {
           key: 'rename',
           icon: Edit,
           component: Button,
-          props: iconActionProps('Rename selected item'),
+          props: iconActionProps(t('WorkspaceExtra.rename_selected')),
           onClick: handleRename,
           requiresSelection: true
         }
@@ -596,7 +601,7 @@ const topBarActions = computed(() => {
         key: 'download',
         icon: Download,
         component: Button,
-        props: iconActionProps('Download selected items'),
+        props: iconActionProps(t('WorkspaceExtra.download_selected')),
         onClick: handleBulkDownload,
         requiresSelection: true
       },
@@ -604,7 +609,7 @@ const topBarActions = computed(() => {
         key: 'delete',
         icon: Trash2,
         component: Button,
-        props: iconActionProps('Move selected items to trash'),
+        props: iconActionProps(t('WorkspaceExtra.trash_selected')),
         onClick: handleBulkDelete,
         requiresSelection: true
       },
@@ -612,7 +617,7 @@ const topBarActions = computed(() => {
         key: 'clear',
         icon: X,
         component: Button,
-        props: iconActionProps('Clear selection'),
+        props: iconActionProps(t('WorkspaceExtra.clear_selection')),
         onClick: () => clearSelection(),
         requiresSelection: true
       }
@@ -665,17 +670,17 @@ function createNewForm() {
 async function createNewFolder() {
   try {
     const result = await fileStore.makeFolder({
-      title: 'New Folder',
+      title: t('Commons.text.new_folder'),
       is_folder: true,
       folder_id: currentFolderId.value,
       file_type: 'folder'
     } as FileData)
     if (result?.id) {
-      toast.success('Folder created')
+      toast.success(t('WorkspaceExtra.folder_created'))
       await refresh()
     }
   } catch {
-    toast.error('Failed to create folder')
+    toast.error(t('Composables.UseFileManager.toast.failed_to_create_folder'))
   }
 }
 
@@ -719,7 +724,7 @@ async function openFile(id: string) {
   } else if (file.file_public_url || file.file_url) {
     window.open(file.file_public_url || file.file_url || '', '_blank', 'noopener,noreferrer')
   } else {
-    toast.error('This file cannot be opened yet')
+    toast.error(t('WorkspaceExtra.cannot_open'))
   }
 }
 
@@ -729,9 +734,9 @@ async function handleBulkDelete() {
     if (results.some((success) => !success)) throw new Error('Failed to move one or more items to trash')
     clearSelection()
     await refresh()
-    toast.success('Items moved to trash')
+    toast.success(t('WorkspaceExtra.moved_to_trash'))
   } catch {
-    toast.error('Failed to delete some items')
+    toast.error(t('WorkspaceExtra.delete_failed'))
   }
 }
 
@@ -765,7 +770,7 @@ function handleBulkDownload() {
           URL.revokeObjectURL(blobUrl)
         })
         .catch(() => {
-          toast.error(`Failed to download ${file.title}`)
+          toast.error(t('WorkspaceExtra.download_failed', { name: file.title }))
         })
       return
     }
@@ -779,7 +784,7 @@ function handleBulkDownload() {
   })
   
   if (files.length > 0) {
-    toast.success(`Downloading ${files.length} file(s)`)
+    toast.success(t('WorkspaceExtra.downloading', { count: files.length }))
   }
 }
 
@@ -837,10 +842,10 @@ function handleMediaDownload(file: FileData) {
         link.click()
         document.body.removeChild(link)
         URL.revokeObjectURL(blobUrl)
-        toast.success(`Downloaded ${file.title}`)
+        toast.success(t('WorkspaceExtra.downloaded', { name: file.title }))
       })
       .catch(() => {
-        toast.error('Failed to download file')
+        toast.error(t('WorkspaceExtra.download_failed', { name: file.title }))
       })
     return
   }
@@ -851,7 +856,7 @@ function handleMediaDownload(file: FileData) {
   document.body.appendChild(link)
   link.click()
   document.body.removeChild(link)
-  toast.success(`Downloaded ${file.title}`)
+  toast.success(t('WorkspaceExtra.downloaded', { name: file.title }))
 }
 
 function handleOutsideClick(event: MouseEvent) {
@@ -881,7 +886,7 @@ onMounted(async () => {
     fileStore.allFiles = Array.from(merged.values())
   }
   currentFolderId.value = null
-  breadcrumbs.value = [{ id: null, title: 'All Files' }]
+  breadcrumbs.value = [{ id: null, title: t('WorkspaceExtra.all_files') }]
   clearSelection()
 })
 

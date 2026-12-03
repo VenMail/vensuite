@@ -1,0 +1,31 @@
+{
+  "SigningEvidenceUI": {
+    "title": "签署证据",
+    "intro": "查看已记录的事件和文档完整性信息。",
+    "identity": "认证方式：电子邮件链接",
+    "loading": "正在加载证据…",
+    "load_failed": "无法加载证据。",
+    "retry": "重试",
+    "no_events": "尚未记录任何事件。",
+    "invitation_accepted": "邀请已接受发送",
+    "link_opened": "已打开签署链接",
+    "signer_completed": "签署已完成",
+    "matches": "记录的 PDF 哈希与存储文件一致。",
+    "mismatch": "存储的 PDF 与记录的哈希不一致。",
+    "unchecked": "无法检查存储的 PDF。",
+    "proof_available": "签名证明可用 · 请使用可信公钥验证",
+    "proof_unavailable": "加密证明不可用",
+    "download_report": "下载证据报告",
+    "download_package": "下载验证包",
+    "close": "关闭",
+    "unknown_signer": "未知签署人",
+    "events": "已记录的事件",
+    "name": "姓名",
+    "email": "邮箱",
+    "time": "时间",
+    "not_available": "证据尚不可用。",
+    "hash": "最终 PDF SHA-256",
+    "report_note": "报告：可读副本",
+    "print_report": "打开可打印的报告"
+  }
+}

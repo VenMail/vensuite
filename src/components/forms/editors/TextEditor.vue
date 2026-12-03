@@ -5,7 +5,7 @@
      
     <label>
       {{$t('Commons.label.field_type')}}
-      <select v-model="localModelValue.type">
+      <select v-model="fieldType">
         <option v-for="type in fieldTypes" :key="type" :value="type">
           {{ formatLabel(type) }}
         </option>
@@ -14,8 +14,8 @@
 
      
     <label>
-      {{$t('Commons.label.navigation_type')}}
-      <select v-model="validation.inputType" @change="applyDefaultValidation">
+      {{$t('FormEditorLegacy.validation_type')}}
+      <select v-model="validationInputType">
         <option v-for="type in validationTypes" :key="type" :value="type">
           {{ formatLabel(type) }}
         </option>
@@ -24,20 +24,21 @@
 
      
     <label v-if="validation.inputType === 'text'">
-      Regex:
-      <input v-model="validation.regex" type="text" placeholder="Enter custom regex (optional)" />
+      {{$t('FormEditorLegacy.regex')}}
+      <input v-model="validationRegex" type="text" :placeholder="$t('FormEditorLegacy.regex_placeholder')" :aria-invalid="!patternValid" />
+      <span v-if="!patternValid" role="alert">{{ $t('FormPattern.invalid') }}</span>
     </label>
 
      
     <label>
-      Min Length:
-      <input v-model.number="validation.minLength" type="number" placeholder="Minimum length (optional)" />
+      {{$t('FormEditorLegacy.min_length')}}
+      <input v-model.number="validationMinLength" type="number" :placeholder="$t('FormEditorLegacy.min_length_placeholder')" />
     </label>
 
      
     <label>
-      Max Length:
-      <input v-model.number="validation.maxLength" type="number" placeholder="Maximum length (optional)" />
+      {{$t('FormEditorLegacy.max_length')}}
+      <input v-model.number="validationMaxLength" type="number" :placeholder="$t('FormEditorLegacy.max_length_placeholder')" />
     </label>
 
      
@@ -50,6 +51,8 @@
 
 <script lang="ts">
 import { defineComponent, PropType, computed, watch } from 'vue';
+import { t } from '@/i18n';
+import { isValidFormPattern } from '@/utils/safeFormPattern';
 
 type FieldType = 'email' | 'phone' | 'date' | 'numeric' | 'fname' | 'lname' | 'fullName' | 'short' | 'long' | 'address' | 'website';
 type ValidationInputType = 'email' | 'phone' | 'date' | 'numeric' | 'text';
@@ -103,31 +106,55 @@ export default defineComponent({
       },
     });
 
-    const applyDefaultValidation = () => {
-      const type = validation.value.inputType;
-      validation.value = {
-        ...defaultValidations[type],
-        ...validation.value,
-      };
-    };
+    const fieldType = computed({
+      get: () => localModelValue.value.type,
+      set: (type: FieldType) => { localModelValue.value = { ...localModelValue.value, type }; },
+    });
 
-    const formatLabel = (str: string): string => {
-      return str.charAt(0).toUpperCase() + str.slice(1).replace(/([A-Z])/g, ' $1');
+    // Nested v-model mutations bypass the computed setter and can mutate the
+    // shared fallback object when the question has no validation yet.
+    const validationField = <K extends keyof TextValidation>(key: K) => computed({
+      get: () => validation.value[key],
+      set: (value: TextValidation[K]) => {
+        validation.value = { ...validation.value, [key]: value };
+      },
+    });
+    const validationInputType = computed({
+      get: () => validation.value.inputType,
+      set: (type: ValidationInputType) => {
+        validation.value = { ...defaultValidations[type], ...validation.value, inputType: type };
+      },
+    });
+    const validationRegex = validationField('regex');
+    const patternValid = computed(() => isValidFormPattern(validationRegex.value || ''));
+    const validationMinLength = validationField('minLength');
+    const validationMaxLength = validationField('maxLength');
+
+    const labelKeys: Record<string, string> = {
+      email: 'FormQuestionPicker.email', phone: 'FormQuestionPicker.phone', date: 'FormQuestionPicker.date',
+      numeric: 'FormQuestionPicker.number', fname: 'FormWizardPolish.first_name', lname: 'FormWizardPolish.last_name',
+      fullName: 'FormWizardPolish.full_name', short: 'FormQuestionPicker.short', long: 'FormQuestionPicker.long',
+      address: 'FormEditorLegacy.address', website: 'FormEditorLegacy.website', text: 'FormEditorLegacy.text',
     };
+    const formatLabel = (str: string): string => t(labelKeys[str] ?? str);
 
     // Watch for changes in the type and update validation accordingly
     watch(() => localModelValue.value.type, (newType) => {
       const newValidationType = ['email', 'phone', 'date', 'numeric'].includes(newType) 
         ? newType as ValidationInputType 
         : 'text';
-      validation.value = { ...validation.value, inputType: newValidationType };
-      applyDefaultValidation();
+      validationInputType.value = newValidationType;
     });
 
     return {
       localModelValue,
+      fieldType,
       validation,
-      applyDefaultValidation,
+      validationInputType,
+      validationRegex,
+      patternValid,
+      validationMinLength,
+      validationMaxLength,
       fieldTypes,
       validationTypes,
       formatLabel,

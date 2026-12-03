@@ -1,0 +1,193 @@
+{
+  "Commons": {
+    "aria_label": {
+      "share_form": "Kongsi borang"
+    },
+    "button": {
+      "contact_form": "Borang hubungan",
+      "disable_payments": "Nyahaktifkan pembayaran",
+      "integrations": "Integrasi",
+      "manage_access": "Urus akses",
+      "org_only": "Organisasi sahaja",
+      "resume_responses": "Sambung respons",
+      "stop_responses": "Hentikan respons",
+      "type": "Jenis",
+      "webhooks": "Webhook"
+    },
+    "heading": {
+      "api_configuration": "Konfigurasi API",
+      "api_integration": "Integrasi API",
+      "api_key": "Kunci API",
+      "connect_webhooks": "Sambungkan webhook",
+      "customize_labels": "Sesuaikan label",
+      "form_appearance": "Penampilan borang",
+      "form_configuration": "Konfigurasi borang",
+      "logic_rule": "Peraturan logik",
+      "payment_settings": "Tetapan pembayaran",
+      "response_format": "Format respons",
+      "response_logic": "Logik respons",
+      "version_history": "Sejarah versi"
+    },
+    "label": {
+      "email_notifications": "Pemberitahuan e-mel",
+      "enable_logic": "Aktifkan logik",
+      "event": "Acara",
+      "field_type": "Jenis medan:",
+      "font": "Fon",
+      "header_style": "Gaya pengepala",
+      "logo_width": "Lebar logo",
+      "payment_mode": "Mod pembayaran",
+      "share_link": "Pautan perkongsian",
+      "show_labels": "Tunjukkan label:",
+      "theme": "Tema"
+    },
+    "text": {
+      "actions": "Tindakan",
+      "amount": "Jumlah",
+      "form_completed": "Borang selesai",
+      "last_response": "Respons terakhir",
+      "loading": "Memuatkan…",
+      "more": "+ lagi",
+      "overview": "Gambaran keseluruhan",
+      "responses": "Respons",
+      "start": "Mula",
+      "status": "Status",
+      "untitled_form": "Borang tanpa tajuk",
+      "view_only": "Lihat sahaja",
+      "visibility": "Keterlihatan"
+    }
+  },
+  "Components": {
+    "Forms": {
+      "heading": {
+        "create_new_form": "Cipta borang baharu",
+        "no_forms_found": "Tiada borang ditemui"
+      },
+      "text": {
+        "get_started_by_creating": "Mulakan dengan mencipta borang pertama anda",
+        "start_a_new_form": "Mulakan borang baharu"
+      }
+    }
+  },
+  "Forms": {
+    "Blocks": {
+      "BlockEditor": {
+        "heading": {
+          "start_building_your_form": "Mulakan pembinaan borang anda"
+        },
+        "text": {
+          "add_a_question": "Tambah soalan"
+        }
+      },
+      "BlockItem": {
+        "text": {
+          "click_or_drag_files": "Klik atau seret fail ke sini"
+        }
+      },
+      "BlockItemNew": {
+        "text": {
+          "click_or_drag_files": "Klik atau seret fail ke sini"
+        }
+      }
+    },
+    "FormWizard": {
+      "button": {
+        "generate_form": "Jana borang →",
+        "skip_create_blank": "Langkau dan cipta borang kosong"
+      },
+      "heading": {
+        "create_your_form": "Cipta borang anda",
+        "review_your_form": "Semak borang anda"
+      },
+      "label": {
+        "what_kind_of_form": "Borang jenis apakah yang ingin anda cipta?"
+      },
+      "text": {
+        "ai_is_analyzing_your": "AI sedang menganalisis penerangan anda dan membina struktur borang",
+        "ai_is_building_your": "AI sedang membina struktur borang anda",
+        "create_your_account": "Cipta akaun anda",
+        "describe_what_you_want": "Terangkan apa yang ingin anda cipta",
+        "get_in_touch_with": "Hubungi kami",
+        "help_us_improve_by": "Bantu kami menambah baik dengan berkongsi maklum balas anda",
+        "or_choose_a_template": "Atau pilih templat:",
+        "product_and_shipping_info": "Maklumat produk dan penghantaran",
+        "rating_and_comments": "Penilaian dan komen",
+        "review_and_customize_your": "Semak dan sesuaikan borang anda",
+        "user_signup_details": "Maklumat pendaftaran pengguna"
+      }
+    },
+    "Player": {
+      "ClassicPlayer": {
+        "text": {
+          "no_questions_available_in": "Tiada soalan dalam borang ini."
+        }
+      },
+      "FocusPlayer": {
+        "text": {
+          "no_questions_available": "Tiada soalan tersedia."
+        }
+      },
+      "PaymentStep": {
+        "button": {
+          "pay_submit": "Bayar dan hantar"
+        },
+        "text": {
+          "please_complete_the_payment": "Sila lengkapkan pembayaran untuk menghantar respons anda."
+        }
+      },
+      "QuestionRenderer": {
+        "text": {
+          "select_an_option": "Pilih satu pilihan"
+        }
+      }
+    }
+  },
+  "Views": {
+    "FormBuilder": {
+      "button": {
+        "copy_editor_link": "Salin pautan editor",
+        "generate_with_ai": "Jana dengan AI",
+        "skip_for_now": "Langkau buat masa ini"
+      },
+      "label": {
+        "amount_to_charge": "Jumlah yang akan dikenakan"
+      },
+      "text": {
+        "anyone_with_the_link": "Sesiapa yang mempunyai pautan boleh memberi respons.",
+        "failed_to_publish_form_2": "Borang gagal diterbitkan",
+        "publishing_form_to_generate": "Menerbitkan borang untuk menjana pautan perkongsian…"
+      }
+    },
+    "Forms": {
+      "heading": {
+        "share_this_form_with": "Kongsi borang ini dengan peserta atau rakan usaha menggunakan pautan di bawah."
+      },
+      "text": {
+        "anyone_with_this_link": "Sesiapa yang mempunyai pautan ini boleh mengakses borang berdasarkan tetapan penerbitannya.",
+        "loading": "Memuatkan…",
+        "loading_more_forms": "Memuatkan lebih banyak borang…"
+      }
+    }
+  },
+  "components": {
+    "forms": {
+      "commons": {
+        "button": {
+          "open_new_tab": "Buka dalam tab baharu"
+        },
+        "error": {
+          "failed_to_copy": "Pautan gagal disalin."
+        }
+      },
+      "views": {
+        "forms": {
+          "text": {
+            "link_copied": "Pautan disalin!",
+            "link_copied_description": "Pautan berjaya disalin ke papan klip anda.",
+            "manual_copy_required": "Sila salin pautan secara manual."
+          }
+        }
+      }
+    }
+  }
+}

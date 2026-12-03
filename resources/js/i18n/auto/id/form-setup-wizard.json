@@ -1,0 +1,13 @@
+{
+  "FormSetupWizard": {
+    "light": "Mode terang",
+    "dark": "Mode gelap",
+    "navigation": "Navigasi",
+    "scroll": "Gulir",
+    "paginated": "Per halaman",
+    "table": "Tampilan tabel",
+    "individual": "Tampilan individu",
+    "summary": "Tampilan ringkasan",
+    "step": "Langkah {current} dari {total}"
+  }
+}

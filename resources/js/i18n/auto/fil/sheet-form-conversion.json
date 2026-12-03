@@ -1,0 +1,20 @@
+{
+  "SheetFormConversion": {
+    "more": "+{count} pa",
+    "options": "Mga opsyon",
+    "form_title": "{title} - Form",
+    "page": "Pahina {number}",
+    "email": "Ilagay ang email address",
+    "phone": "Ilagay ang numero ng telepono",
+    "date": "Pumili ng petsa",
+    "time": "Pumili ng oras",
+    "address": "Ilagay ang address",
+    "age": "Ilagay ang edad",
+    "quantity": "Ilagay ang dami",
+    "number": "Ilagay ang numero",
+    "details": "Ilagay ang detalyadong impormasyon",
+    "enter": "Ilagay ang {field}",
+    "yes": "Oo",
+    "no": "Hindi"
+  }
+}

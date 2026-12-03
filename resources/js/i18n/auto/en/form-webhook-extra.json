@@ -1,0 +1,26 @@
+{
+  "FormWebhookExtra": {
+    "configured": "Configured webhooks",
+    "send": "Send sample",
+    "remove": "Remove",
+    "add": "Add webhook",
+    "create": "Create webhook",
+    "cancel": "Cancel",
+    "completed": "Form completed",
+    "success": "Payment succeeded",
+    "failed": "Payment failed",
+    "refunded": "Charge refunded",
+    "custom": "Custom",
+    "active": "Active",
+    "disabled": "Disabled",
+    "load_failed": "Failed to load webhooks",
+    "sample_sent": "Sample event sent successfully.",
+    "sample_failed": "Failed to send sample.",
+    "search": "Search blocks…",
+    "sort": "Sort",
+    "financial": "Financial",
+    "project": "Project",
+    "grid": "Grid",
+    "list": "List"
+  }
+}

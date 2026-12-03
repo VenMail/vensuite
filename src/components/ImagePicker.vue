@@ -14,7 +14,7 @@
         ]"
       >
         <component :is="tab.icon" class="h-4 w-4 inline mr-2" />
-        {{ tab.label }}
+        {{ tab.labelKey ? $t(tab.labelKey) : tab.label }}
       </button>
     </div>
 
@@ -50,7 +50,7 @@
           {{$t('ImagePicker.text.click_to_upload_or')}}
         </p>
         <p class="text-xs text-gray-500 dark:text-gray-500 mt-1">
-          PNG, JPG, GIF up to 10MB
+          {{ $t('FileResidual.image_formats') }}
         </p>
       </div>
       <input
@@ -61,7 +61,7 @@
         @change="handleFileSelect"
       />
       <div v-if="uploadPreview" class="mt-4">
-        <img :src="uploadPreview" alt="Preview" class="max-h-48 mx-auto rounded-lg border border-gray-300 dark:border-gray-600" />
+        <img :src="uploadPreview" :alt="$t('Commons.button.preview')" class="max-h-48 mx-auto rounded-lg border border-gray-300 dark:border-gray-600" />
       </div>
     </div>
 
@@ -82,7 +82,7 @@
       <input
         v-model="searchQuery"
         type="text"
-        placeholder="Search images..."
+        :placeholder="$t('InterfaceLabels.search_images')"
         class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 text-sm"
       />
 
@@ -160,9 +160,9 @@ const emit = defineEmits<{
 type TabValue = 'url' | 'upload' | 'library';
 
 const tabs = [
-  { value: 'url' as TabValue, label: 'URL', icon: Link },
-  { value: 'upload' as TabValue, label: 'Upload', icon: Upload },
-  { value: 'library' as TabValue, label: 'Library', icon: ImageIcon },
+  { value: 'url' as TabValue, label: 'URL', labelKey: '', icon: Link },
+  { value: 'upload' as TabValue, label: '', labelKey: 'SigningGuest.upload', icon: Upload },
+  { value: 'library' as TabValue, label: '', labelKey: 'FileResidual.library', icon: ImageIcon },
 ];
 
 const fileStore = useFileStore();

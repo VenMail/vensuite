@@ -1,0 +1,14 @@
+{
+  "WorkspaceMicrocopy": {
+    "renaming": "正在重命名…",
+    "selected_count": "已选择 {count} 项",
+    "more_actions": "还有 {count} 项操作",
+    "and_more": "…及其他 {count} 项",
+    "will_convert": "将转换为{format}",
+    "page_of": "第 {current} 页，共 {total} 页",
+    "min_rating": "最低评分",
+    "max_rating": "最高评分",
+    "document": "文档",
+    "spreadsheet": "电子表格"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "SigningInvitation": {
+    "customize": "Personalizar convite",
+    "help": "Opcional. Sua mensagem será incluída com o link seguro de assinatura.",
+    "subject": "Assunto do e-mail",
+    "message": "Mensagem aos signatários",
+    "review": "Revisar convite"
+  }
+}

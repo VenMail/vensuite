@@ -1,0 +1,38 @@
+{
+  "Forms": {
+    "FormConfigWizardSimple": {
+      "text": {
+        "accept_payments_via_stripe": "Tumanggap ng mga pagbabayad sa pamamagitan ng Stripe",
+        "aggregated_statistics_and_charts": "Pinagsamang mga estadistika at chart",
+        "all_questions_on_one": "Lahat ng tanong sa isang pahinang maaaring i-scroll",
+        "choose_how_labels_should": "Piliin kung paano ia-align ang mga label sa mga input.",
+        "choose_the_best_experience": "Piliin ang pinakamagandang karanasan para sa iyong mga respondente",
+        "choose_your_preferred_response": "Piliin ang gustong format para sa pagtingin ng mga tugon",
+        "clean_and_bright_interface": "Malinis at maliwanag na interface",
+        "control_how_much_breathing": "Kontrolin ang espasyong ginagamit ng bawat field.",
+        "display_your_brand_logo": "Ipakita ang logo ng iyong brand sa itaas ng form",
+        "easy_on_the_eyes": "Komportable sa mata",
+        "enable_payment_processing_for": "I-enable ang pagproseso ng bayad para sa iyong form",
+        "friendly_and_approachable": "Palakaibigan at madaling lapitan",
+        "how_should_your_form": "Ano ang dapat na hitsura ng iyong form sa mga respondente?",
+        "integrate_with_other_tools": "Isama sa iba pang tool",
+        "just_store_responses": "I-save lang ang mga tugon",
+        "keep_it_simple": "Panatilihing simple",
+        "labels_sit_above_each": "Nasa itaas ng bawat field ang mga label para sa pinakamalinaw na pagpapakita.",
+        "match_system_preference": "Sundin ang kagustuhan ng system",
+        "modern_and_clean": "Moderno at malinis",
+        "one_question_at_a": "Isang tanong bawat pagkakataon na may susunod/nakaraan",
+        "place_labels_beside_inputs": "Ilagay ang mga label sa tabi ng mga input para sa mas siksik na layout.",
+        "professional_and_readable": "Propesyonal at madaling basahin",
+        "reduce_spacing_to_fit": "Bawasan ang espasyo upang magkasya ang mas maraming field sa screen.",
+        "review_responses_one_at": "Suriin ang mga tugon nang paisa-isa",
+        "select_the_typography_for": "Piliin ang typography para sa iyong form",
+        "send_form_submissions_to": "Ipadala ang mga isinumiteng form sa iyong webhook endpoint",
+        "show_logo_in_form": "Ipakita ang logo sa header ng form",
+        "spreadsheet_like_view_of": "Spreadsheet na tanaw ng lahat ng tugon",
+        "standard_spacing_that_balances": "Karaniwang espasyong binabalanse ang pagiging madaling basahin at laki.",
+        "this_is_a_free": "Libre ang form na ito"
+      }
+    }
+  }
+}

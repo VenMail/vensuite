@@ -1,0 +1,12 @@
+{
+  "SlideWorkspace": {
+    "all_presentations": "Semua presentasi",
+    "presentations": "presentasi",
+    "refresh": "Muat ulang presentasi",
+    "edit_selected": "Edit presentasi yang dipilih",
+    "all_sheets": "Semua spreadsheet",
+    "financial_sheets": "Spreadsheet keuangan",
+    "project_sheets": "Pelacakan proyek",
+    "other_sheets": "Spreadsheet lainnya"
+  }
+}

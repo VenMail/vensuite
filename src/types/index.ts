@@ -550,7 +550,8 @@ export interface Option {
 
 export interface TextValidation {
   inputType: "email" | "phone" | "date" | "numeric" | "text";
-  regex?: RegExp;
+  regex?: RegExp | string;
+  pattern?: string;
   minLength?: number;
   maxLength?: number;
 }

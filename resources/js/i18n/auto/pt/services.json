@@ -1,0 +1,22 @@
+{
+  "Services": {
+    "SlidevService": {
+      "text": {
+        "brick_wall_background_theme": "Tema de fundo com parede de tijolos",
+        "compact_presentation_theme": "Tema compacto de apresentação",
+        "dark_carbon_fiber_theme": "Tema escuro de fibra de carbono",
+        "default_slidev_theme": "Tema padrão do Slidev",
+        "gradient_background_theme": "Tema com fundo em degradê",
+        "linux_penguin_theme": "Tema com pinguim Linux",
+        "purple_gradient_theme": "Tema com degradê roxo",
+        "scientific_presentation_theme": "Tema de apresentação científica",
+        "serif_typography_theme": "Tema com tipografia serifada",
+        "tech_circuit_board_theme": "Tema de placa de circuito tecnológico",
+        "vibrant_colors_theme": "Tema de cores vibrantes"
+      },
+      "toast": {
+        "opening_print_dialog_for": "Abrindo a janela de impressão para exportar PDF..."
+      }
+    }
+  }
+}

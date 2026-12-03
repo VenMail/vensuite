@@ -190,7 +190,7 @@
         <div class="py-4">
           <Input
             v-model="newFileName"
-            placeholder="Enter new file name"
+            :placeholder="$t('WorkspaceAccount.new_file_name')"
             @keyup.enter="confirmRename"
             class="w-full"
           />
@@ -238,6 +238,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from "@/i18n";
 import axios from 'axios'
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useExplorerNavigation } from '@/composables/useExplorerNavigation'
@@ -701,18 +702,18 @@ const handleBreadcrumbNavigate = async (index: number) => {
 const handleCreateFolder = async () => {
   try {
     const result = await fileStore.makeFolder({
-      title: 'New Folder',
+      title: t("Commons.text.new_folder"),
       is_folder: true,
       folder_id: currentFolderId.value,
       file_type: 'folder',
     } as FileData)
     if (result?.id) {
-      toast.success('Folder created')
+      toast.success(t("WorkspaceExtra.folder_created"))
       await refresh()
     }
   } catch (error) {
     console.error('Error creating media folder:', error)
-    toast.error('Failed to create folder')
+    toast.error(t("Composables.UseFileManager.toast.failed_to_create_folder"))
   }
 }
 
@@ -777,10 +778,10 @@ const handleDownload = (file: FileData) => {
         link.click()
         document.body.removeChild(link)
         URL.revokeObjectURL(blobUrl)
-        toast.success(`Downloaded ${file.title}`)
+        toast.success(t("WorkspaceExtra.downloaded", { name: file.title }))
       })
       .catch(() => {
-        toast.error('Failed to download file')
+        toast.error(t("Composables.UseFileManager.toast.failed_to_download_files"))
       })
     return
   }
@@ -791,7 +792,7 @@ const handleDownload = (file: FileData) => {
   document.body.appendChild(link)
   link.click()
   document.body.removeChild(link)
-  toast.success(`Downloaded ${file.title}`)
+  toast.success(t("WorkspaceExtra.downloaded", { name: file.title }))
 }
 
 const handleRename = (file: FileData) => {
@@ -815,10 +816,10 @@ const confirmRename = async () => {
     // Update file name
     const updatedFile = { ...fileToRename.value, title: newFileName.value.trim() }
     await fileStore.saveDocument(updatedFile)
-    toast.success('File renamed successfully')
+    toast.success(t("Composables.UseFileManager.toast.file_renamed_successfully"))
     setRenameDialogOpen(false)
   } catch (error) {
-    toast.error('Failed to rename file')
+    toast.error(t("Composables.UseFileManager.toast.failed_to_rename_file"))
   }
 }
 
@@ -853,10 +854,10 @@ const confirmDelete = async () => {
     }
     clearSelection()
     await refresh()
-    toast.success(`Deleted ${filesToDelete.value.length} file(s)`)
+    toast.success(t("WorkspaceExtra.moved_to_trash"))
     setDeleteDialogOpen(false)
   } catch (error) {
-    toast.error('Failed to delete files')
+    toast.error(t("WorkspaceExtra.delete_failed"))
   }
 }
 
@@ -876,7 +877,7 @@ const closeUploadDialog = () => {
 }
 
 const handleUploadComplete = async (uploadedFiles: FileData[]) => {
-  toast.success(`Uploaded ${uploadedFiles.length} file(s)`)
+  toast.success(t("FileActionFeedback.uploaded", { count: uploadedFiles.length }))
   closeUploadDialog()
   await refresh()
 }
@@ -887,7 +888,7 @@ onMounted(async () => {
   try {
     await initialize()
   } catch (error) {
-    toast.error('Failed to load media files')
+    toast.error(t("FileActionFeedback.load_failed"))
   }
 
   document.addEventListener("click", handleOutsideClick);

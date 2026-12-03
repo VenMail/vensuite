@@ -1,0 +1,19 @@
+{
+  "FormIntegrationExtra": {
+    "allow_external": "Benarkan aplikasi luaran menghantar data.",
+    "key_warning": "Simpan kunci ini dengan selamat. Sesiapa yang memilikinya boleh menghantar data.",
+    "url_copied": "URL disalin",
+    "embed_copied": "Kod benam disalin",
+    "endpoint_copied": "Titik akhir disalin",
+    "code_copied": "Kod disalin",
+    "openapi_copied": "Spesifikasi OpenAPI disalin",
+    "curl_copied": "Arahan cURL disalin",
+    "python_copied": "Kod Python disalin",
+    "key_copied": "Kunci API disalin",
+    "postman_downloaded": "Koleksi Postman dimuat turun",
+    "copy_failed": "Tidak dapat menyalin. Cuba salin secara manual.",
+    "copy_endpoint": "Salin titik akhir",
+    "copy_code": "Salin kod",
+    "copy_key": "Salin kunci API"
+  }
+}

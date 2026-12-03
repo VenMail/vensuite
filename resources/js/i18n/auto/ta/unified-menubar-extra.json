@@ -1,0 +1,26 @@
+{
+  "UnifiedMenuExtra": {
+    "import_file": "இறக்குமதி (XLSX/CSV)",
+    "current_sheet": "XLSX (தற்போதைய தாள்)",
+    "all_sheets": "XLSX (அனைத்து தாள்களும்)",
+    "freeze_panes": "பலகங்களை உறைய வை",
+    "freeze_top": "மேல் வரிசையை உறைய வை",
+    "freeze_first": "முதல் நெடுவரிசையை உறைய வை",
+    "unfreeze": "பலக உறைவை நீக்கு",
+    "alignment": "சீரமைப்பு",
+    "middle": "நடுவில்",
+    "borders": "எல்லைகள்",
+    "all_borders": "அனைத்து எல்லைகளும்",
+    "no_border": "எல்லை இல்லை",
+    "wrap": "உரையை மடக்கு",
+    "row_above": "மேலே வரிசை",
+    "row_below": "கீழே வரிசை",
+    "column_left": "இடது நெடுவரிசை",
+    "column_right": "வலது நெடுவரிசை",
+    "chart": "விளக்கப்படம்",
+    "quick_sort": "விரைவு வரிசை",
+    "formatting_marks": "வடிவமைப்பு குறிகள்",
+    "collaborator": "{name} இடத்திற்குச் செல்",
+    "cell": "கலம் {cell}"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "FormQuestionPicker": {
+    "question_type": "Fragetyp",
+    "add_question": "Frage hinzufügen",
+    "search_types": "Fragetypen suchen",
+    "current_type": "Aktueller Typ",
+    "no_matches": "Keine passenden Fragetypen.",
+    "text_contact": "Text und Kontakt",
+    "choice": "Auswahl",
+    "numbers_dates": "Zahlen und Datum",
+    "attachments": "Anhänge",
+    "number": "Zahl",
+    "calculated": "Berechnung",
+    "short": "Kurzer Text",
+    "long": "Langer Text",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "date": "Datum",
+    "time": "Uhrzeit",
+    "radio": "Einfachauswahl",
+    "checkbox": "Kontrollkästchen",
+    "select": "Dropdown",
+    "rating": "Bewertung",
+    "slider": "Schieberegler",
+    "file": "Datei-Upload",
+    "yesno": "Ja/Nein"
+  }
+}

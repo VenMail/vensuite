@@ -1,0 +1,6 @@
+{
+  "FormPattern": {
+    "invalid": "Pertanyaan ini memiliki pola validasi yang tidak valid atau tidak didukung.",
+    "too_long": "Jawaban terlalu panjang untuk divalidasi."
+  }
+}

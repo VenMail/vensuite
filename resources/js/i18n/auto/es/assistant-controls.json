@@ -1,0 +1,21 @@
+{
+  "AssistantControls": {
+    "prompt_update": "Actualiza mi propuesta para cumplir los requisitos de la nueva licitación.",
+    "prompt_summary": "Resume los puntos clave del documento adjunto.",
+    "prompt_draft": "Redacta un documento elaborado a partir de estas notas: ",
+    "prompt_translate": "Traduce el documento adjunto a ",
+    "writing": "Escribiendo…",
+    "ready": "Listo",
+    "expand": "Ampliar vista previa",
+    "collapse": "Contraer vista previa",
+    "open": "Abrir documento",
+    "editor": "Abrir en el editor",
+    "created": "Documento creado",
+    "create_failed": "No se pudo crear el documento",
+    "copied": "Copiado al portapapeles",
+    "copy_failed": "No se pudo copiar el documento",
+    "wait": "Esperando contenido…",
+    "role": "{name}, función {role}. Pulsa para cambiarla.",
+    "remove_file": "Quitar {name}"
+  }
+}

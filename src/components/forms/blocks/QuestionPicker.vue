@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import { t } from '@/i18n';
 import {
   AlignLeft, Calculator, Calendar, Check, CheckSquare, ChevronDown, CircleDot,
   Clock, Hash, Mail, Phone, Search, SlidersHorizontal, Star, ToggleLeft, Type, Upload,
@@ -16,10 +17,10 @@ const emit = defineEmits<{
 
 const icons = { AlignLeft, Calculator, Calendar, CheckSquare, ChevronDown, CircleDot, Clock, Hash, Mail, Phone, SlidersHorizontal, Star, ToggleLeft, Type, Upload };
 const sections: { label: string; types: BlockType[] }[] = [
-  { label: 'Text & contact', types: ['short', 'long', 'email', 'phone'] },
-  { label: 'Choice', types: ['radio', 'checkbox', 'select', 'yesno'] },
-  { label: 'Numbers & dates', types: ['number', 'calculated', 'rating', 'slider', 'date', 'time'] },
-  { label: 'Attachments', types: ['file'] },
+  { label: 'text_contact', types: ['short', 'long', 'email', 'phone'] },
+  { label: 'choice', types: ['radio', 'checkbox', 'select', 'yesno'] },
+  { label: 'numbers_dates', types: ['number', 'calculated', 'rating', 'slider', 'date', 'time'] },
+  { label: 'attachments', types: ['file'] },
 ];
 const query = ref('');
 const search = ref<HTMLInputElement | null>(null);
@@ -29,9 +30,9 @@ watch(() => props.open, (open) => { if (open) query.value = ''; });
 const groups = computed(() => {
   const searchTerm = query.value.trim().toLowerCase();
   return sections.map(({ label, types }) => ({
-    label,
+    label: t(`FormQuestionPicker.${label}`),
     items: types.flatMap((type) => slashMenuItems.filter((item) =>
-      item.type === type && (!searchTerm || [item.label, ...item.keywords].some((word) => word.toLowerCase().includes(searchTerm))),
+      item.type === type && (!searchTerm || [t(`FormQuestionPicker.${item.type}`), item.label, ...item.keywords].some((word) => word.toLowerCase().includes(searchTerm))),
     )),
   })).filter(({ items }) => items.length);
 });
@@ -61,10 +62,10 @@ const handleSearchKey = (event: KeyboardEvent) => {
       @close-auto-focus="emit('restoreFocus', $event)"
     >
       <header class="picker-header">
-        <DialogTitle>{{ currentType ? 'Question type' : 'Add a question' }}</DialogTitle>
+        <DialogTitle>{{ $t(currentType ? 'FormQuestionPicker.question_type' : 'FormQuestionPicker.add_question') }}</DialogTitle>
         <label class="picker-search">
           <Search :size="18" aria-hidden="true" />
-          <input ref="search" v-model="query" type="search" placeholder="Search question types" aria-label="Search question types" @keydown="handleSearchKey" />
+          <input ref="search" v-model="query" type="search" :placeholder="$t('FormQuestionPicker.search_types')" :aria-label="$t('FormQuestionPicker.search_types')" @keydown="handleSearchKey" />
         </label>
       </header>
       <div ref="list" class="picker-list">
@@ -73,12 +74,12 @@ const handleSearchKey = (event: KeyboardEvent) => {
           <div class="picker-grid">
             <button v-for="item in group.items" :key="item.id" type="button" :class="{ 'picker-current': currentType === item.type }" @click="emit('select', item.type)">
               <component :is="icons[item.icon as keyof typeof icons] || Type" :size="17" aria-hidden="true" />
-              {{ item.label }}
-              <Check v-if="currentType === item.type" :size="16" class="picker-check" aria-label="Current type" />
+              {{ $t(`FormQuestionPicker.${item.type}`) }}
+              <Check v-if="currentType === item.type" :size="16" class="picker-check" :aria-label="$t('FormQuestionPicker.current_type')" />
             </button>
           </div>
         </section>
-        <p v-if="!groups.length" role="status">No matching question types.</p>
+        <p v-if="!groups.length" role="status">{{$t('FormQuestionPicker.no_matches')}}</p>
       </div>
     </DialogContent>
   </Dialog>

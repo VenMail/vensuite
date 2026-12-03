@@ -151,7 +151,7 @@
       },
       "text": {
         "anyone_with_this_link": "任何拥有此链接的人都可以根据其发布设置访问表单。",
-        "loading": "Loading...",
+        "loading": "正在加载...",
         "loading_more_forms": "加载更多表单...",
         "publishing_form_to_generate": "正在发布表单以生成分享链接…"
       }
@@ -201,7 +201,7 @@
       },
       "text": {
         "cannot_preview_this_file": "无法预览此文件类型。",
-        "sending": "Sending...",
+        "sending": "正在发送...",
         "this_file_is_private": "此文件是私有的。输入您的电子邮件以请求所有者的访问权限。"
       }
     },
@@ -228,7 +228,7 @@
         "this_spreadsheet_is_large": "此电子表格较大"
       },
       "text": {
-        "sending": "Sending...",
+        "sending": "正在发送...",
         "the_file_is_too": "该文件太大，无法在线预览。您可以下载以本地查看。",
         "this_sheet_is_private": "此表格为私人。请输入您的电子邮件以请求访问权限。"
       }

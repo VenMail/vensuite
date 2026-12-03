@@ -1,5 +1,6 @@
 import type { IVTableSheetOptions } from '@visactor/vtable-sheet'
 import type { FormQuestionType, FormFieldCategory, Option, TextValidation } from '@/types'
+import { t } from '@/i18n'
 
 /**
  * Analyzes sheet data and converts it to form questions
@@ -181,8 +182,8 @@ function generateQuestionFromColumn(
         category: 'switch' as const,
         type: 'yesno' as const,
         options: [
-          { value: 'yes', label: 'Yes' },
-          { value: 'no', label: 'No' }
+          { value: 'yes', label: t('SheetFormConversion.yes') },
+          { value: 'no', label: t('SheetFormConversion.no') }
         ]
       }
 
@@ -356,26 +357,26 @@ function generatePlaceholder(header: string, type: FormQuestionType): string {
   
   switch (type) {
     case 'email':
-      return 'Enter email address'
+      return t('SheetFormConversion.email')
     case 'phone':
-      return 'Enter phone number'
+      return t('SheetFormConversion.phone')
     case 'date':
-      return 'Select date'
+      return t('SheetFormConversion.date')
     case 'time':
-      return 'Select time'
+      return t('SheetFormConversion.time')
     case 'address':
-      return 'Enter address'
+      return t('SheetFormConversion.address')
     case 'website':
       return 'https://example.com'
     case 'number':
-      if (headerLower.includes('age')) return 'Enter age'
-      if (headerLower.includes('quantity')) return 'Enter quantity'
+      if (headerLower.includes('age')) return t('SheetFormConversion.age')
+      if (headerLower.includes('quantity')) return t('SheetFormConversion.quantity')
       if (headerLower.includes('price') || headerLower.includes('amount')) return '0.00'
-      return 'Enter number'
+      return t('SheetFormConversion.number')
     case 'long':
-      return 'Enter detailed information'
+      return t('SheetFormConversion.details')
     default:
-      return `Enter ${headerLower.replace(/\s+/g, ' ')}`
+      return t('SheetFormConversion.enter', { field: header.trim().replace(/\s+/g, ' ') })
   }
 }
 

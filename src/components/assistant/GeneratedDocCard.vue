@@ -17,21 +17,21 @@
         class="flex items-center gap-1.5 rounded-full bg-violet-50 dark:bg-violet-500/15 px-2.5 py-1 text-xs font-medium text-violet-700 dark:text-violet-300"
       >
         <span class="h-1.5 w-1.5 rounded-full bg-violet-500 motion-safe:animate-pulse" />
-        Writing…
+        {{ $t('AssistantControls.writing') }}
       </span>
       <span
         v-else-if="doc.status === 'ready'"
         class="flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 px-2.5 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300"
       >
         <Check class="h-3 w-3" />
-        Ready
+        {{ $t('AssistantControls.ready') }}
       </span>
       <span
         v-else
         class="flex items-center gap-1.5 rounded-full bg-red-50 dark:bg-red-500/15 px-2.5 py-1 text-xs font-medium text-red-700 dark:text-red-300"
       >
         <AlertCircle class="h-3 w-3" />
-        Incomplete
+        {{ $t('Commons.text.incomplete') }}
       </span>
     </div>
 
@@ -41,8 +41,9 @@
         ref="previewRef"
         class="prose prose-sm dark:prose-invert max-w-none px-4 py-3 text-gray-900 dark:text-gray-100"
         :class="expanded ? 'max-h-[60vh] overflow-y-auto' : 'max-h-56 overflow-hidden'"
-        v-html="doc.html || placeholderHtml"
+        v-html="doc.html"
       />
+      <p v-if="!doc.html" class="px-4 py-3 text-gray-400">{{ $t('AssistantControls.wait') }}</p>
       <div
         v-if="!expanded"
         class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white dark:from-gray-800 to-transparent"
@@ -50,10 +51,10 @@
       <button
         type="button"
         class="absolute bottom-2 right-3 rounded-md bg-white/90 dark:bg-gray-800/90 px-2 py-1 text-xs font-medium text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 shadow-sm border border-gray-200 dark:border-gray-700 transition-colors"
-        :aria-label="expanded ? 'Collapse preview' : 'Expand preview'"
+        :aria-label="expanded ? $t('AssistantControls.collapse') : $t('AssistantControls.expand')"
         @click="expanded = !expanded"
       >
-        {{ expanded ? 'Collapse' : 'Expand' }}
+        {{ expanded ? $t('AssistantControls.collapse') : $t('AssistantControls.expand') }}
       </button>
     </div>
 
@@ -69,7 +70,7 @@
         @click="openSaved"
       >
         <ExternalLink class="mr-1.5 h-3.5 w-3.5" />
-        Open document
+        {{ $t('AssistantControls.open') }}
       </Button>
       <Button
         v-else
@@ -80,7 +81,7 @@
       >
         <Loader2 v-if="creating" class="mr-1.5 h-3.5 w-3.5 motion-safe:animate-spin" />
         <FileText v-else class="mr-1.5 h-3.5 w-3.5" />
-        Open in editor
+        {{ $t('AssistantControls.editor') }}
       </Button>
       <Button
         size="sm"
@@ -89,7 +90,7 @@
         @click="copyHtml"
       >
         <Copy class="mr-1.5 h-3.5 w-3.5" />
-        Copy
+        {{ $t('Commons.button.copy') }}
       </Button>
       <Button
         size="sm"
@@ -98,7 +99,7 @@
         @click="emit('regenerate')"
       >
         <RefreshCw class="mr-1.5 h-3.5 w-3.5" />
-        Regenerate
+        {{ $t('FormWizardPolish.regenerate') }}
       </Button>
     </div>
   </div>
@@ -110,6 +111,7 @@ import { useRouter } from 'vue-router';
 import { FileText, Check, Copy, RefreshCw, ExternalLink, Loader2, AlertCircle } from 'lucide-vue-next';
 import Button from '@/components/ui/button/Button.vue';
 import { toast } from '@/composables/useToast';
+import { t } from '@/i18n';
 import { useFileStore } from '@/store/files';
 import type { GeneratedDoc } from '@/store/aiChat';
 
@@ -126,7 +128,7 @@ const expanded = ref(false);
 const creating = ref(false);
 const previewRef = ref<HTMLElement | null>(null);
 
-const placeholderHtml = '<p class="text-gray-400">Waiting for content…</p>';
+
 
 // Keep streaming previews pinned to the latest content.
 watch(
@@ -147,14 +149,14 @@ async function openInEditor() {
     const created = await fileStore.createNewDocument('docx', props.doc.title, props.doc.html);
     if (created?.id) {
       emit('saved', String(created.id));
-      toast.success('Document created');
+      toast.success(t('AssistantControls.created'));
       router.push(`/docs/${created.id}`);
     } else {
-      toast.error('Failed to create document');
+      toast.error(t('AssistantControls.create_failed'));
     }
   } catch (error) {
     console.error('Failed to create document:', error);
-    toast.error('Failed to create document');
+    toast.error(t('AssistantControls.create_failed'));
   } finally {
     creating.value = false;
   }
@@ -177,10 +179,10 @@ async function copyHtml() {
     } else {
       await navigator.clipboard.writeText(plain);
     }
-    toast.success('Copied to clipboard');
+    toast.success(t('AssistantControls.copied'));
   } catch (error) {
     console.error('Copy failed:', error);
-    toast.error('Could not copy document');
+    toast.error(t('AssistantControls.copy_failed'));
   }
 }
 </script>

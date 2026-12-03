@@ -1,0 +1,31 @@
+{
+  "WorkspaceExtra": {
+    "item_count": "Mga item: {count}",
+    "selected_count": "Napili: {count}",
+    "file_summary": "Buod ng mga file",
+    "selected": "Napili",
+    "create_item": "Gumawa ng item",
+    "syncing": "Nagsi-sync",
+    "online": "Online",
+    "thumbnail": "Maliit na larawan",
+    "create_folder": "Gumawa ng folder",
+    "upload_files": "Mag-upload ng mga file",
+    "open_selected": "Buksan ang napiling item",
+    "rename_selected": "Palitan ang pangalan ng napiling item",
+    "download_selected": "I-download ang mga napiling item",
+    "trash_selected": "Ilipat sa basurahan ang mga napiling item",
+    "clear_selection": "Alisin ang pagpili",
+    "folder_created": "Nagawa ang folder",
+    "cannot_open": "Hindi pa mabuksan ang file na ito",
+    "moved_to_trash": "Inilipat sa basurahan ang mga item",
+    "delete_failed": "Hindi natanggal ang ilang item",
+    "download_failed": "Hindi na-download ang {name}",
+    "downloading": "Nagda-download ng {count} file",
+    "downloaded": "Na-download ang {name}",
+    "all_files": "Lahat ng file",
+    "expand_header": "Palawakin ang detalye ng header",
+    "collapse_header": "Itago ang detalye ng header",
+    "up_level": "Umakyat ng isang antas",
+    "more_actions": "Higit pang aksyon"
+  }
+}

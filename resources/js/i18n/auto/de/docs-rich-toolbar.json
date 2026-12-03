@@ -1,0 +1,26 @@
+{
+  "DocsRichToolbar": {
+    "collapse": "Werkzeugleiste einklappen",
+    "expand": "Werkzeugleiste erweitern",
+    "import_file": "Datei importieren (PDF, DOCX, HTML)",
+    "export_pdf": "PDF exportieren",
+    "export_html": "HTML exportieren",
+    "inline_code": "Inline-Code",
+    "background_color": "Hintergrundfarbe",
+    "increase_indent": "Einzug vergrößern",
+    "decrease_indent": "Einzug verkleinern",
+    "spacing": "Zeilen- und Absatzabstand",
+    "page": "Seite",
+    "page_settings": "Seiteneinstellungen",
+    "blockquote": "Blockzitat",
+    "code_block": "Codeblock",
+    "task_list": "Aufgabenliste",
+    "bordered": "Mit Rahmen",
+    "rows": "Zeilen",
+    "columns": "Spalten",
+    "card": "Karte",
+    "margins": "Seitenränder (px)",
+    "article": "Artikel / Blog",
+    "importing": "Importieren: {filename}"
+  }
+}

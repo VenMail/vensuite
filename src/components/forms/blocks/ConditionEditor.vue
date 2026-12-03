@@ -20,8 +20,8 @@ const addVisibility = () => emit('update', {
     <section v-if="previous.length || block.visibilityCondition" class="logic-section">
       <div class="logic-heading">
         <Eye :size="17" aria-hidden="true" />
-        <h3>Show question when</h3>
-        <button v-if="block.visibilityCondition" type="button" class="logic-icon" aria-label="Remove visibility rule" @click="emit('update', { ...block, visibilityCondition: undefined })">
+        <h3>{{ $t('FormLogic.show_when') }}</h3>
+        <button v-if="block.visibilityCondition" type="button" class="logic-icon" :aria-label="$t('FormLogic.remove_visibility')" @click="emit('update', { ...block, visibilityCondition: undefined })">
           <Trash2 :size="15" aria-hidden="true" />
         </button>
       </div>
@@ -31,13 +31,13 @@ const addVisibility = () => emit('update', {
         :questions="previous"
         @update="emit('update', { ...block, visibilityCondition: $event.conditions.length ? $event : undefined })"
       />
-      <button v-else type="button" class="logic-action" aria-label="Add visibility rule" @click="addVisibility"><Plus :size="15" aria-hidden="true" /> Visibility rule</button>
+      <button v-else type="button" class="logic-action" :aria-label="$t('FormLogic.add_visibility')" @click="addVisibility"><Plus :size="15" aria-hidden="true" /> {{ $t('FormLogic.visibility') }}</button>
     </section>
 
     <section class="logic-section">
       <div class="logic-heading">
         <GitBranch :size="17" aria-hidden="true" />
-        <h3>Branch after this answer</h3>
+        <h3>{{ $t('FormLogic.branch_after') }}</h3>
       </div>
       <BranchEditor :block="block" :previous="previous" :following="following" @update="emit('update', $event)" />
     </section>

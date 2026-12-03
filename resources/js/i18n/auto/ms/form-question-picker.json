@@ -1,0 +1,28 @@
+{
+  "FormQuestionPicker": {
+    "question_type": "Jenis soalan",
+    "add_question": "Tambah soalan",
+    "search_types": "Cari jenis soalan",
+    "current_type": "Jenis semasa",
+    "no_matches": "Tiada jenis soalan yang sepadan.",
+    "text_contact": "Teks & kenalan",
+    "choice": "Pilihan",
+    "numbers_dates": "Nombor & tarikh",
+    "attachments": "Lampiran",
+    "number": "Nombor",
+    "calculated": "Pengiraan",
+    "short": "Teks pendek",
+    "long": "Teks panjang",
+    "email": "E-mel",
+    "phone": "Telefon",
+    "date": "Tarikh",
+    "time": "Masa",
+    "radio": "Pilihan berganda",
+    "checkbox": "Kotak pilihan",
+    "select": "Senarai juntai bawah",
+    "rating": "Penilaian",
+    "slider": "Peluncur",
+    "file": "Muat naik fail",
+    "yesno": "Ya/Tidak"
+  }
+}

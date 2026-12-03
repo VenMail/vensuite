@@ -1,0 +1,38 @@
+{
+  "Utils": {
+    "Helpers": {
+      "text": {
+        "target_position_is_invalid": "Posisi tujuan tidak valid. {type} {originIndex} tidak dapat dipindahkan ke {targetIndex} karena tujuan tidak dapat dibagi. Anda dapat menggunakan opsi tryToFit."
+      }
+    },
+    "SlidevMarkdown": {
+      "text": {
+        "bold_and_structured": "Tebal dan terstruktur",
+        "bold_statement_or_quote": "Pernyataan atau kutipan tegas",
+        "centered_content_for_emphasis": "Konten di tengah untuk penekanan",
+        "clean_and_minimal": "Bersih dan minimal",
+        "closing_with_next_steps": "Penutup dengan langkah selanjutnya",
+        "dark_blue_developer_theme": "Tema pengembang biru gelap",
+        "dark_purple_theme": "Tema ungu gelap",
+        "elegant_serif_typography": "Tipografi serif elegan",
+        "embedded_video_content": "Konten video tersemat",
+        "four_equal_sections": "Empat bagian yang sama besar",
+        "header_spanning_both_columns": "Judul mencakup kedua kolom",
+        "highlight_a_key_number": "Sorot angka atau fakta penting",
+        "image_as_main_content": "Gambar sebagai konten utama",
+        "introduction_slide_with_speaker": "Slide pengantar dengan informasi pembicara",
+        "mermaid_flowchart_diagram": "Diagram alur Mermaid",
+        "mermaid_pie_chart": "Diagram pai Mermaid",
+        "mermaid_sequence_diagram": "Diagram urutan Mermaid",
+        "mermaid_timeline_diagram": "Diagram linimasa Mermaid",
+        "opening_slide_with_title": "Slide pembuka dengan judul dan subjudul",
+        "quotation_with_attribution": "Kutipan dengan atribusi",
+        "section_break_with_large": "Pemisah bagian dengan judul besar",
+        "soft_and_elegant_dark": "Tema gelap yang lembut dan elegan",
+        "standard_content_slide_with": "Slide konten standar dengan poin",
+        "syntax_highlighted_code": "Kode dengan penyorotan sintaks",
+        "warm_and_friendly": "Hangat dan ramah"
+      }
+    }
+  }
+}

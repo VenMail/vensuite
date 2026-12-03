@@ -9,7 +9,7 @@
               {{ currentQuestion.title }}
             </h2>
             <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-              Question {{ currentStepIndex + 1 }} of {{ questions.length }}
+              {{ t('FormSetupWizard.step', { current: currentStepIndex + 1, total: questions.length }) }}
             </p>
           </div>
           <button
@@ -207,27 +207,27 @@ interface Question {
   }>;
 }
 
-const questions: Question[] = [
+const questions = computed<Question[]>(() => [
   {
     key: "theme",
-    title: "Choose Your Theme",
+    title: t('FormDesign.theme'),
     description: t('Forms.FormConfigWizardSimple.text.how_should_your_form'),
     options: [
       {
         value: "light",
-        label: "Light Mode",
+        label: t('FormSetupWizard.light'),
         description: t('Forms.FormConfigWizardSimple.text.clean_and_bright_interface'),
         icon: Sun,
       },
       {
         value: "dark",
-        label: "Dark Mode",
+        label: t('FormSetupWizard.dark'),
         description: t('Forms.FormConfigWizardSimple.text.easy_on_the_eyes'),
         icon: Moon,
       },
       {
         value: "auto",
-        label: "Auto",
+        label: t('FormDesign.auto'),
         description: t('Forms.FormConfigWizardSimple.text.match_system_preference'),
         icon: Palette,
       },
@@ -235,12 +235,12 @@ const questions: Question[] = [
   },
   {
     key: "fontFamily",
-    title: "Choose Your Font",
+    title: t('FormDesign.fonts'),
     description: t('Forms.FormConfigWizardSimple.text.select_the_typography_for'),
     options: [
       {
         value: "system",
-        label: "System Default",
+        label: t('FormDesign.system_default'),
         description: t('Components.Forms.FormConfigWizardSimple.text.use_device_s_default'),
         icon: Type,
       },
@@ -266,18 +266,18 @@ const questions: Question[] = [
   },
   {
     key: "labelPlacement",
-    title: "Label Placement",
+    title: t('FormDesign.label_placement'),
     description: t('Forms.FormConfigWizardSimple.text.choose_how_labels_should'),
     options: [
       {
         value: "stacked",
-        label: "Stacked Labels",
+        label: t('FormDesign.stacked'),
         description: t('Forms.FormConfigWizardSimple.text.labels_sit_above_each'),
         icon: List,
       },
       {
         value: "inline",
-        label: "Inline Labels",
+        label: t('FormDesign.inline'),
         description: t('Forms.FormConfigWizardSimple.text.place_labels_beside_inputs'),
         icon: ArrowRight,
       },
@@ -285,18 +285,18 @@ const questions: Question[] = [
   },
   {
     key: "formDensity",
-    title: "Form Spacing",
+    title: t('FormDesign.density'),
     description: t('Forms.FormConfigWizardSimple.text.control_how_much_breathing'),
     options: [
       {
         value: "comfortable",
-        label: "Comfortable",
+        label: t('FormDesign.comfortable'),
         description: t('Forms.FormConfigWizardSimple.text.standard_spacing_that_balances'),
         icon: Palette,
       },
       {
         value: "compact",
-        label: "Compact",
+        label: t('FormDesign.compact'),
         description: t('Forms.FormConfigWizardSimple.text.reduce_spacing_to_fit'),
         icon: Check,
       },
@@ -304,18 +304,18 @@ const questions: Question[] = [
   },
   {
     key: "navigationType",
-    title: "How Should Users Navigate?",
+    title: t('FormSetupWizard.navigation'),
     description: t('Forms.FormConfigWizardSimple.text.choose_the_best_experience'),
     options: [
       {
         value: "scroll",
-        label: "Scroll",
+        label: t('FormSetupWizard.scroll'),
         description: t('Forms.FormConfigWizardSimple.text.all_questions_on_one'),
         icon: List,
       },
       {
         value: "paginated",
-        label: "Paginated",
+        label: t('FormSetupWizard.paginated'),
         description: t('Forms.FormConfigWizardSimple.text.one_question_at_a'),
         icon: ArrowRight,
       },
@@ -323,18 +323,18 @@ const questions: Question[] = [
   },
   {
     key: "enablePayments",
-    title: "Do You Need to Collect Payments?",
+    title: t('FormBuilderControls.payment'),
     description: t('Forms.FormConfigWizardSimple.text.enable_payment_processing_for'),
     options: [
       {
         value: true,
-        label: "Yes, Enable Payments",
+        label: t('Commons.button.yes'),
         description: t('Forms.FormConfigWizardSimple.text.accept_payments_via_stripe'),
         icon: CreditCard,
       },
       {
         value: false,
-        label: "No, Skip Payments",
+        label: t('Commons.button.no'),
         description: t('Forms.FormConfigWizardSimple.text.this_is_a_free'),
         icon: X,
       },
@@ -342,18 +342,18 @@ const questions: Question[] = [
   },
   {
     key: "showLogo",
-    title: "Add Your Logo?",
+    title: t('Commons.button.logo'),
     description: t('Forms.FormConfigWizardSimple.text.display_your_brand_logo'),
     options: [
       {
         value: true,
-        label: "Yes, Add Logo",
+        label: t('Commons.button.yes'),
         description: t('Forms.FormConfigWizardSimple.text.show_logo_in_form'),
         icon: Image,
       },
       {
         value: false,
-        label: "No Logo",
+        label: t('Commons.button.no'),
         description: t('Forms.FormConfigWizardSimple.text.keep_it_simple'),
         icon: X,
       },
@@ -361,18 +361,18 @@ const questions: Question[] = [
   },
   {
     key: "enableWebhooks",
-    title: "Connect to External Services?",
+    title: t('Commons.button.webhooks'),
     description: t('Forms.FormConfigWizardSimple.text.send_form_submissions_to'),
     options: [
       {
         value: true,
-        label: "Yes, Enable Webhooks",
+        label: t('Commons.button.yes'),
         description: t('Forms.FormConfigWizardSimple.text.integrate_with_other_tools'),
         icon: Webhook,
       },
       {
         value: false,
-        label: "No, Skip Webhooks",
+        label: t('Commons.button.no'),
         description: t('Forms.FormConfigWizardSimple.text.just_store_responses'),
         icon: X,
       },
@@ -380,32 +380,32 @@ const questions: Question[] = [
   },
   {
     key: "responseView",
-    title: "How Do You Want to View Responses?",
+    title: t('Commons.text.responses'),
     description: t('Forms.FormConfigWizardSimple.text.choose_your_preferred_response'),
     options: [
       {
         value: "table",
-        label: "Table View",
+        label: t('FormSetupWizard.table'),
         description: t('Forms.FormConfigWizardSimple.text.spreadsheet_like_view_of'),
         icon: Table,
       },
       {
         value: "individual",
-        label: "Individual View",
+        label: t('FormSetupWizard.individual'),
         description: t('Forms.FormConfigWizardSimple.text.review_responses_one_at'),
         icon: List,
       },
       {
         value: "summary",
-        label: "Summary View",
+        label: t('FormSetupWizard.summary'),
         description: t('Forms.FormConfigWizardSimple.text.aggregated_statistics_and_charts'),
         icon: BarChart3,
       },
     ],
   },
-];
+]);
 
-const currentQuestion = computed(() => questions[currentStepIndex.value]);
+const currentQuestion = computed(() => questions.value[currentStepIndex.value]);
 
 const selectOption = (value: any) => {
   const key = currentQuestion.value.key;
@@ -413,14 +413,14 @@ const selectOption = (value: any) => {
   
   // Auto-advance after selection
   setTimeout(() => {
-    if (currentStepIndex.value < questions.length - 1) {
+    if (currentStepIndex.value < questions.value.length - 1) {
       goNext();
     }
   }, 300);
 };
 
 const goNext = () => {
-  if (currentStepIndex.value < questions.length - 1) {
+  if (currentStepIndex.value < questions.value.length - 1) {
     currentStepIndex.value++;
   }
 };

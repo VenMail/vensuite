@@ -1,0 +1,12 @@
+{
+  "FormAnalytics": {
+    "title": "Analyse des réponses",
+    "description": "Les graphiques résument toutes les réponses envoyées, indépendamment du filtre ou de la page du tableau.",
+    "loading": "Chargement de l’analyse des réponses…",
+    "failed": "Impossible de charger l’analyse des réponses.",
+    "empty": "Les graphiques apparaîtront lorsque des réponses envoyées contiendront des choix, notes ou échelles.",
+    "answered": "{count} réponses à cette question",
+    "chart_label": "Résultats pour {question}",
+    "additional": "{count} sélections supplémentaires ne sont pas affichées."
+  }
+}

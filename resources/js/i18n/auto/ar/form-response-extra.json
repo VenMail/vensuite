@@ -1,0 +1,18 @@
+{
+  "FormResponseExtra": {
+    "auto_sync": "المزامنة التلقائية",
+    "total_responses": "إجمالي الردود",
+    "showing_count": "عرض {shown} من أصل {total} رد",
+    "page_count": "الصفحة {page} من {total}",
+    "response_id": "الرد رقم {id}",
+    "paid": "مدفوع",
+    "requires_action": "يتطلب إجراءً",
+    "pending": "قيد الانتظار",
+    "cancelled": "ملغى",
+    "download_file": "تنزيل الملف",
+    "untitled_question": "سؤال بلا عنوان",
+    "submitted_at": "تاريخ الإرسال",
+    "payment_status": "حالة الدفع",
+    "question_id": "السؤال {id}"
+  }
+}

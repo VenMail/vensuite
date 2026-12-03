@@ -26,7 +26,7 @@ test('slide changes, notes and slide operations survive save and reload', async 
   })
   await page.goto('/slides/123', { waitUntil: 'domcontentloaded' })
   await expect(page.locator('.avnac-host__loading')).toHaveCount(0, { timeout: 30000 })
-  await expect(page.locator('.avthumb')).toHaveCount(2)
+  await expect(page.locator('.avthumb')).toHaveCount(2, { timeout: 30000 })
   await page.locator('.avthumb').nth(1).click()
   await expect(page.locator('.avnac-host__loading')).toHaveCount(0)
   await page.keyboard.press('Control+Alt+n')
@@ -69,6 +69,72 @@ test('unreadable slide content cannot be overwritten', async ({ page }) => {
   await page.goto('/slides/123', { waitUntil: 'domcontentloaded' })
   await expect(page.getByText('Presentation unavailable')).toBeVisible({ timeout: 30000 })
   expect(writes).toBe(0)
+})
+
+test('an existing deck is not editable until its delayed load finishes', async ({ page }) => {
+  await auth(page)
+  let releaseDeck: () => void = () => {}
+  const deckGate = new Promise<void>(resolve => { releaseDeck = resolve })
+  let requested = false
+  let writes = 0
+  await page.route('**/api/**', async route => {
+    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors })
+    if (new URL(route.request().url()).pathname.endsWith('/app-files/123')) {
+      if (route.request().method() !== 'GET') { writes++; return json(route, {}) }
+      requested = true
+      await deckGate
+      return json(route, { id: '123', title: 'Loaded deck', file_type: 'pptx', can_edit: true, content: JSON.stringify({ slides: [slide('Original slide')], notes: [''] }) })
+    }
+    return json(route, [])
+  })
+  await page.goto('/slides/123', { waitUntil: 'domcontentloaded' })
+  await expect.poll(() => requested).toBe(true)
+  await expect(page.getByRole('status')).toContainText('Loading')
+  await expect(page.locator('.avnac-host')).toHaveCount(0)
+  await expect(page.locator('.stb-title')).toHaveCount(0)
+  expect(writes).toBe(0)
+  releaseDeck()
+  await expect(page.locator('.avthumb')).toHaveCount(1, { timeout: 30000 })
+  await expect(page.locator('.stb-title')).toHaveText('Loaded deck')
+})
+
+test('an unreadable deck can be retried without leaving the editor', async ({ page }) => {
+  await auth(page)
+  let reads = 0
+  await page.route('**/api/**', async route => {
+    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors })
+    if (new URL(route.request().url()).pathname.endsWith('/app-files/123')) {
+      reads++
+      const content = reads === 1 ? '{bad json' : JSON.stringify({ slides: [slide('Recovered slide')], notes: [''] })
+      return json(route, { id: '123', title: 'Recovered deck', file_type: 'pptx', can_edit: true, content })
+    }
+    return json(route, [])
+  })
+  await page.goto('/slides/123', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByText('Presentation unavailable')).toBeVisible({ timeout: 30000 })
+  await page.getByRole('button', { name: 'Try again' }).click()
+  await expect(page.locator('.avthumb')).toHaveCount(1, { timeout: 30000 })
+  await expect(page.locator('.stb-title')).toHaveText('Recovered deck')
+  expect(reads).toBeGreaterThan(1)
+})
+
+test('a new blank deck opens with an editable slide', async ({ page }) => {
+  await auth(page)
+  await page.route('**/api/**', route => route.request().method() === 'OPTIONS'
+    ? route.fulfill({ status: 204, headers: cors }) : json(route, []))
+  await page.goto('/slides/new', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('.avthumb')).toHaveCount(1, { timeout: 30000 })
+  await expect(page.getByRole('button', { name: 'Add slide' })).toBeEnabled({ timeout: 30000 })
+})
+
+test('a new deck uses the selected language for its default title', async ({ page }) => {
+  await auth(page)
+  await page.addInitScript(() => localStorage.setItem('app-locale', 'es'))
+  await page.route('**/api/**', route => route.request().method() === 'OPTIONS'
+    ? route.fulfill({ status: 204, headers: cors }) : json(route, []))
+  await page.goto('/slides/new', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('.avthumb')).toHaveCount(1, { timeout: 30000 })
+  await expect(page.locator('.stb-title')).toHaveText('Presentación sin título')
 })
 
 test('forms retry errors and show responsive cards and templates', async ({ page }) => {
@@ -317,4 +383,18 @@ test('a locally created deck moves to its server URL after recovery', async ({ p
   await expect(page).toHaveURL(/\/slides\/server123$/, { timeout: 15000 })
   await expect(page.locator('.stb-status')).toHaveText('Saved')
   expect(creates).toBe(2)
+})
+
+test('slide toolbar translates menus for Arabic', async ({ page }) => {
+  await page.addInitScript(() => { localStorage.clear(); localStorage.setItem('venAuthToken', 'test-token'); localStorage.setItem('app-locale', 'ar') })
+  await page.routeWebSocket(/^wss:\/\/w\.venmail\.io:8443/, socket => socket.onMessage(() => undefined))
+  await page.route('**/api/**', async route => {
+    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors })
+    if (new URL(route.request().url()).pathname.endsWith('/app-files/123')) return json(route, { id: '123', title: 'Test deck', file_type: 'pptx', can_edit: true, content: JSON.stringify({ title: 'Test deck', slides: [slide('First slide')], notes: [''] }) })
+    return json(route, [])
+  })
+  await page.goto('/slides/123', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
+  await page.getByRole('button', { name: 'ملف', exact: true }).click({ timeout: 30000 })
+  await expect(page.getByRole('button', { name: 'عرض جديد', exact: true })).toBeVisible()
 })

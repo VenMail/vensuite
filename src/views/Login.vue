@@ -3,6 +3,7 @@ import { ref, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from '@/auth/index'
 import { useTranslation } from '@/composables/useTranslation'
+import { languages } from '@/i18n/languages'
 import { Button } from '@/components/ui/button'
 import { LoaderCircle } from 'lucide-vue-next'
 import { toast } from '@/composables/useToast'
@@ -13,7 +14,7 @@ const authStore = useAuthStore()
 const processing = ref(false)
 const error = ref<string | null>(null)
 
-const { locale, setLocale } = useTranslation()
+const { t, locale, setLocale } = useTranslation()
 
 const redirectUri = `${window.location.origin}/oauth/callback`
 const authUrl = ref(authStore.getAuthUrl(redirectUri))
@@ -53,7 +54,7 @@ onMounted(async () => {
   // Show a minimal toast if we arrived here because the session expired
   const reason = route.query.reason as string | undefined
   if (reason === 'session-expired') {
-    toast.info('Session expired. Please sign in again to continue.')
+    toast.info(t('SurfaceCopy.session_expired'))
   }
 
   const existingToken = authStore.getToken()
@@ -79,7 +80,7 @@ onMounted(async () => {
     localStorage.removeItem('loginRedirect')
     await router.push(redirect)
   } catch (err) {
-    error.value = 'Failed to authenticate. Please try again.'
+    error.value = 'SurfaceCopy.authentication_failed'
     console.error('Login error:', err)
   } finally {
     processing.value = false
@@ -95,35 +96,12 @@ onMounted(async () => {
         <img src="/logo-black.png" alt="VenMail Logo" class="h-6 object-contain" />
       </div>
       <div class="w-[150px] flex justify-end">
-        <div class="inline-flex items-center rounded-full border border-gray-200 text-xs overflow-hidden">
-          <button
-            class="px-2 py-1 transition-colors"
-            :class="locale === 'en'
-              ? 'bg-gray-900 text-white'
-              : 'bg-transparent text-gray-600'"
-            @click="setLocale('en')"
-          >
-            EN
-          </button>
-          <button
-            class="px-2 py-1 transition-colors"
-            :class="locale === 'fr'
-              ? 'bg-gray-900 text-white'
-              : 'bg-transparent text-gray-600'"
-            @click="setLocale('fr')"
-          >
-            FR
-          </button>
-          <button
-            class="px-2 py-1 transition-colors"
-            :class="locale === 'zh'
-              ? 'bg-gray-900 text-white'
-              : 'bg-transparent text-gray-600'"
-            @click="setLocale('zh')"
-          >
-            中
-          </button>
-        </div>
+        <label>
+          <span class="sr-only">{{ $t('components.LanguageSwitcher.aria_label.change_language') }}</span>
+          <select :value="locale" class="max-w-40 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm" @change="setLocale(($event.target as HTMLSelectElement).value)">
+            <option v-for="language in languages" :key="language.code" :value="language.code">{{ language.nativeLabel }}</option>
+          </select>
+        </label>
       </div>
     </div>
     
@@ -139,7 +117,7 @@ onMounted(async () => {
       </div>
 
       <div v-if="error" class="mb-4 p-3 bg-red-50 text-red-600 rounded-sm text-sm">
-        {{ error }}
+        {{ $t(error) }}
       </div>
 
       <Button 
@@ -149,7 +127,7 @@ onMounted(async () => {
         size="lg"
       >
         <LoaderCircle v-if="processing" class="h-5 w-5 animate-spin mr-2" />
-        {{ processing ? 'Logging in...' : $t('Views.Login.button.login_with_venmail') }}
+        {{ processing ? $t('SurfaceCopy.logging_in') : $t('Views.Login.button.login_with_venmail') }}
       </Button>
     </div>
 

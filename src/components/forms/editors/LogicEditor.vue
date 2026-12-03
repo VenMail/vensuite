@@ -3,25 +3,25 @@
       <h3>{{$t('Commons.heading.logic')}}</h3>
       <div>
         <label for="if">{{$t('Forms.Editors.LogicEditor.label.if_question_id')}}</label>
-        <input v-model="logic.if" id="if" placeholder="Question ID" />
+        <input v-model="logic.if" id="if" :placeholder="$t('FormEditorLegacy.question_id')" />
       </div>
       <div>
-        <label for="value">Value:</label>
-        <input v-model="logic.value" id="value" placeholder="Expected Value" />
+        <label for="value">{{$t('Avnac.value')}}:</label>
+        <input v-model="logic.value" id="value" :placeholder="$t('FormEditorLegacy.expected_value')" />
       </div>
       <div>
-        <label for="matchType">Match Type:</label>
+        <label for="matchType">{{$t('FormEditorLegacy.match_type')}}:</label>
         <select v-model="logic.matchType">
           <option value="equal">{{$t('Commons.text.equal')}}</option>
-          <option value="greater">{{$t('Commons.text.create')}}</option>
+          <option value="greater">{{$t('FormLogic.greater_than')}}</option>
           <option value="less">{{$t('Commons.text.less')}}</option>
-          <option value="contains">{{$t('Commons.text.contacts')}}</option>
+          <option value="contains">{{$t('FormLogic.contains')}}</option>
           <option value="regex">{{$t('Commons.text.regex')}}</option>
         </select>
       </div>
       <div>
         <label for="jump">{{$t('Forms.Editors.LogicEditor.label.jump_to_question_id')}}</label>
-        <input v-model="logic.jump" id="jump" placeholder="Question ID to jump to" />
+        <input v-model="logic.jump" id="jump" :placeholder="$t('FormEditorLegacy.destination_id')" />
       </div>
     </div>
   </template>

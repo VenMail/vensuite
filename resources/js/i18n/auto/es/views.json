@@ -1,0 +1,300 @@
+{
+  "Views": {
+    "Bin": {
+      "button": {
+        "login_with_venmail": "Iniciar sesión con Venmail"
+      },
+      "heading": {
+        "delete_selected_items_permanently": "¿Eliminar permanentemente los elementos seleccionados?",
+        "empty_bin": "¿Vaciar papelera?",
+        "no_items_found": "No se encontraron elementos",
+        "no_matching_items_found": "No se encontraron elementos coincidentes",
+        "restore_selected_items": "¿Restaurar los elementos seleccionados?",
+        "trash_is_empty": "La papelera está vacía",
+        "welcome_to_venmail_file": "Te damos la bienvenida al gestor de archivos de Venmail"
+      },
+      "text": {
+        "deleted_files_will_appear": "Los archivos eliminados aparecerán aquí y podrás restaurarlos o eliminarlos permanentemente.",
+        "login_to_access_your": "Inicia sesión para acceder a tu papelera y gestionar los archivos eliminados.",
+        "preparing_your_deleted_items": "Preparando los elementos eliminados…",
+        "sort_by_date_newest": "Ordenar por fecha (más recientes)",
+        "sort_by_date_oldest": "Ordenar por fecha (más antiguos)",
+        "sort_by_name": "Ordenar por nombre",
+        "sort_by_size": "Ordenar por tamaño",
+        "sort_by_type": "Ordenar por tipo",
+        "try_adjusting_your_search": "Ajusta la búsqueda o los filtros para encontrar elementos específicos."
+      }
+    },
+    "DocsEditor": {
+      "button": {
+        "keep_local_version": "Conservar versión local",
+        "keep_online_version": "Conservar versión en línea"
+      },
+      "heading": {
+        "content_versions_differ": "Las versiones del contenido son diferentes"
+      },
+      "link": {
+        "open_direct_link": "Abrir enlace directo"
+      },
+      "text": {
+        "add_headings_to_see": "Añade títulos para ver el esquema",
+        "docx_exported_successfully": "DOCX exportado correctamente.",
+        "failed_to_export_docx": "No se pudo exportar el DOCX.",
+        "no_headings_found": "No se encontraron títulos",
+        "no_messages_yet": "Aún no hay mensajes.",
+        "preview_local_version": "Previsualizar versión local",
+        "preview_online_version": "Previsualizar versión en línea",
+        "preview_unavailable": "Vista previa no disponible.",
+        "start_a_conversation_with": "Inicia una conversación con tus colaboradores.",
+        "you_dont_have_access": "No tienes acceso a este documento. Introduce tu correo para solicitar acceso al propietario."
+      }
+    },
+    "Documents": {
+      "heading": {
+        "create_new_document": "Crear documento",
+        "no_documents_found": "No se encontraron documentos",
+        "start_a_new_document": "Crear un documento"
+      },
+      "text": {
+        "choose_a_template_or_start_blank": "Elige una plantilla o empieza en blanco",
+        "get_started_by_creating": "Crea un documento nuevo o sube uno existente para empezar."
+      }
+    },
+    "FilePicker": {
+      "heading": {
+        "no_files_found": "No se encontraron archivos"
+      },
+      "text": {
+        "try_adjusting_your_search": "Prueba a ajustar la búsqueda o los filtros."
+      }
+    },
+    "FormBuilder": {
+      "button": {
+        "add_first_question": "Añadir primera pregunta",
+        "back_to_share_link": "Volver al enlace para compartir",
+        "copy_editor_link": "Copiar enlace del editor",
+        "generate_with_ai": "Generar con IA",
+        "set_up_webhooks": "Configurar webhooks",
+        "skip_for_now": "Omitir por ahora"
+      },
+      "heading": {
+        "choose_a_footer_image": "Elegir imagen de pie de página",
+        "choose_a_logo": "Elegir logotipo",
+        "choose_who_in_your": "Elige quién puede abrir o editar este formulario en tu espacio de trabajo.",
+        "configure_webhook_endpoints": "Configurar puntos de conexión de webhook",
+        "embed_your_form_or": "Inserta tu formulario o envía respuestas mediante la API pública.",
+        "generate_with_ai": "Generar con IA",
+        "how_it_works": "Cómo funciona",
+        "send_the_live_form": "Envía el enlace del formulario publicado y controla quién puede responder.",
+        "start_building_your_form": "Empieza a crear tu formulario",
+        "when_do_webhooks_fire": "¿Cuándo se activan los webhooks?"
+      },
+      "label": {
+        "amount_to_charge": "Importe a cobrar",
+        "stripe_account_id": "ID de cuenta de Stripe",
+        "stripe_publishable_key": "Clave publicable de Stripe"
+      },
+      "text": {
+        "add_a_question": "Añadir pregunta",
+        "add_questions_customize_fields": "Añade preguntas, personaliza campos y crea el formulario ideal para tus necesidades.",
+        "any_custom_events_you": "Cualquier evento personalizado que definas",
+        "anyone_with_the_link": "Cualquier persona con el enlace puede responder.",
+        "collaborators_workspace_access": "Colaboradores y acceso al espacio de trabajo",
+        "failed_to_publish_form_2": "No se pudo publicar el formulario",
+        "manage_who_in_your": "Gestiona quién puede abrir y editar este formulario en tu espacio de trabajo.",
+        "payment_succeeded_or_failed": "Pago realizado o fallido",
+        "payments_can_be_configured": "Los pagos se pueden configurar entre 1 y 100 USD.",
+        "provide_a_secure_https": "Proporciona un punto de conexión HTTPS seguro y enviaremos una solicitud POST firmada cuando se produzcan los eventos seleccionados. Puedes pausar el envío en cualquier momento.",
+        "publishing_form_to_generate": "Publicando formulario para generar el enlace…",
+        "send_form_responses_and": "Envía respuestas y eventos de pago a tus sistemas en tiempo real.",
+        "use_my_own_stripe": "Usar mi propia cuenta de Stripe",
+        "use_platform_account": "Usar la cuenta de la plataforma",
+        "why_webhooks": "¿Por qué usar webhooks?"
+      }
+    },
+    "FormPaymentSuccess": {
+      "button": {
+        "view_form_again": "Volver a ver el formulario"
+      }
+    },
+    "FormPlayerHost": {
+      "text": {
+        "we_will_ask_for": "Te pediremos tu correo electrónico para enviarte confirmaciones y recibos.",
+        "you_have_unsaved_progress": "Tienes progreso sin guardar en este formulario. ¿Quieres continuar donde lo dejaste?"
+      }
+    },
+    "FormResponses": {
+      "button": {
+        "back_to_forms": "Volver a formularios",
+        "export_to_sheet": "Exportar a hoja de cálculo"
+      },
+      "heading": {
+        "review_submission_metadata_and": "Revisa los datos del envío y las respuestas."
+      },
+      "text": {
+        "manage_submissions_monitor_payment": "Gestiona los envíos, supervisa el estado de pago y consulta las respuestas individuales.",
+        "monitor_how_respondents_engage": "Supervisa cómo interactúan los participantes con tu formulario e identifica tendencias de finalización.",
+        "no_answers_captured_for": "No se registraron respuestas en este envío.",
+        "no_responses_yet_share": "Aún no hay respuestas. Comparte tu formulario para empezar a recibirlas.",
+        "visualize_completion_ratio_at": "Visualiza la tasa de finalización de un vistazo"
+      }
+    },
+    "FormTemplateHandler": {
+      "text": {
+        "collect_user_signups": "Recoge inscripciones de usuarios",
+        "quick_feedback_survey": "Encuesta rápida de comentarios"
+      }
+    },
+    "Forms": {
+      "heading": {
+        "share_this_form_with": "Comparte este formulario con participantes o colaboradores mediante el siguiente enlace."
+      },
+      "text": {
+        "anyone_with_this_link": "Cualquier persona con este enlace puede acceder al formulario según su configuración de publicación.",
+        "loading": "Cargando...",
+        "loading_more_forms": "Cargando más formularios...",
+        "publishing_form_to_generate": "Publicando formulario para generar el enlace…"
+      }
+    },
+    "Home": {
+      "heading": {
+        "choose_a_template": "Elegir una plantilla",
+        "create_in_workspace": "Crear en el espacio de trabajo",
+        "no_files_found": "No se encontraron archivos",
+        "no_matching_files_found": "No se encontraron archivos coincidentes"
+      },
+      "link": {
+        "back_to_venmail": "Volver a Venmail"
+      },
+      "text": {
+        "attachment_import_failed": "No se pudo importar el archivo adjunto",
+        "attachment_import_importing": "Importando archivo adjunto...",
+        "attachment_import_opening_document": "Abriendo documento...",
+        "attachment_import_preparing_document": "Preparando documento...",
+        "get_started_by_creating": "Crea un archivo nuevo o sube uno existente para empezar.",
+        "loading_your_files": "Cargando tus archivos...",
+        "no_items_available_in": "No hay elementos disponibles en esta categoría.",
+        "try_adjusting_your_search": "Prueba a ajustar la búsqueda o los filtros."
+      }
+    },
+    "Login": {
+      "button": {
+        "login_with_venmail": "Iniciar sesión con Venmail"
+      },
+      "heading": {
+        "welcome_to_venmail_files": "Venmail Drive"
+      },
+      "link": {
+        "cookie_ccpa_preferences": "Preferencias de cookies y CCPA",
+        "privacy_terms": "Privacidad y términos"
+      },
+      "text": {
+        "login_to_manage_your": "Inicia sesión para gestionar tus archivos y carpetas en Venmail."
+      }
+    },
+    "MediaViewer": {
+      "heading": {
+        "request_access_to_this": "Solicitar acceso a este archivo"
+      },
+      "link": {
+        "download_open_original": "Descargar / abrir original"
+      },
+      "text": {
+        "cannot_preview_this_file": "No se puede previsualizar este tipo de archivo.",
+        "sending": "Enviando...",
+        "this_file_is_private": "Este archivo es privado. Introduce tu correo para solicitar acceso al propietario."
+      }
+    },
+    "OauthCallback": {
+      "button": {
+        "return_to_login": "Volver al inicio de sesión"
+      },
+      "heading": {
+        "completing_authentication": "Completando autenticación",
+        "oops_login_failed": "No se pudo iniciar sesión"
+      },
+      "link": {
+        "cookie_ccpa_preferences": "Preferencias de cookies y CCPA",
+        "privacy_terms": "Privacidad y términos"
+      },
+      "text": {
+        "securely_connecting_to_venmail": "Conectando de forma segura a los servicios de Venmail...",
+        "we_re_sorry_an": "Se produjo un error y no pudimos iniciar tu sesión. Inténtalo de nuevo."
+      }
+    },
+    "SheetEditor": {
+      "heading": {
+        "request_access_to_this": "Solicitar acceso a esta hoja",
+        "this_spreadsheet_is_large": "Esta hoja de cálculo es grande"
+      },
+      "text": {
+        "sending": "Enviando...",
+        "the_file_is_too": "El archivo es demasiado grande para previsualizarlo en línea. Puedes descargarlo para verlo en tu dispositivo.",
+        "this_sheet_is_private": "Esta hoja es privada. Introduce tu correo para solicitar acceso al propietario."
+      }
+    },
+    "Sheets": {
+      "heading": {
+        "create_new_spreadsheet": "Crear hoja de cálculo",
+        "no_spreadsheets_found": "No se encontraron hojas de cálculo",
+        "start_a_new_spreadsheet": "Crear una hoja de cálculo"
+      },
+      "text": {
+        "get_started_by_creating": "Empieza creando",
+        "pick_a_template_or_start_blank": "Elige una plantilla o empieza en blanco"
+      }
+    },
+    "Sidebar": {
+      "heading": {
+        "choose_a_template": "Elegir una plantilla"
+      }
+    },
+    "button": {
+      "try_it_on_venmail": "Pruébalo en Venmail"
+    },
+    "heading": {
+      "choose_your_path": "Elige tu camino",
+      "create_new_presentation": "Crear presentación",
+      "everything_you_need_to": "Todo lo que necesitas para trabajar",
+      "no_presentations_found": "No se encontraron presentaciones",
+      "ready_to_take_control": "¿Listo para tomar el control de tu productividad?",
+      "try_it_on_venmail": "Pruébalo en Venmail",
+      "why_choose_venmail_drive": "¿Por qué elegir Venmail Drive?"
+    },
+    "text": {
+      "100_open_source": "100 % de código abierto",
+      "a_blank_canvas_to": "Un lienzo en blanco para crear tu presentación desde cero",
+      "a_modern_theme_inspired": "Un tema moderno inspirado en los principios de diseño de Vue.js",
+      "a_modern_theme_with": "Un tema moderno con degradados morados y diseño limpio",
+      "a_personal_theme_for": "Un tema personal para Slidev con un estilo único",
+      "an_education_academia_oriented": "Un tema de Slidev orientado a la educación y la academia con elementos lúdicos",
+      "an_official_theme_using": "Un tema oficial con fuentes con serifa para presentaciones profesionales",
+      "build_surveys_and_collect": "Crea encuestas y recopila datos con integración de pagos",
+      "create_presentations_with_templates": "Crea presentaciones con plantillas y colaboración en tiempo real",
+      "deploy_on_your_own": "Despliega en tu propia infraestructura para obtener más control y privacidad",
+      "get_started_by_creating": "Crea tu primera presentación para empezar",
+      "inspired_by_the_basic": "Inspirado en el tema básico en blanco y negro de Apple Keynote",
+      "join_thousands_of_users": "Únete a miles de usuarios que han elegido herramientas de productividad centradas en la privacidad.",
+      "modern_slide_decks": "Presentaciones modernas",
+      "modern_theme_for_digital": "Tema moderno para agencias digitales y presentaciones tecnológicas",
+      "modern_theme_with_brick": "Tema moderno con elementos de diseño basados en bloques",
+      "open_source_productivity_suite": "Suite de productividad de código abierto para equipos modernos.",
+      "playful_theme_inspired_by": "Tema divertido inspirado en la raza canina Shiba Inu",
+      "privacy_first_productivity_suite": "Suite de productividad centrada en la privacidad",
+      "professional_theme_for_nearform": "Tema profesional para presentaciones y talleres de Nearform",
+      "rich_text_editor_with": "Editor de texto enriquecido con colaboración en tiempo real y asistencia de IA",
+      "simplifies_creating_academic_presentations": "Simplifica la creación de presentaciones académicas con los componentes y diseños necesarios",
+      "start_a_new_presentation": "Crear una presentación",
+      "take_control_of_your": "Controla tus datos y tu flujo de trabajo con una alternativa de código abierto que respeta tu privacidad.",
+      "theme_designed_for_e": "Tema diseñado para presentaciones de comercio electrónico y negocios",
+      "theme_designed_for_scientific": "Tema diseñado para presentaciones científicas y de investigación"
+    }
+  },
+  "commons": {
+    "text": {
+      "loading_form": "Cargando formulario…",
+      "loading_response": "Cargando respuesta…",
+      "loading_responses": "Cargando respuestas…"
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
+import { t } from '@/i18n';
 import type { SigningField, SigningFieldType, SigningSigner } from '@/types/signing';
 import { FIELD_DEFAULTS, SIGNER_COLORS } from '@/types/signing';
 import type { PdfFormField } from '@/composables/usePdfRenderer';
@@ -35,6 +36,37 @@ function saveDimensions(type: SigningFieldType, width: number, height: number) {
 function getDimensionsForType(type: SigningFieldType): { width: number; height: number } {
   const saved = loadSavedDimensions();
   return saved[type] || FIELD_DEFAULTS[type];
+}
+
+// Older sessions return the same default blue for every signer. Preserve
+// distinct supplied colors, but replace duplicates and missing/invalid colors
+// with unused palette colors so prefilled signers can be told apart.
+function nextSignerColor(used: Set<string>): string {
+  const available = SIGNER_COLORS.find(color => !used.has(color.toLowerCase()));
+  if (available) return available;
+  // The API normally caps signers at ten; retain distinct colors if a legacy
+  // session contains more by generating deterministic six-digit colors.
+  for (let i = 0; i < 360; i++) {
+    const hue = ((i * 137.508) % 360) / 60;
+    const c = 0.68 * (1 - Math.abs(2 * 0.44 - 1));
+    const x = c * (1 - Math.abs((hue % 2) - 1));
+    const [r, g, b] = hue < 1 ? [c, x, 0] : hue < 2 ? [x, c, 0] : hue < 3 ? [0, c, x] : hue < 4 ? [0, x, c] : hue < 5 ? [x, 0, c] : [c, 0, x];
+    const m = 0.44 - c / 2;
+    const color = `#${[r, g, b].map(v => Math.round((v + m) * 255).toString(16).padStart(2, '0')).join('')}`;
+    if (!used.has(color)) return color;
+  }
+  return SIGNER_COLORS[0];
+}
+
+function assignDistinctSignerColors(items: SigningSigner[]): SigningSigner[] {
+  const used = new Set<string>();
+  return items.map(item => {
+    const original = typeof item.color === 'string' && /^#[0-9a-f]{6}$/i.test(item.color)
+      ? item.color : '';
+    const color = original && !used.has(original.toLowerCase()) ? original : nextSignerColor(used);
+    used.add(color.toLowerCase());
+    return { ...item, color };
+  });
 }
 
 export const useSigningEditorStore = defineStore('signing-editor', () => {
@@ -97,7 +129,7 @@ export const useSigningEditorStore = defineStore('signing-editor', () => {
     documentUrl.value = data.documentUrl;
     documentName.value = data.documentName;
     fields.value = data.fields || [];
-    signers.value = inferredSigners;
+    signers.value = assignDistinctSignerColors(inferredSigners);
     isDirty.value = false;
     selectedFieldId.value = null;
     activeSignerEmail.value = inferredSigners[0]?.email || null;
@@ -107,7 +139,7 @@ export const useSigningEditorStore = defineStore('signing-editor', () => {
 
   function addSigner(email: string, name: string) {
     if (signers.value.find(s => s.email === email)) return;
-    const color = SIGNER_COLORS[signers.value.length % SIGNER_COLORS.length];
+    const color = nextSignerColor(new Set(signers.value.map(s => s.color.toLowerCase())));
     signers.value.push({ email, name, color });
     if (!activeSignerEmail.value) {
       activeSignerEmail.value = email;
@@ -176,7 +208,7 @@ export const useSigningEditorStore = defineStore('signing-editor', () => {
 
     if (signerEmail) {
       field.signerEmail = signerEmail;
-      field.label = options.label ?? 'Image';
+      field.label = options.label ?? t('SigningEditorControls.image');
     }
     if (options.src) field.src = options.src;
     if (options.path) field.path = options.path;
@@ -246,6 +278,25 @@ export const useSigningEditorStore = defineStore('signing-editor', () => {
     }
 
     return added;
+  }
+
+  function addSuggestedFields(suggestions: Array<Omit<SigningField, 'id'>>): number {
+    // Suggestions are only for new drafts; never overwrite saved or in-progress work.
+    if (fields.value.length || !signers.value.length) return 0;
+    const validEmails = new Set(signers.value.map(s => s.email));
+    for (const suggestion of suggestions) {
+      if (!suggestion.signerEmail || !validEmails.has(suggestion.signerEmail)) continue;
+      fields.value.push({ ...suggestion, id: generateId() });
+    }
+    if (fields.value.length) isDirty.value = true;
+    return fields.value.length;
+  }
+
+  function assignFieldSigner(fieldId: string, email: string) {
+    const field = fields.value.find(item => item.id === fieldId);
+    if (!field || !signers.value.some(signer => signer.email === email)) return;
+    field.signerEmail = email;
+    isDirty.value = true;
   }
 
   function moveField(fieldId: string, x: number, y: number) {
@@ -331,6 +382,8 @@ export const useSigningEditorStore = defineStore('signing-editor', () => {
     addField,
     addImageField,
     addFieldsFromAnnotations,
+    addSuggestedFields,
+    assignFieldSigner,
     moveField,
     resizeField,
     removeField,

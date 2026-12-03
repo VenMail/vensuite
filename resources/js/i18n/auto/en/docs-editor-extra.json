@@ -1,0 +1,11 @@
+{
+  "DocsEditorExtra": {
+    "message_optional": "Message (optional)",
+    "request_placeholder": "I’d like to view this document.",
+    "is_editing": "{name} is editing",
+    "contents": "Table of contents",
+    "comments_chat": "Comments & chat",
+    "bytes": "{count} bytes",
+    "difference": "Difference: {count} bytes"
+  }
+}

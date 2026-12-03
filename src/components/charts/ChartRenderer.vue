@@ -12,14 +12,14 @@
       @mousedown.stop="startDrag"
     >
       <span class="text-xs font-medium text-gray-700 dark:text-gray-300 select-none">
-        {{ config.title || 'Chart' }}
+        {{ config.title || $t('InterfaceLabels.chart') }}
       </span>
       <div class="flex gap-1">
         <button
           @mousedown.stop
           @click.stop="$emit('edit', config)"
           class="p-1 hover:bg-gray-200 dark:hover:bg-gray-600 rounded"
-          title="Edit Chart"
+          :title="$t('InterfaceLabels.edit_chart')" :aria-label="$t('InterfaceLabels.edit_chart')"
         >
           <EditIcon class="h-3 w-3 text-gray-600 dark:text-gray-400" />
         </button>
@@ -27,7 +27,7 @@
           @mousedown.stop
           @click.stop="deleteChart"
           class="p-1 hover:bg-red-100 dark:hover:bg-red-900 rounded"
-          title="Delete Chart"
+          :title="$t('InterfaceLabels.delete_chart')" :aria-label="$t('InterfaceLabels.delete_chart')"
         >
           <TrashIcon class="h-3 w-3 text-red-600 dark:text-red-400" />
         </button>

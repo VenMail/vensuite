@@ -1,0 +1,32 @@
+{
+  "DocsMeetingTemplate": {
+    "meeting": "Meeting Notes",
+    "meeting_title": "[Meeting Title]",
+    "meeting_goal": "[Optional: goal of the meeting]",
+    "date_time": "Date / Time",
+    "facilitator": "Facilitator",
+    "name": "[Name]",
+    "attendees": "Attendees",
+    "attendee_names": "[Name 1], [Name 2], [Name 3]",
+    "location": "Location",
+    "location_example": "[Zoom / Room / Link]",
+    "agenda": "1. Agenda",
+    "topic_1": "[Topic 1]",
+    "topic_2": "[Topic 2]",
+    "discussion": "2. Discussion Notes",
+    "topic": "[Topic]:",
+    "points": "[Key points, context, and takeaways]",
+    "decisions": "3. Decisions",
+    "decision": "Decision",
+    "owner": "Owner",
+    "rationale": "Rationale",
+    "decision_value": "[Decision]",
+    "decision_reason": "[Why we decided this]",
+    "actions": "4. Action Items",
+    "action": "[Action]",
+    "action_details": "Owner: [Name] • Due: [YYYY-MM-DD] • Priority: [High/Med/Low]",
+    "next_meeting": "5. Next Meeting",
+    "next_details": "[Date/time] • [Agenda preview]",
+    "footer": "Notes by [Name] • [YYYY-MM-DD] • Contact: [email@example.com]"
+  }
+}

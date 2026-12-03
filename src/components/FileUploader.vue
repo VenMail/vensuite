@@ -79,7 +79,7 @@
             {{ rejected.name }} - {{ rejected.reason }}
           </li>
           <li v-if="rejectedFiles.length > 3" class="font-medium">
-            ...and {{ rejectedFiles.length - 3 }} more
+            {{ $t('WorkspaceMicrocopy.and_more', { count: rejectedFiles.length - 3 }) }}
           </li>
         </ul>
       </div>
@@ -99,8 +99,8 @@
               <p class="text-sm font-medium truncate">{{ file.title }}</p>
               <p class="text-xs text-muted-foreground">
                 {{ formatBytes(file.file_size || 0) }}
-                <span v-if="file.willConvert && file.originalFormat !== 'pdf'" class="ml-2 text-blue-600 dark:text-blue-400">
-                  · Will convert to {{ file.targetFormat }}
+                <span v-if="file.willConvert && file.targetFormat && file.originalFormat !== 'pdf'" class="ml-2 text-blue-600 dark:text-blue-400">
+                  · {{ $t('WorkspaceMicrocopy.will_convert', { format: $t(`WorkspaceMicrocopy.${file.targetFormat}`) }) }}
                 </span>
                 <span v-if="getFileStatusText(file)" class="ml-2">
                   · {{ getFileStatusText(file) }}
@@ -231,8 +231,8 @@ const FILE_TYPE_CONFIG: Record<
   all: {
     extensions: [],
     mimeTypes: [],
-    description: t('components.FileUploader.text.description_all'),
-    instructions: t('components.FileUploader.text.instructions_all'),
+    get description() { return t('components.FileUploader.text.description_all'); },
+    get instructions() { return t('components.FileUploader.text.instructions_all'); },
   },
   documents: {
     extensions: ["doc", "docx", "pdf", "txt", "rtf", "odt", "pages", "html", "htm"],
@@ -246,7 +246,7 @@ const FILE_TYPE_CONFIG: Record<
       "application/vnd.oasis.opendocument.text",
       "application/vnd.apple.pages",
     ],
-    description: t('components.FileUploader.text.description_documents'),
+    get description() { return t('components.FileUploader.text.description_documents'); },
     instructions: 'Drop documents here (HTML, DOCX, PDF will be auto-converted)',
   },
   spreadsheets: {
@@ -258,7 +258,7 @@ const FILE_TYPE_CONFIG: Record<
       "application/vnd.oasis.opendocument.spreadsheet",
       "application/vnd.apple.numbers",
     ],
-    description: t('components.FileUploader.text.description_spreadsheets'),
+    get description() { return t('components.FileUploader.text.description_spreadsheets'); },
     instructions: 'Drop spreadsheets here (XLSX, CSV will be auto-converted)',
   },
   media: {
@@ -280,8 +280,8 @@ const FILE_TYPE_CONFIG: Record<
       "aac",
     ],
     mimeTypes: ["image/*", "video/*", "audio/*"],
-    description: t('components.FileUploader.text.description_media'),
-    instructions: t('components.FileUploader.text.instructions_media'),
+    get description() { return t('components.FileUploader.text.description_media'); },
+    get instructions() { return t('components.FileUploader.text.instructions_media'); },
   },
 };
 
@@ -642,7 +642,7 @@ const uploadFiles = async () => {
         files.value[index].progress = 0;
         // Store error message for display
         const errorMsg = e instanceof Error ? e.message : String(e);
-        files.value[index].errorMessage = `Conversion failed: ${errorMsg}`;
+        files.value[index].errorMessage = t('FileResidual.conversion_failed', { error: errorMsg });
       }
     }
   }
@@ -739,7 +739,7 @@ const createDocumentFromConvertedFile = async (file: FileData): Promise<any | nu
 
     // Validate content before saving
     if (!content || content.trim() === '' || content === '{}') {
-      throw new Error('Conversion produced empty content. The file may be corrupted or in an unsupported format.');
+      throw new Error(t('FileResidual.empty_conversion'));
     }
 
     const payload: any = {
@@ -759,7 +759,7 @@ const createDocumentFromConvertedFile = async (file: FileData): Promise<any | nu
       files.value[index].error = false;
       files.value[index].errorMessage = undefined;
     } else if (index !== -1) {
-      throw new Error('Failed to save converted document to server');
+      throw new Error(t('FileResidual.save_conversion'));
     }
 
     return saved;

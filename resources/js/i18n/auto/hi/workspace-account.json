@@ -1,0 +1,27 @@
+{
+  "WorkspaceAccount": {
+    "account": "खाता",
+    "external": "बाहरी",
+    "shared_named": "साझा इनबॉक्स - {name}",
+    "shared_inbox": "साझा इनबॉक्स",
+    "venmail_account": "Venmail खाता",
+    "mail": "मेल",
+    "calendar": "कैलेंडर",
+    "contacts": "संपर्क",
+    "light_mode": "लाइट मोड पर जाएँ",
+    "dark_mode": "डार्क मोड पर जाएँ",
+    "open_menu": "खाता मेनू खोलें",
+    "primary_accounts": "मुख्य खाते",
+    "shared_inboxes": "साझा इनबॉक्स",
+    "external_accounts": "बाहरी खाते",
+    "add_account": "खाता जोड़ें",
+    "connect_account": "दूसरा Venmail खाता जोड़ें",
+    "cut": "काटें",
+    "format": "प्रारूप",
+    "feedback": "प्रतिक्रिया",
+    "about": "परिचय",
+    "new_file_name": "नई फ़ाइल का नाम दर्ज करें",
+    "close_navigation": "नेविगेशन बंद करें",
+    "primary_navigation": "मुख्य नेविगेशन"
+  }
+}

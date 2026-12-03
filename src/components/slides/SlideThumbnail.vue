@@ -2,7 +2,7 @@
   <button
     type="button"
     class="avthumb"
-    :aria-label="`Slide ${index + 1}`"
+    :aria-label="$t('Avnac.slide_number', { number: index + 1 })"
     :aria-current="active ? 'true' : undefined"
     :disabled="disabled"
     :class="{ 'avthumb--active': active }"
@@ -20,11 +20,11 @@
   <Teleport to="body">
     <div v-if="menuOpen" class="avthumb-ctx-bd" @click="menuOpen = false" @contextmenu.prevent="menuOpen = false" />
     <div v-if="menuOpen" class="avthumb-ctx" :style="{ top: menuY + 'px', left: menuX + 'px' }">
-      <button class="avthumb-ctx__item" @click="act('duplicate')">Duplicate</button>
-      <button class="avthumb-ctx__item" :disabled="!canDelete" @click="act('delete')">Delete</button>
+      <button class="avthumb-ctx__item" @click="act('duplicate')">{{ $t('Avnac.duplicate') }}</button>
+      <button class="avthumb-ctx__item" :disabled="!canDelete" @click="act('delete')">{{ $t('Avnac.delete') }}</button>
       <div class="avthumb-ctx__sep" />
-      <button class="avthumb-ctx__item" :disabled="index === 0" @click="act('move-up')">Move up</button>
-      <button class="avthumb-ctx__item" :disabled="isLast" @click="act('move-down')">Move down</button>
+      <button class="avthumb-ctx__item" :disabled="index === 0" @click="act('move-up')">{{ $t('Avnac.move_up') }}</button>
+      <button class="avthumb-ctx__item" :disabled="isLast" @click="act('move-down')">{{ $t('Avnac.move_down') }}</button>
     </div>
   </Teleport>
 </template>

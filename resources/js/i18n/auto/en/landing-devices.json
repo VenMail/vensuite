@@ -1,0 +1,11 @@
+{
+  "LandingDevices": {
+    "signing": "Signing",
+    "signing_title": "Get agreements moving.",
+    "signing_description": "Prepare documents, place signing fields, and review each request before sending.",
+    "slides_title": "Present ideas beautifully.",
+    "sample_note": "Sample product views shown in English with example data.",
+    "screenshot": "Example {product} workspace",
+    "copyright": "Copyright {year} Venmail Office Suite."
+  }
+}

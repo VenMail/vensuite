@@ -9,13 +9,13 @@
     <div class="block-tools absolute -left-12 top-3 flex flex-col gap-1 opacity-0 group-hover:opacity-100 transition-opacity" @mousedown.prevent>
       <button
         class="p-1.5 rounded hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 cursor-grab active:cursor-grabbing"
-        title="Drag to reorder"
+        :title="$t('FormBlockExtra.drag')" :aria-label="$t('FormBlockExtra.drag')"
       >
         <GripVertical class="w-4 h-4" />
       </button>
       <button
         class="p-1.5 rounded hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300"
-        title="Add below"
+        :title="$t('FormBlockExtra.add_below')" :aria-label="$t('FormBlockExtra.add_below')"
         @click="$emit('insert-below', block.id)"
       >
         <Plus class="w-4 h-4" />
@@ -70,7 +70,7 @@
             class="w-4 h-4 rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500 dark:bg-gray-700"
             @change="handleUpdate"
           />
-          <span>Required</span>
+          <span>{{ $t('FormPlayer.required') }}</span>
         </label>
       </div>
 
@@ -88,7 +88,7 @@
           <textarea
             v-else-if="localBlock.type === 'long'"
             rows="3"
-            placeholder="Long answer text..."
+            :placeholder="$t('FormBlockExtra.long_answer')"
             disabled
             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-900 text-gray-500 dark:text-gray-400 text-sm resize-none"
           />
@@ -120,7 +120,7 @@
             <input
               v-model="localBlock.options![index]"
               type="text"
-              :placeholder="`Option ${index + 1}`"
+              :placeholder="$t('FormBlockExtra.option', { number: index + 1 })"
               class="flex-1 px-3 py-2 text-sm bg-transparent border-b border-gray-200 dark:border-gray-700 outline-none text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 focus:border-blue-500 dark:focus:border-blue-400"
               @input="updateOption(index)"
             />
@@ -179,21 +179,21 @@
       >
         <button
           class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
-          title="Move up"
+          :title="$t('Avnac.move_up')" :aria-label="$t('Avnac.move_up')"
           @click="$emit('move-up', block.id)"
         >
           <ChevronUp class="w-4 h-4" />
         </button>
         <button
           class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
-          title="Move down"
+          :title="$t('Avnac.move_down')" :aria-label="$t('Avnac.move_down')"
           @click="$emit('move-down', block.id)"
         >
           <ChevronDown class="w-4 h-4" />
         </button>
         <button
           class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
-          title="Duplicate"
+          :title="$t('Avnac.duplicate')" :aria-label="$t('Avnac.duplicate')"
           @click="$emit('duplicate', block.id)"
         >
           <Copy class="w-4 h-4" />
@@ -201,7 +201,7 @@
         <div class="flex-1"></div>
         <button
           class="p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400"
-          title="Delete"
+          :title="$t('Commons.button.delete')" :aria-label="$t('Commons.button.delete')"
           @click="$emit('delete', block.id)"
         >
           <Trash2 class="w-4 h-4" />
@@ -213,6 +213,7 @@
 
 <script setup lang="ts">
 import { ref, watch, nextTick } from "vue";
+import { t } from "@/i18n";
 import {
   GripVertical,
   Plus,
@@ -322,11 +323,11 @@ const getBlockIcon = () => {
 
 const getBlockLabel = () => {
   const item = slashMenuItems.find(i => i.type === localBlock.value.type);
-  return item?.label || "Text";
+  return item ? t(`FormQuestionPicker.${item.type}`) : t("FormQuestionPicker.short");
 };
 
 const getPlaceholder = () => {
-  return "Type your question here...";
+  return t("FormBlockExtra.question_placeholder");
 };
 
 const handleKeyDown = (event: KeyboardEvent) => {
@@ -342,11 +343,11 @@ const handleKeyDown = (event: KeyboardEvent) => {
 
 const getInputPlaceholder = () => {
   const placeholders: Record<string, string> = {
-    short: "Short answer text",
+    short: t("FormBlockExtra.short_answer"),
     email: "email@example.com",
     phone: "+1 (555) 000-0000",
   };
-  return placeholders[localBlock.value.type] || "Your answer";
+  return placeholders[localBlock.value.type] || t("FormBlockExtra.your_answer");
 };
 
 const handleUpdate = () => {
@@ -363,7 +364,7 @@ const addOption = (afterIndex?: number) => {
   if (!localBlock.value.options) {
     localBlock.value.options = [];
   }
-  const newOption = `Option ${localBlock.value.options.length + 1}`;
+  const newOption = t("FormBlockExtra.option", { number: localBlock.value.options.length + 1 });
   if (afterIndex !== undefined) {
     localBlock.value.options.splice(afterIndex + 1, 0, newOption);
     localBlock.value.optionValues?.splice(afterIndex + 1, 0, { value: crypto.randomUUID(), label: newOption });

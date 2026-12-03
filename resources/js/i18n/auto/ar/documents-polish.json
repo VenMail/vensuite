@@ -1,0 +1,20 @@
+{
+  "DocumentsPolish": {
+    "word_documents": "مستندات Word",
+    "pdf_files": "ملفات PDF",
+    "text_documents": "المستندات النصية",
+    "other_documents": "مستندات أخرى",
+    "all_documents": "كل المستندات",
+    "download_count": "تنزيل ({count})",
+    "delete_count": "حذف ({count})",
+    "blank_subtitle": "البدء من الصفر",
+    "notes_subtitle": "جدول الأعمال والقرارات والمسؤولون",
+    "proposal_subtitle": "الملخص التنفيذي والخطة",
+    "report_subtitle": "الحالة والمخاطر والخطوات التالية",
+    "letter_subtitle": "مراسلات رسمية",
+    "resume_subtitle": "تصميم سيرة ذاتية حديث",
+    "case_subtitle": "المشكلة والحل والنتائج",
+    "sop_subtitle": "إجراء قياسي",
+    "open_assistant": "فتح مساعد الذكاء الاصطناعي"
+  }
+}

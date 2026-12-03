@@ -1,0 +1,6 @@
+{
+  "FormPattern": {
+    "invalid": "Soalan ini mempunyai corak pengesahan yang tidak sah atau tidak disokong.",
+    "too_long": "Jawapan terlalu panjang untuk disahkan."
+  }
+}

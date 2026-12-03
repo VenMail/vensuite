@@ -1,0 +1,70 @@
+{
+  "Composables": {
+    "UseFileManager": {
+      "toast": {
+        "failed_to_create_folder": "Gagal membuat folder",
+        "failed_to_create_type": "Gagal membuat {type}",
+        "failed_to_delete_file": "Gagal menghapus berkas",
+        "failed_to_delete_some": "Gagal menghapus beberapa berkas",
+        "failed_to_download_files": "Gagal mengunduh berkas",
+        "failed_to_rename_file": "Gagal mengganti nama berkas",
+        "file_moved_to_trash": "Berkas dipindahkan ke sampah",
+        "file_renamed_successfully": "Nama berkas berhasil diubah",
+        "folder_created_successfully": "Folder berhasil dibuat",
+        "type_created_successfully": "{type} berhasil dibuat"
+      }
+    },
+    "UseFileOperations": {
+      "toast": {
+        "cannot_open_this_file": "Jenis berkas ini tidak dapat dibuka",
+        "failed_to_open_file": "Gagal membuka berkas",
+        "file_not_found": "Berkas tidak ditemukan",
+        "file_renamed_successfully": "Nama berkas berhasil diubah",
+        "link_copied_to_clipboard": "Tautan disalin ke papan klip",
+        "links_copied_to_clipboard": "Tautan disalin ke papan klip",
+        "opening_file_in_appropriate": "Membuka berkas di editor yang sesuai...",
+        "select_a_file_to": "Pilih berkas untuk mengganti nama",
+        "select_a_file_to_2": "Pilih berkas untuk dibagikan",
+        "select_files_to_share": "Pilih berkas untuk dibagikan",
+        "selected_files_do_not": "Berkas yang dipilih tidak memiliki tautan untuk dibagikan",
+        "share_sheet_opened": "Panel berbagi dibuka",
+        "this_file_does_not": "Berkas ini belum memiliki tautan untuk dibagikan"
+      }
+    },
+    "UseFormAutosave": {
+      "toast": {
+        "autosave_failed_retry_or": "Penyimpanan otomatis gagal. Coba lagi atau periksa koneksi.",
+        "this_form_was_updated": "Formulir ini diperbarui di tempat lain. Muat ulang untuk melanjutkan pengeditan."
+      }
+    },
+    "UseMobileFileManager": {
+      "toast": {
+        "failed_to_load_more": "Gagal memuat berkas lainnya",
+        "failed_to_refresh_files": "Gagal menyegarkan berkas",
+        "failed_to_share_file": "Gagal membagikan berkas",
+        "file_not_found": "Berkas tidak ditemukan",
+        "file_shared_successfully": "Berkas berhasil dibagikan",
+        "link_copied_to_clipboard": "Tautan disalin ke papan klip",
+        "this_file_does_not": "Berkas ini belum memiliki tautan untuk dibagikan"
+      }
+    },
+    "UseSlidePersistence": {
+      "toast": {
+        "exporting_pdf": "Mengekspor PDF...",
+        "exporting_pptx": "Mengekspor PPTX...",
+        "failed_to_import_html": "Gagal mengimpor HTML",
+        "failed_to_import_powerpoint": "Gagal mengimpor berkas PowerPoint",
+        "failed_to_load_presentation": "Gagal memuat presentasi",
+        "failed_to_save_presentation": "Gagal menyimpan presentasi",
+        "failed_to_update_visibility": "Gagal memperbarui visibilitas",
+        "html_imported_successfully": "HTML berhasil diimpor",
+        "importing_powerpoint": "Mengimpor PowerPoint...",
+        "pdf_export_failed_please": "Ekspor PDF gagal. Silakan coba lagi.",
+        "pdf_exported_successfully": "PDF berhasil diekspor",
+        "pptx_export_failed_please": "Ekspor PPTX gagal. Silakan coba lagi.",
+        "pptx_exported_successfully": "PPTX berhasil diekspor",
+        "save_the_presentation_first": "Simpan presentasi terlebih dahulu"
+      }
+    }
+  }
+}

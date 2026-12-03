@@ -1,0 +1,12 @@
+{
+  "SlideWorkspace": {
+    "all_presentations": "Alle Präsentationen",
+    "presentations": "Präsentationen",
+    "refresh": "Präsentationen aktualisieren",
+    "edit_selected": "Ausgewählte Präsentation bearbeiten",
+    "all_sheets": "Alle Tabellen",
+    "financial_sheets": "Finanztabellen",
+    "project_sheets": "Projektverfolgung",
+    "other_sheets": "Andere Tabellen"
+  }
+}

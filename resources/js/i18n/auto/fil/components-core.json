@@ -1,0 +1,82 @@
+{
+  "FileUploader": {
+    "text": {
+      "allowed_file_types": "Mga pinapayagang uri ng file:",
+      "file_already_selected": "Napili na ang file",
+      "file_type_not_allowed": "Hindi pinapayagan ang uri ng file",
+      "mime_type_not_allowed": "Hindi pinapayagan ang MIME type",
+      "status_done": "Tapos na",
+      "status_failed": "Nabigo"
+    }
+  },
+  "ImagePicker": {
+    "label": {
+      "select_from_library": "Pumili mula sa library"
+    },
+    "text": {
+      "click_to_upload_or": "I-click upang mag-upload o i-drag at i-drop",
+      "no_images_found": "Walang nahanap na image"
+    }
+  },
+  "LanguageSwitcher": {
+    "text": {
+      "chinese": "Intsik",
+      "english": "Ingles",
+      "select_language": "Pumili ng wika"
+    }
+  },
+  "Layout": {
+    "SearchBar": {
+      "text": {
+        "filter_by_type": "I-filter ayon sa uri"
+      }
+    }
+  },
+  "Media": {
+    "MediaGrid": {
+      "heading": {
+        "no_media_files": "Walang media file"
+      }
+    },
+    "MediaPreview": {
+      "text": {
+        "failed_to_load": "Hindi ma-load"
+      }
+    },
+    "MediaViewer": {
+      "heading": {
+        "failed_to_load_media": "Hindi ma-load ang media"
+      },
+      "text": {
+        "preview_not_available_for": "Walang preview para sa uri ng file na ito",
+        "there_was_an_error": "Nagkaroon ng error sa pag-load ng file na ito",
+        "your_browser_does_not": "Hindi sinusuportahan ng iyong browser ang video tag.",
+        "your_browser_does_not_2": "Hindi sinusuportahan ng iyong browser ang audio tag."
+      }
+    }
+  },
+  "ShareCard": {
+    "button": {
+      "add_people_by_email": "Magdagdag ng tao gamit ang email"
+    },
+    "heading": {
+      "people_with_access": "Mga taong may access",
+      "share_with_others": "Ibahagi sa iba"
+    },
+    "text": {
+      "allow_editors_to_change": "Payagan ang mga editor na baguhin ang mga pahintulot at magbahagi",
+      "anyone_in_your_org": "Maaaring tumingin ang sinuman sa iyong organisasyon",
+      "anyone_in_your_org_2": "Maaaring mag-edit ang sinuman sa iyong organisasyon",
+      "anyone_on_the_internet": "Maaaring tumingin ang sinuman sa internet",
+      "anyone_on_the_internet_2": "Maaaring mag-edit ang sinuman sa internet",
+      "anyone_with_link_can": "Maaaring tumingin ang sinumang may link",
+      "anyone_with_link_can_2": "Maaaring mag-edit ang sinumang may link",
+      "anyone_with_the_link": "Maaaring tumingin ang sinumang may link",
+      "anyone_with_the_link_2": "Maaaring mag-edit ang sinumang may link",
+      "commenters_and_viewers": "Mga commenter at viewer",
+      "only_people_with_access": "Mga taong may access lamang",
+      "public_and_editable": "Pampubliko at maaaring i-edit",
+      "public_on_the_web": "Pampubliko sa web"
+    }
+  }
+}

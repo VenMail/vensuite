@@ -17,7 +17,7 @@
           >
             <Sparkles class="h-4 w-4 text-white" />
           </span>
-          <h1 class="text-sm font-semibold text-gray-900 dark:text-gray-100">Assistant</h1>
+          <h1 class="text-sm font-semibold text-gray-900 dark:text-gray-100">{{ $t('AssistantExtra.assistant') }}</h1>
         </div>
 
         <!-- Mobile: history + new chat -->
@@ -27,7 +27,7 @@
               <button
                 type="button"
                 class="flex h-8 w-8 items-center justify-center rounded-lg text-gray-500 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-                aria-label="Conversation history"
+                :aria-label="$t('AssistantExtra.history')"
               >
                 <History class="h-4 w-4" />
               </button>
@@ -46,14 +46,14 @@
                 v-if="chatStore.sortedConversations.length === 0"
                 class="px-2 py-3 text-center text-xs text-gray-400"
               >
-                No conversations yet
+                {{ $t('AssistantExtra.no_conversations') }}
               </div>
             </DropdownMenuContent>
           </DropdownMenu>
           <button
             type="button"
             class="flex h-8 w-8 items-center justify-center rounded-lg text-gray-500 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-            aria-label="New chat"
+            :aria-label="$t('AssistantExtra.new_chat')"
             @click="startNewChat"
           >
             <Plus class="h-4 w-4" />
@@ -89,11 +89,11 @@
             v-if="!stickToBottom && isStreaming"
             type="button"
             class="absolute -top-12 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-1.5 text-xs font-medium text-gray-700 dark:text-gray-200 shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
-            aria-label="Jump to latest message"
+            :aria-label="$t('AssistantExtra.jump_latest')"
             @click="jumpToLatest"
           >
             <ArrowDown class="h-3.5 w-3.5" />
-            Jump to latest
+            {{ $t('AssistantExtra.jump_latest') }}
           </button>
         </Transition>
       </div>
@@ -105,7 +105,7 @@
         <div class="mx-auto max-w-3xl px-4 py-3">
           <ChatComposer ref="composerRef" :streaming="isStreaming" @send="send" @stop="stop" />
           <p class="mt-2 text-center text-[11px] text-gray-400 dark:text-gray-500">
-            AI can make mistakes — review generated documents before sharing.
+            {{ $t('AssistantExtra.disclaimer') }}
           </p>
         </div>
       </div>
@@ -125,6 +125,7 @@ import {
   DropdownMenuItem,
 } from '@/components/ui/dropdown-menu';
 import { toast } from '@/composables/useToast';
+import { t } from '@/i18n';
 import { useFileStore } from '@/store/files';
 import { useAiChatStore, type ChatMsg, type ChatAttachment, type GeneratedDoc } from '@/store/aiChat';
 import { useAiPrefsStore } from '@/store/aiPrefs';
@@ -332,7 +333,7 @@ async function startAssistantTurn(conversationId: string, attachments: ChatAttac
             msg.docs = preRevisionSnapshot!.docs;
           });
           finalize('done');
-          toast.warning('The assistant could not complete the polish pass — showing the initial draft.');
+          toast.warning(t('AssistantExtra.polish_error'));
           return;
         }
       }
@@ -340,11 +341,11 @@ async function startAssistantTurn(conversationId: string, attachments: ChatAttac
       // Content was received but the stream dropped mid-way. Keep what we
       // have rather than discarding everything and showing an error.
       finalize('done');
-      toast.warning('The assistant stream was interrupted — showing partial results.');
+      toast.warning(t('AssistantExtra.partial'));
       return;
     }
     finalize('error');
-    toast.error('The assistant could not complete that request');
+    toast.error(t('AssistantExtra.request_error'));
   };
 
   try {
@@ -425,7 +426,7 @@ watch(
 // ── Lifecycle ────────────────────────────────────────────────────────
 
 onMounted(() => {
-  document.title = 'Assistant — VenSuite';
+  document.title = `${t('AssistantExtra.assistant')} — VenSuite`;
 
   aiPrefs.fetchModels().catch(() => {});
 

@@ -1,0 +1,12 @@
+{
+  "FileResidual": {
+    "moved_count": "تم نقل {count} ملفات إلى سلة المهملات",
+    "conversion_failed": "فشل التحويل: {error}",
+    "empty_conversion": "أنتج التحويل محتوى فارغًا. قد يكون الملف تالفًا أو بتنسيق غير مدعوم.",
+    "save_conversion": "تعذر حفظ المستند المحوّل على الخادم.",
+    "image_preview": "معاينة الصورة",
+    "video_thumbnail": "صورة مصغرة للفيديو",
+    "image_formats": "PNG أو JPG أو GIF، حتى 10 ميغابايت",
+    "library": "المكتبة"
+  }
+}

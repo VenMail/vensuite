@@ -1,0 +1,28 @@
+{
+  "FormQuestionPicker": {
+    "question_type": "Jenis pertanyaan",
+    "add_question": "Tambahkan pertanyaan",
+    "search_types": "Cari jenis pertanyaan",
+    "current_type": "Jenis saat ini",
+    "no_matches": "Tidak ada jenis pertanyaan yang cocok.",
+    "text_contact": "Teks dan kontak",
+    "choice": "Pilihan",
+    "numbers_dates": "Angka dan tanggal",
+    "attachments": "Lampiran",
+    "number": "Angka",
+    "calculated": "Perhitungan",
+    "short": "Teks singkat",
+    "long": "Teks panjang",
+    "email": "Email",
+    "phone": "Telepon",
+    "date": "Tanggal",
+    "time": "Waktu",
+    "radio": "Pilihan tunggal",
+    "checkbox": "Kotak centang",
+    "select": "Dropdown",
+    "rating": "Penilaian",
+    "slider": "Penggeser",
+    "file": "Unggah berkas",
+    "yesno": "Ya/Tidak"
+  }
+}

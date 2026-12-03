@@ -15,7 +15,7 @@
       <div v-if="getVisibleActions().length" class="flex items-center gap-1 shrink-0">
         <!-- Selection Badge -->
         <div v-if="hasSelection" class="rounded-full border border-cyan-200 bg-cyan-50 px-2.5 py-1 text-xs font-bold text-cyan-800 dark:border-cyan-400/25 dark:bg-cyan-400/10 dark:text-cyan-200">
-          {{ selectedCount }} selected
+          {{ $t('WorkspaceMicrocopy.selected_count', { count: selectedCount }) }}
         </div>
         
         <!-- Primary Actions -->
@@ -54,8 +54,8 @@
         v-if="collapsible"
         variant="ghost"
         size="icon"
-        :aria-label="isCollapsed ? 'Expand header details' : 'Collapse header details'"
-        :title="isCollapsed ? 'Expand header details' : 'Collapse header details'"
+        :aria-label="isCollapsed ? $t('WorkspaceExtra.expand_header') : $t('WorkspaceExtra.collapse_header')"
+        :title="isCollapsed ? $t('WorkspaceExtra.expand_header') : $t('WorkspaceExtra.collapse_header')"
         @click="toggleDetails"
       >
         <ChevronDown v-if="isCollapsed" class="h-4 w-4" />
@@ -69,8 +69,8 @@
         class="inline-flex items-center justify-center h-7 w-7 rounded-md border transition-colors shrink-0"
         :class="navigationButtonClass"
         :disabled="!canNavigateUp"
-        aria-label="Up one level"
-        title="Up one level"
+        :aria-label="$t('WorkspaceExtra.up_level')"
+        :title="$t('WorkspaceExtra.up_level')"
         @click="$emit('navigate-up')"
       >
         <ArrowUp class="h-3 w-3 text-primary-600" />
@@ -157,7 +157,7 @@
             <!-- Header -->
             <div class="px-3 py-2 bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-gray-700 dark:text-gray-300">More Actions</span>
+                <span class="text-xs font-medium text-gray-700 dark:text-gray-300">{{ $t('WorkspaceExtra.more_actions') }}</span>
                 <Button
                   variant="ghost"
                   size="sm"
@@ -199,7 +199,7 @@
             <!-- Footer -->
             <div v-if="getVisibleActions().length > 5" class="px-3 py-2 bg-gray-50 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
               <div class="text-xs text-gray-500 dark:text-gray-400">
-                {{ getVisibleActions().length - 2 }} more actions available
+                {{ $t('WorkspaceMicrocopy.more_actions', { count: getVisibleActions().length - 2 }) }}
               </div>
             </div>
           </div>
@@ -234,8 +234,8 @@
               class="inline-flex items-center justify-center h-7 w-7 rounded-md border transition-colors shrink-0"
               :class="navigationButtonClass"
               :disabled="!canNavigateUp"
-              aria-label="Up one level"
-              title="Up one level"
+              :aria-label="$t('WorkspaceExtra.up_level')"
+              :title="$t('WorkspaceExtra.up_level')"
               @click="$emit('navigate-up')"
             >
               <ArrowUp class="h-3 w-3 text-primary-600" />
@@ -243,7 +243,7 @@
 
             <nav
               v-if="breadcrumbs?.length"
-              aria-label="Breadcrumb"
+              :aria-label="$t('InterfaceLabels.breadcrumb')"
               class="flex items-center text-sm"
             >
               <template v-for="(crumb, idx) in breadcrumbs.slice(0, -1)" :key="crumb.id ?? idx">
@@ -301,8 +301,8 @@
           v-if="collapsible"
           variant="ghost"
           size="icon"
-          :aria-label="isCollapsed ? 'Expand header details' : 'Collapse header details'"
-          :title="isCollapsed ? 'Expand header details' : 'Collapse header details'"
+          :aria-label="isCollapsed ? $t('WorkspaceExtra.expand_header') : $t('WorkspaceExtra.collapse_header')"
+          :title="isCollapsed ? $t('WorkspaceExtra.expand_header') : $t('WorkspaceExtra.collapse_header')"
           @click="toggleDetails"
         >
           <ChevronDown v-if="isCollapsed" class="h-4 w-4" />
@@ -361,15 +361,15 @@
     </div>
 
     <!-- Desktop Layout -->
-    <div class="hidden lg:flex flex-row items-center gap-4 w-full">
-      <div class="flex flex-row items-center gap-4 flex-1 min-w-0">
+    <div class="hidden lg:flex flex-row flex-wrap items-center gap-4 w-full">
+      <div class="flex flex-row items-center gap-4 flex-1 min-w-[10rem]">
         <div v-if="showNavigation" class="flex items-center gap-2">
           <button
             class="inline-flex items-center justify-center h-8 w-8 rounded-md border transition-colors shrink-0"
             :class="navigationButtonClass"
             :disabled="!canNavigateUp"
-            aria-label="Up one level"
-            title="Up one level"
+            :aria-label="$t('WorkspaceExtra.up_level')"
+            :title="$t('WorkspaceExtra.up_level')"
             @click="$emit('navigate-up')"
           >
             <ArrowUp class="h-4 w-4 text-primary-600" />
@@ -377,7 +377,7 @@
 
           <nav
             v-if="breadcrumbs?.length"
-            aria-label="Breadcrumb"
+            :aria-label="$t('InterfaceLabels.breadcrumb')"
             class="flex items-center text-sm"
           >
             <template v-for="(crumb, idx) in breadcrumbs.slice(0, -1)" :key="crumb.id ?? idx">
@@ -427,8 +427,8 @@
           v-if="collapsible"
           variant="ghost"
           size="icon"
-          :aria-label="isCollapsed ? 'Expand header details' : 'Collapse header details'"
-          :title="isCollapsed ? 'Expand header details' : 'Collapse header details'"
+          :aria-label="isCollapsed ? $t('WorkspaceExtra.expand_header') : $t('WorkspaceExtra.collapse_header')"
+          :title="isCollapsed ? $t('WorkspaceExtra.expand_header') : $t('WorkspaceExtra.collapse_header')"
           @click="toggleDetails"
         >
           <ChevronDown v-if="isCollapsed" class="h-4 w-4" />
@@ -436,7 +436,7 @@
         </Button>
       </div>
 
-      <div v-if="showDetails" class="flex flex-row items-center gap-4">
+      <div v-if="showDetails" class="flex flex-row flex-wrap items-center gap-4">
         <slot name="stats">
           <div v-if="stats?.length" class="flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-400">
             <template v-for="(stat, index) in stats" :key="stat.label">

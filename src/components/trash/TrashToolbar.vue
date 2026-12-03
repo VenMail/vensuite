@@ -9,7 +9,7 @@
         <Input
           :modelValue="searchQuery"
           @update:modelValue="handleSearchUpdate"
-          placeholder="Search trash items..."
+          :placeholder="$t('InterfaceLabels.search_trash')"
           class="pl-10 pr-4"
         />
       </div>

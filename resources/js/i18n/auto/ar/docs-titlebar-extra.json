@@ -1,0 +1,21 @@
+{
+  "DocsTitleBarExtra": {
+    "back": "رجوع",
+    "untitled": "مستند بلا عنوان",
+    "light_mode": "التبديل إلى الوضع الفاتح",
+    "dark_mode": "التبديل إلى الوضع الداكن",
+    "offline_sync": "غير متصل — ستتزامن التغييرات عند الاتصال",
+    "last_saved": "آخر حفظ",
+    "hide_history": "إخفاء سجل الإصدارات",
+    "show_history": "إظهار سجل الإصدارات",
+    "version": "الإصدار {number}",
+    "offline": "غير متصل",
+    "online": "متصل",
+    "saved_now": "تم الحفظ الآن",
+    "saved_seconds": "تم الحفظ قبل {count} ثانية",
+    "saved_minutes": "تم الحفظ قبل {count} دقيقة",
+    "saved_at": "تم الحفظ في {time}",
+    "close": "إغلاق",
+    "saved_minute": "تم الحفظ قبل دقيقة"
+  }
+}

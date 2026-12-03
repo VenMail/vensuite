@@ -1,0 +1,33 @@
+{
+  "DocsToolbarExtra": {
+    "superscript": "Superíndice",
+    "subscript": "Subíndice",
+    "font_family": "Familia tipográfica",
+    "increase_size": "Aumentar tamaño de fuente",
+    "decrease_size": "Reducir tamaño de fuente",
+    "highlight": "Color de resaltado",
+    "paragraph": "Párrafo",
+    "heading": "Encabezado {number}",
+    "ordered_list": "Lista numerada",
+    "insert_link": "Insertar hipervínculo",
+    "page_break": "Insertar salto de página",
+    "separator": "Insertar separador",
+    "find_shortcut": "Buscar (Ctrl+F)",
+    "save_pdf": "Abrir impresión para guardar como PDF",
+    "export_word": "Exportar a Word",
+    "page_size": "Tamaño de página",
+    "letter": "Carta",
+    "legal": "Legal",
+    "orientation": "Cambiar entre horizontal y vertical",
+    "view_options": "Opciones de vista",
+    "horizontal_ruler": "Regla horizontal",
+    "comments": "Comentarios",
+    "paragraph_style": "Estilo de párrafo",
+    "normal_text": "Texto normal",
+    "recent": "Recientes",
+    "custom": "Personalizado",
+    "none": "Ninguno",
+    "zoom": "Zoom: {zoom}%",
+    "word_details": "{words} palabras, {characters} caracteres"
+  }
+}

@@ -142,12 +142,12 @@ const recentFiles = computed(() => {
 async function handleNew() {
   try {
     if (props.mode === 'sheet') {
-      const newSheet = await fileStore.createNewDocument('xlsx', 'New Spreadsheet', JSON.stringify(DEFAULT_WORKBOOK_DATA))
+      const newSheet = await fileStore.createNewDocument('xlsx', t('Commons.button.new_spreadsheet'), JSON.stringify(DEFAULT_WORKBOOK_DATA))
       if (newSheet?.id) {
         await router.push(`/sheets/${newSheet.id}`)
       }
     } else {
-      const newDoc = await fileStore.createNewDocument('docx', 'New Document')
+      const newDoc = await fileStore.createNewDocument('docx', t('Commons.button.new_document'))
       if (newDoc?.id) {
         await router.push(`/docs/${newDoc.id}`)
       }
@@ -222,10 +222,10 @@ function formatSelectionLabel(selection: any): string {
     const startRow = (data as any)?.startRow ?? (data as any)?.startRowIndex ?? (data as any)?.rowStart
     const startCol = (data as any)?.startColumn ?? (data as any)?.startColumnIndex ?? (data as any)?.colStart
     if (typeof startRow === 'number' && typeof startCol === 'number') {
-      return `Cell ${toA1(startRow, startCol)}`
+      return t('UnifiedMenuExtra.cell', { cell: toA1(startRow, startCol) })
     }
   } catch {}
-  return 'Active'
+  return t('Commons.text.active')
 }
 </script>
 
@@ -237,7 +237,7 @@ function formatSelectionLabel(selection: any): string {
       <MenubarContent>
         <MenubarItem @click="handleNew">
           <FileIcon class="h-4 w-4 mr-2" />
-          New
+          {{ t('Commons.button.new') }}
         </MenubarItem>
         <MenubarItem @click="handleOpenList">
           <FolderIcon class="h-4 w-4 mr-2" />
@@ -245,7 +245,7 @@ function formatSelectionLabel(selection: any): string {
         </MenubarItem>
         <MenubarItem v-if="mode==='sheet'" @click="emit('import-file')">
           <UploadIcon class="h-4 w-4 mr-2" />
-          Import (XLSX/CSV)
+          {{ t('UnifiedMenuExtra.import_file') }}
         </MenubarItem>
         <MenubarItem @click="handleSave">
           <SaveIcon class="h-4 w-4 mr-2" />
@@ -258,8 +258,8 @@ function formatSelectionLabel(selection: any): string {
           </MenubarSubTrigger>
           <MenubarSubContent>
             <MenubarItem @click="handleExport('pdf')">PDF</MenubarItem>
-            <MenubarItem v-if="mode==='sheet'" @click="handleExport('xlsx')">XLSX (current sheet)</MenubarItem>
-            <MenubarItem v-if="mode==='sheet'" @click="emit('export-all')">XLSX (all sheets)</MenubarItem>
+            <MenubarItem v-if="mode==='sheet'" @click="handleExport('xlsx')">{{ t('UnifiedMenuExtra.current_sheet') }}</MenubarItem>
+            <MenubarItem v-if="mode==='sheet'" @click="emit('export-all')">{{ t('UnifiedMenuExtra.all_sheets') }}</MenubarItem>
             <MenubarItem v-if="mode==='sheet'" @click="handleExport('csv')">CSV</MenubarItem>
             <MenubarItem @click="handleExport('html')">HTML</MenubarItem>
           </MenubarSubContent>
@@ -298,7 +298,7 @@ function formatSelectionLabel(selection: any): string {
         <MenubarSeparator />
         <MenubarItem @click="emit('find-replace')">
           <SearchIcon class="h-4 w-4 mr-2" />
-          Find & Replace
+          {{ t('SheetControlsExtra.find_replace') }}
         </MenubarItem>
       </MenubarContent>
     </MenubarMenu>
@@ -311,25 +311,25 @@ function formatSelectionLabel(selection: any): string {
           <MenubarSub>
             <MenubarSubTrigger>
               <SnowflakeIcon class="h-4 w-4 mr-2" />
-              Freeze Panes
+              {{ t('UnifiedMenuExtra.freeze_panes') }}
             </MenubarSubTrigger>
             <MenubarSubContent>
               <MenubarItem @click="emit('freeze-top-row')">
                 <RowsIcon class="h-4 w-4 mr-2" />
-                Freeze Top Row
+                {{ t('UnifiedMenuExtra.freeze_top') }}
               </MenubarItem>
               <MenubarItem @click="emit('freeze-first-column')">
                 <ColumnsIcon class="h-4 w-4 mr-2" />
-                Freeze First Column
+                {{ t('UnifiedMenuExtra.freeze_first') }}
               </MenubarItem>
               <MenubarItem @click="emit('freeze-panes')">
                 <SnowflakeIcon class="h-4 w-4 mr-2" />
-                Freeze Panes
+                {{ t('UnifiedMenuExtra.freeze_panes') }}
               </MenubarItem>
               <MenubarSeparator />
               <MenubarItem @click="emit('unfreeze')">
                 <XIcon class="h-4 w-4 mr-2" />
-                Unfreeze Panes
+                {{ t('UnifiedMenuExtra.unfreeze') }}
               </MenubarItem>
             </MenubarSubContent>
           </MenubarSub>
@@ -350,7 +350,7 @@ function formatSelectionLabel(selection: any): string {
       </MenubarMenu>
 
       <MenubarMenu>
-        <MenubarTrigger>Format</MenubarTrigger>
+        <MenubarTrigger>{{ t('SheetControlsExtra.format') }}</MenubarTrigger>
         <MenubarContent>
           <MenubarItem @click="emit('format-bold')">
             <BoldIcon class="h-4 w-4 mr-2" />
@@ -371,120 +371,120 @@ function formatSelectionLabel(selection: any): string {
           <MenubarSeparator />
           <MenubarItem @click="emit('font-color')">
             <TypeIcon class="h-4 w-4 mr-2" />
-            Font Color
+            {{ t('SheetControlsExtra.font_color') }}
           </MenubarItem>
           <MenubarItem @click="emit('fill-color')">
             <PaletteIcon class="h-4 w-4 mr-2" />
-            Fill Color
+            {{ t('SheetControlsExtra.fill_color') }}
           </MenubarItem>
           <MenubarSeparator />
           <MenubarSub>
             <MenubarSubTrigger>
               <AlignCenterIcon class="h-4 w-4 mr-2" />
-              Alignment
+              {{ t('UnifiedMenuExtra.alignment') }}
             </MenubarSubTrigger>
             <MenubarSubContent>
               <MenubarItem @click="emit('align-left')">
                 <AlignLeftIcon class="h-4 w-4 mr-2" />
-                Align Left
+                {{ t('Avnac.align_left') }}
               </MenubarItem>
               <MenubarItem @click="emit('align-center')">
                 <AlignCenterIcon class="h-4 w-4 mr-2" />
-                Center
+                {{ t('Commons.text.center') }}
               </MenubarItem>
               <MenubarItem @click="emit('align-right')">
                 <AlignRightIcon class="h-4 w-4 mr-2" />
-                Align Right
+                {{ t('Avnac.align_right') }}
               </MenubarItem>
               <MenubarSeparator />
               <MenubarItem @click="emit('valign-top')">
                 <AlignStartVerticalIcon class="h-4 w-4 mr-2" />
-                Top
+                {{ t('Commons.label.top') }}
               </MenubarItem>
               <MenubarItem @click="emit('valign-middle')">
                 <AlignVerticalJustifyCenterIcon class="h-4 w-4 mr-2" />
-                Middle
+                {{ t('UnifiedMenuExtra.middle') }}
               </MenubarItem>
               <MenubarItem @click="emit('valign-bottom')">
                 <AlignEndVerticalIcon class="h-4 w-4 mr-2" />
-                Bottom
+                {{ t('Commons.label.bottom') }}
               </MenubarItem>
             </MenubarSubContent>
           </MenubarSub>
           <MenubarSub>
             <MenubarSubTrigger>
               <Grid3x3Icon class="h-4 w-4 mr-2" />
-              Borders
+              {{ t('UnifiedMenuExtra.borders') }}
             </MenubarSubTrigger>
             <MenubarSubContent>
               <MenubarItem @click="emit('border-all')">
                 <Grid3x3Icon class="h-4 w-4 mr-2" />
-                All Borders
+                {{ t('UnifiedMenuExtra.all_borders') }}
               </MenubarItem>
               <MenubarItem @click="emit('border-none')">
                 <MinusIcon class="h-4 w-4 mr-2" />
-                No Border
+                {{ t('UnifiedMenuExtra.no_border') }}
               </MenubarItem>
             </MenubarSubContent>
           </MenubarSub>
           <MenubarSeparator />
           <MenubarItem @click="emit('toggle-wrap-text')">
             <WrapTextIcon class="h-4 w-4 mr-2" />
-            Wrap Text
+            {{ t('UnifiedMenuExtra.wrap') }}
           </MenubarItem>
           <MenubarItem @click="emit('merge-cells')">
             <TableCellsMergeIcon class="h-4 w-4 mr-2" />
-            Merge Cells
+            {{ t('SheetControlsExtra.merge_cells') }}
           </MenubarItem>
           <MenubarItem @click="emit('unmerge-cells')">
             <MinusIcon class="h-4 w-4 mr-2" />
-            Unmerge Cells
+            {{ t('SheetControlsExtra.unmerge_cells') }}
           </MenubarItem>
         </MenubarContent>
       </MenubarMenu>
 
       <MenubarMenu>
-        <MenubarTrigger>Insert</MenubarTrigger>
+        <MenubarTrigger>{{ t('Commons.button.insert') }}</MenubarTrigger>
         <MenubarContent>
           <MenubarItem @click="emit('insert-row-above')">
             <RowsIcon class="h-4 w-4 mr-2" />
-            Row Above
+            {{ t('UnifiedMenuExtra.row_above') }}
           </MenubarItem>
           <MenubarItem @click="emit('insert-row-below')">
             <RowsIcon class="h-4 w-4 mr-2" />
-            Row Below
+            {{ t('UnifiedMenuExtra.row_below') }}
           </MenubarItem>
           <MenubarItem @click="emit('insert-column-left')">
             <ColumnsIcon class="h-4 w-4 mr-2" />
-            Column Left
+            {{ t('UnifiedMenuExtra.column_left') }}
           </MenubarItem>
           <MenubarItem @click="emit('insert-column-right')">
             <ColumnsIcon class="h-4 w-4 mr-2" />
-            Column Right
+            {{ t('UnifiedMenuExtra.column_right') }}
           </MenubarItem>
           <MenubarSeparator />
           <MenubarItem @click="emit('delete-row')">
             <Trash2Icon class="h-4 w-4 mr-2" />
-            Delete Row
+            {{ t('SheetControlsExtra.delete_row') }}
           </MenubarItem>
           <MenubarItem @click="emit('delete-column')">
             <Trash2Icon class="h-4 w-4 mr-2" />
-            Delete Column
+            {{ t('SheetControlsExtra.delete_column') }}
           </MenubarItem>
           <MenubarSeparator />
           <MenubarItem @click="emit('insert-chart')">
             <BarChart3Icon class="h-4 w-4 mr-2" />
-            Chart
+            {{ t('UnifiedMenuExtra.chart') }}
           </MenubarItem>
           <MenubarItem @click="emit('toggle-first-row-header')">
             <PlusIcon class="h-4 w-4 mr-2" />
-            Use First Row as Header
+            {{ t('SheetControlsExtra.enable_header') }}
           </MenubarItem>
         </MenubarContent>
       </MenubarMenu>
 
       <MenubarMenu>
-        <MenubarTrigger>Data</MenubarTrigger>
+        <MenubarTrigger>{{ t('Avnac.data') }}</MenubarTrigger>
         <MenubarContent>
           <MenubarSub>
             <MenubarSubTrigger>
@@ -494,11 +494,11 @@ function formatSelectionLabel(selection: any): string {
             <MenubarSubContent>
               <MenubarItem @click="emit('data-sort')">
                 <SortAscIcon class="h-4 w-4 mr-2" />
-                Quick Sort
+                {{ t('UnifiedMenuExtra.quick_sort') }}
               </MenubarItem>
               <MenubarItem @click="emit('advanced-sort')">
                 <SortAscIcon class="h-4 w-4 mr-2" />
-                Advanced Sort
+                {{ t('SheetControlsExtra.advanced_sort') }}
               </MenubarItem>
             </MenubarSubContent>
           </MenubarSub>
@@ -508,25 +508,25 @@ function formatSelectionLabel(selection: any): string {
           </MenubarItem>
           <MenubarItem @click="emit('data-group')">
             <GroupIcon class="h-4 w-4 mr-2" />
-            Group
+            {{ t('FormLogic.group') }}
           </MenubarItem>
           <MenubarSeparator />
           <MenubarItem @click="emit('data-validation')">
             <CheckSquareIcon class="h-4 w-4 mr-2" />
-            Data Validation
+            {{ t('SheetControlsExtra.data_validation') }}
           </MenubarItem>
           <MenubarItem @click="emit('number-format')">
             <DollarSignIcon class="h-4 w-4 mr-2" />
-            Number Format
+            {{ t('SheetControlsExtra.number_format') }}
           </MenubarItem>
           <MenubarItem @click="emit('conditional-format')">
             <CheckSquareIcon class="h-4 w-4 mr-2" />
-            Conditional Formatting
+            {{ t('SheetControlsExtra.conditional_formatting') }}
           </MenubarItem>
           <MenubarSeparator />
           <MenubarItem @click="emit('convert-to-form')">
             <FileTextIcon class="h-4 w-4 mr-2" />
-            Convert to Form
+            {{ t('SheetControlsExtra.convert_to_form') }}
           </MenubarItem>
         </MenubarContent>
       </MenubarMenu>
@@ -545,7 +545,7 @@ function formatSelectionLabel(selection: any): string {
     <!-- Doc-only Page menu -->
     <template v-else>
       <MenubarMenu>
-        <MenubarTrigger>Page</MenubarTrigger>
+        <MenubarTrigger>{{ t('Commons.text.page') }}</MenubarTrigger>
         <MenubarContent>
           <MenubarItem @click="emit('toggle-page-layout')">
             {{$t('Commons.text.page_layout')}}
@@ -554,7 +554,7 @@ function formatSelectionLabel(selection: any): string {
             {{$t('Commons.text.page_numbers')}}
           </MenubarItem>
           <MenubarItem @click="emit('toggle-formatting-marks')">
-            Formatting Marks
+            {{ t('UnifiedMenuExtra.formatting_marks') }}
           </MenubarItem>
         </MenubarContent>
       </MenubarMenu>
@@ -576,7 +576,7 @@ function formatSelectionLabel(selection: any): string {
       <MenubarContent>
         <MenubarItem @click="emit('open-about')">
           <InfoIcon class="h-4 w-4 mr-2" />
-          About
+          {{ t('Commons.link.about') }}
         </MenubarItem>
       </MenubarContent>
     </MenubarMenu>
@@ -588,7 +588,7 @@ function formatSelectionLabel(selection: any): string {
         type="button"
         class="flex items-center gap-2 bg-white/90 dark:bg-gray-900/90 border border-gray-200 dark:border-gray-800 rounded-full px-2 py-1 shadow text-xs cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800"
         @click="handleCollaboratorClick(uid as string)"
-        :title="`Click to go to ${c.name}'s position`"
+        :title="t('UnifiedMenuExtra.collaborator', { name: c.name })"
       >
         <div class="w-5 h-5 rounded-full text-white text-[10px] flex items-center justify-center" :style="{ backgroundColor: colorForUser(uid as string) }">
           {{ (c.name || '?').charAt(0).toUpperCase() }}

@@ -1,0 +1,18 @@
+{
+  "FormResponseExtra": {
+    "auto_sync": "自动同步",
+    "total_responses": "回复总数",
+    "showing_count": "显示 {total} 条回复中的 {shown} 条",
+    "page_count": "第 {page} 页，共 {total} 页",
+    "response_id": "回复 #{id}",
+    "paid": "已支付",
+    "requires_action": "需要操作",
+    "pending": "待处理",
+    "cancelled": "已取消",
+    "download_file": "下载文件",
+    "untitled_question": "未命名问题",
+    "submitted_at": "提交时间",
+    "payment_status": "付款状态",
+    "question_id": "问题 {id}"
+  }
+}

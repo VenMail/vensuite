@@ -1,0 +1,31 @@
+{
+  "SheetHistoryExtra": {
+    "close": "Tutup sejarah versi",
+    "title": "Sejarah versi",
+    "description": "Bandingkan versi tersimpan dengan hamparan semasa.",
+    "loading": "Memuatkan sejarah versi…",
+    "empty": "Tiada versi terdahulu tersedia lagi.",
+    "version": "Versi {number}",
+    "loading_selected": "Memuatkan versi dipilih…",
+    "current_sheet": "Hamparan semasa",
+    "live_workbook": "Buku kerja aktif dalam penyunting",
+    "unavailable_summary": "Versi ini tidak dapat diringkaskan.",
+    "change_summary": "Ringkasan perubahan",
+    "comparison_description": "Perbandingan struktur versi dipilih dengan buku kerja semasa.",
+    "size_delta": "Perbezaan saiz: {size}",
+    "added": "Ditambah",
+    "changed": "Diubah",
+    "removed": "Dibuang",
+    "unchanged": "Tidak berubah",
+    "no_added": "Tiada helaian ditambah",
+    "no_changed": "Tiada helaian diubah",
+    "no_removed": "Tiada helaian dibuang",
+    "no_unchanged": "Tiada helaian tidak berubah",
+    "unavailable_comparison": "Data perbandingan tidak tersedia untuk versi ini.",
+    "change_note": "Nota perubahan",
+    "select_version": "Pilih versi untuk dibandingkan dengan hamparan semasa.",
+    "sheet_count": "Helaian: {count}",
+    "filled_count": "Sel diisi: {count}",
+    "summary_unavailable": "Ringkasan tidak tersedia."
+  }
+}

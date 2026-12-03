@@ -1,0 +1,14 @@
+{
+  "ChartConfiguratorExtra": {
+    "categories_count": "Categorías o puntos de datos ({count})",
+    "label_number": "Etiqueta {number}",
+    "remove_label": "Eliminar etiqueta {number}",
+    "label_prompt": "Escribe una etiqueta y pulsa Intro (p. ej., T1, ene., semana 1)",
+    "remove_dataset": "Eliminar conjunto de datos {number}",
+    "values_prompt": "Valores: 10, 20, 30, 40",
+    "border_color": "Color del borde",
+    "border_width": "Grosor del borde",
+    "line_tension": "Curvatura de la línea",
+    "series_number": "Serie {number}"
+  }
+}

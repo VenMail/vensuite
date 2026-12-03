@@ -1,0 +1,20 @@
+{
+  "FormSlashDesc": {
+    "number": "数字回答",
+    "calculated": "计算数值",
+    "short": "单行文本",
+    "long": "多行文本",
+    "email": "电子邮件地址",
+    "phone": "电话号码",
+    "date": "选择日期",
+    "time": "选择时间",
+    "radio": "选择一个选项",
+    "checkbox": "选择多个选项",
+    "select": "从下拉列表选择",
+    "rating": "星级或数字评分",
+    "slider": "数字滑块",
+    "file": "附加文件",
+    "yesno": "是或否选择",
+    "add_description": "添加描述…"
+  }
+}

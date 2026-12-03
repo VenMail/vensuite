@@ -1,0 +1,18 @@
+{
+  "FormResidual": {
+    "use_logo": "استخدام الشعار",
+    "use_image": "استخدام الصورة",
+    "private_visibility": "يمكن لأفراد مؤسستك والمتعاونين المدعوين فقط الوصول إلى هذا النموذج.",
+    "responses_load_failed": "تعذّر تحميل الردود. حاول مرة أخرى.",
+    "exporting_responses": "جارٍ تصدير الردود…",
+    "csv_exported": "تم تصدير ملف CSV بنجاح",
+    "csv_failed": "تعذّر تصدير ملف CSV",
+    "preparing_sheet": "جارٍ إعداد جدول البيانات…",
+    "sheet_updated": "تم تحديث جدول البيانات بنجاح",
+    "sheet_failed": "تعذّر التصدير إلى جدول البيانات",
+    "response_detail_failed": "تعذّر تحميل تفاصيل الرد.",
+    "sheet_title": "ردود {title}",
+    "full_header": "كامل",
+    "full_header_description": "ترويسة تحتوي على الشعار والعنوان والوصف"
+  }
+}

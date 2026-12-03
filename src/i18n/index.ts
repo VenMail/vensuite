@@ -6,9 +6,15 @@ export type MessagesByLocale = Record<string, Messages>;
 export const currentLocale = ref<string>('en');
 const store: MessagesByLocale = {};
 
+function syncDocumentLocale(locale: string): void {
+  if (typeof document === 'undefined') return;
+  document.documentElement.lang = locale;
+  document.documentElement.dir = locale.toLowerCase().split('-')[0] === 'ar' ? 'rtl' : 'ltr';
+}
+
 export function initI18n(initialLocale: string, messagesByLocale: MessagesByLocale): void {
   currentLocale.value = initialLocale || 'en';
-  if (typeof document !== 'undefined') document.documentElement.lang = currentLocale.value;
+  syncDocumentLocale(currentLocale.value);
   for (const k of Object.keys(messagesByLocale || {})) {
     store[k] = { ...(messagesByLocale as any)[k] };
   }
@@ -16,7 +22,7 @@ export function initI18n(initialLocale: string, messagesByLocale: MessagesByLoca
 
 export function t(key: string, params?: Record<string, string | number>): string {
   const messages = store[currentLocale.value] || {};
-  let value = messages[key];
+  let value = messages[key] ?? store.en?.[key];
   if (typeof value === 'string') {
     // Simple interpolation for {param} syntax
     if (params) {
@@ -31,7 +37,7 @@ export function t(key: string, params?: Record<string, string | number>): string
 
 export function setLocale(locale: string): void {
   currentLocale.value = locale;
-  if (typeof document !== 'undefined') document.documentElement.lang = locale;
+  syncDocumentLocale(locale);
   if (typeof window !== 'undefined') {
     try {
       window.localStorage.setItem('app-locale', locale);

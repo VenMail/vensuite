@@ -1,0 +1,26 @@
+{
+  "DocsRichToolbar": {
+    "collapse": "طي شريط الأدوات",
+    "expand": "توسيع شريط الأدوات",
+    "import_file": "استيراد ملف (PDF، DOCX، HTML)",
+    "export_pdf": "تصدير PDF",
+    "export_html": "تصدير HTML",
+    "inline_code": "تعليمة برمجية ضمن السطر",
+    "background_color": "لون الخلفية",
+    "increase_indent": "زيادة المسافة البادئة",
+    "decrease_indent": "تقليل المسافة البادئة",
+    "spacing": "تباعد الأسطر والفقرات",
+    "page": "الصفحة",
+    "page_settings": "إعدادات الصفحة",
+    "blockquote": "اقتباس كتلة",
+    "code_block": "كتلة تعليمات برمجية",
+    "task_list": "قائمة المهام",
+    "bordered": "بحدود",
+    "rows": "الصفوف",
+    "columns": "الأعمدة",
+    "card": "بطاقة",
+    "margins": "هوامش الصفحة (بكسل)",
+    "article": "مقالة / مدونة",
+    "importing": "جارٍ الاستيراد: {filename}"
+  }
+}

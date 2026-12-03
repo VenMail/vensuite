@@ -1,0 +1,155 @@
+{
+  "Views": {
+    "Bin": {
+      "heading": {
+        "delete_selected_items_permanently": "चयनित आइटम हमेशा के लिए हटाएँ?",
+        "empty_bin": "बिन खाली करें?",
+        "no_items_found": "कोई आइटम नहीं मिला",
+        "no_matching_items_found": "कोई मेल खाता आइटम नहीं मिला",
+        "restore_selected_items": "चयनित आइटम बहाल करें?",
+        "trash_is_empty": "कचरा खाली है",
+        "welcome_to_venmail_file": "Venmail फ़ाइल प्रबंधक में स्वागत है"
+      },
+      "text": {
+        "deleted_files_will_appear": "हटाई गई फ़ाइलें यहाँ दिखेंगी; उन्हें बहाल या हमेशा के लिए हटाया जा सकता है।",
+        "login_to_access_your": "अपना कचरा देखने और हटाई गई फ़ाइलें प्रबंधित करने के लिए लॉग इन करें।",
+        "preparing_your_deleted_items": "हटाए गए आइटम तैयार किए जा रहे हैं…",
+        "sort_by_date_newest": "तारीख से क्रमबद्ध करें (नवीनतम)",
+        "sort_by_date_oldest": "तारीख से क्रमबद्ध करें (पुराने)",
+        "sort_by_name": "नाम से क्रमबद्ध करें",
+        "sort_by_size": "आकार से क्रमबद्ध करें",
+        "sort_by_type": "प्रकार से क्रमबद्ध करें",
+        "try_adjusting_your_search": "खास आइटम खोजने के लिए अपनी खोज या फ़िल्टर बदलें।"
+      }
+    },
+    "DocsEditor": {
+      "button": {
+        "keep_local_version": "स्थानीय संस्करण रखें",
+        "keep_online_version": "ऑनलाइन संस्करण रखें"
+      },
+      "heading": {
+        "content_versions_differ": "सामग्री के संस्करण अलग हैं"
+      },
+      "link": {
+        "open_direct_link": "सीधा लिंक खोलें"
+      },
+      "text": {
+        "add_headings_to_see": "रूपरेखा देखने के लिए शीर्षक जोड़ें",
+        "docx_exported_successfully": "DOCX सफलतापूर्वक निर्यात हुआ।",
+        "failed_to_export_docx": "DOCX निर्यात नहीं हो सका।",
+        "no_headings_found": "कोई शीर्षक नहीं मिला",
+        "no_messages_yet": "अभी कोई संदेश नहीं है।",
+        "preview_local_version": "स्थानीय संस्करण का पूर्वावलोकन",
+        "preview_online_version": "ऑनलाइन संस्करण का पूर्वावलोकन",
+        "preview_unavailable": "पूर्वावलोकन उपलब्ध नहीं है।",
+        "start_a_conversation_with": "अपने सहयोगियों से बातचीत शुरू करें।",
+        "you_dont_have_access": "आपके पास इस दस्तावेज़ की पहुँच नहीं है। मालिक से पहुँच माँगने के लिए अपना ईमेल दर्ज करें।"
+      }
+    },
+    "Documents": {
+      "heading": {
+        "create_new_document": "नया दस्तावेज़ बनाएँ",
+        "no_documents_found": "कोई दस्तावेज़ नहीं मिला",
+        "start_a_new_document": "नया दस्तावेज़ शुरू करें"
+      },
+      "text": {
+        "choose_a_template_or_start_blank": "टेम्पलेट चुनें या खाली से शुरू करें",
+        "get_started_by_creating": "नया दस्तावेज़ बनाकर या मौजूदा दस्तावेज़ अपलोड करके शुरू करें।"
+      }
+    },
+    "FilePicker": {
+      "heading": {
+        "no_files_found": "कोई फ़ाइल नहीं मिली"
+      },
+      "text": {
+        "try_adjusting_your_search": "अपनी खोज या फ़िल्टर बदलकर देखें।"
+      }
+    },
+    "Home": {
+      "heading": {
+        "choose_a_template": "टेम्पलेट चुनें",
+        "create_in_workspace": "कार्यक्षेत्र में बनाएँ",
+        "no_files_found": "कोई फ़ाइल नहीं मिली",
+        "no_matching_files_found": "कोई मेल खाती फ़ाइल नहीं मिली"
+      },
+      "link": {
+        "back_to_venmail": "Venmail पर वापस जाएँ"
+      },
+      "text": {
+        "attachment_import_failed": "अटैचमेंट आयात नहीं हो सका",
+        "attachment_import_importing": "अटैचमेंट आयात किया जा रहा है...",
+        "attachment_import_opening_document": "दस्तावेज़ खोला जा रहा है...",
+        "attachment_import_preparing_document": "दस्तावेज़ तैयार किया जा रहा है...",
+        "get_started_by_creating": "नई फ़ाइल बनाकर या मौजूदा फ़ाइल अपलोड करके शुरू करें।",
+        "loading_your_files": "आपकी फ़ाइलें लोड हो रही हैं...",
+        "no_items_available_in": "इस श्रेणी में कोई आइटम उपलब्ध नहीं है।",
+        "try_adjusting_your_search": "अपनी खोज या फ़िल्टर बदलकर देखें।"
+      }
+    },
+    "MediaViewer": {
+      "heading": {
+        "request_access_to_this": "इस फ़ाइल की पहुँच माँगें"
+      },
+      "link": {
+        "download_open_original": "डाउनलोड करें / मूल खोलें"
+      },
+      "text": {
+        "cannot_preview_this_file": "इस प्रकार की फ़ाइल का पूर्वावलोकन नहीं किया जा सकता।",
+        "sending": "भेजा जा रहा है...",
+        "this_file_is_private": "यह फ़ाइल निजी है। मालिक से पहुँच माँगने के लिए अपना ईमेल दर्ज करें।"
+      }
+    },
+    "OauthCallback": {
+      "button": {
+        "return_to_login": "लॉगिन पर वापस जाएँ"
+      },
+      "heading": {
+        "completing_authentication": "प्रमाणीकरण पूरा किया जा रहा है",
+        "oops_login_failed": "लॉगिन विफल रहा"
+      },
+      "text": {
+        "securely_connecting_to_venmail": "Venmail सेवाओं से सुरक्षित कनेक्शन बनाया जा रहा है...",
+        "we_re_sorry_an": "क्षमा करें, एक अप्रत्याशित त्रुटि के कारण लॉगिन नहीं हो सका। कृपया फिर कोशिश करें।"
+      }
+    },
+    "SheetEditor": {
+      "heading": {
+        "request_access_to_this": "इस शीट की पहुँच माँगें",
+        "this_spreadsheet_is_large": "यह स्प्रेडशीट बड़ी है"
+      },
+      "text": {
+        "sending": "भेजा जा रहा है...",
+        "the_file_is_too": "फ़ाइल ऑनलाइन पूर्वावलोकन के लिए बहुत बड़ी है। आप इसे डाउनलोड करके देख सकते हैं।",
+        "this_sheet_is_private": "यह शीट निजी है। मालिक से पहुँच माँगने के लिए अपना ईमेल दर्ज करें।"
+      }
+    },
+    "Sheets": {
+      "heading": {
+        "create_new_spreadsheet": "नई स्प्रेडशीट बनाएँ",
+        "no_spreadsheets_found": "कोई स्प्रेडशीट नहीं मिली",
+        "start_a_new_spreadsheet": "नई स्प्रेडशीट शुरू करें"
+      },
+      "text": {
+        "get_started_by_creating": "बनाकर शुरुआत करें",
+        "pick_a_template_or_start_blank": "टेम्पलेट चुनें या खाली से शुरू करें"
+      }
+    },
+    "Sidebar": {
+      "heading": {
+        "choose_a_template": "टेम्पलेट चुनें"
+      }
+    },
+    "button": {
+      "try_it_on_venmail": "Venmail पर आज़माएँ"
+    },
+    "heading": {
+      "choose_your_path": "अपना रास्ता चुनें",
+      "create_new_presentation": "नई प्रस्तुति बनाएँ",
+      "everything_you_need_to": "काम पूरा करने के लिए आपकी हर ज़रूरत",
+      "no_presentations_found": "कोई प्रस्तुति नहीं मिली",
+      "ready_to_take_control": "अपनी उत्पादकता पर नियंत्रण पाने के लिए तैयार हैं?",
+      "try_it_on_venmail": "Venmail पर आज़माएँ",
+      "why_choose_venmail_drive": "Venmail Drive क्यों चुनें?"
+    }
+  }
+}

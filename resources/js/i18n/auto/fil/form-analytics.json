@@ -1,0 +1,12 @@
+{
+  "FormAnalytics": {
+    "title": "Pagsusuri ng mga tugon",
+    "description": "Binubuod ng mga chart ang lahat ng naisumiteng tugon, anuman ang filter o pahina ng talahanayan.",
+    "loading": "Nilo-load ang pagsusuri ng mga tugon…",
+    "failed": "Hindi ma-load ang pagsusuri ng mga tugon.",
+    "empty": "Lalabas ang mga chart kapag may pagpipilian, rating o scale sa mga naisumiteng tugon.",
+    "answered": "{count} tugon sa tanong na ito",
+    "chart_label": "Mga resulta para sa {question}",
+    "additional": "Hindi ipinapakita ang {count} pang pagpili."
+  }
+}

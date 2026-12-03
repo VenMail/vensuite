@@ -1,0 +1,7 @@
+{
+  "SigningSuggestions": {
+    "review": "Iminungkahi ang {count} field. Suriin ang bawat field at lumagda, saka i-save ang mga pagbabago.",
+    "none": "Walang field na maimumungkahi nang may katiyakan. Idagdag nang mano-mano ang mga field para sa lagda.",
+    "assign": "Italaga ang napiling field kay"
+  }
+}

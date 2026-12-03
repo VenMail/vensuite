@@ -1,0 +1,11 @@
+{
+  "DocsEditorExtra": {
+    "message_optional": "செய்தி (விருப்பமானது)",
+    "request_placeholder": "இந்த ஆவணத்தைப் பார்க்க விரும்புகிறேன்.",
+    "is_editing": "{name} திருத்துகிறார்",
+    "contents": "பொருளடக்கம்",
+    "comments_chat": "கருத்துகளும் அரட்டையும்",
+    "bytes": "{count} பைட்டுகள்",
+    "difference": "வேறுபாடு: {count} பைட்டுகள்"
+  }
+}

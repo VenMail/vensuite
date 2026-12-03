@@ -1,0 +1,33 @@
+{
+  "DocsToolbarExtra": {
+    "superscript": "上标",
+    "subscript": "下标",
+    "font_family": "字体",
+    "increase_size": "增大字号",
+    "decrease_size": "减小字号",
+    "highlight": "突出显示颜色",
+    "paragraph": "段落",
+    "heading": "标题 {number}",
+    "ordered_list": "编号列表",
+    "insert_link": "插入超链接",
+    "page_break": "插入分页符",
+    "separator": "插入分隔线",
+    "find_shortcut": "查找 (Ctrl+F)",
+    "save_pdf": "打开打印对话框以保存为 PDF",
+    "export_word": "导出 Word",
+    "page_size": "页面大小",
+    "letter": "信纸",
+    "legal": "法律用纸",
+    "orientation": "切换横向/纵向",
+    "view_options": "视图选项",
+    "horizontal_ruler": "水平标尺",
+    "comments": "评论",
+    "paragraph_style": "段落样式",
+    "normal_text": "正文",
+    "recent": "最近使用",
+    "custom": "自定义",
+    "none": "无",
+    "zoom": "缩放：{zoom}%",
+    "word_details": "{words} 个字词，{characters} 个字符"
+  }
+}

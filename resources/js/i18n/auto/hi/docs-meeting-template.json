@@ -1,0 +1,32 @@
+{
+  "DocsMeetingTemplate": {
+    "meeting": "बैठक के नोट्स",
+    "meeting_title": "[बैठक का शीर्षक]",
+    "meeting_goal": "[वैकल्पिक: बैठक का उद्देश्य]",
+    "date_time": "तारीख / समय",
+    "facilitator": "संचालक",
+    "name": "[नाम]",
+    "attendees": "प्रतिभागी",
+    "attendee_names": "[नाम 1], [नाम 2], [नाम 3]",
+    "location": "स्थान",
+    "location_example": "[Zoom / कमरा / लिंक]",
+    "agenda": "1. कार्यसूची",
+    "topic_1": "[विषय 1]",
+    "topic_2": "[विषय 2]",
+    "discussion": "2. चर्चा के नोट्स",
+    "topic": "[विषय]:",
+    "points": "[मुख्य बिंदु, संदर्भ और निष्कर्ष]",
+    "decisions": "3. निर्णय",
+    "decision": "निर्णय",
+    "owner": "जिम्मेदार व्यक्ति",
+    "rationale": "कारण",
+    "decision_value": "[निर्णय]",
+    "decision_reason": "[इस निर्णय का कारण]",
+    "actions": "4. कार्य",
+    "action": "[कार्य]",
+    "action_details": "जिम्मेदार: [नाम] • अंतिम तिथि: [YYYY-MM-DD] • प्राथमिकता: [उच्च/मध्यम/कम]",
+    "next_meeting": "5. अगली बैठक",
+    "next_details": "[तारीख/समय] • [कार्यसूची की झलक]",
+    "footer": "नोट्स: [नाम] • [YYYY-MM-DD] • संपर्क: [email@example.com]"
+  }
+}

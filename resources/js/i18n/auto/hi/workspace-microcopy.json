@@ -1,0 +1,14 @@
+{
+  "WorkspaceMicrocopy": {
+    "renaming": "नाम बदला जा रहा है…",
+    "selected_count": "{count} चयनित",
+    "more_actions": "{count} और कार्रवाइयाँ उपलब्ध हैं",
+    "and_more": "…और {count} अन्य",
+    "will_convert": "{format} में बदला जाएगा",
+    "page_of": "पृष्ठ {current} / {total}",
+    "min_rating": "न्यूनतम रेटिंग",
+    "max_rating": "अधिकतम रेटिंग",
+    "document": "दस्तावेज़",
+    "spreadsheet": "स्प्रेडशीट"
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "Views": {
+    "Bin": {
+      "button": {
+        "login_with_venmail": "Log masuk dengan Venmail"
+      },
+      "heading": {
+        "delete_selected_items_permanently": "Padam item dipilih secara kekal?",
+        "empty_bin": "Kosongkan sampah?",
+        "no_items_found": "Tiada item ditemui",
+        "no_matching_items_found": "Tiada item sepadan ditemui",
+        "restore_selected_items": "Pulihkan item dipilih?",
+        "trash_is_empty": "Sampah kosong",
+        "welcome_to_venmail_file": "Selamat datang ke Pengurus Fail Venmail"
+      },
+      "text": {
+        "deleted_files_will_appear": "Fail yang dipadam akan muncul di sini dan boleh dipulihkan atau dipadam secara kekal.",
+        "login_to_access_your": "Log masuk untuk mengakses sampah dan mengurus fail yang dipadam.",
+        "preparing_your_deleted_items": "Menyediakan item yang dipadam…",
+        "sort_by_date_newest": "Isih mengikut tarikh (terbaharu)",
+        "sort_by_date_oldest": "Isih mengikut tarikh (terlama)",
+        "sort_by_name": "Isih mengikut nama",
+        "sort_by_size": "Isih mengikut saiz",
+        "sort_by_type": "Isih mengikut jenis",
+        "try_adjusting_your_search": "Cuba ubah carian atau penapis untuk mencari item tertentu."
+      }
+    },
+    "DocsEditor": {
+      "button": {
+        "keep_local_version": "Simpan versi setempat",
+        "keep_online_version": "Simpan versi dalam talian"
+      },
+      "heading": {
+        "content_versions_differ": "Versi kandungan berbeza"
+      },
+      "link": {
+        "open_direct_link": "Buka pautan terus"
+      },
+      "text": {
+        "add_headings_to_see": "Tambah tajuk untuk melihat rangka",
+        "docx_exported_successfully": "DOCX berjaya dieksport.",
+        "failed_to_export_docx": "DOCX gagal dieksport.",
+        "no_headings_found": "Tiada tajuk ditemui",
+        "no_messages_yet": "Belum ada mesej.",
+        "preview_local_version": "Pratonton versi setempat",
+        "preview_online_version": "Pratonton versi dalam talian",
+        "preview_unavailable": "Pratonton tidak tersedia.",
+        "start_a_conversation_with": "Mulakan perbualan dengan rakan usaha anda.",
+        "you_dont_have_access": "Anda tidak mempunyai akses kepada dokumen ini. Masukkan e-mel untuk meminta akses daripada pemilik."
+      }
+    },
+    "Documents": {
+      "heading": {
+        "create_new_document": "Cipta dokumen baharu",
+        "no_documents_found": "Tiada dokumen ditemui",
+        "start_a_new_document": "Mulakan dokumen baharu"
+      },
+      "text": {
+        "choose_a_template_or_start_blank": "Pilih templat atau mulakan dengan dokumen kosong",
+        "get_started_by_creating": "Mulakan dengan mencipta dokumen baharu atau memuat naik dokumen sedia ada."
+      }
+    },
+    "FilePicker": {
+      "heading": {
+        "no_files_found": "Tiada fail ditemui"
+      },
+      "text": {
+        "try_adjusting_your_search": "Cuba ubah carian atau kriteria penapis anda."
+      }
+    },
+    "FormPaymentSuccess": {
+      "button": {
+        "view_form_again": "Lihat borang semula"
+      }
+    },
+    "FormResponses": {
+      "button": {
+        "back_to_forms": "Kembali ke borang",
+        "export_to_sheet": "Eksport ke hamparan"
+      },
+      "heading": {
+        "review_submission_metadata_and": "Semak metadata penyerahan dan jawapan."
+      },
+      "text": {
+        "manage_submissions_monitor_payment": "Urus penyerahan, pantau status pembayaran dan lihat jawapan individu.",
+        "monitor_how_respondents_engage": "Pantau cara responden menggunakan borang anda dan kenal pasti trend penyelesaian.",
+        "no_answers_captured_for": "Tiada jawapan direkodkan untuk respons ini.",
+        "no_responses_yet_share": "Belum ada respons. Kongsi borang anda untuk mula mengumpulkan penyerahan.",
+        "visualize_completion_ratio_at": "Lihat nisbah penyelesaian sepintas lalu"
+      }
+    },
+    "FormTemplateHandler": {
+      "text": {
+        "collect_user_signups": "Kumpulkan pendaftaran pengguna",
+        "quick_feedback_survey": "Tinjauan maklum balas pantas"
+      }
+    },
+    "Home": {
+      "heading": {
+        "choose_a_template": "Pilih templat",
+        "create_in_workspace": "Cipta dalam ruang kerja",
+        "no_files_found": "Tiada fail ditemui",
+        "no_matching_files_found": "Tiada fail sepadan ditemui"
+      },
+      "link": {
+        "back_to_venmail": "Kembali ke Venmail"
+      },
+      "text": {
+        "attachment_import_failed": "Lampiran gagal diimport",
+        "attachment_import_importing": "Mengimport lampiran...",
+        "attachment_import_opening_document": "Membuka dokumen...",
+        "attachment_import_preparing_document": "Menyediakan dokumen...",
+        "get_started_by_creating": "Mulakan dengan mencipta fail baharu atau memuat naik fail sedia ada.",
+        "loading_your_files": "Memuatkan fail anda...",
+        "no_items_available_in": "Tiada item tersedia dalam kategori ini.",
+        "try_adjusting_your_search": "Cuba ubah carian atau penapis anda."
+      }
+    },
+    "MediaViewer": {
+      "heading": {
+        "request_access_to_this": "Minta akses kepada fail ini"
+      },
+      "link": {
+        "download_open_original": "Muat turun / Buka yang asal"
+      },
+      "text": {
+        "cannot_preview_this_file": "Jenis fail ini tidak boleh dipratonton.",
+        "sending": "Menghantar...",
+        "this_file_is_private": "Fail ini bersifat peribadi. Masukkan e-mel untuk meminta akses daripada pemilik."
+      }
+    },
+    "OauthCallback": {
+      "button": {
+        "return_to_login": "Kembali ke log masuk"
+      },
+      "heading": {
+        "completing_authentication": "Melengkapkan pengesahan",
+        "oops_login_failed": "Maaf! Log masuk gagal"
+      },
+      "link": {
+        "cookie_ccpa_preferences": "Keutamaan kuki dan CCPA",
+        "privacy_terms": "Privasi dan terma"
+      },
+      "text": {
+        "securely_connecting_to_venmail": "Menyambung ke perkhidmatan Venmail dengan selamat...",
+        "we_re_sorry_an": "Maaf, ralat berlaku dan kami tidak dapat melog masuk anda. Sila cuba lagi."
+      }
+    },
+    "SheetEditor": {
+      "heading": {
+        "request_access_to_this": "Minta akses kepada hamparan ini",
+        "this_spreadsheet_is_large": "Hamparan ini besar"
+      },
+      "text": {
+        "sending": "Menghantar...",
+        "the_file_is_too": "Fail terlalu besar untuk dipratonton dalam talian. Anda boleh memuat turunnya untuk melihatnya secara setempat.",
+        "this_sheet_is_private": "Hamparan ini bersifat peribadi. Masukkan e-mel untuk meminta akses daripada pemilik."
+      }
+    },
+    "Sheets": {
+      "heading": {
+        "create_new_spreadsheet": "Cipta hamparan baharu",
+        "no_spreadsheets_found": "Tiada hamparan ditemui",
+        "start_a_new_spreadsheet": "Mulakan hamparan baharu"
+      },
+      "text": {
+        "get_started_by_creating": "Mulakan dengan mencipta",
+        "pick_a_template_or_start_blank": "Pilih templat atau mulakan dengan hamparan kosong"
+      }
+    },
+    "Sidebar": {
+      "heading": {
+        "choose_a_template": "Pilih templat"
+      }
+    }
+  },
+  "commons": {
+    "text": {
+      "loading_form": "Memuatkan borang…",
+      "loading_response": "Memuatkan respons…",
+      "loading_responses": "Memuatkan respons…"
+    }
+  }
+}
