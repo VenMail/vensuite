@@ -26,3 +26,28 @@ test('Arabic showcase translates controls and remains within the viewport', asyn
   await expect(page.locator('.device-showcase').getByRole('button', { name: 'التوقيع', exact: true })).toBeVisible()
   expect(await page.locator('html').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
 })
+
+test('showcase advances, can be paused, and respects reduced motion', async ({ page }) => {
+  await page.addInitScript(() => { localStorage.clear(); localStorage.setItem('app-locale', 'en') })
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  const showcase = page.locator('.device-showcase')
+  await expect(showcase.getByRole('button', { name: 'Forms', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(showcase.getByRole('button', { name: 'Slides', exact: true })).toHaveAttribute('aria-pressed', 'true', { timeout: 10000 })
+  await showcase.getByRole('button', { name: 'Pause', exact: true }).click()
+  await page.mouse.move(0, 0)
+  await page.locator('h1').click()
+  await page.waitForTimeout(7500)
+  await expect(showcase.getByRole('button', { name: 'Slides', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(showcase.getByRole('button', { name: 'Play', exact: true })).toHaveCount(0)
+})
+
+test('landing navigation retains contrast in dark mode', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.setViewportSize({ width: 900, height: 800 })
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  const github = page.getByRole('button', { name: 'GitHub', exact: true })
+  await expect(github).toHaveCSS('color', 'rgb(51, 65, 85)')
+  const open = page.getByRole('button', { name: 'Open Suite', exact: true }).first()
+  await expect(open).toHaveCSS('background-color', 'rgb(2, 6, 23)')
+})
