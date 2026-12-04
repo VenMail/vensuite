@@ -5,7 +5,7 @@ import { useAuthStore } from '@/auth/index'
 import { useTranslation } from '@/composables/useTranslation'
 import { languages } from '@/i18n/languages'
 import { Button } from '@/components/ui/button'
-import { LoaderCircle } from 'lucide-vue-next'
+import { ArrowRight, LoaderCircle } from 'lucide-vue-next'
 import { toast } from '@/composables/useToast'
 
 const router = useRouter()
@@ -89,57 +89,40 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col justify-between items-center bg-white text-black">
-     
-    <div class="flex items-center justify-between w-full border-b border-[#A9C9D64D] p-6">
-      <div class="w-[150px]">
-        <img src="/logo-black.png" alt="VenMail Logo" class="h-6 object-contain" />
-      </div>
-      <div class="w-[150px] flex justify-end">
-        <label>
-          <span class="sr-only">{{ $t('components.LanguageSwitcher.aria_label.change_language') }}</span>
-          <select :value="locale" class="max-w-40 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm" @change="setLocale(($event.target as HTMLSelectElement).value)">
-            <option v-for="language in languages" :key="language.code" :value="language.code">{{ language.nativeLabel }}</option>
-          </select>
-        </label>
-      </div>
-    </div>
-    
-     
-    <div class="relative w-full max-w-lg overflow-hidden p-8">
-      <div class="mb-8 text-center">
-        <h2 class="mb-4 text-4xl text-black font-semibold leading-normal">
-          {{$t('Views.Login.heading.welcome_to_venmail_files')}}
-        </h2>
-        <p class="text-black mb-6">
-          {{$t('Views.Login.text.login_to_manage_your')}}
-        </p>
-      </div>
+  <div class="venia-login flex min-h-screen flex-col bg-[#faf8f5] text-[#241b18]">
+    <header class="flex min-h-20 items-center justify-between gap-4 border-b border-[#ede4dd] bg-white px-5 sm:px-8">
+      <img src="/logo-black.png" alt="Venmail" class="h-6 w-auto object-contain" />
+      <label>
+        <span class="sr-only">{{ $t('components.LanguageSwitcher.aria_label.change_language') }}</span>
+        <select :value="locale" class="min-h-11 max-w-40 rounded-xl border border-[#e7ded6] bg-white px-3 text-sm text-[#493a32] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#b83b17]" @change="setLocale(($event.target as HTMLSelectElement).value)">
+          <option v-for="language in languages" :key="language.code" :value="language.code">{{ language.nativeLabel }}</option>
+        </select>
+      </label>
+    </header>
 
-      <div v-if="error" class="mb-4 p-3 bg-red-50 text-red-600 rounded-sm text-sm">
-        {{ $t(error) }}
-      </div>
+    <main class="flex flex-1 items-center justify-center px-4 py-12 sm:py-16">
+      <section class="w-full max-w-md rounded-[1.5rem] border border-[#eee2d8] bg-white p-7 shadow-[0_18px_55px_-32px_rgba(78,40,22,0.25)] sm:p-10">
+        <div class="mb-7 grid h-12 w-12 place-items-center rounded-2xl bg-[#fff0e9]">
+          <img src="/manifest-icon-512.maskable.png" alt="" class="h-10 w-10" />
+        </div>
+        <h1 class="text-3xl font-semibold tracking-tight text-[#241b18] sm:text-4xl">{{ $t('Views.Login.heading.welcome_to_venmail_files') }}</h1>
+        <div v-if="error" role="alert" class="mt-6 rounded-xl bg-red-50 p-3 text-sm text-red-700">{{ $t(error) }}</div>
+        <Button class="mt-8 flex min-h-12 w-full items-center justify-between rounded-xl bg-[#b83b17] px-5 text-white hover:bg-[#982e12] focus-visible:ring-[#b83b17] disabled:cursor-not-allowed disabled:opacity-50" @click="loginWithVenmail" :disabled="processing" size="lg">
+          <span class="flex items-center gap-2"><LoaderCircle v-if="processing" class="h-5 w-5 animate-spin" />{{ processing ? $t('SurfaceCopy.logging_in') : $t('Views.Login.button.login_with_venmail') }}</span>
+          <ArrowRight v-if="!processing" aria-hidden="true" class="h-4 w-4" />
+        </Button>
+      </section>
+    </main>
 
-      <Button 
-        class="w-full bg-primary-600 py-4 rounded-sm text-white font-medium disabled:opacity-50 disabled:cursor-not-allowed flex justify-center items-center"
-        @click="loginWithVenmail"
-        :disabled="processing"
-        size="lg"
-      >
-        <LoaderCircle v-if="processing" class="h-5 w-5 animate-spin mr-2" />
-        {{ processing ? $t('SurfaceCopy.logging_in') : $t('Views.Login.button.login_with_venmail') }}
-      </Button>
-    </div>
-
-     
-    <div class="text-base text-center text-black my-6 space-x-2">
-      <a href="https://venmail.io/resources/privacy-policy" target="_blank" rel="noopener noreferrer" class="hover:underline">{{$t('Views.Login.link.privacy_terms')}}</a>
-      <span>•</span>
-      <a href="https://venmail.io/resources/cookie-policy" target="_blank" rel="noopener noreferrer" class="hover:underline">{{$t('Commons.link.cookie_policy')}}</a>
-      <span>•</span>
-      <a href="https://venmail.io/resources/cookie_ccpa-policy" target="_blank" rel="noopener noreferrer" class="hover:underline">{{$t('Views.Login.link.cookie_ccpa_preferences')}}</a>
-      <span>•</span>
-      <a href="https://venmail.io/resources/ai-principles" target="_blank" rel="noopener noreferrer" class="hover:underline">{{$t('Commons.link.ai_principles')}}</a>
-    </div>
+    <footer class="flex flex-wrap justify-center gap-x-4 gap-y-2 px-5 pb-7 text-sm text-[#705e53]">
+      <a href="https://venmail.io/resources/privacy-policy" target="_blank" rel="noopener noreferrer" class="hover:text-[#a73315] hover:underline">{{ $t('Views.Login.link.privacy_terms') }}</a>
+      <a href="https://venmail.io/resources/cookie-policy" target="_blank" rel="noopener noreferrer" class="hover:text-[#a73315] hover:underline">{{ $t('Commons.link.cookie_policy') }}</a>
+      <a href="https://venmail.io/resources/cookie_ccpa-policy" target="_blank" rel="noopener noreferrer" class="hover:text-[#a73315] hover:underline">{{ $t('Views.Login.link.cookie_ccpa_preferences') }}</a>
+      <a href="https://venmail.io/resources/ai-principles" target="_blank" rel="noopener noreferrer" class="hover:text-[#a73315] hover:underline">{{ $t('Commons.link.ai_principles') }}</a>
+    </footer>
   </div>
 </template>
+
+<style scoped>
+.venia-login { font-family: Onest, ui-sans-serif, system-ui, sans-serif; }
+</style>

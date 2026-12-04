@@ -181,7 +181,8 @@ function createNewFile(type: string, template?: string) {
           <Dialog v-model:open="isDialogOpen" ref="dialogRef">
             <DialogTrigger asChild>
               <button
-                class="flex items-center justify-center rounded-lg bg-slate-950 text-white shadow-sm transition-colors hover:bg-cyan-700 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400 py-2"
+                :aria-label="t('Commons.button.new')"
+                class="flex items-center justify-center rounded-lg bg-[#bd411e] text-white shadow-sm transition-colors hover:bg-[#9f3215] dark:bg-[#e76544] dark:text-slate-950 dark:hover:bg-[#f17c5e] py-2"
                 :class="isEffectivelyCollapsed ? 'w-8' : 'flex-1'"
               >
                 <Plus class="h-5 w-5" :class="isEffectivelyCollapsed ? '' : 'mr-2'" />
@@ -231,12 +232,13 @@ function createNewFile(type: string, template?: string) {
               v-for="item in items"
               :key="item.name"
               :href="item.route"
+              :aria-current="activeItem === item.name ? 'page' : undefined"
               @click.prevent="setActiveItem(item.name, item.route)"
               :class="cn(
                 'flex items-center rounded-lg font-semibold transition-colors',
                 isEffectivelyCollapsed ? 'justify-center py-3 px-2' : 'px-3 py-2',
                 activeItem === item.name
-                  ? 'bg-cyan-50 text-cyan-800 dark:bg-cyan-400/10 dark:text-cyan-200'
+                  ? 'bg-[#fff0e9] text-[#a73315] dark:bg-orange-400/10 dark:text-orange-200'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-slate-100'
               )"
             >
