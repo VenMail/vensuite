@@ -31,9 +31,9 @@
   <nav :class="cn(
       'w-full items-center gap-2 sm:gap-4 border-b py-3',
       'px-2 sm:px-6',
-      'bg-white/[0.82] dark:bg-slate-950/[0.82] backdrop-blur-xl',
-      'border-slate-200/80 dark:border-slate-800/80',
-      'transition-all duration-200 shadow-sm',
+      'bg-white/95 dark:bg-slate-950/[0.92] backdrop-blur-xl',
+      'border-[#eee7e1] dark:border-slate-800/80',
+      'transition-colors duration-200',
       props.isMobile ? 'h-16' : 'h-20',
     )">
     <div :class="cn(

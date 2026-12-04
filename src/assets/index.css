@@ -1,6 +1,14 @@
 /* Import animations */
 @import './animations.css';
 
+@font-face {
+  font-family: Onest;
+  src: url('/fonts/Onest-Variable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -102,31 +110,23 @@
 
 @layer components {
   .venmail-app-shell {
-    background: #f8fafc;
+    background: #faf8f5;
+    font-family: Onest, ui-sans-serif, system-ui, sans-serif;
   }
 
   .venmail-workspace-surface {
     position: relative;
     isolation: isolate;
-    background-color: #f8fafc;
-    background-image:
-      radial-gradient(56rem 34rem at -8% -18%, rgba(37, 99, 235, 0.14), transparent 62%),
-      radial-gradient(42rem 28rem at 108% -6%, rgba(255, 92, 57, 0.13), transparent 60%),
-      radial-gradient(36rem 28rem at 86% 112%, rgba(99, 102, 241, 0.1), transparent 64%),
-      linear-gradient(135deg, #f8fafc 0%, #fffaf7 48%, #f7faff 100%);
-    background-attachment: fixed;
+    background-color: #faf8f5;
+    background-image: radial-gradient(46rem 28rem at 100% 0%, rgba(255, 92, 57, 0.055), transparent 68%);
   }
 
   .dark .venmail-app-shell {
-    background: #0b1020;
+    background: #151313;
   }
 
   .dark .venmail-workspace-surface {
-    background-color: #0b1020;
-    background-image:
-      radial-gradient(52rem 34rem at -10% -18%, rgba(37, 99, 235, 0.2), transparent 64%),
-      radial-gradient(38rem 26rem at 108% -8%, rgba(255, 92, 57, 0.12), transparent 62%),
-      radial-gradient(36rem 28rem at 84% 110%, rgba(99, 102, 241, 0.16), transparent 66%),
-      linear-gradient(135deg, #0b1020 0%, #111426 52%, #0a1428 100%);
+    background-color: #151313;
+    background-image: radial-gradient(46rem 28rem at 100% 0%, rgba(255, 92, 57, 0.07), transparent 68%);
   }
 }
