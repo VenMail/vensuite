@@ -623,12 +623,12 @@ const toggleDetails = () => {
 .workspace-topbar {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(15, 23, 42, 0.1);
+  border: 1px solid #e9e2da;
   border-radius: 0.75rem;
   background:
-    linear-gradient(105deg, rgba(255, 255, 255, 0.94), rgba(255, 252, 250, 0.9) 58%, rgba(247, 251, 255, 0.9));
+    linear-gradient(105deg, #fff, #fffaf7);
   padding: 0.8rem 0.9rem;
-  box-shadow: 0 16px 42px rgba(15, 23, 42, 0.07);
+  box-shadow: 0 8px 24px rgba(66, 43, 31, 0.04);
   backdrop-filter: blur(18px);
   transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
@@ -642,7 +642,7 @@ const toggleDetails = () => {
   height: 2px;
   content: '';
   border-radius: 0 0 999px 999px;
-  background: linear-gradient(90deg, rgba(255, 92, 57, 0), rgba(255, 92, 57, 0.9) 45%, rgba(37, 99, 235, 0.65));
+  background: linear-gradient(90deg, transparent, rgba(255, 92, 57, 0.8), transparent);
 }
 
 .workspace-topbar > * {
