@@ -193,6 +193,11 @@ const collaboration = useSheetCollaboration(vtableInstance, {
         console.warn('[collab] Failed to apply remote sheet data for', sheetDef.sheetKey, err)
       }
     }
+    requestAnimationFrame(() => {
+      wsMap.forEach((target) => {
+        try { target.tableInstance?._updateSize?.() } catch { /* layout APIs vary by version */ }
+      })
+    })
   },
 })
 const {

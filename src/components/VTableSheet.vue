@@ -40,6 +40,25 @@ function resolveTheme(theme?: IVTableSheetOptions['theme']): IVTableSheetOptions
   return theme
 }
 
+// Force VTable to recompute its layout. Without this, the first cell edit
+// after load (and remote updates on never-edited clients) draws with stale
+// row/column geometry — editor boxes and selections appear offset until
+// some unrelated change happens to trigger a full redraw.
+function recalculateSheet(sheet: WorkSheet) {
+  try {
+    const ti: any = sheet.tableInstance
+    ti?._updateSize?.()
+    ti?.scenegraph?.updateComponent?.()
+  } catch { /* internal layout APIs vary by library version */ }
+}
+
+function recalculateAll() {
+  const inst = instance as any
+  for (const sheet of inst?.workSheetInstances?.values?.() ?? []) {
+    recalculateSheet(sheet as WorkSheet)
+  }
+}
+
 function attachSheetListeners(sheet: WorkSheet, sheetKey: string) {
   const ti = sheet.tableInstance
   if (!ti) return
@@ -71,7 +90,10 @@ function onReady() {
   }
   inst.on?.('sheet_added', (e: any) => {
     const sheet = inst.workSheetInstances?.get(e.sheetKey)
-    if (sheet) attachSheetListeners(sheet, e.sheetKey)
+    if (sheet) {
+      attachSheetListeners(sheet, e.sheetKey)
+      requestAnimationFrame(() => recalculateSheet(sheet))
+    }
   })
 
   // Patch all Chinese strings now that DOM is fully built
@@ -80,6 +102,8 @@ function onReady() {
   }
 
   emit('ready', { instance })
+
+  requestAnimationFrame(() => recalculateAll())
 }
 
 onMounted(async () => {
