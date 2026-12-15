@@ -64,7 +64,6 @@ export function useSheetYjsBinding(options: Options) {
     if (!worksheets) return
     applyingRemote = true
     try {
-      const affected = new Set<any>()
       changed.forEach((keys, type) => {
         // Resolve which sheet this Y.Map belongs to (few sheets — linear scan)
         let sheetKey: string | undefined
@@ -87,16 +86,8 @@ export function useSheetYjsBinding(options: Options) {
           const editing = (ws as any).editingCell as { row: number; col: number } | undefined
           if (editing && editing.row === r && editing.col === c) return
           ws.setCellValue(c, r, ySheet!.get(key) ?? '')
-          affected.add(ws)
         })
       })
-      if (affected.size) {
-        requestAnimationFrame(() => {
-          affected.forEach((target) => {
-            try { target.tableInstance?._updateSize?.() } catch { /* layout APIs vary by version */ }
-          })
-        })
-      }
     } finally {
       applyingRemote = false
     }
