@@ -176,6 +176,9 @@ export function useSlidesCollaboration(options: SlideCollaborationOptions) {
   }
 
   function handleChatEnterKey(event: KeyboardEvent) {
+    // Enter sends; every other key (incl. Shift+Enter newline) must reach
+    // the textarea — preventDefault-ing all keydowns made typing impossible.
+    if (event.key !== 'Enter' || event.shiftKey) return
     event.preventDefault()
     sendChatMessage()
   }

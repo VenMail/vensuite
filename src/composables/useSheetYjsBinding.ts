@@ -80,6 +80,11 @@ export function useSheetYjsBinding(options: Options) {
         keys.forEach((key) => {
           const [r, c] = key.split(':').map(Number)
           if (Number.isNaN(r) || Number.isNaN(c)) return
+          // Never write into the cell the local user is currently editing:
+          // doing so fights the cell editor and misdraws the grid around it.
+          // The local commit of that edit syncs back through Yjs as usual.
+          const editing = (ws as any).editingCell as { row: number; col: number } | undefined
+          if (editing && editing.row === r && editing.col === c) return
           ws.setCellValue(c, r, ySheet!.get(key) ?? '')
         })
       })
