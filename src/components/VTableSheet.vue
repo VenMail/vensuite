@@ -110,7 +110,16 @@ function scheduleRecalculate() {
 onMounted(async () => {
   if (!container.value) return
 
-  instance = new VTableSheet(container.value, props.initialConfig)
+  // Force auto row heights: with the persisted numeric defaultRowHeight (25),
+  // VTable draws rows at their measured height (~34px) but computes editor /
+  // selection rects from 25px-pitch sums — editors render a full row above
+  // the selected cell. 'auto' makes rect math use the same measured heights
+  // the scenegraph draws with. (Library types only allow number; runtime
+  // accepts 'auto'.)
+  instance = new VTableSheet(container.value, {
+    ...props.initialConfig,
+    defaultRowHeight: 'auto' as unknown as number,
+  })
 
   // Subscribe in case the library starts emitting this event in future versions
   instance.on('spreadsheet_ready' as any, onReady)
