@@ -82,6 +82,31 @@ function onReady() {
   emit('ready', { instance })
 }
 
+// The table sizes itself from the container once at construction. If the
+// container settles at a different size afterwards (layout, window resize,
+// browser zoom), the canvas geometry goes stale and cell editors/selections
+// draw offset until some unrelated change forces a redraw. Recalculate on
+// container/window resize — but never while a cell editor is active, which
+// would shift the editor mid-typing.
+function recalculateAllSheets() {
+  const inst = instance as any
+  if (!inst) return
+  for (const sheet of inst.workSheetInstances?.values?.() ?? []) {
+    try {
+      if ((sheet as any).editingCell) continue
+      const ti: any = sheet.tableInstance
+      ti?._updateSize?.()
+      ti?.scenegraph?.updateComponent?.()
+    } catch { /* internal layout APIs vary by library version */ }
+  }
+}
+
+let resizeRaf = 0
+function scheduleRecalculate() {
+  cancelAnimationFrame(resizeRaf)
+  resizeRaf = requestAnimationFrame(() => recalculateAllSheets())
+}
+
 onMounted(async () => {
   if (!container.value) return
 
@@ -90,6 +115,10 @@ onMounted(async () => {
   // Subscribe in case the library starts emitting this event in future versions
   instance.on('spreadsheet_ready' as any, onReady)
 
+  resizeObserver = new ResizeObserver(scheduleRecalculate)
+  resizeObserver.observe(container.value)
+  window.addEventListener('resize', scheduleRecalculate)
+
   // Fallback: constructor is synchronous — DOM is ready after nextTick
   await nextTick()
 
@@ -97,6 +126,10 @@ onMounted(async () => {
 })
 
 onBeforeUnmount(() => {
+  resizeObserver?.disconnect()
+  resizeObserver = null
+  window.removeEventListener('resize', scheduleRecalculate)
+  cancelAnimationFrame(resizeRaf)
   cleanupLocale?.()
   cleanupLocale = null
   instance?.release()
