@@ -1,6 +1,6 @@
 import * as Y from 'yjs'
 import { IndexeddbPersistence } from 'y-indexeddb'
-import { ref, onUnmounted } from 'vue'
+import { ref, onUnmounted, type Ref } from 'vue'
 import { createYSocketProvider } from '@/lib/yProviderCustom'
 import type { VTableSheet } from '@visactor/vtable-sheet'
 // WorkSheet is an internal class — use structural type to avoid deep import path errors
@@ -16,10 +16,18 @@ interface Options {
   routeId: string
   userId: string
   userName: string
+  /** When provided, local edits are only synced while this resolves true. */
+  canEdit?: Ref<boolean> | (() => boolean)
 }
 
 export function useSheetYjsBinding(options: Options) {
   const { vtableInstance, routeId, userId, userName } = options
+
+  const editable = () => {
+    const c = options.canEdit
+    if (!c) return true
+    return typeof c === 'function' ? (c as () => boolean)() : (c as Ref<boolean>).value
+  }
 
   const ydoc = new Y.Doc()
   const ySheets = ydoc.getMap<Y.Map<any>>('sheets')
@@ -44,18 +52,35 @@ export function useSheetYjsBinding(options: Options) {
     return ySheets.get(sheetKey)!
   }
 
-  // Yjs → VTable: apply remote (non-local) updates
-  ydoc.on('update', (_update: Uint8Array, origin: unknown) => {
-    if (origin === 'local') return
+  // Yjs → VTable: apply remote (non-local) updates.
+  // Only keys changed by this transaction are written — rewriting every cell
+  // on every update fought the local cell editor and misdrew values on
+  // receiving clients. Deletions arrive as changed keys with no value.
+  ydoc.on('update', (_update: Uint8Array, origin: unknown, _doc: Y.Doc, tr: Y.Transaction) => {
+    if (origin === 'local' || applyingRemote) return
+    const changed = (tr as any)?.changed as Map<any, Set<string>> | undefined
+    if (!changed || changed.size === 0) return
+    const worksheets = getWorksheetMap()
+    if (!worksheets) return
     applyingRemote = true
     try {
-      const worksheets = getWorksheetMap()
-      ySheets.forEach((ySheet, sheetKey) => {
-        const ws = worksheets?.get(sheetKey)
+      changed.forEach((keys, type) => {
+        // Resolve which sheet this Y.Map belongs to (few sheets — linear scan)
+        let sheetKey: string | undefined
+        let ySheet: Y.Map<any> | undefined
+        ySheets.forEach((map, key) => {
+          if (map === type) {
+            sheetKey = key
+            ySheet = map
+          }
+        })
+        if (!sheetKey || !ySheet) return
+        const ws = worksheets.get(sheetKey)
         if (!ws) return
-        ySheet.forEach((value, key) => {
+        keys.forEach((key) => {
           const [r, c] = key.split(':').map(Number)
-          ws.setCellValue(c, r, value ?? '')
+          if (Number.isNaN(r) || Number.isNaN(c)) return
+          ws.setCellValue(c, r, ySheet!.get(key) ?? '')
         })
       })
     } finally {
@@ -65,7 +90,7 @@ export function useSheetYjsBinding(options: Options) {
 
   // VTable → Yjs: cell value change
   function onCellValueChange(event: { col: number; row: number; rawValue: unknown }, sheetKey: string) {
-    if (applyingRemote) return
+    if (applyingRemote || !editable()) return
     const ySheet = getOrCreateYSheet(sheetKey)
     ydoc.transact(() => {
       ySheet.set(cellKey(event.row, event.col), event.rawValue)
@@ -74,7 +99,7 @@ export function useSheetYjsBinding(options: Options) {
 
   // VTable → Yjs: structural change (row/col add/delete) — snapshot full sheet
   function snapshotSheetToYjs(ws: WorkSheet, sheetKey: string) {
-    if (applyingRemote) return
+    if (applyingRemote || !editable()) return
     const data = ws.getData()
     const ySheet = getOrCreateYSheet(sheetKey)
     ydoc.transact(() => {

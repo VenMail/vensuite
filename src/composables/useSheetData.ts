@@ -24,6 +24,7 @@ export function useSheetData() {
   const editableTitle = ref(title.value)
   const isSaving = ref(false)
   let pendingSaveRequested = false
+  let pendingSaveNotify = false
   const isLoading = ref(false)
   const lastSavedAt = ref<Date | null>(null)
   const isSettingCursor = ref(false)
@@ -34,6 +35,7 @@ export function useSheetData() {
   const accessDenied = ref(false)
   const privacyType = ref<number>(7)
   const backendCanEdit = ref<boolean | null>(null)
+  const backendIsOwner = ref(false)
 
   const SHEET_EDITOR_DEBUG = Boolean(import.meta.env.DEV)
   const logDebug = (...args: unknown[]) => {
@@ -56,7 +58,12 @@ export function useSheetData() {
   const canEditSheet = computed(() => {
     const editablePrivacyTypes = new Set<number>([2, 4])
     if (backendCanEdit.value !== null) return backendCanEdit.value
-    return authStore.isAuthenticated || editablePrivacyTypes.has(privacyType.value)
+    if (backendIsOwner.value) return true
+    // No authoritative can_edit (e.g. doc served from local cache): do NOT
+    // assume any authenticated user may edit — that produced autosaves the
+    // API rightly rejects with 403. Only link/everyone-edit privacy is
+    // editable without a backend verdict, matching server policy.
+    return editablePrivacyTypes.has(privacyType.value)
   })
 
   async function loadData(id: string): Promise<IVTableSheetOptions | null> {
@@ -98,6 +105,7 @@ export function useSheetData() {
       const priv = Number((loadedData as any)?.privacy_type ?? (loadedData as any)?.privacyType)
       if (!Number.isNaN(priv)) privacyType.value = priv
       backendCanEdit.value = typeof (loadedData as any)?.can_edit === 'boolean' ? Boolean((loadedData as any).can_edit) : null
+      backendIsOwner.value = (loadedData as any)?.is_owner === true
 
       if (!authStore.isAuthenticated) {
         const effectivePriv = Number.isNaN(priv) ? 7 : priv
@@ -140,7 +148,10 @@ export function useSheetData() {
     }
   }
 
-  async function saveData(vtableRef: { saveToConfig(): IVTableSheetOptions } | null) {
+  async function saveData(
+    vtableRef: { saveToConfig(): IVTableSheetOptions } | null,
+    options?: { notify?: boolean },
+  ) {
     if (!canEditSheet.value || !vtableRef) return
 
     const routeId = router.currentRoute.value.params.id
@@ -148,6 +159,7 @@ export function useSheetData() {
 
     if (isSaving.value) {
       pendingSaveRequested = true
+      pendingSaveNotify = pendingSaveNotify || !!options?.notify
       return
     }
 
@@ -174,18 +186,27 @@ export function useSheetData() {
 
       if (result.syncStatus === 'synced') {
         lastSavedAt.value = new Date()
-        toast.success(t('SheetControlsExtra.saved'))
-      } else {
+        // Only explicit saves toast; autosaves stay silent (mirrors Slides).
+        if (options?.notify) {
+          toast.success(t('SheetControlsExtra.saved'))
+        }
+      } else if (options?.notify) {
+        // Queued (offline or API-rejected) — only surface on explicit saves;
+        // autosaves must not spam this on every attempt.
         toast.error(t('SheetControlsExtra.queued'))
       }
     } catch (error) {
       console.error('Error saving document:', error)
-      toast.error(t('SheetControlsExtra.save_failed'))
+      if (options?.notify) {
+        toast.error(t('SheetControlsExtra.save_failed'))
+      }
     } finally {
       isSaving.value = false
       if (pendingSaveRequested) {
         pendingSaveRequested = false
-        queueMicrotask(() => void saveData(vtableRef))
+        const notify = pendingSaveNotify
+        pendingSaveNotify = false
+        queueMicrotask(() => void saveData(vtableRef, { notify }))
       }
     }
   }

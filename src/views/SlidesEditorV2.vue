@@ -10,6 +10,7 @@
       :show-chat="!!deckId && canJoinRealtime"
       :read-only="!canEditDeck"
       :unread-count="unreadCount"
+      :collaborators="collaborators"
       @back="goBack"
       @title-change="onTitleChange"
       @save="handleManualSave"

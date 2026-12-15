@@ -4,6 +4,7 @@ import type { Ref } from 'vue'
 import type { IWebsocketService, Message } from '@/lib/wsService'
 import { useWebSocket } from '@/lib/wsService'
 import { useAuthStore } from '@/store/auth'
+import { toast } from '@/composables/useToast'
 
 export interface SheetCollaborationOptions {
   privacyType?: Ref<number>
@@ -63,9 +64,11 @@ export function useSheetCollaboration(
   const localPrivacyType = ref<number>(7)
   const privacyType = options.privacyType ?? localPrivacyType
   const guestAccessiblePrivacyTypes = new Set<number>([1, 2, 3, 4])
+  // Mirror the Docs editor gate: authenticated users (owner/members) always
+  // join realtime; guests may join only on link/everyone privacy types.
+  // A blanket privacy===7 block kept chat/presence dead on default-private sheets.
   const canJoinRealtime = computed(() => {
     if (!route.params.id) return false
-    if (privacyType.value === 7) return false // Private
     if (authStore.isAuthenticated) return true
     return guestAccessiblePrivacyTypes.has(privacyType.value)
   })
@@ -166,22 +169,25 @@ export function useSheetCollaboration(
   }
 
   function sendChatMessage() {
-    if (route.params.id) {
-      const message = newChatMessage.value
-      if (message.trim()) {
-        wsService.value?.sendMessage(
-          route.params.id as string,
-          'chat',
-          { message },
-          userId.value,
-          userName.value,
-          replyingTo.value?.id,
-        )
-        adjustTextareaHeight()
-        replyingTo.value = null
-        newChatMessage.value = ''
-      }
+    if (!route.params.id) return
+    const message = newChatMessage.value
+    if (!message.trim()) return
+    const sent = wsService.value?.sendMessage(
+      route.params.id as string,
+      'chat',
+      { message },
+      userId.value,
+      userName.value,
+      replyingTo.value?.id,
+    ) ?? false
+    if (!sent) {
+      // Keep the draft so the user can retry once realtime connects.
+      toast.error('Chat is not connected yet — wait for the connection, then send again.')
+      return
     }
+    adjustTextareaHeight()
+    replyingTo.value = null
+    newChatMessage.value = ''
   }
 
   function handleChatEnterKey(event: KeyboardEvent) {
@@ -235,6 +241,9 @@ export function useSheetCollaboration(
   function toggleChat() {
     isChatOpen.value = !isChatOpen.value
     if (isChatOpen.value) {
+      // Idempotent: ensures realtime is joined even if the initial
+      // mount-time attempt ran before the doc (privacy/canEdit) loaded.
+      initializeWebSocketAndJoinSheet()
       unreadCount.value = 0
       nextTick(() => {
         if (chatInput.value) {

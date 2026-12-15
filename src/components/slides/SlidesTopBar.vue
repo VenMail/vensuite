@@ -24,6 +24,15 @@
         </div>
       </div>
       <div class="stb-main__right">
+        <div v-if="collaboratorList.length" class="stb-presence" role="status" aria-label="Active collaborators">
+          <span
+            v-for="(c, i) in collaboratorList"
+            :key="c.id"
+            class="stb-avatar"
+            :style="{ background: avatarColor(i) }"
+            :title="collaboratorTitle(c)"
+          >{{ initials(c.name) }}</span>
+        </div>
         <button v-if="props.showShare" class="stb-btn stb-btn--outline" @click="$emit('share')">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="18" cy="5" r="3"/>
@@ -115,7 +124,33 @@ const props = defineProps<{
   showChat?: boolean
   unreadCount?: number
   readOnly?: boolean
+  collaborators?: Record<string, { name: string; slideIndex?: number; ts: number }>
 }>()
+
+// ─── Presence ───────────────────────────────────────────────────────────────
+const collaboratorList = computed(() =>
+  Object.entries(props.collaborators ?? {}).map(([id, info]) => ({ id, ...info })),
+)
+
+const AVATAR_COLORS = ['#6366f1', '#0d9488', '#d97706', '#e11d48', '#059669', '#7c3aed', '#0284c7', '#db2777']
+function avatarColor(index: number): string {
+  return AVATAR_COLORS[index % AVATAR_COLORS.length]
+}
+
+function initials(name: string): string {
+  return (
+    name
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((w) => w[0]?.toUpperCase() ?? '')
+      .join('') || '?'
+  )
+}
+
+function collaboratorTitle(c: { name: string; slideIndex?: number }): string {
+  return typeof c.slideIndex === 'number' ? `${c.name} — slide ${c.slideIndex + 1}` : c.name
+}
 
 const emit = defineEmits<{
   (e: 'back'): void
@@ -518,6 +553,30 @@ function handleAction(id: string) {
 }
 
 .stb-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.stb-presence {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.stb-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  margin-left: -7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  user-select: none;
+}
+
+.stb-avatar:first-child { margin-left: 0; }
 
 .stb-btn--outline {
   border: 1px solid var(--border, #e4e4e7);

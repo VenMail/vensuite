@@ -46,6 +46,11 @@ function attachSheetListeners(sheet: WorkSheet, sheetKey: string) {
   for (const evType of CHANGE_EVENTS) {
     ti.on(evType, () => emit('change', { type: evType, sheetKey }))
   }
+  // Forward end-of-drag resize events so the editor can autosave and
+  // broadcast the new dimensions (saveToConfig serializes them). Using the
+  // *_end variants avoids a storm of change events during the drag itself.
+  ti.on('resize_column_end', () => emit('change', { type: 'resize_column', sheetKey }))
+  ti.on('resize_row_end', () => emit('change', { type: 'resize_row', sheetKey }))
   ti.on('dropdown_menu_click', (args: any) => {
     if (typeof args?.menuKey === 'string' && args.menuKey.startsWith('chart_')) {
       emit('chart-action', args.menuKey)

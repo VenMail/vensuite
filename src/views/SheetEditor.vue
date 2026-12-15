@@ -160,7 +160,9 @@ const collaboration = useSheetCollaboration(vtableInstance, {
     document.title = newTitle
   },
   onRemoteChange: (config: any) => {
-    // Apply received workbook config to live VTable instance sheet-by-sheet
+    // Apply received workbook config to live VTable instance sheet-by-sheet.
+    // A single coherent update (data + columns + dimensions) — patching only
+    // `data` left stale column/row layout behind and drew values offset.
     if (!vtableInstance.value) return
     const wsMap = (vtableInstance.value as any).workSheetInstances as Map<string, any> | undefined
     if (!wsMap) return
@@ -168,7 +170,25 @@ const collaboration = useSheetCollaboration(vtableInstance, {
       const ws = wsMap.get(sheetDef.sheetKey)
       if (!ws || !Array.isArray(sheetDef.data)) continue
       try {
-        ws.updateSheetOption({ data: sheetDef.data })
+        const option: Record<string, any> = { data: sheetDef.data }
+        if (Array.isArray(sheetDef.columns)) option.columns = sheetDef.columns
+        if (Array.isArray(sheetDef.columnWidthConfig)) option.columnWidthConfig = sheetDef.columnWidthConfig
+        if (Array.isArray(sheetDef.rowHeightConfig)) option.rowHeightConfig = sheetDef.rowHeightConfig
+        if (typeof sheetDef.frozenRowCount === 'number') option.frozenRowCount = sheetDef.frozenRowCount
+        if (typeof sheetDef.frozenColCount === 'number') option.frozenColCount = sheetDef.frozenColCount
+        ws.updateSheetOption(option)
+        // Belt and braces: explicitly apply resized dimensions (the update
+        // may recreate the table instance, so re-read it afterwards). Runs
+        // inside the isApplyingRemote window, so no echo broadcast/autosave.
+        const table = ws.tableInstance
+        if (table) {
+          for (const { key, width } of (sheetDef.columnWidthConfig ?? [])) {
+            if (typeof width === 'number') table.setColWidth?.(key, width)
+          }
+          for (const { key, height } of (sheetDef.rowHeightConfig ?? [])) {
+            if (typeof height === 'number') table.setRowHeight?.(key, height)
+          }
+        }
       } catch (err) {
         console.warn('[collab] Failed to apply remote sheet data for', sheetDef.sheetKey, err)
       }
@@ -610,6 +630,7 @@ function onSheetReady(event: { instance: any }) {
       routeId,
       userId: collaboration.userId.value,
       userName: collaboration.userName.value,
+      canEdit: canEditSheet,
     })
     yjsDestroyFn = binding.destroy
   }
@@ -649,7 +670,8 @@ function handleTitleUpdate(event: Event) {
 function handleMenuAction(action: string, payload?: string) {
   switch (action) {
     case 'save':
-      saveData(vtableRef.value)
+      // Explicit user save — the only path that shows the success toast.
+      saveData(vtableRef.value, { notify: true })
       break
     case 'undo':
       history.handleUndo()
@@ -1416,11 +1438,33 @@ const debouncedRefreshCharts = useDebounceFn(() => {
   if (charts.hasCharts()) charts.refreshAllCharts()
 }, 500)
 
-function onSheetChange() {
-  scheduleAutoSave()
+// Change classes that ride the full-config broadcast. Cell-value edits sync
+// via the Yjs binding instead — broadcasting a wholesale snapshot on every
+// keystroke raced the Yjs writes on receivers and corrupted their drawing.
+const BROADCAST_CHANGE_TYPES = new Set([
+  'add_record',
+  'delete_record',
+  'add_column',
+  'delete_column',
+  'resize_column',
+  'resize_row',
+])
+
+function onSheetChange(event?: { type?: string }) {
   debouncedRefreshCharts()
-  // Broadcast workbook state to collaborators (skip when we're applying a remote change)
-  if (!isApplyingRemote.value && collaboration.isJoined.value && vtableRef.value) {
+  // Skip autosave + broadcast while applying a remote change (incl. remote
+  // resizes) so we neither echo it back nor save it redundantly.
+  if (isApplyingRemote.value) return
+  scheduleAutoSave()
+  // Broadcast structural/resize changes as a full config (skip when applying
+  // a remote change, and never broadcast edits the server would reject)
+  if (
+    canEditSheet.value &&
+    collaboration.isJoined.value &&
+    vtableRef.value &&
+    event?.type &&
+    BROADCAST_CHANGE_TYPES.has(event.type)
+  ) {
     try {
       broadcastChange(vtableRef.value.saveToConfig())
     } catch (err) {
@@ -1516,7 +1560,7 @@ function onChartAction(key: string) {
           Share
         </Button>
 
-        <Button v-if="canEditSheet" @click="toggleChat" variant="outline" size="sm" class="relative">
+        <Button v-if="canJoinRealtime" @click="toggleChat" variant="outline" size="sm" class="relative">
           <MessageSquareIcon class="h-4 w-4" />
           <span v-if="unreadCount > 0" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">
             {{ unreadCount }}

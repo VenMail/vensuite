@@ -4,6 +4,7 @@ import type { Ref } from 'vue'
 import type { IWebsocketService, Message } from '@/lib/wsService'
 import { useWebSocket } from '@/lib/wsService'
 import { useAuthStore } from '@/store/auth'
+import { toast } from '@/composables/useToast'
 
 export interface SlideCollaborationOptions {
   deckId: Ref<string | null>
@@ -62,10 +63,14 @@ export function useSlidesCollaboration(options: SlideCollaborationOptions) {
   const localPrivacyType = ref<number>(7)
   const privacyType = options.privacyType ?? localPrivacyType
   const guestAccessiblePrivacyTypes = new Set<number>([1, 2, 3, 4])
+  // Mirror the Docs editor gate: authenticated users (owner/members) always
+  // join realtime; guests may join only on link/everyone privacy types.
+  // Joining is intentionally NOT gated on canEdit: view-only collaborators
+  // still get presence + chat, while edit broadcasts remain gated by the
+  // editor's own canEdit checks. The previous privacy===7/canEdit blocks
+  // kept chat and presence dead on default-private decks.
   const canJoinRealtime = computed(() => {
     if (!deckId.value) return false
-    if (options.canEdit && !options.canEdit.value) return false
-    if (privacyType.value === 7) return false // Private
     if (authStore.isAuthenticated) return true
     return guestAccessiblePrivacyTypes.has(privacyType.value)
   })
@@ -149,22 +154,25 @@ export function useSlidesCollaboration(options: SlideCollaborationOptions) {
   }
 
   function sendChatMessage() {
-    if (deckId.value) {
-      const message = newChatMessage.value
-      if (message.trim()) {
-        wsService.value?.sendMessage(
-          deckId.value,
-          'chat',
-          { message },
-          userId.value,
-          userName.value,
-          replyingTo.value?.id,
-        )
-        adjustTextareaHeight()
-        replyingTo.value = null
-        newChatMessage.value = ''
-      }
+    if (!deckId.value) return
+    const message = newChatMessage.value
+    if (!message.trim()) return
+    const sent = wsService.value?.sendMessage(
+      deckId.value,
+      'chat',
+      { message },
+      userId.value,
+      userName.value,
+      replyingTo.value?.id,
+    ) ?? false
+    if (!sent) {
+      // Keep the draft so the user can retry once realtime connects.
+      toast.error('Chat is not connected yet — wait for the connection, then send again.')
+      return
     }
+    adjustTextareaHeight()
+    replyingTo.value = null
+    newChatMessage.value = ''
   }
 
   function handleChatEnterKey(event: KeyboardEvent) {
@@ -218,6 +226,9 @@ export function useSlidesCollaboration(options: SlideCollaborationOptions) {
   function toggleChat() {
     isChatOpen.value = !isChatOpen.value
     if (isChatOpen.value) {
+      // Idempotent: ensures realtime is joined even if the initial
+      // mount-time attempt ran before the deck (privacy/canEdit) loaded.
+      initializeWebSocketAndJoinDeck()
       unreadCount.value = 0
       nextTick(() => {
         if (chatInput.value) {

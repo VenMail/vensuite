@@ -36,7 +36,7 @@ export interface IWebsocketService {
   disconnect(): void
   joinSheet(sheetId: string, listener: MessageListener): boolean
   leaveSheet(sheetId: string): void
-  sendMessage(sheetId: string, type: Message['type'], content: any, userId: string, userName: string, replyTo?: string): void
+  sendMessage(sheetId: string, type: Message['type'], content: any, userId: string, userName: string, replyTo?: string): boolean
 }
 
 export class WebSocketService implements IWebsocketService {
@@ -173,7 +173,7 @@ export class WebSocketService implements IWebsocketService {
     }
   }
 
-  sendMessage(sheetId: string, type: Message['type'], content: any, userId: string, userName: string, replyTo?: string) {
+  sendMessage(sheetId: string, type: Message['type'], content: any, userId: string, userName: string, replyTo?: string): boolean {
     if (this.socket?.readyState === WebSocket.OPEN) {
       const message: Message = {
         id: `${userId}-${Date.now()}`,
@@ -188,9 +188,10 @@ export class WebSocketService implements IWebsocketService {
         replyTo,
       }
       this.socket.send(JSON.stringify(message))
-    } else {
-      console.error('Cannot send message: WebSocket is not connected')
+      return true
     }
+    console.error('Cannot send message: WebSocket is not connected')
+    return false
   }
 
   public joinSheet(sheetId: string, listener: MessageListener) {
