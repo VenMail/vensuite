@@ -213,7 +213,7 @@ export function useSheetDataTools(vtableRef: any) {
         frozenRowCount: rowCount,
         frozenColCount: colCount,
       })
-      toast.success(t('SheetOperations.freeze_updated'))
+      // Frozen panes are visible immediately — no success toast.
     } catch (error) {
       console.error('Failed to update frozen panes:', error)
       toast.error(t('SheetOperations.freeze_failed'))
@@ -382,7 +382,7 @@ export function useSheetDataTools(vtableRef: any) {
     }, sheet)
 
     advancedSortOpen.value = false
-    toast.success(t('SheetOperations.rows_sorted'))
+    // Sorted rows are visible immediately — no success toast.
   }
 
   function handleDataSort() {
@@ -405,7 +405,7 @@ export function useSheetDataTools(vtableRef: any) {
       sortState: [{ field: sortColumnIndex, order: nextOrder }],
     }, sheet)
 
-    toast.success(t('SheetOperations.column_sorted', { column: columnIndexToName(sortColumnIndex), order: t(nextOrder === 'asc' ? 'SheetControlsExtra.sort_az' : 'SheetControlsExtra.sort_za') }))
+    // Sorted rows are visible immediately — no success toast.
   }
 
   function handleDataFilter() {
@@ -429,7 +429,7 @@ export function useSheetDataTools(vtableRef: any) {
     })
     getTableInstance(sheet)?.scenegraph?.updateNextFrame?.()
 
-    toast.success(nextEnabled ? t('SheetOperations.filters_enabled') : t('SheetOperations.filters_cleared'))
+    // Filter controls appear/disappear immediately — no success toast.
   }
 
   function handleDataGroup() {
@@ -441,7 +441,6 @@ export function useSheetDataTools(vtableRef: any) {
 
     if (!sheet?.options?.showHeader) {
       sheet.setFirstRowAsHeader?.()
-      toast.success(t('SheetOperations.header_grouped'))
       return
     }
 
@@ -457,11 +456,7 @@ export function useSheetDataTools(vtableRef: any) {
       groupBy: isActive ? undefined : [groupField],
     })
 
-    toast.success(
-      isActive
-        ? t('SheetOperations.grouping_removed', { column: columnIndexToName(groupColumnIndex) })
-        : t('SheetOperations.grouping_added', { column: columnIndexToName(groupColumnIndex) }),
-    )
+    // Grouping is visible immediately — no success toast.
   }
 
   function setZoom(value: number) {
@@ -477,7 +472,6 @@ export function useSheetDataTools(vtableRef: any) {
     try {
       instance?.resize?.()
     } catch {}
-    toast.info(t('SheetOperations.zoom', { value: Math.round(currentZoom.value * 100) }))
   }
 
   function handleViewZoomIn() {
@@ -556,7 +550,7 @@ ${hasHeaders ? `<thead><tr>${headers.map((h: string) => `<th>${escapeHtml(String
     filtered.push({ ...selection })
     sheet.updateSheetOption?.({ cellMerge: filtered })
     getTableInstance(sheet)?.scenegraph?.updateNextFrame?.()
-    toast.success(t('SheetOperations.merged'))
+    // Merged cells are visible immediately — no success toast.
   }
 
   function handleUnmergeCells() {
@@ -574,7 +568,7 @@ ${hasHeaders ? `<thead><tr>${headers.map((h: string) => `<th>${escapeHtml(String
     }
     sheet.updateSheetOption?.({ cellMerge: remaining })
     getTableInstance(sheet)?.scenegraph?.updateNextFrame?.()
-    toast.success(t('SheetOperations.unmerged'))
+    // Unmerged cells are visible immediately — no success toast.
   }
 
   function insertRow(position: 'above' | 'below') {
@@ -588,7 +582,7 @@ ${hasHeaders ? `<thead><tr>${headers.map((h: string) => `<th>${escapeHtml(String
     const insertAt = position === 'above' ? targetRow : targetRow + 1
     const nextData = [...data.slice(0, insertAt), blankRow, ...data.slice(insertAt)]
     updateSheetData(nextData, {}, sheet)
-    toast.success(t('SheetOperations.row_inserted'))
+    // Inserted rows are visible immediately — no success toast.
   }
 
   function insertColumn(position: 'left' | 'right') {
@@ -612,7 +606,7 @@ ${hasHeaders ? `<thead><tr>${headers.map((h: string) => `<th>${escapeHtml(String
       if (typeof col.field === 'number') col.field = idx
     })
     updateSheetData(nextData, { columns }, sheet)
-    toast.success(t('SheetOperations.column_inserted'))
+    // Inserted columns are visible immediately — no success toast.
   }
 
   function deleteSelectedRows() {
@@ -625,7 +619,7 @@ ${hasHeaders ? `<thead><tr>${headers.map((h: string) => `<th>${escapeHtml(String
     const data = getData(sheet)
     const nextData = [...data.slice(0, selection.startRow), ...data.slice(selection.endRow + 1)]
     updateSheetData(nextData, {}, sheet)
-    toast.success(t('SheetOperations.rows_deleted'))
+    // Deleted rows are visible immediately — no success toast.
   }
 
   function deleteSelectedColumns() {
@@ -644,7 +638,7 @@ ${hasHeaders ? `<thead><tr>${headers.map((h: string) => `<th>${escapeHtml(String
     const columns = cloneColumns(sheet, data)
     columns.splice(selection.startCol, selection.endCol - selection.startCol + 1)
     updateSheetData(nextData, { columns }, sheet)
-    toast.success(t('SheetOperations.columns_deleted'))
+    // Deleted columns are visible immediately — no success toast.
   }
 
   function handleToggleFirstRowHeader() {
@@ -652,7 +646,7 @@ ${hasHeaders ? `<thead><tr>${headers.map((h: string) => `<th>${escapeHtml(String
     if (!sheet) return
     try {
       sheet.setFirstRowAsHeader?.()
-      toast.success(t('SheetOperations.header_set'))
+      // Header row is visible immediately — no success toast.
     } catch (error) {
       console.error('Header toggle failed:', error)
       toast.error(t('SheetOperations.header_failed'))
@@ -667,7 +661,7 @@ ${hasHeaders ? `<thead><tr>${headers.map((h: string) => `<th>${escapeHtml(String
     try {
       table.updateOption?.({ ...table.options, autoWrapText: !current })
       sheet.updateSheetOption?.({ autoWrapText: !current } as any)
-      toast.success(current ? t('SheetOperations.wrap_off') : t('SheetOperations.wrap_on'))
+      // Wrapped text is visible immediately — no success toast.
     } catch (error) {
       console.error('Wrap text failed:', error)
       toast.error(t('SheetOperations.wrap_failed'))

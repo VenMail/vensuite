@@ -54,7 +54,7 @@ export function useSheetClipboard(vtableRef: any) {
     return result
   }
 
-  function handleCopy() {
+  function handleCopy(notify = true) {
     const selection = getSelection()
     if (!selection) {
       toast.error(t('SheetOperations.select_copy'))
@@ -86,7 +86,9 @@ export function useSheetClipboard(vtableRef: any) {
         document.body.removeChild(textarea)
       }
 
-      toast.success(t('SheetOperations.copied', { rows: data.length, columns: data[0]?.length || 0 }))
+      if (notify) {
+        toast.success(t('SheetOperations.copied', { rows: data.length, columns: data[0]?.length || 0 }))
+      }
     } catch (error) {
       console.error('Copy failed:', error)
       toast.error(t('SheetOperations.copy_failed'))
@@ -101,8 +103,8 @@ export function useSheetClipboard(vtableRef: any) {
     }
 
     try {
-      // First copy the data
-      handleCopy()
+      // First copy the data (silently — cut reports its own result below)
+      handleCopy(false)
 
       // Then clear the cells
       const sheet = getActiveSheet()
@@ -150,7 +152,6 @@ export function useSheetClipboard(vtableRef: any) {
     try {
       const { data, type } = clipboardData.value
       const sheet = getActiveSheet()
-      let pastedCount = 0
 
       if (type === 'cells' && Array.isArray(data)) {
         // Paste cell data
@@ -159,7 +160,6 @@ export function useSheetClipboard(vtableRef: any) {
             const targetRow = selection.startRow + i
             const targetCol = selection.startCol + j
             sheet?.setCellValue?.(targetCol, targetRow, data[i][j])
-            pastedCount++
           }
         }
       }
@@ -168,7 +168,7 @@ export function useSheetClipboard(vtableRef: any) {
       const instance = getInstance()
       instance?.scenegraph?.updateNextFrame?.()
 
-      toast.success(t('SheetOperations.pasted', { count: pastedCount }))
+      // Pasted cells are visible immediately — no success toast.
     } catch (error) {
       console.error('Paste failed:', error)
       toast.error(t('SheetOperations.paste_failed'))
@@ -179,14 +179,12 @@ export function useSheetClipboard(vtableRef: any) {
     try {
       const sheet = getActiveSheet()
       const rows = text.split('\n').map(row => row.split('\t'))
-      let pastedCount = 0
 
       for (let i = 0; i < rows.length; i++) {
         for (let j = 0; j < rows[i].length; j++) {
           const targetRow = selection.startRow + i
           const targetCol = selection.startCol + j
           sheet?.setCellValue?.(targetCol, targetRow, rows[i][j])
-          pastedCount++
         }
       }
 
@@ -194,7 +192,7 @@ export function useSheetClipboard(vtableRef: any) {
       const instance = getInstance()
       instance?.scenegraph?.updateNextFrame?.()
 
-      toast.success(t('SheetOperations.pasted', { count: pastedCount }))
+      // Pasted cells are visible immediately — no success toast.
     } catch (error) {
       console.error('Paste failed:', error)
       toast.error(t('SheetOperations.paste_failed'))
@@ -210,12 +208,10 @@ export function useSheetClipboard(vtableRef: any) {
 
     try {
       const sheet = getActiveSheet()
-      let deletedCount = 0
 
       for (let row = selection.startRow; row <= selection.endRow; row++) {
         for (let col = selection.startCol; col <= selection.endCol; col++) {
           sheet?.setCellValue?.(col, row, '')
-          deletedCount++
         }
       }
 
@@ -223,7 +219,7 @@ export function useSheetClipboard(vtableRef: any) {
       const instance = getInstance()
       instance?.scenegraph?.updateNextFrame?.()
 
-      toast.success(t('SheetOperations.deleted', { count: deletedCount }))
+      // Cleared cells are visible immediately — no success toast.
     } catch (error) {
       console.error('Delete failed:', error)
       toast.error(t('SheetOperations.delete_failed'))

@@ -1799,70 +1799,9 @@ function onChartAction(key: string) {
       </DialogContent>
     </Dialog>
 
-    <!-- Data Validation Dialog -->
-    <Dialog v-model:open="formatting.dataValidationOpen">
-      <DialogContent class="sm:max-w-lg">
-        <DialogHeader>
-          <DialogTitle>{{ $t('SheetControlsExtra.data_validation') }}</DialogTitle>
-        </DialogHeader>
-        
-        <div class="space-y-4">
-          <div>
-            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              {{ $t('SheetControlsExtra.validation_type') }}
-            </label>
-            <select v-model="formatting.validationType" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700">
-              <option value="list">{{ $t('FormWorkspace.list') }}</option>
-              <option value="whole">{{ $t('SheetControlsExtra.whole_number') }}</option>
-              <option value="decimal">{{ $t('SheetControlsExtra.decimal') }}</option>
-              <option value="date">{{ $t('Commons.text.date') }}</option>
-              <option value="textLength">{{ $t('SheetControlsExtra.text_length') }}</option>
-              <option value="custom">{{ $t('SheetControlsExtra.custom_formula') }}</option>
-            </select>
-          </div>
-          
-          <div>
-            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              {{ $t('SheetControlsExtra.operator') }}
-            </label>
-            <select v-model="formatting.validationOperator" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700">
-              <option value="between">{{ $t('SheetControlsExtra.between') }}</option>
-              <option value="notBetween">{{ $t('SheetControlsExtra.not_between') }}</option>
-              <option value="equal">{{ $t('SheetControlsExtra.equal') }}</option>
-              <option value="notEqual">{{ $t('SheetControlsExtra.not_equal') }}</option>
-              <option value="greaterThan">{{ $t('SheetControlsExtra.greater_than') }}</option>
-              <option value="lessThan">{{ $t('SheetControlsExtra.less_than') }}</option>
-            </select>
-          </div>
-          
-          <div>
-            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              {{ $t('SheetControlsExtra.value_one') }}
-            </label>
-            <input v-model="formatting.validationValue1" type="text" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700" />
-          </div>
-          
-          <div v-if="formatting.validationOperator === 'between' || formatting.validationOperator === 'notBetween'">
-            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              {{ $t('SheetControlsExtra.value_two') }}
-            </label>
-            <input v-model="formatting.validationValue2" type="text" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700" />
-          </div>
-          
-          <div class="flex gap-2">
-            <Button @click="formatting.applyDataValidation" variant="default">
-              {{ $t('Commons.button.apply') }}
-            </Button>
-            <Button @click="formatting.dataValidationOpen = false" variant="outline">
-              {{ $t('Commons.button.cancel') }}
-            </Button>
-          </div>
-        </div>
-      </DialogContent>
-    </Dialog>
 
     <!-- Find & Replace Dialog -->
-    <Dialog v-model:open="dataTools.findReplaceOpen">
+    <Dialog v-model:open="dataTools.findReplaceOpen.value">
       <DialogContent class="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{{ $t('SheetControlsExtra.find_replace') }}</DialogTitle>
@@ -1915,71 +1854,9 @@ function onChartAction(key: string) {
       </DialogContent>
     </Dialog>
 
-    <!-- Number Format Dialog -->
-    <Dialog v-model:open="formatting.numberFormatOpen">
-      <DialogContent class="sm:max-w-lg">
-        <DialogHeader>
-          <DialogTitle>{{ $t('SheetControlsExtra.number_format') }}</DialogTitle>
-        </DialogHeader>
-        
-        <div class="space-y-4">
-          <div>
-            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              {{ $t('SheetControlsExtra.format_type') }}
-            </label>
-            <select v-model="formatting.numberFormatType" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700">
-              <option value="general">{{ $t('SheetControlsExtra.general') }}</option>
-              <option value="number">{{ $t('FormQuestionPicker.number') }}</option>
-              <option value="currency">{{ $t('SheetControlsExtra.currency') }}</option>
-              <option value="accounting">{{ $t('SheetControlsExtra.accounting') }}</option>
-              <option value="percentage">{{ $t('SheetControlsExtra.percentage') }}</option>
-              <option value="fraction">{{ $t('SheetControlsExtra.fraction') }}</option>
-              <option value="scientific">{{ $t('SheetControlsExtra.scientific') }}</option>
-              <option value="text">{{ $t('Commons.text.text') }}</option>
-              <option value="custom">{{ $t('DocsToolbarExtra.custom') }}</option>
-            </select>
-          </div>
-          
-          <div v-if="formatting.numberFormatType.value === 'number' || formatting.numberFormatType.value === 'currency' || formatting.numberFormatType.value === 'percentage'">
-            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              {{ $t('SheetControlsExtra.decimal_places') }}
-            </label>
-            <input v-model.number="formatting.numberFormatDecimals" type="number" min="0" max="10" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700" />
-          </div>
-          
-          <div v-if="formatting.numberFormatType.value === 'currency' || formatting.numberFormatType.value === 'accounting'">
-            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              {{ $t('SheetControlsExtra.currency_symbol') }}
-            </label>
-            <select v-model="formatting.numberFormatSymbol" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700">
-              <option value="$">$</option>
-              <option value="€">€</option>
-              <option value="£">£</option>
-              <option value="¥">¥</option>
-            </select>
-          </div>
-          
-          <div v-if="formatting.numberFormatType.value === 'custom'">
-            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              {{ $t('SheetControlsExtra.custom_format') }}
-            </label>
-            <input v-model="formatting.numberFormatCustomCode" type="text" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700" />
-          </div>
-          
-          <div class="flex gap-2">
-            <Button @click="formatting.applyNumberFormat" variant="default">
-              {{ $t('Commons.button.apply') }}
-            </Button>
-            <Button @click="formatting.numberFormatOpen.value = false" variant="outline">
-              {{ $t('Commons.button.cancel') }}
-            </Button>
-          </div>
-        </div>
-      </DialogContent>
-    </Dialog>
 
     <!-- Advanced Sort Dialog -->
-    <Dialog v-model:open="dataTools.advancedSortOpen">
+    <Dialog v-model:open="dataTools.advancedSortOpen.value">
       <DialogContent class="w-[calc(100vw-2rem)] sm:w-full sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{{ $t('SheetControlsExtra.advanced_sort') }}</DialogTitle>
@@ -2142,100 +2019,6 @@ function onChartAction(key: string) {
       </DialogContent>
     </Dialog>
 
-    <!-- Conditional Formatting Dialog -->
-    <Dialog v-model:open="formatting.conditionalFormatOpen">
-      <DialogContent class="sm:max-w-2xl">
-        <DialogHeader>
-          <DialogTitle>{{ $t('SheetControlsExtra.conditional_formatting') }}</DialogTitle>
-        </DialogHeader>
-        
-        <div class="space-y-4">
-          <div>
-            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              {{ $t('SheetControlsExtra.format_type') }}
-            </label>
-            <select v-model="formatting.conditionalFormatType" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700">
-              <option value="colorScale">{{ $t('SheetControlsExtra.color_scale') }}</option>
-              <option value="dataBar">{{ $t('SheetControlsExtra.data_bar') }}</option>
-              <option value="iconSet">{{ $t('SheetControlsExtra.icon_set') }}</option>
-              <option value="formula">{{ $t('SheetControlsExtra.formula') }}</option>
-            </select>
-          </div>
-          
-          <!-- Color Scale Options -->
-          <div v-if="formatting.conditionalFormatType.value === 'colorScale'" class="space-y-3">
-            <div class="grid grid-cols-3 gap-3">
-              <div>
-                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $t('SheetControlsExtra.min_color') }}</label>
-                <input v-model="formatting.conditionalFormatRule.colorScale.minColor" type="color" class="w-full h-10 rounded" />
-              </div>
-              <div>
-                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $t('SheetControlsExtra.mid_color') }}</label>
-                <input v-model="formatting.conditionalFormatRule.colorScale.midColor" type="color" class="w-full h-10 rounded" />
-              </div>
-              <div>
-                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $t('SheetControlsExtra.max_color') }}</label>
-                <input v-model="formatting.conditionalFormatRule.colorScale.maxColor" type="color" class="w-full h-10 rounded" />
-              </div>
-            </div>
-          </div>
-          
-          <!-- Data Bar Options -->
-          <div v-if="formatting.conditionalFormatType.value === 'dataBar'" class="space-y-3">
-            <div>
-              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $t('SheetControlsExtra.bar_color') }}</label>
-              <input v-model="formatting.conditionalFormatRule.dataBar.color" type="color" class="w-full h-10 rounded" />
-            </div>
-            <label class="flex items-center gap-2">
-              <input v-model="formatting.conditionalFormatRule.dataBar.showBarOnly" type="checkbox" class="rounded" />
-              <span class="text-sm">{{ $t('SheetControlsExtra.bar_only') }}</span>
-            </label>
-          </div>
-          
-          <!-- Icon Set Options -->
-          <div v-if="formatting.conditionalFormatType.value === 'iconSet'" class="space-y-3">
-            <div>
-              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $t('SheetControlsExtra.icon_style') }}</label>
-              <select v-model="formatting.conditionalFormatRule.iconSet.style" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700">
-                <option value="3TrafficLights1">{{ $t('SheetControlsExtra.traffic_lights', { count: 3 }) }}</option>
-                <option value="3Arrows">{{ $t('SheetControlsExtra.arrows', { count: 3 }) }}</option>
-                <option value="3Symbols">{{ $t('SheetControlsExtra.symbols', { count: 3 }) }}</option>
-                <option value="4Arrows">{{ $t('SheetControlsExtra.arrows', { count: 4 }) }}</option>
-                <option value="5Arrows">{{ $t('SheetControlsExtra.arrows', { count: 5 }) }}</option>
-              </select>
-            </div>
-            <label class="flex items-center gap-2">
-              <input v-model="formatting.conditionalFormatRule.iconSet.reverse" type="checkbox" class="rounded" />
-              <span class="text-sm">{{ $t('SheetControlsExtra.reverse_icons') }}</span>
-            </label>
-          </div>
-          
-          <!-- Formula Options -->
-          <div v-if="formatting.conditionalFormatType.value === 'formula'" class="space-y-3">
-            <div>
-              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $t('SheetControlsExtra.formula') }}</label>
-              <input v-model="formatting.conditionalFormatRule.formula.formula" type="text" placeholder="e.g., =A1>100" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700" />
-            </div>
-            <div>
-              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $t('SheetControlsExtra.format') }}</label>
-              <input v-model="formatting.conditionalFormatRule.formula.format" type="color" class="w-full h-10 rounded" />
-            </div>
-          </div>
-          
-          <div class="flex gap-2">
-            <Button @click="formatting.applyConditionalFormat" variant="default">
-              {{ $t('Commons.button.apply') }}
-            </Button>
-            <Button @click="formatting.clearConditionalFormats" variant="outline">
-              {{ $t('Commons.button.clear') }}
-            </Button>
-            <Button @click="formatting.conditionalFormatOpen.value = false" variant="outline">
-              {{ $t('Commons.button.cancel') }}
-            </Button>
-          </div>
-        </div>
-      </DialogContent>
-    </Dialog>
 
     <!-- Convert to Form Dialog -->
     <Dialog v-model:open="convertToFormOpen">
@@ -2383,19 +2166,20 @@ function onChartAction(key: string) {
 
     <!-- Data Validation Dialog -->
     <DataValidationDialog
-      v-model:is-open="formatting.dataValidationOpen"
+      v-model:is-open="formatting.dataValidationOpen.value"
       @apply="formatting.applyDataValidation"
     />
 
     <!-- Conditional Format Dialog -->
     <ConditionalFormatDialog
-      v-model:is-open="formatting.conditionalFormatOpen"
+      v-model:is-open="formatting.conditionalFormatOpen.value"
       @apply="formatting.applyConditionalFormat"
+      @clear="formatting.clearConditionalFormats"
     />
 
     <!-- Number Format Dialog -->
     <NumberFormatDialog
-      v-model:is-open="formatting.numberFormatOpen"
+      v-model:is-open="formatting.numberFormatOpen.value"
       @apply="formatting.applyNumberFormat"
     />
 

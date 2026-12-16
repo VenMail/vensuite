@@ -42,13 +42,13 @@ export function useSheetCharts(vtableRef: any) {
 
   function addChart(config: ChartConfig) {
     charts.value.set(config.id, config)
-    toast.success(t('SheetOperations.chart_added'))
+    // Chart appears on the sheet immediately — no success toast.
   }
 
   function updateChart(config: ChartConfig) {
     if (charts.value.has(config.id)) {
       charts.value.set(config.id, config)
-      toast.success(t('SheetOperations.chart_updated'))
+      // Chart updates are visible immediately — no success toast.
     }
   }
 
@@ -58,7 +58,7 @@ export function useSheetCharts(vtableRef: any) {
       if (selectedChartId.value === id) {
         selectedChartId.value = null
       }
-      toast.success(t('SheetOperations.chart_deleted'))
+      // Chart removal is visible immediately — no success toast.
     }
   }
 

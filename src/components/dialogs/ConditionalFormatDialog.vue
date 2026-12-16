@@ -231,6 +231,9 @@
       </div>
 
       <DialogFooter>
+        <Button variant="outline" @click="emit('clear')">
+          {{ $t('Commons.button.clear') }}
+        </Button>
         <Button variant="outline" @click="closeDialog">
           {{ $t('Commons.button.cancel') }}
         </Button>
@@ -268,7 +271,6 @@ import {
   StarIcon,
   CalculatorIcon
 } from 'lucide-vue-next'
-import { toast } from '@/composables/useToast'
 import { t } from '@/i18n'
 
 interface Props {
@@ -283,6 +285,7 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<{
   'update:isOpen': [value: boolean]
   apply: [config: ConditionalFormatConfig]
+  clear: []
 }>()
 
 interface ConditionalFormatConfig {
@@ -341,7 +344,6 @@ function applyConditionalFormat() {
 
   emit('apply', config)
   closeDialog()
-  toast.success(t('SheetOperations.conditional_applied'))
 }
 
 // Reset form when dialog opens

@@ -282,7 +282,6 @@ function applyValidation() {
 
   emit('apply', config)
   closeDialog()
-  toast.success(t('SheetDialogs.validation_applied'))
 }
 
 // Reset form when dialog opens

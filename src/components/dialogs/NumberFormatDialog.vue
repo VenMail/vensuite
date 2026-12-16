@@ -129,7 +129,6 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select'
-import { toast } from '@/composables/useToast'
 import { getLocale, t } from '@/i18n'
 
 interface Props {
@@ -254,7 +253,6 @@ function applyNumberFormat() {
 
   emit('apply', config)
   closeDialog()
-  toast.success(t('SheetDialogs.format_applied'))
 }
 
 // Reset form when dialog opens

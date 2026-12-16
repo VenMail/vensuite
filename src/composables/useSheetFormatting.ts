@@ -328,7 +328,29 @@ export function useSheetFormatting(vtableRef: any) {
     }
   }
 
-  function applyDataValidation() {
+  function applyDataValidation(config?: {
+    type?: string
+    operator?: string
+    value1?: string
+    value2?: string
+    inputMessage?: string
+    errorMessage?: string
+    showInputMessage?: boolean
+    showErrorMessage?: boolean
+  }) {
+    // The dialog owns its form state and emits the rule on apply; mirror it
+    // into the composable state the validator reads.
+    if (config) {
+      if (config.type) validationType.value = config.type
+      if (config.operator) validationOperator.value = config.operator
+      validationValue1.value = String(config.value1 ?? '')
+      validationValue2.value = String(config.value2 ?? '')
+      validationInputMessage.value = String(config.inputMessage ?? '')
+      validationErrorMessage.value = String(config.errorMessage ?? t('SheetOperations.invalid_input'))
+      validationShowInputMessage.value = config.showInputMessage ?? true
+      validationShowErrorMessage.value = config.showErrorMessage ?? true
+    }
+
     const sheet = getActiveSheet()
     const selectionValues = getSelectionValues(sheet)
     if (!sheet || selectionValues.length === 0) {
@@ -412,7 +434,21 @@ export function useSheetFormatting(vtableRef: any) {
     }
   }
 
-  function applyNumberFormat() {
+  function applyNumberFormat(config?: {
+    type?: string
+    decimals?: number
+    symbol?: string
+    customCode?: string
+  }) {
+    // The dialog owns its form state and emits the chosen format on apply;
+    // mirror it into the composable state the formatter reads.
+    if (config) {
+      if (config.type) numberFormatType.value = config.type
+      if (config.decimals !== undefined) numberFormatDecimals.value = Number(config.decimals)
+      if (config.symbol) numberFormatSymbol.value = config.symbol
+      numberFormatCustomCode.value = config.customCode ?? ''
+    }
+
     const sheet = getActiveSheet()
     const selectionValues = getSelectionValues(sheet)
     if (!sheet || selectionValues.length === 0) {
@@ -486,7 +522,23 @@ export function useSheetFormatting(vtableRef: any) {
     }
   }
 
-  function applyConditionalFormat() {
+  function applyConditionalFormat(config?: {
+    type?: string
+    rule?: Record<string, any>
+  }) {
+    // The dialog owns its form state and emits the chosen rule on apply;
+    // mirror it into the composable state the renderer reads.
+    if (config?.type) {
+      conditionalFormatType.value = config.type
+      if (config.rule) {
+        const currentRule = conditionalFormatRule.value as Record<string, any>
+        conditionalFormatRule.value = {
+          ...currentRule,
+          [config.type]: { ...(currentRule[config.type] ?? {}), ...config.rule },
+        } as typeof conditionalFormatRule.value
+      }
+    }
+
     const sheet = getActiveSheet()
     const selectionValues = getSelectionValues(sheet)
     if (!sheet || selectionValues.length === 0) {
@@ -556,7 +608,7 @@ export function useSheetFormatting(vtableRef: any) {
     })
 
     conditionalFormatOpen.value = false
-    toast.success(t('SheetOperations.conditional_applied'))
+    // Conditional colours are applied (or not) visibly in the grid — no toast.
   }
 
   function clearConditionalFormats() {
@@ -574,7 +626,7 @@ export function useSheetFormatting(vtableRef: any) {
         applyRenderedStyle(row, col, sheet)
       }
     }
-    toast.success(t('SheetOperations.conditional_cleared'))
+    conditionalFormatOpen.value = false
   }
 
   // Font color
