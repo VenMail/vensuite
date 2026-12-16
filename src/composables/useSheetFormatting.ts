@@ -182,7 +182,9 @@ export function useSheetFormatting(vtableRef: any) {
 
   function updateManualStyle(
     patchFactory: (currentStyle: Record<string, any>) => Record<string, any> | null,
-    successMessage: string,
+    // Kept for call-site compatibility; formatting changes are immediately
+    // visible in the grid, so no success toast is shown for them.
+    _successMessage?: string,
   ) {
     const sheet = getActiveSheet()
     const selection = getSelection(sheet)
@@ -198,7 +200,6 @@ export function useSheetFormatting(vtableRef: any) {
       setStoredStyle(manualCellStyles, sheetKey, row, col, next)
       applyRenderedStyle(row, col, sheet)
     })
-    toast.success(successMessage)
   }
 
   function handleFormatBold() {
@@ -432,7 +433,7 @@ export function useSheetFormatting(vtableRef: any) {
       toast.info(t('SheetOperations.no_numeric'))
       return
     }
-    toast.success(t('SheetOperations.formatted', { count: updated }))
+    // Cells visibly reformat in place — no success toast needed.
   }
 
   function handleConditionalFormat() {
