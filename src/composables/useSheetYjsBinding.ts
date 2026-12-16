@@ -94,11 +94,15 @@ export function useSheetYjsBinding(options: Options) {
   })
 
   // VTable → Yjs: cell value change
-  function onCellValueChange(event: { col: number; row: number; rawValue: unknown }, sheetKey: string) {
+  function onCellValueChange(event: { col: number; row: number; rawValue: unknown; changedValue?: unknown }, sheetKey: string) {
     if (applyingRemote || !editable()) return
+    // VTable's event carries the OLD value in rawValue/currentValue; the
+    // cell's new value is in changedValue. Syncing rawValue propagated the
+    // previous contents, so edits to non-empty cells never reached peers.
+    const newValue = event.changedValue !== undefined ? event.changedValue : event.rawValue
     const ySheet = getOrCreateYSheet(sheetKey)
     ydoc.transact(() => {
-      ySheet.set(cellKey(event.row, event.col), event.rawValue)
+      ySheet.set(cellKey(event.row, event.col), newValue)
     }, 'local')
   }
 
@@ -130,7 +134,7 @@ export function useSheetYjsBinding(options: Options) {
   }
 
   function getWorksheetMap(): Map<string, WorkSheet> | undefined {
-    return (vtableInstance as any).worksheets as Map<string, WorkSheet> | undefined
+    return (vtableInstance as any).workSheetInstances as Map<string, WorkSheet> | undefined
   }
 
   // Attach listeners to all current sheets

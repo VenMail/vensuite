@@ -1354,11 +1354,13 @@ onMounted(async () => {
     // Setup keyboard shortcuts for history and clipboard
     const cleanupHistory = history.setupKeyboardShortcuts()
     const cleanupClipboard = clipboard.setupKeyboardShortcuts()
-    
+    const cleanupFormatting = formatting.setupKeyboardShortcuts()
+
     // Store cleanup functions for onUnmounted
     ;(window as any).__sheetKeyboardCleanup = () => {
       cleanupHistory?.()
       cleanupClipboard?.()
+      cleanupFormatting?.()
     }
   })
 

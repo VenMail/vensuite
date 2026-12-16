@@ -656,7 +656,36 @@ export function useSheetFormatting(vtableRef: any) {
     )
   }
 
+  function setupKeyboardShortcuts() {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (!event.ctrlKey && !event.metaKey) return
+      const target = event.target as HTMLElement | null
+      // Only handle shortcuts when focus is inside the grid (canvas, focus
+      // control, or formula bar). Outside the table (chat input, dialogs,
+      // page chrome) leave the event alone, and never hijack an open cell
+      // editor.
+      const tableElement = getTableInstance()?.getElement?.() as HTMLElement | undefined
+      const insideTable = !!tableElement && !!target && tableElement.contains(target)
+      if (!insideTable) return
+      if (getTableInstance()?.editorManager?.editingEditor) return
+      const key = event.key.toLowerCase()
+      if (key === 'b') {
+        event.preventDefault()
+        handleFormatBold()
+      } else if (key === 'i') {
+        event.preventDefault()
+        handleFormatItalic()
+      } else if (key === 'u') {
+        event.preventDefault()
+        handleFormatUnderline()
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }
+
   return {
+    setupKeyboardShortcuts,
     dataValidationOpen,
     validationType,
     validationOperator,

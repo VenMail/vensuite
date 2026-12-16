@@ -107,6 +107,38 @@ function scheduleRecalculate() {
   resizeRaf = requestAnimationFrame(() => recalculateAllSheets())
 }
 
+// Shift+Arrow selection extension: the library computes targets from the
+// anchor cellPos, which never moves during extension, so repeated presses
+// keep re-extending to the same one-step range. Handle it from the current
+// range end instead (capture phase, before the library's own handler).
+function onContainerKeydownCapture(event: KeyboardEvent) {
+  if (!event.shiftKey || event.ctrlKey || event.metaKey || event.altKey) return
+  const deltas: Record<string, [number, number]> = {
+    ArrowLeft: [0, -1],
+    ArrowRight: [0, 1],
+    ArrowUp: [-1, 0],
+    ArrowDown: [1, 0],
+  }
+  const d = deltas[event.key]
+  if (!d || !instance) return
+  const inst = instance as any
+  const sheet = inst.getActiveSheet?.() ?? inst.workSheetInstances?.values?.().next?.().value
+  if (!sheet) return
+  const t: any = sheet.tableInstance
+  // Only defer to the cell editor when one is actually open (editingCell on
+  // the sheet stays set after mere selection and must not block extension).
+  if (!t || t.editorManager?.editingEditor) return
+  const range = t.getSelectedCellRanges?.()?.[0]
+  if (!range) return
+  const end = range.end ?? range.start
+  if (!end) return
+  event.preventDefault()
+  event.stopPropagation()
+  const col = Math.min(t.colCount - 1, Math.max(0, end.col + d[1]))
+  const row = Math.min(t.rowCount - 1, Math.max(0, end.row + d[0]))
+  t.selectCell(col, row, true)
+}
+
 onMounted(async () => {
   if (!container.value) return
 
@@ -127,6 +159,7 @@ onMounted(async () => {
   resizeObserver = new ResizeObserver(scheduleRecalculate)
   resizeObserver.observe(container.value)
   window.addEventListener('resize', scheduleRecalculate)
+  container.value.addEventListener('keydown', onContainerKeydownCapture, true)
 
   // Fallback: constructor is synchronous — DOM is ready after nextTick
   await nextTick()
@@ -138,6 +171,7 @@ onBeforeUnmount(() => {
   resizeObserver?.disconnect()
   resizeObserver = null
   window.removeEventListener('resize', scheduleRecalculate)
+  container.value?.removeEventListener('keydown', onContainerKeydownCapture, true)
   cancelAnimationFrame(resizeRaf)
   cleanupLocale?.()
   cleanupLocale = null

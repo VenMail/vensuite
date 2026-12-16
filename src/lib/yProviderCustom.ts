@@ -15,6 +15,9 @@ export function createYSocketProvider(options: YSocketProviderOptions) {
   const { url, doc } = options
   let ws: WebSocket | null = null
   let connected = false
+  let destroyed = false
+  let reconnectAttempts = 0
+  let reconnectTimer: ReturnType<typeof setTimeout> | null = null
 
   const send = (type: number, payload: Uint8Array) => {
     if (!ws || ws.readyState !== WebSocket.OPEN) return
@@ -26,7 +29,9 @@ export function createYSocketProvider(options: YSocketProviderOptions) {
 
   const onOpen = () => {
     connected = true
-    // Send our state vector request so peers can respond with missing updates
+    reconnectAttempts = 0
+    // Send our state vector request so peers can respond with missing updates.
+    // On reconnect this also heals anything missed while disconnected.
     const sv = Y.encodeStateVector(doc)
     send(0x01, sv)
   }
@@ -75,6 +80,14 @@ export function createYSocketProvider(options: YSocketProviderOptions) {
 
   const onClose = () => {
     connected = false
+    ws = null
+    if (destroyed) return
+    // Without reconnect, one dropped socket (server restart, network blip)
+    // silently kills CRDT sync for the rest of the session while REST
+    // autosaves keep working — edits stop propagating with no visible error.
+    const delay = Math.min(10000, 1000 * Math.pow(2, reconnectAttempts))
+    reconnectAttempts++
+    reconnectTimer = setTimeout(() => { if (!destroyed) connect() }, delay)
   }
 
   const onError = (e: Event) => {
@@ -89,15 +102,21 @@ export function createYSocketProvider(options: YSocketProviderOptions) {
     ws.onmessage = onMessage
     ws.onclose = onClose
     ws.onerror = onError
-
-    // Forward local updates to peers
-    doc.on('update', (update: Uint8Array) => {
-      // origin can be used to avoid echo loops if necessary
-      send(0x03, update)
-    })
   }
 
+  // Forward local updates to peers (registered once; send() no-ops while
+  // disconnected and the state-vector exchange on reconnect heals gaps)
+  doc.on('update', (update: Uint8Array) => {
+    // origin can be used to avoid echo loops if necessary
+    send(0x03, update)
+  })
+
   const destroy = () => {
+    destroyed = true
+    if (reconnectTimer) {
+      clearTimeout(reconnectTimer)
+      reconnectTimer = null
+    }
     if (ws) {
       try {
         ws.onopen = null
